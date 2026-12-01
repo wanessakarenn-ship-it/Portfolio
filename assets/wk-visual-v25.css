@@ -464,3 +464,160 @@ body.creative-digital-lab #formacao .wk-degree-progress__fill{background:#a596d0
    padding:17px!important;
  }
 }
+
+/* v28: art direction from supplied WK editorial reference.
+   Deep ink / controlled violet glow / warm photographic atmosphere.
+   No imagery or information removed. */
+body.creative-digital-lab{
+  --wk-v25-surface:#161a30;
+  --wk-v25-elevated:#1d223b;
+  --wk-v25-edge:rgba(200,190,229,.14);
+  --wk-v25-text:#f6f5fa;
+  --wk-v25-copy:#cbc9d9;
+  --wk-v25-calm:#b7b3ca;
+  background:#0e1025!important;
+}
+body.creative-digital-lab > header.sticky{
+  background:rgba(12,12,31,.94)!important;
+  border-bottom:1px solid rgba(178,138,232,.14)!important;
+  box-shadow:none!important;
+}
+body.creative-digital-lab header.sticky .brand-subtitle{color:#c9b6ef!important;}
+body.creative-digital-lab header.sticky .nav-link:is(:hover,.active){color:#d2b9fc!important;}
+/* The reference uses one luminous focal plane, not neon on every surface. */
+body.creative-digital-lab section.cdl-hero.hero-grid{
+  background:
+    radial-gradient(ellipse at 78% 18%,rgba(96,55,195,.25),transparent 49%),
+    radial-gradient(ellipse at 5% 78%,rgba(154,99,52,.10),transparent 32%),
+    linear-gradient(120deg,#101124 0%,#171634 51%,#100f26 100%)!important;
+}
+body.creative-digital-lab .cdl-hero::before{
+  background:
+    radial-gradient(ellipse at 73% 23%,rgba(107,59,211,.17),transparent 43%),
+    radial-gradient(ellipse at 9% 84%,rgba(190,115,54,.055),transparent 30%)!important;
+}
+body.creative-digital-lab .cdl-hero .cdl-aurora{opacity:.035!important;}
+body.creative-digital-lab .cdl-hero .cdl-aurora svg{opacity:.3!important;}
+body.creative-digital-lab .cdl-hero-title{
+  color:#fcfbff!important;
+  font-weight:750!important;
+  letter-spacing:-.051em!important;
+  line-height:1.07!important;
+}
+body.creative-digital-lab .cdl-hero-title span{
+  color:#be8bff!important;
+  -webkit-text-fill-color:#be8bff!important;
+  background-image:none!important;
+}
+body.creative-digital-lab .cdl-live-label{
+  color:#c5b0ed!important;letter-spacing:.12em!important;
+}
+body.creative-digital-lab .cdl-experience-pill{
+  background:rgba(188,146,245,.07)!important;
+  border:1px solid rgba(198,170,238,.16)!important;
+  color:#d5c6ed!important;
+  box-shadow:none!important;
+}
+body.creative-digital-lab .cdl-experience-pill i{color:#bba0e7!important;}
+body.creative-digital-lab .cdl-hero-description,
+body.creative-digital-lab .wk-hero-tagline{
+  color:#d1cbdf!important;
+}
+body.creative-digital-lab .wk-hero-tagline{border-left-color:#a477dd!important;}
+body.creative-digital-lab .cdl-action-primary{
+  background:#a979e6!important;color:#130e25!important;
+  box-shadow:none!important;
+}
+body.creative-digital-lab .cdl-action-primary:hover{background:#c294f5!important;}
+body.creative-digital-lab .cdl-action-secondary{
+  background:rgba(255,255,255,.025)!important;
+  border:1px solid rgba(216,203,241,.29)!important;
+  color:#f2eff9!important;
+  box-shadow:none!important;
+}
+body.creative-digital-lab .cdl-studio-panel{
+  background:rgba(16,15,37,.63)!important;
+  border:1px solid rgba(200,190,229,.13)!important;
+  border-radius:16px!important;
+  box-shadow:none!important;
+}
+body.creative-digital-lab .cdl-studio-header{
+  background:rgba(255,255,255,.025)!important;
+  border-bottom-color:rgba(200,190,229,.12)!important;
+}
+body.creative-digital-lab .cdl-studio-tiles i{color:#c4a1e9!important;}
+body.creative-digital-lab .cdl-portrait-card{
+  border:1px solid rgba(215,187,243,.21)!important;
+  box-shadow:0 19px 58px rgba(5,4,22,.29)!important;
+}
+body.creative-digital-lab .cdl-feature-card{
+  background:rgba(22,20,49,.88)!important;
+  border:1px solid rgba(200,190,229,.14)!important;
+  box-shadow:none!important;
+}
+body.creative-digital-lab :is(#sobre,#experiencia,#formacao){
+  background:#101226!important;
+}
+body.creative-digital-lab :is(#atuacao,#competencias,#projetos,#certificacoes){
+  background:#14162b!important;
+}
+body.creative-digital-lab :is(#sobre,#atuacao,#experiencia,#competencias,#projetos,#formacao,#certificacoes) .lab-eyebrow{
+  color:#bca5e5!important;
+}
+body.creative-digital-lab :is(#sobre,#atuacao,#experiencia,#competencias,#projetos,#formacao,#certificacoes) .section-title::after{
+  background:#a676dc!important;
+}
+body.creative-digital-lab :is(#sobre,#atuacao,#experiencia,#competencias,#projetos,#formacao,#certificacoes) .text-brand-primary{
+  color:#c19ce9!important;
+}
+body.creative-digital-lab #experiencia > .site-container > .space-y-6 > article,
+body.creative-digital-lab #experiencia > .site-container > .space-y-6 > article:first-child,
+body.creative-digital-lab #formacao .wk-learning-card,
+body.creative-digital-lab #projetos .wk-project-grid > article,
+body.creative-digital-lab #atuacao .card-hover,
+body.creative-digital-lab #competencias .card-hover{
+  background:#1a1c34!important;
+  border-color:rgba(200,190,229,.13)!important;
+  box-shadow:none!important;
+}
+body.creative-digital-lab #formacao .wk-learning-feature,
+body.creative-digital-lab #formacao .wk-learning-feature--field{
+  background:#14172d!important;
+  border-color:rgba(200,190,229,.13)!important;
+  border-left-color:#a879d9!important;
+}
+body.creative-digital-lab #experiencia details{
+  background:#16182f!important;
+  border-color:rgba(200,190,229,.12)!important;
+}
+body.creative-digital-lab #experiencia span.wk-experience-meta{
+  color:#e6dfef!important;
+  background:rgba(210,190,239,.055)!important;
+  background-color:rgba(210,190,239,.055)!important;
+  border-color:rgba(210,190,239,.17)!important;
+}
+body.creative-digital-lab #formacao .wk-learning-card__meta{
+  background:rgba(210,190,239,.055)!important;
+  border-color:rgba(210,190,239,.17)!important;
+}
+body.creative-digital-lab #formacao .wk-learning-tags span{
+  background:rgba(210,190,239,.055)!important;
+  border-color:rgba(210,190,239,.12)!important;
+}
+/* Project calls to action and main contact should stay distinguishable without hard gradients. */
+body.creative-digital-lab #projetos .wk-project-spotlight{
+  background:#1b1c37!important;
+  border-color:rgba(200,190,229,.2)!important;
+}
+body.creative-digital-lab #projetos .wk-project-link{
+  background:#ab7fe9!important;color:#140e28!important;
+}
+body.creative-digital-lab #contato > .reveal{
+  background:linear-gradient(115deg,#252044,#211b40)!important;
+  border-color:rgba(200,190,229,.2)!important;
+}
+@media(max-width:639px){
+  body.creative-digital-lab .cdl-hero .cdl-aurora{opacity:.02!important;}
+  body.creative-digital-lab .cdl-hero-title{line-height:1.1!important;}
+  body.creative-digital-lab .cdl-studio-panel{margin-top:24px!important;}
+}
