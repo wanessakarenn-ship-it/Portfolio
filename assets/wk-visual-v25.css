@@ -316,96 +316,151 @@ body.creative-digital-lab #experiencia .wk-experience-meta :is(span,strong) {
   }
 }
 
-/* v26: quieter editorial hierarchy across portfolio content.
-   One accent, fewer outlined surfaces and restrained use of metadata. */
-body.creative-digital-lab :is(#experiencia,#formacao) .section-title{letter-spacing:-.045em;}
-body.creative-digital-lab #experiencia > .site-container > .space-y-6{gap:0!important;}
-body.creative-digital-lab #experiencia > .site-container > .space-y-6 > article{
-  border:0!important;border-bottom:1px solid rgba(181,194,220,.17)!important;
-  border-radius:0!important;background:transparent!important;
-  padding:clamp(26px,3.2vw,44px) 0!important;box-shadow:none!important;
+/* v27 · Editorial refinement. Preserve every description and expandable detail.
+   Reduce color saturation and visual competition while retaining organized surfaces. */
+body.creative-digital-lab{
+  --wk-v25-surface:#141d31;
+  --wk-v25-elevated:#1a253b;
+  --wk-v25-edge:rgba(176,190,220,.14);
+  --wk-v25-text:#f0f3f9;
+  --wk-v25-copy:#c4cedc;
+  --wk-v25-calm:#aebbd0;
+  background:#0c1425!important;
+}
+body.creative-digital-lab :is(#sobre,#experiencia,#formacao){background:#0c1425!important;}
+body.creative-digital-lab :is(#atuacao,#competencias,#projetos,#certificacoes){background:#10192b!important;}
+body.creative-digital-lab :is(#sobre,#atuacao,#experiencia,#competencias,#projetos,#formacao,#certificacoes) .lab-eyebrow{
+  color:#b0a1da!important;font-size:.69rem;letter-spacing:.11em;
+}
+body.creative-digital-lab :is(#sobre,#atuacao,#experiencia,#competencias,#projetos,#formacao,#certificacoes) .section-title::after{
+  width:40px!important;height:2px!important;margin-top:18px!important;
+  background:#9885ce!important;opacity:.74;
+}
+body.creative-digital-lab :is(#sobre,#atuacao,#experiencia,#competencias,#projetos,#formacao,#certificacoes) .text-brand-primary{
+  color:#b9a5df!important;
+}
+/* Experience: deliberate spacing and calm cards instead of stark strips or neon outlines. */
+body.creative-digital-lab #experiencia > .site-container > .space-y-6{
+  display:grid;gap:clamp(16px,2.5vw,22px)!important;
+}
+body.creative-digital-lab #experiencia > .site-container > .space-y-6 > article,
+body.creative-digital-lab #experiencia > .site-container > .space-y-6 > article:first-child{
+  background:#141e32!important;border:1px solid rgba(176,190,220,.14)!important;
+  border-radius:19px!important;box-shadow:none!important;
+  padding:clamp(24px,3.4vw,38px)!important;
 }
 body.creative-digital-lab #experiencia > .site-container > .space-y-6 > article:first-child{
-  border-left:0!important;background:transparent!important;
-  padding-left:0!important;
+  background:#182238!important;
 }
-body.creative-digital-lab #experiencia > .site-container > .space-y-6 > article:last-child{border-bottom:0!important;}
-body.creative-digital-lab #experiencia h3{font-weight:750;letter-spacing:-.025em;}
-body.creative-digital-lab #experiencia article > p{max-width:68ch!important;line-height:1.8;}
+body.creative-digital-lab #experiencia h3{
+  font-size:clamp(1.25rem,2vw,1.52rem);font-weight:750;
+  line-height:1.3;letter-spacing:-.025em;
+}
+body.creative-digital-lab #experiencia > .site-container > .space-y-6 > article > p{
+  max-width:76ch!important;line-height:1.85!important;margin-top:20px;
+}
 body.creative-digital-lab #experiencia span.wk-experience-meta,
 body.creative-digital-lab #experiencia .wk-experience-meta-row > span.wk-experience-meta{
-  background:transparent!important;background-color:transparent!important;
-  color:#d0daed!important;border:0!important;
-  border-radius:0!important;box-shadow:none!important;
-  padding:4px 0!important;font-size:.8125rem!important;
-  font-weight:550!important;letter-spacing:0!important;
-  text-align:left!important;
+  background:rgba(199,209,228,.075)!important;background-color:rgba(199,209,228,.075)!important;
+  background-image:none!important;color:#e1e7f0!important;
+  border:1px solid rgba(199,209,228,.16)!important;border-radius:8px!important;
+  box-shadow:none!important;padding:7px 11px!important;
+  font-size:.8rem!important;font-weight:550!important;line-height:1.55!important;
+  letter-spacing:0!important;text-align:left!important;
 }
-body.creative-digital-lab #experiencia .wk-experience-meta time{color:inherit!important;}
+body.creative-digital-lab #experiencia .wk-experience-meta time{color:inherit!important;opacity:1!important;}
 body.creative-digital-lab #experiencia details{
-  margin-top:18px!important;background:transparent!important;
-  border:0!important;border-top:1px solid rgba(181,194,220,.2)!important;
-  border-radius:0!important;padding:15px 0 0!important;
+  background:#111b2e!important;border:1px solid rgba(176,190,220,.12)!important;
+  border-radius:12px!important;padding:clamp(15px,2vw,22px)!important;
+  margin-top:22px!important;
 }
-body.creative-digital-lab #experiencia summary{padding:3px 0!important;font-weight:650!important;}
-body.creative-digital-lab #experiencia details[open]{border-color:rgba(181,194,220,.3)!important;}
+body.creative-digital-lab #experiencia details[open]{border-color:rgba(176,190,220,.22)!important;}
+body.creative-digital-lab #experiencia summary{
+  padding:0!important;font-weight:600!important;color:#d7e1f1!important;
+}
+body.creative-digital-lab #experiencia details :is(.bg-white,.bg-slate-50){
+  background:#18243a!important;
+}
+/* Learning timeline: keep full information, make nested project and fieldwork feel native. */
 body.creative-digital-lab #formacao .wk-education-timeline{
-  margin-left:0!important;padding-left:0!important;
-  max-width:960px;
+  max-width:1000px;margin-left:0!important;padding-left:0!important;
+  display:grid;gap:clamp(16px,2.5vw,22px)!important;
 }
 body.creative-digital-lab #formacao .wk-education-timeline::before,
 body.creative-digital-lab #formacao .wk-education-timeline .timeline-dot{display:none!important;}
 body.creative-digital-lab #formacao .wk-learning-card{
-  overflow:visible;border:0!important;border-bottom:1px solid rgba(181,194,220,.18)!important;
-  background:transparent!important;border-radius:0!important;
-  box-shadow:none!important;padding:clamp(24px,3vw,40px) 0!important;
+  background:#141e32!important;border:1px solid rgba(176,190,220,.14)!important;
+  border-radius:19px!important;box-shadow:none!important;
+  padding:clamp(25px,3.5vw,40px)!important;overflow:visible;
 }
-body.creative-digital-lab #formacao .wk-learning-card:first-child{padding-top:8px!important;}
-body.creative-digital-lab #formacao .wk-learning-card:last-child{border-bottom:0!important;}
 body.creative-digital-lab #formacao .wk-learning-card::after{display:none!important;}
-body.creative-digital-lab #formacao .wk-learning-card__top{justify-content:flex-start;gap:8px 16px;}
+body.creative-digital-lab #formacao .wk-learning-card__top{
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 16px;
+}
 body.creative-digital-lab #formacao .wk-learning-card__eyebrow{
-  color:#bba9ef;letter-spacing:.045em;font-size:.72rem;
-  text-transform:none;
+  color:#b9a5df;font-weight:700;letter-spacing:.07em;font-size:.7rem;
 }
 body.creative-digital-lab #formacao .wk-learning-card__meta{
-  background:transparent!important;border:0!important;color:#c5d2e7!important;
-  padding:0!important;font-weight:500;font-size:.8rem;
+  background:rgba(199,209,228,.075)!important;
+  border:1px solid rgba(199,209,228,.15)!important;border-radius:8px!important;
+  padding:6px 10px!important;color:#dfe7f1!important;
+  font-size:.78rem;font-weight:550;
 }
-body.creative-digital-lab #formacao .wk-learning-card__meta::before{content:"·";margin-right:14px;color:#8593b0;}
-body.creative-digital-lab #formacao .wk-learning-card h3{margin-top:10px!important;}
-body.creative-digital-lab #formacao .wk-learning-card > p{max-width:72ch;}
-body.creative-digital-lab #formacao .wk-learning-tags{margin-top:14px;gap:6px 14px;}
+body.creative-digital-lab #formacao .wk-learning-card h3{
+  margin-top:14px!important;max-width:44ch!important;
+  font-size:clamp(1.23rem,2vw,1.65rem)!important;line-height:1.3;
+}
+body.creative-digital-lab #formacao .wk-learning-card > p{max-width:78ch;}
+body.creative-digital-lab #formacao .wk-learning-tags{
+  margin-top:20px;gap:8px;
+}
 body.creative-digital-lab #formacao .wk-learning-tags span{
-  border:0!important;background:transparent!important;border-radius:0!important;
-  padding:0!important;color:#b3c5df!important;font-weight:500;
-  font-size:.77rem;
+  border:1px solid rgba(176,190,220,.12)!important;border-radius:7px!important;
+  background:rgba(176,190,220,.065)!important;padding:5px 9px!important;
+  color:#cbd6e6!important;font-weight:500;font-size:.76rem;
 }
-body.creative-digital-lab #formacao .wk-learning-tags span + span::before{
-  content:"·";margin-right:14px;color:#7f90af;
-}
+body.creative-digital-lab #formacao .wk-learning-tags span::before{content:none!important;}
 body.creative-digital-lab #formacao .wk-learning-feature,
 body.creative-digital-lab #formacao .wk-learning-feature--field{
-  background:transparent!important;border:0!important;
-  border-left:2px solid rgba(162,118,255,.6)!important;
-  border-radius:0!important;padding:4px 0 4px 19px!important;
-  margin-top:22px;
+  background:#101a2c!important;border:1px solid rgba(176,190,220,.12)!important;
+  border-left:2px solid rgba(170,152,217,.55)!important;border-radius:10px!important;
+  padding:clamp(18px,2.5vw,25px)!important;margin-top:22px;
 }
 body.creative-digital-lab #formacao .wk-learning-feature__label,
 body.creative-digital-lab #formacao .wk-learning-feature--field .wk-learning-feature__label{
-  color:#bba9ef!important;letter-spacing:.06em;
+  color:#c3b1e5!important;letter-spacing:.08em;
 }
-body.creative-digital-lab #formacao .wk-learning-feature h4{font-size:clamp(1rem,1.6vw,1.24rem);font-weight:750;}
-body.creative-digital-lab #formacao .wk-learning-feature p{max-width:70ch;}
-body.creative-digital-lab #formacao .wk-learning-card__stat strong{color:#dcd5ff;font-size:1.15rem;}
-body.creative-digital-lab #formacao .wk-degree-progress__fill{background:#a276ff;}
+body.creative-digital-lab #formacao .wk-learning-feature h4{
+  font-size:clamp(1.08rem,1.65vw,1.3rem);font-weight:750;
+}
+body.creative-digital-lab #formacao .wk-learning-feature p{max-width:78ch;color:#c7d2e3;}
+body.creative-digital-lab #formacao .wk-learning-card__stat strong{color:#dfd8f5;font-size:1.2rem;}
+body.creative-digital-lab #formacao .wk-degree-progress__fill{background:#a596d0;}
+/* Small screens: enough air to scan long professional descriptions. */
 @media(max-width:639px){
- body.creative-digital-lab #experiencia > .site-container > .space-y-6 > article{padding:25px 0!important;}
- body.creative-digital-lab #formacao .wk-education-timeline{padding-left:0!important;}
- body.creative-digital-lab #formacao .wk-learning-card{padding:27px 0!important;}
- body.creative-digital-lab #formacao .wk-learning-card__top{display:block;}
- body.creative-digital-lab #formacao .wk-learning-card__meta{display:block;margin-top:5px;}
- body.creative-digital-lab #formacao .wk-learning-card__meta::before{display:none;}
+ body.creative-digital-lab #experiencia > .site-container > .space-y-6{gap:14px!important;}
+ body.creative-digital-lab #experiencia > .site-container > .space-y-6 > article{
+   padding:24px 21px!important;border-radius:16px!important;
+ }
+ body.creative-digital-lab #experiencia > .site-container > .space-y-6 > article:first-child{
+   padding:24px 21px!important;
+ }
+ body.creative-digital-lab #experiencia article > div:first-child{gap:12px!important;}
+ body.creative-digital-lab #experiencia span.wk-experience-meta{
+   max-width:100%!important;font-size:.79rem!important;
+   white-space:normal!important;word-break:normal!important;
+ }
+ body.creative-digital-lab #experiencia details{padding:16px!important;}
+ body.creative-digital-lab #formacao .wk-education-timeline{
+   margin-left:0!important;padding-left:0!important;gap:14px!important;
+ }
+ body.creative-digital-lab #formacao .wk-learning-card{
+   padding:24px 21px!important;border-radius:16px!important;
+ }
+ body.creative-digital-lab #formacao .wk-learning-card__top{gap:8px;}
+ body.creative-digital-lab #formacao .wk-learning-card__meta{font-size:.76rem;}
  body.creative-digital-lab #formacao .wk-learning-feature,
- body.creative-digital-lab #formacao .wk-learning-feature--field{padding-left:14px!important;}
+ body.creative-digital-lab #formacao .wk-learning-feature--field{
+   padding:17px!important;
+ }
 }
