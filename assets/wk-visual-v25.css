@@ -272,3 +272,46 @@ body.creative-digital-lab #formacao .wk-degree-progress__fill {
   body.creative-digital-lab #formacao .wk-learning-feature{padding:18px;}
   body.creative-digital-lab #formacao .wk-learning-card__meta{font-size:.72rem;}
 }
+
+/* Mobile readability: force experience date/status chips to a dark, high-contrast treatment.
+   Scoped to the component to prevent inherited pill and utility backgrounds from taking precedence. */
+body.creative-digital-lab #experiencia span.wk-experience-meta,
+body.creative-digital-lab #experiencia .wk-experience-meta-row > span.wk-experience-meta {
+  display:inline-flex!important;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:flex-start;
+  width:fit-content;
+  max-width:100%;
+  min-width:0;
+  gap:.15em .35em;
+  padding:9px 13px!important;
+  background:#121930!important;
+  background-color:#121930!important;
+  background-image:none!important;
+  color:#f5f7ff!important;
+  border:1px solid #8e77d8!important;
+  border-radius:10px!important;
+  box-shadow:none!important;
+  font-size:clamp(.78rem,2.7vw,.875rem)!important;
+  font-weight:700!important;
+  line-height:1.5!important;
+  letter-spacing:0!important;
+  text-align:left;
+  opacity:1!important;
+}
+body.creative-digital-lab #experiencia .wk-experience-meta time,
+body.creative-digital-lab #experiencia .wk-experience-meta :is(span,strong) {
+  color:inherit!important;
+  background:transparent!important;
+  opacity:1!important;
+}
+@media(max-width:639px){
+  body.creative-digital-lab #experiencia span.wk-experience-meta {
+    max-width:100%!important;
+    white-space:normal!important;
+    overflow-wrap:normal!important;
+    word-break:normal!important;
+    font-size:.8125rem!important;
+  }
+}
