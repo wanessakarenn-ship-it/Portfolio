@@ -185,3 +185,90 @@ body.creative-digital-lab footer a {background:var(--wk-v25-surface)!important;b
   body.creative-digital-lab .card-hover,
   body.creative-digital-lab .reveal {animation:none!important;transition:none!important;transform:none!important;}
 }
+/* Editorial academic timeline: applied learning, metrics and project case notes. */
+body.creative-digital-lab #formacao .wk-education-timeline {max-width:1050px;}
+body.creative-digital-lab #formacao .wk-learning-card {
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(145deg,#17213b 0%,#111a31 68%,#111a2d 100%)!important;
+  border:1px solid rgba(159,179,223,.2)!important;
+  border-radius:22px!important;
+  padding:clamp(23px,3vw,38px)!important;
+  box-shadow:0 12px 32px rgba(0,0,0,.13)!important;
+}
+body.creative-digital-lab #formacao .wk-learning-card::after {
+  content:"";position:absolute;top:0;left:0;height:3px;width:100%;
+  background:linear-gradient(90deg,#a276ff 0%,#7b83f7 45%,#69dbea 100%);
+  opacity:.75;pointer-events:none;
+}
+body.creative-digital-lab #formacao .wk-learning-card h3 {
+  font-size:clamp(1.28rem,2.1vw,1.8rem)!important;
+  letter-spacing:-.025em;line-height:1.26;max-width:38ch;
+}
+body.creative-digital-lab #formacao .wk-learning-card__top {
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 18px;
+}
+body.creative-digital-lab #formacao .wk-learning-card__eyebrow {
+  color:#c5b4ff;font-size:.7rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;
+}
+body.creative-digital-lab #formacao .wk-learning-card__meta {
+  display:inline-flex;align-items:center;border:1px solid rgba(160,193,232,.3);
+  border-radius:8px;background:#111c34;color:#ebf2ff;padding:6px 10px;
+  font-size:.77rem;font-weight:700;line-height:1.35;text-align:left;
+}
+body.creative-digital-lab #formacao .wk-learning-tags {
+  display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;
+}
+body.creative-digital-lab #formacao .wk-learning-tags span {
+  padding:6px 10px;border:1px solid rgba(162,118,255,.25);border-radius:7px;
+  background:rgba(162,118,255,.09);color:#e4dcff;font-size:.77rem;
+  font-weight:650;line-height:1.45;
+}
+body.creative-digital-lab #formacao .wk-learning-feature {
+  margin-top:24px;padding:clamp(18px,2.7vw,28px);border-radius:16px;
+  background:#0c172d;border:1px solid rgba(106,219,234,.26);
+  border-left:3px solid #75d9e9;
+}
+body.creative-digital-lab #formacao .wk-learning-feature--field {
+  border-color:rgba(162,118,255,.3);border-left-color:#a276ff;
+}
+body.creative-digital-lab #formacao .wk-learning-feature__label {
+  margin:0 0 8px!important;color:#8de2ef!important;
+  font-size:.72rem!important;font-weight:800;text-transform:uppercase;letter-spacing:.09em;
+}
+body.creative-digital-lab #formacao .wk-learning-feature--field .wk-learning-feature__label{color:#c5b4ff!important;}
+body.creative-digital-lab #formacao .wk-learning-feature h4 {
+  color:#f5f7ff;font-size:clamp(1.1rem,1.8vw,1.42rem);
+  font-weight:800;letter-spacing:-.015em;line-height:1.32;margin-bottom:10px;
+}
+body.creative-digital-lab #formacao .wk-learning-feature p{color:#cfdbf2;line-height:1.8;}
+body.creative-digital-lab #formacao .wk-learning-feature .wk-learning-feature__note {
+  margin-top:14px;font-size:.76rem!important;color:#aebed7!important;line-height:1.6;
+}
+body.creative-digital-lab #formacao .wk-learning-card__stat {
+  display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 13px;margin-top:18px;
+  color:#e9f2ff;
+}
+body.creative-digital-lab #formacao .wk-learning-card__stat strong {
+  color:#a4eef5;font-size:1.35rem;font-weight:800;letter-spacing:-.02em;
+}
+body.creative-digital-lab #formacao .wk-learning-card__stat span {
+  font-size:.8rem;color:#c1cfe7;line-height:1.55;
+}
+body.creative-digital-lab #formacao .wk-degree-progress__heading {
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 14px;margin-bottom:10px;
+  color:#e6efff;font-size:.84rem;
+}
+body.creative-digital-lab #formacao .wk-degree-progress__heading strong {color:#a4eef5;font-size:1.04rem;}
+body.creative-digital-lab #formacao .wk-degree-progress__track {
+  height:9px;border-radius:99px;background:#2b3755;overflow:hidden;
+}
+body.creative-digital-lab #formacao .wk-degree-progress__fill {
+  height:100%;border-radius:99px;background:linear-gradient(90deg,#a276ff,#75d9e9);
+}
+@media(max-width:640px){
+  body.creative-digital-lab #formacao .wk-education-timeline{margin-left:0;padding-left:23px;}
+  body.creative-digital-lab #formacao .wk-learning-card{padding:22px!important;}
+  body.creative-digital-lab #formacao .wk-learning-feature{padding:18px;}
+  body.creative-digital-lab #formacao .wk-learning-card__meta{font-size:.72rem;}
+}
