@@ -1213,91 +1213,154 @@ body.creative-digital-lab #competencias .wk-skill-group li::before{
 /* Official WK symbol, shared by header and first screen. */
 body.creative-digital-lab .wk-header-official-mark{display:block;width:64px;height:auto;flex:none;object-fit:contain}
 @media(max-width:639px){body.creative-digital-lab .wk-header-official-mark{width:50px}}
-/* WK Recovery Cycle 1 — one authoritative rule set for hero, six specialties and
-   two principal projects. The remaining sections retain their previous styles. */
+/* WK first fold. Official 16:9 clean image pending.
+   When approved asset is supplied, set --wk-hero-approved-photo:
+   url("hero-creative-digital-lab.webp") on .wk-refined-hero. Never use
+   the composite reference containing embedded navigation and lettering. */
 :root{
  --wk-ink:#080B19;--wk-graphite:#121930;--wk-purple:#A276FF;
  --wk-cyan:#49E3E5;--wk-magenta:#FF6CB5;
  --wk-paper:#F5F7FF;--wk-muted:#A9B8D9;
 }
+body.creative-digital-lab header.sticky{
+ background:rgba(8,11,25,.84)!important;
+ border-bottom:1px solid rgba(245,247,255,.12)!important;
+ backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);
+}
+body.creative-digital-lab header.sticky .wk-header-name{
+ color:#F5F7FF!important;letter-spacing:.13em!important;
+ font-family:'Cormorant Garamond',Georgia,serif!important;
+ font-size:clamp(1.05rem,1.48vw,1.42rem)!important;font-weight:550!important;
+ line-height:1.15;
+}
+body.creative-digital-lab header.sticky .brand-subtitle{
+ font:500 clamp(.64rem,.72vw,.78rem)/1.3 Inter,sans-serif!important;
+ letter-spacing:.1em!important;text-transform:none!important;color:#c9bee1!important;
+ margin-top:3px;
+}
+body.creative-digital-lab header.sticky .wk-header-official-mark{
+ width:clamp(52px,4vw,66px);height:auto;flex:none;object-fit:contain;
+}
 body.creative-digital-lab section.wk-refined-hero.hero-grid{
  position:relative;isolation:isolate;overflow:hidden;
- min-height:0!important;padding:0!important;
- background:radial-gradient(ellipse at 72% 18%,rgba(162,118,255,.16),transparent 56%),
- linear-gradient(115deg,#080B19,#121930 68%,#080B19)!important;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ min-height:calc(100svh - 76px)!important;padding:0!important;
+ background:#080B19!important;
 }
 body.creative-digital-lab section.wk-refined-hero::before{
- content:"";position:absolute;pointer-events:none;z-index:-1;inset:0;
- background:url("wk-office-reference.avif") center bottom/cover no-repeat!important;
- opacity:.9;
- -webkit-mask-image:linear-gradient(to bottom,transparent 0%,transparent 37%,#000 64%,#000 100%);
- mask-image:linear-gradient(to bottom,transparent 0%,transparent 37%,#000 64%,#000 100%);
+ content:"";position:absolute;pointer-events:none;z-index:-2;inset:0;
+ background-image:var(--wk-hero-approved-photo,none);
+ background-size:cover;background-position:center center;background-repeat:no-repeat;
 }
 body.creative-digital-lab section.wk-refined-hero::after{
- content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
- background:linear-gradient(to bottom,rgba(8,11,25,.20),transparent 42%,rgba(8,11,25,.17) 69%,#080B19 100%);
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+ background:linear-gradient(180deg,rgba(8,11,25,.24) 0%,rgba(8,11,25,.1) 55%,rgba(8,11,25,.4) 100%);
 }
 body.creative-digital-lab .wk-reference-masthead{
- position:relative;z-index:2;
- display:flex;flex-direction:column;align-items:center;text-align:center;
- width:min(calc(100% - 48px),1060px);max-width:1060px;
- padding:clamp(55px,7vw,95px) 0 clamp(62px,7vw,106px)!important;
- margin-inline:auto;border:0!important;
+ position:relative;z-index:1;box-sizing:border-box;
+ width:min(calc(100% - 44px),1060px)!important;max-width:1060px!important;
+ margin:0 auto;padding:clamp(38px,5vw,64px) 0 clamp(58px,6vw,90px)!important;
+ display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;
 }
 body.creative-digital-lab .wk-approved-mark{
- display:block;width:clamp(136px,15vw,205px);height:auto;
- margin:0 auto 11px;object-fit:contain;filter:drop-shadow(0 6px 22px rgba(8,11,25,.20));
+ display:block;width:clamp(138px,14vw,207px);height:auto;object-fit:contain;
+ margin:0 auto clamp(11px,1.25vw,18px);filter:none;
 }
 body.creative-digital-lab .wk-reference-masthead__name{
- font-family:'Cormorant Garamond',Georgia,serif!important;
- font-size:clamp(2.1rem,3.6vw,3.8rem)!important;
- letter-spacing:.14em!important;font-weight:500!important;
- color:#F5F7FF!important;line-height:1.15!important;
- text-transform:uppercase;margin:0;
+ font:500 clamp(2rem,3.25vw,3.6rem)/1.08 'Cormorant Garamond',Georgia,serif!important;
+ letter-spacing:clamp(.08em,.6vw,.15em)!important;color:#F5F7FF!important;
+ text-transform:uppercase;margin:0;text-wrap:balance;
 }
 body.creative-digital-lab .wk-reference-masthead__studio{
- margin-top:4px!important;font:500 clamp(.91rem,1.45vw,1.25rem)/1.6 Inter,sans-serif!important;
- letter-spacing:.25em!important;color:#d4c3ec!important;
+ font:400 clamp(.89rem,1.25vw,1.15rem)/1.5 Inter,sans-serif!important;
+ color:#cdbce7!important;letter-spacing:.23em!important;margin-top:7px!important;
+}
+body.creative-digital-lab .wk-reference-divider{
+ display:block;width:66px;height:2px;border-radius:2px;flex:none;
+ background:#A276FF;margin:clamp(16px,2vw,28px) auto 0;
 }
 body.creative-digital-lab .wk-reference-masthead__motto{
- max-width:940px!important;margin:clamp(29px,3.5vw,43px) 0 0!important;
- font:500 clamp(1.55rem,2.75vw,2.8rem)/1.16 'Cormorant Garamond',Georgia,serif!important;
- letter-spacing:-.01em;color:#F5F7FF!important;font-style:normal!important;
- text-wrap:balance;
+ font:500 clamp(1.55rem,2.4vw,2.6rem)/1.22 'Cormorant Garamond',Georgia,serif!important;
+ color:#F5F7FF!important;font-style:normal!important;
+ letter-spacing:0!important;max-width:960px!important;
+ margin:clamp(15px,1.9vw,25px) auto 0!important;text-wrap:balance;
 }
 body.creative-digital-lab .wk-reference-masthead__description{
- max-width:660px;font:400 clamp(.93rem,1.1vw,1.08rem)/1.75 Inter,sans-serif;
- color:#d1d7e5!important;margin-top:16px;text-wrap:balance;
+ font:400 clamp(.94rem,1.05vw,1.09rem)/1.65 Inter,sans-serif!important;
+ color:#d0d7e5!important;max-width:670px;margin:12px auto 0!important;
+ text-wrap:pretty;
 }
 body.creative-digital-lab .wk-reference-actions{
- display:flex;justify-content:center;align-items:center;flex-wrap:wrap;
- gap:14px;margin-top:28px!important;
+ display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
+ gap:14px;margin-top:clamp(21px,2.3vw,31px)!important;
 }
 body.creative-digital-lab .wk-reference-actions a{
- display:inline-flex;align-items:center;justify-content:center;gap:12px;
- min-height:47px;padding:12px 22px!important;border-radius:999px!important;
- border:1px solid rgba(162,118,255,.58)!important;font:650 .91rem/1.4 Inter,sans-serif!important;
- color:#F5F7FF!important;background:rgba(8,11,25,.57)!important;text-decoration:none;
- transition:background-color .15s,border-color .15s;
+ display:inline-flex;justify-content:center;align-items:center;gap:10px;
+ min-height:48px;padding:12px 22px!important;border-radius:999px!important;
+ border:1px solid rgba(162,118,255,.82)!important;
+ background:rgba(8,11,25,.6)!important;color:#F5F7FF!important;
+ font:600 clamp(.84rem,.9vw,.97rem)/1.4 Inter,sans-serif!important;
+ text-decoration:none;transition:background-color .2s,border-color .2s;
 }
 body.creative-digital-lab .wk-reference-actions a:first-child{
  background:#A276FF!important;border-color:#A276FF!important;color:#080B19!important;
 }
-body.creative-digital-lab .wk-reference-actions a:hover{border-color:#F5F7FF!important}
-body.creative-digital-lab .wk-reference-actions a:first-child:hover{background:#c0a0ff!important}
-body.creative-digital-lab .wk-reference-actions a:focus-visible,
-body.creative-digital-lab .wk-expertise-band a:focus-visible,
-body.creative-digital-lab #projetos a:focus-visible{
- outline:3px solid #49E3E5!important;outline-offset:4px!important;
+body.creative-digital-lab .wk-reference-actions a:first-child:hover{background:#C1A4FF!important}
+body.creative-digital-lab .wk-reference-actions a:last-child:hover{background:rgba(162,118,255,.20)!important}
+body.creative-digital-lab .wk-reference-actions a:focus-visible{
+ outline:3px solid #49E3E5!important;outline-offset:4px;
+}
+@media(max-width:1023px){
+ body.creative-digital-lab section.wk-refined-hero.hero-grid{min-height:calc(100svh - 70px)!important}
+ body.creative-digital-lab section.wk-refined-hero::before{background-position:55% center}
+}
+@media(max-width:767px){
+ body.creative-digital-lab section.wk-refined-hero.hero-grid{
+  min-height:calc(100svh - 68px)!important;justify-content:flex-start;
+ }
+ body.creative-digital-lab section.wk-refined-hero::before{
+  background-position:58% bottom;background-size:auto 100%;
+ }
+ body.creative-digital-lab section.wk-refined-hero::after{
+  background:linear-gradient(180deg,rgba(8,11,25,.74),rgba(8,11,25,.5) 56%,rgba(8,11,25,.22));
+ }
+ body.creative-digital-lab .wk-reference-masthead{
+  width:calc(100% - 34px)!important;
+  padding:clamp(36px,6vh,58px) 0 44px!important;
+ }
+ body.creative-digital-lab .wk-approved-mark{width:clamp(126px,28vw,158px)}
+ body.creative-digital-lab .wk-reference-masthead__name{
+  font-size:clamp(1.9rem,7.7vw,2.8rem)!important;letter-spacing:.075em!important;
+ }
+ body.creative-digital-lab .wk-reference-masthead__studio{
+  font-size:clamp(.8rem,3.6vw,1rem)!important;letter-spacing:.12em!important;
+ }
+ body.creative-digital-lab .wk-reference-masthead__motto{
+  font-size:clamp(1.55rem,6vw,2.18rem)!important;
+ }
+ body.creative-digital-lab .wk-reference-masthead__description{
+  font-size:clamp(.91rem,3.8vw,1rem)!important;
+ }
+ body.creative-digital-lab .wk-reference-actions{gap:10px}
+ body.creative-digital-lab .wk-reference-actions a{min-height:45px;padding:10px 14px!important;font-size:.83rem!important}
+}
+@media(max-width:359px){
+ body.creative-digital-lab .wk-reference-masthead{padding-top:29px!important}
+ body.creative-digital-lab .wk-approved-mark{width:122px}
+ body.creative-digital-lab .wk-reference-actions{flex-direction:column;width:100%}
+ body.creative-digital-lab .wk-reference-actions a{width:min(100%,280px)}
+}
+@media(prefers-reduced-motion:reduce){
+ body.creative-digital-lab .wk-reference-actions a{transition:none}
 }
 /* A single compact six-column band rather than six cards. */
 body.creative-digital-lab .wk-expertise-band{
  position:relative;z-index:2;
  width:min(calc(100% - 48px),1220px)!important;max-width:1220px!important;
- margin:clamp(120px,15vw,210px) auto 0!important;
+ margin:0 auto!important;
  padding:31px 0 clamp(35px,4vw,61px)!important;
  border-top:1px solid rgba(169,184,217,.24)!important;
- background:linear-gradient(to bottom,rgba(8,11,25,.65),rgba(8,11,25,.94))!important;
+ background:#080B19!important;
 }
 body.creative-digital-lab .wk-expertise-band__title{
  text-align:center;font:700 .72rem/1.5 Inter,sans-serif!important;
