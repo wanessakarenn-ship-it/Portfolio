@@ -621,3 +621,130 @@ body.creative-digital-lab #contato > .reveal{
   body.creative-digital-lab .cdl-hero-title{line-height:1.1!important;}
   body.creative-digital-lab .cdl-studio-panel{margin-top:24px!important;}
 }
+
+/* v29 | WK reference composition: identity first, content unchanged. */
+body.creative-digital-lab section.cdl-hero.hero-grid{
+  position:relative;isolation:isolate;overflow:hidden;
+  background:
+    radial-gradient(ellipse at 18% 77%,rgba(191,110,52,.13),transparent 30%),
+    radial-gradient(ellipse at 75% 15%,rgba(88,42,181,.3),transparent 51%),
+    linear-gradient(140deg,#0b0d22 3%,#18143a 51%,#101126 100%)!important;
+}
+body.creative-digital-lab section.cdl-hero.hero-grid::after{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  left:-4%;right:-4%;top:0;bottom:0;
+  background:
+    radial-gradient(ellipse at 12% 36%,rgba(216,139,69,.12),transparent 17%),
+    linear-gradient(90deg,transparent 77%,rgba(171,95,236,.085) 85%,transparent 97%);
+}
+body.creative-digital-lab .wk-reference-masthead{
+  position:relative;z-index:2;
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  padding-top:clamp(54px,6vw,104px);
+  padding-bottom:clamp(48px,5vw,80px);
+  border-bottom:1px solid rgba(198,167,236,.14);
+}
+body.creative-digital-lab .wk-reference-masthead__mark{
+  display:block;width:clamp(132px,14vw,194px);height:auto;
+  margin-bottom:clamp(17px,2vw,28px);
+  filter:drop-shadow(0 9px 23px rgba(110,45,183,.18));
+}
+body.creative-digital-lab .wk-reference-masthead__name{
+  font-size:clamp(1.35rem,3vw,2.5rem);
+  line-height:1.3;letter-spacing:clamp(.16em,.55vw,.3em);
+  text-transform:uppercase;color:#fbf9ff;
+  font-weight:450;
+}
+body.creative-digital-lab .wk-reference-masthead__studio{
+  margin-top:9px;
+  color:#d3cce6;font-size:clamp(.82rem,1.5vw,1.18rem);
+  letter-spacing:clamp(.13em,.5vw,.36em);
+  font-weight:400;
+}
+body.creative-digital-lab .wk-reference-masthead__motto{
+  margin-top:clamp(32px,4vw,52px);max-width:650px;
+  color:#eee8f8;font-size:clamp(1rem,1.7vw,1.32rem);
+  line-height:1.6;font-weight:450;
+}
+body.creative-digital-lab .wk-reference-masthead__disciplines{
+  max-width:860px;margin-top:19px;
+  color:#c8c4db;line-height:2.05;font-size:clamp(.85rem,1.1vw,.98rem);
+  text-wrap:balance;
+}
+body.creative-digital-lab .wk-reference-masthead__disciplines span{
+  color:#a677d9;padding-inline:7px;
+}
+body.creative-digital-lab .wk-reference-masthead__signature{
+  margin-top:clamp(29px,3.5vw,43px);padding-top:18px;
+  border-top:2px solid #a879dd;
+  color:#c7bedb;
+  font-size:clamp(.61rem,.85vw,.77rem);
+  font-weight:550;letter-spacing:.24em;line-height:1.9;
+}
+body.creative-digital-lab .wk-reference-masthead__signature span{
+  color:#ba8ceb;padding-inline:10px;
+}
+/* Keep the professional portrait and the full hero narrative after the signature.
+   Give them their own breathing room rather than stacking more loud components. */
+body.creative-digital-lab .cdl-hero-content{
+  padding-top:clamp(45px,5vw,78px)!important;
+  padding-bottom:clamp(76px,7vw,108px)!important;
+}
+body.creative-digital-lab .cdl-hero-title{
+  font-size:clamp(2.4rem,4.4vw,4.5rem)!important;
+  line-height:1.1!important;
+  max-width:820px!important;
+}
+body.creative-digital-lab .cdl-feature-cards{
+  gap:12px!important;margin-top:14px!important;
+}
+body.creative-digital-lab .cdl-feature-card{
+  border-radius:12px!important;background:rgba(22,18,49,.65)!important;
+}
+body.creative-digital-lab .cdl-studio-panel{
+  margin-top:25px!important;
+}
+body.creative-digital-lab #projetos .wk-project-spotlight__visual{
+  border-color:rgba(190,156,224,.2)!important;
+}
+/* The brand is expressive; information blocks are quieter. */
+body.creative-digital-lab #experiencia > .site-container > .space-y-6 > article,
+body.creative-digital-lab #formacao .wk-learning-card{
+  background:#17192e!important;
+  border-color:rgba(205,190,226,.14)!important;
+}
+@media(max-width:767px){
+  body.creative-digital-lab .wk-reference-masthead{
+    padding-top:52px;padding-bottom:45px;
+  }
+  body.creative-digital-lab .wk-reference-masthead__mark{
+    width:142px;margin-bottom:20px;
+  }
+  body.creative-digital-lab .wk-reference-masthead__name{
+    font-size:clamp(1.28rem,5vw,1.75rem);letter-spacing:.2em;
+  }
+  body.creative-digital-lab .wk-reference-masthead__studio{
+    font-size:.86rem;letter-spacing:.18em;
+  }
+  body.creative-digital-lab .wk-reference-masthead__motto{
+    margin-top:31px;font-size:1rem;
+  }
+  body.creative-digital-lab .wk-reference-masthead__disciplines{
+    font-size:.8rem;line-height:1.85;margin-top:17px;
+  }
+  body.creative-digital-lab .wk-reference-masthead__disciplines span{
+    padding-inline:4px;
+  }
+  body.creative-digital-lab .wk-reference-masthead__signature{
+    font-size:.61rem;letter-spacing:.15em;margin-top:27px;
+  }
+  body.creative-digital-lab .wk-reference-masthead__signature span{
+    padding-inline:4px;
+  }
+  body.creative-digital-lab .cdl-hero-content{
+    padding-top:36px!important;
+  }
+  body.creative-digital-lab .cdl-hero-title{
+    font-size:clamp(2.1rem,8.6vw,3.15rem)!important;
+  }
+}
