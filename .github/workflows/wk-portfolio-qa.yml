@@ -1,8 +1,9 @@
-name: WK v3 Portfolio QA
+name: WK Visual Recovery QA
 on:
   push:
     branches:
       - feat/wk-structural-v3
+      - fix/wk-recuperacao-visual
   workflow_dispatch:
 permissions:
   contents: read
