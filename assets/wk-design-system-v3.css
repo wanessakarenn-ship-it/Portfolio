@@ -1570,7 +1570,7 @@ body.creative-digital-lab #projetos .wk-project-grid>article{
  body.creative-digital-lab .wk-reference-actions{gap:10px;margin-top:24px!important}
  body.creative-digital-lab .wk-reference-actions a{padding:11px 13px!important;font-size:.79rem!important}
  body.creative-digital-lab .wk-expertise-band{
-  width:calc(100% - 30px)!important;margin-top:clamp(85px,20vw,140px)!important;
+  width:calc(100% - 30px)!important;margin-top:0!important;
   padding:24px 0 33px!important;
  }
  body.creative-digital-lab .wk-expertise-band__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
