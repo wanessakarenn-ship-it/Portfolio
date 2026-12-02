@@ -41,6 +41,31 @@ for(const width of widths){
  console.log(JSON.stringify({width,...result,jsErrors:faults.length}));
  await page.close();
 }
+// Studio Visual case study: verify responsive editorial layout and live demo controls.
+for(const width of [390,768,1440]){
+ const page=await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1});
+ const faults=[];
+ page.on('pageerror',error=>faults.push(error.message));
+ const response=await page.goto(new URL('demos/studio-visual/index.html',base).toString(),{waitUntil:'networkidle',timeout:45000});
+ await page.screenshot({path:join(out,`studio-case-${width}.png`),fullPage:true,animations:'disabled'});
+ const details=await page.evaluate(()=>({
+  width:document.documentElement.scrollWidth,
+  viewport:window.innerWidth,
+  h1:document.querySelectorAll('h1').length,
+  examples:document.querySelectorAll('.studio-example-card').length,
+  hasRepositoryCTA:[...document.querySelectorAll('a')].some(a=>a.textContent.includes('Ver repositório'))
+ }));
+ if(!response?.ok())errors.push(`Studio ${width}: HTTP ${response?.status()}`);
+ if(details.width>width+2)errors.push(`Studio ${width}: horizontal overflow ${details.width}px`);
+ if(details.h1!==1||details.examples!==3||details.hasRepositoryCTA)errors.push(`Studio ${width}: invalid main content ${JSON.stringify(details)}`);
+ await page.locator('[data-block="hero-split"]').click();
+ if(await page.locator('[data-block="hero-split"]').getAttribute('aria-pressed')!=='true')errors.push(`Studio ${width}: block selection did not update`);
+ await page.locator('#title').fill('Teste de edição local');
+ if(await page.locator('#hero-title').textContent()!=='Teste de edição local')errors.push(`Studio ${width}: text edit did not update preview`);
+ errors.push(...faults.map(e=>`Studio ${width}: JS ${e}`));
+ console.log(JSON.stringify({caseStudy:true,viewport:width,...details,jsErrors:faults.length}));
+ await page.close();
+}
 await browser.close();
 if(errors.length){console.error('FAIL',errors.join('\n'));process.exitCode=1;}
 else console.log('PASS all 7 viewport checks');
