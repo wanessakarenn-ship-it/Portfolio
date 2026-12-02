@@ -1210,6 +1210,9 @@ body.creative-digital-lab #competencias .wk-skill-group li::before{
 }
 
 
+/* Official WK symbol, shared by header and first screen. */
+body.creative-digital-lab .wk-header-official-mark{display:block;width:64px;height:auto;flex:none;object-fit:contain}
+@media(max-width:639px){body.creative-digital-lab .wk-header-official-mark{width:50px}}
 /* WK Recovery Cycle 1 — one authoritative rule set for hero, six specialties and
    two principal projects. The remaining sections retain their previous styles. */
 :root{
