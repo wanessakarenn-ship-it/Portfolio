@@ -1841,3 +1841,50 @@ body.creative-digital-lab summary:focus-visible{
  html{scroll-behavior:auto!important;}
  body.creative-digital-lab .reveal{opacity:1!important;transform:none!important;}
 }
+
+/* Skills grouped by discipline, with consistent heading and readable list rhythm. */
+body.creative-digital-lab #competencias .wk-skill-groups{
+ max-width:1110px;margin:0 auto;
+}
+body.creative-digital-lab #competencias .wk-skill-group{
+ padding:clamp(24px,3.1vw,39px)!important;
+}
+body.creative-digital-lab #competencias .wk-skill-group__heading{
+ display:flex;align-items:flex-start;gap:13px;margin-bottom:17px;
+}
+body.creative-digital-lab #competencias .wk-skill-group__heading i{
+ flex:none;width:30px;color:#BAA3EE;font-size:1.1rem;line-height:1.5;
+}
+body.creative-digital-lab #competencias .wk-skill-group__heading h3{
+ font-family:Inter,system-ui,sans-serif;font-size:clamp(1.1rem,1.5vw,1.25rem)!important;
+ line-height:1.4;letter-spacing:-.02em;
+ color:#F5F7FF!important;margin:0;
+}
+body.creative-digital-lab #competencias .wk-skill-group ul{
+ list-style:none;padding-left:0;margin:0;display:grid;gap:8px;
+}
+body.creative-digital-lab #competencias .wk-skill-group li{
+ position:relative;padding-left:15px;color:#C7D0E0;
+ font-size:clamp(.88rem,1vw,1rem);line-height:1.7;
+}
+body.creative-digital-lab #competencias .wk-skill-group li::before{
+ content:"";position:absolute;top:.73em;left:0;width:4px;height:4px;
+ border-radius:50%;background:#A276FF;
+}
+/* Handle 5-group layout without a stranded visually unbalanced last cell. */
+@media(min-width:768px){
+ body.creative-digital-lab #competencias .wk-skill-groups>article:last-child{
+  grid-column:1 / -1;border-right:0!important;
+ }
+ body.creative-digital-lab #competencias .wk-skill-groups>article:last-child ul{
+  grid-template-columns:repeat(2,minmax(0,1fr));column-gap:36px;
+ }
+}
+@media(max-width:767px){
+ body.creative-digital-lab #competencias .wk-skill-groups>article:last-child{
+  grid-column:auto;
+ }
+ body.creative-digital-lab #competencias .wk-skill-groups>article:last-child ul{
+  grid-template-columns:1fr;
+ }
+}
