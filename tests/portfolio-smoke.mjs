@@ -73,7 +73,7 @@ check('First fold semantic and text requirements',()=>{
  const hero=html.slice(html.indexOf('<section class="hero-grid'),html.indexOf('class="wk-expertise-band'));
  assert.ok(hero.includes('href="#projetos"'));
  assert.ok(hero.includes('href="#contato"'));
- assert.equal(hero.match(/<h1\\b/g)?.length||0,1);
+ assert.equal(hero.match(/<h1/g)?.length||0,1);
 });
 check('Approved photo 16:9 is available and verified',()=>{
  const path=resolve(root,'assets/hero-creative-digital-lab.webp');
