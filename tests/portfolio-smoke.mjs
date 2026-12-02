@@ -95,5 +95,20 @@ check('Studio preview remains accessible without project repository CTA',()=>{
  assert.ok(!studio.includes('>Ver repositório'));
  assert.ok(studio.includes('wk-studio-examples'));
 });
+check('Public projects do not include a Git project card',()=>{
+ const start=html.indexOf('<section id="projetos"');
+ const end=html.indexOf('<section id="sobre"',start);
+ assert.ok(start>=0&&end>start,'project boundaries');
+ const area=html.slice(start,end);
+ const titles=[...area.matchAll(/<h3(?:\\s[^>]*)?>([\\s\\S]*?)<\\/h3>/g)].map(x=>x[1].replace(/<[^>]*>/g,'').trim());
+ assert.ok(!titles.some(x=>/^git(?:hub)?$/i.test(x)),'Git project still visible');
+ assert.ok(titles.includes('Lead Intelligence AI'));
+ assert.ok(titles.includes('Studio Visual'));
+ assert.equal((area.match(/class="wk-redesign-project"/g)||[]).length,2);
+});
+check('Git versioning remains a technical skill',()=>{
+ const skills=html.slice(html.indexOf('<section id="competencias"'),html.indexOf('<section id="atuacao"'));
+ assert.ok(skills.includes('Git, GitHub e GitLab'));
+});
 for(const [status,name,error] of checks)console.log(status+' '+name+(error?': '+error:''));
 if(checks.some(x=>x[0]==='FAIL'))process.exitCode=1;
