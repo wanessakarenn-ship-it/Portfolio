@@ -1,0 +1,19 @@
+name: Portfolio Projects QA
+on:
+  push:
+    branches:
+      - chore/portfolio-projetos-sem-git
+  pull_request:
+    branches:
+      - feat/wk-hero-primeira-dobra
+permissions:
+  contents: read
+jobs:
+  project-listing:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/projects-only.mjs
