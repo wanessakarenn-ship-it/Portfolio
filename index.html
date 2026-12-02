@@ -905,9 +905,55 @@ body.creative-digital-lab #certificacoes .credential-additional-grid p{margin-to
  body.creative-digital-lab #certificacoes .credential-group-heading h4{font-size:18px}
 }
 
+
+    /* Shared career-period/status component using established WK design tokens. */
+    #experiencia .wk-experience-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.625rem;
+      margin-top: 0.5rem;
+      min-width: 0;
+    }
+    #experiencia .wk-experience-meta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      column-gap: 0.35em;
+      row-gap: 0.1em;
+      width: fit-content;
+      min-width: 0;
+      max-width: 100%;
+      padding: 0.5rem 0.875rem;
+      border: 1px solid var(--wk-violet, #A276FF);
+      border-radius: 10px;
+      background-color: var(--wk-graphite, #121930);
+      color: var(--wk-paper, #F5F7FF);
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      font-weight: 600;
+      letter-spacing: normal;
+      text-align: center;
+      overflow-wrap: anywhere;
+      box-shadow: none;
+    }
+    #experiencia .wk-experience-meta time {
+      color: inherit;
+      font: inherit;
+      white-space: normal;
+    }
+    @media (max-width: 639px) {
+      #experiencia .wk-experience-meta {
+        justify-content: flex-start;
+        text-align: left;
+      }
+    }
 </style>
   <link rel="stylesheet" href="assets/wk-identity-v21.css" />
   <link rel="stylesheet" href="assets/wk-editorial-v24.css" />
+  <link rel="stylesheet" href="assets/wk-visual-v25.css" />
+  <link rel="stylesheet" href="assets/wk-reference-v30.css" />
 </head>
 
 <body class="antialiased selection:bg-brand-primary/20 selection:text-brand-dark creative-digital-lab">
@@ -979,7 +1025,7 @@ body.creative-digital-lab #certificacoes .credential-additional-grid p{margin-to
   </header>
 
   <main id="inicio">
-    <section class="hero-grid cdl-hero" aria-labelledby="hero-title">
+    <section class="hero-grid cdl-hero wk-refined-hero" id="inicio" aria-labelledby="hero-title">
       <div class="cdl-aurora" aria-hidden="true">
         <svg viewBox="0 0 1536 1020" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
           <defs>
@@ -998,13 +1044,35 @@ body.creative-digital-lab #certificacoes .credential-additional-grid p{margin-to
           <path d="M994 1029 C1180 895 1378 888 1600 945" stroke="#6229e8" stroke-width="4" fill="none" opacity=".38"/>
         </svg>
       </div>
+      <div class="wk-reference-masthead site-container" aria-label="Identidade Wanessa Karen Creative Digital Lab">
+        <img class="wk-reference-masthead__mark" src="assets/wk-editorial.svg" width="210" height="139" alt="Monograma WK" decoding="async">
+        <p class="wk-reference-masthead__name">Wanessa Karen</p>
+        <p class="wk-reference-masthead__studio">Creative Digital Lab</p>
+        <p class="wk-reference-masthead__motto">Tecnologia, criatividade e inteligência em movimento.</p>
+        
+        <div class="wk-reference-actions"><a href="#projetos">Conheça meu trabalho <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a><a href="#contato">Fale comigo <i class="fa-regular fa-comment-dots" aria-hidden="true"></i></a></div><p class="wk-reference-masthead__signature">DESENVOLVIMENTO <span aria-hidden="true">·</span> PRODUTO <span aria-hidden="true">·</span> GROWTH</p>
+      </div>
+      <nav class="wk-expertise-band site-container" aria-label="Áreas de especialidade">
+        <p class="wk-expertise-band__title">MINHAS EXPERTISES</p>
+        <div class="wk-expertise-band__grid">
+          <a href="#atuacao"><i class="fa-solid fa-code" aria-hidden="true"></i><span>Tecnologia</span></a>
+          <a href="#projetos"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span>UX/UI</span></a>
+          <a href="#projetos"><i class="fa-solid fa-cubes" aria-hidden="true"></i><span>Arquitetura de Software</span></a>
+          <a href="#competencias"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i><span>Dados &amp; IA</span></a>
+          <a href="#atuacao"><i class="fa-solid fa-gears" aria-hidden="true"></i><span>Automação</span></a>
+          <a href="#experiencia"><i class="fa-solid fa-bullseye" aria-hidden="true"></i><span>Estratégia Digital</span></a>
+        </div>
+      </nav>
+    </section>
+
+    <section class="wk-editorial-profile" aria-label="Apresentação profissional detalhada">
       <div class="site-container cdl-hero-content">
         <div class="cdl-intro reveal">
           <p class="cdl-live-label"><span class="cdl-live-dot" aria-hidden="true"></span> WANESSA KAREN · CREATIVE DIGITAL LAB</p>
           <p class="cdl-experience-pill"><i class="fa-solid fa-star" aria-hidden="true"></i> +7 ANOS EM MARKETING DIGITAL</p>
           <h2 id="hero-title" class="cdl-hero-title">Entre o código,<br>a estratégia e<br><span>a criação.</span></h2>
           <p class="cdl-hero-description">Desenvolvo experiências digitais, sistemas e soluções inteligentes que conectam tecnologia, design e visão de negócio.</p>
-          <p class="wk-hero-tagline">Tecnologia, criatividade e inteligência em movimento.</p>
+          <p class="wk-hero-tagline">Projetos autorais e experiências digitais desenvolvidos com visão estratégica, cuidado visual e rigor técnico.</p>
           <div class="cdl-hero-actions">
             <a href="#projetos" class="cdl-action-primary"><i class="fa-solid fa-rocket" aria-hidden="true"></i> Explorar projetos <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
             <a href="#contato" class="cdl-action-secondary"><i class="fa-regular fa-envelope" aria-hidden="true"></i> Entrar em contato</a>
@@ -1030,6 +1098,8 @@ body.creative-digital-lab #certificacoes .credential-additional-grid p{margin-to
         </div>
       </div>
     </section>
+
+
 
     <section id="sobre" class="site-container py-16 lg:py-24">
       <div class="grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(300px,0.85fr)] lg:gap-12">
@@ -1148,48 +1218,35 @@ body.creative-digital-lab #certificacoes .credential-additional-grid p{margin-to
         </div>
 
         <div class="space-y-6">
-          <article class="reveal rounded-[24px] border border-brand-line bg-white p-5 shadow-soft sm:p-8">
-            <div class="mb-4"><h3 class="text-lg font-bold text-brand-dark sm:text-xl">Marketing, Tecnologia e Soluções Digitais</h3><p class="font-semibold text-brand-primary">BC Energia</p><p class="mt-1 text-sm text-brand-soft">Atuação recente</p></div>
-            <p class="text-sm leading-7 text-brand-soft">Reconstrução completa do site institucional da BC Energia, com reformulação visual, componentes, responsividade e experiência do usuário. Otimizações de SEO (Search Engine Optimization), GEO (Generative Engine Optimization) e AIO (AI Optimization), além de integração entre marketing, dados e automações.</p>
-          </article>
-          <article class="reveal rounded-[24px] border border-brand-line bg-white p-5 shadow-soft transition-all hover:border-brand-primary/30 sm:p-8">
-            <div class="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-              <div>
-                <h3 class="text-lg font-bold text-brand-dark sm:text-xl">Gestora de Marketing e Performance</h3>
-                <p class="font-semibold text-brand-primary">Mercado Imobiliário</p>
-              </div>
-              <span class="inline-flex w-fit rounded-full bg-brand-primary/10 px-4 py-1.5 text-sm font-bold text-brand-primary">Experiência anterior</span>
-            </div>
-            <p class="text-sm leading-7 text-brand-soft">
-              Especialista em lançamentos e gestão de tráfego imobiliário. Responsável pela estruturação de estratégias digitais ponta a ponta, desde a captação de leads até a integração com o CRM de vendas.
-            </p>
-          </article>
+          <article class="reveal rounded-[24px] border border-brand-line bg-white p-5 shadow-soft sm:p-8" aria-labelledby="bc-exp">
+<div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-start"><div><p class="mb-2 text-xs font-semibold uppercase tracking-wider text-brand-soft">Mercado de energia elétrica</p><h3 id="bc-exp" class="text-lg font-bold text-brand-dark sm:text-xl">Analista de Growth e Tecnologia</h3><p class="mt-1 font-semibold text-brand-primary">Grupo BC Energia</p><div class="wk-experience-meta-row"><span class="wk-experience-meta"><time datetime="2026-05">Maio de 2026</time> a <time datetime="2026-11">Novembro de 2026</time></span><span class="text-sm text-brand-soft">Prestação de serviços especializados</span></div></div><span class="wk-experience-meta">Experiência concluída</span></div>
+<p class="mt-5 max-w-4xl text-sm leading-7 text-brand-soft">Atuação multidisciplinar em tecnologia, marketing, engenharia de software, inteligência artificial, automação e inteligência de negócios. Desenvolvimento de soluções para modernização de plataformas, aquisição de clientes, eficiência operacional, inteligência comercial e integração entre sistemas.</p>
+<details class="mt-6 rounded-[20px] border border-brand-line bg-slate-50/70 p-4 sm:p-6"><summary class="cursor-pointer rounded-lg text-sm font-bold text-brand-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-primary">Explorar atuação, projetos e competências <span aria-hidden="true" class="ml-2 text-brand-primary">▾</span></summary><div class="mt-6 space-y-8">
+<section aria-labelledby="bc-areas"><h4 id="bc-areas" class="text-base font-bold text-brand-dark">Áreas de atuação</h4><div class="mt-4 grid gap-4 lg:grid-cols-2"><section class="rounded-[18px] border border-brand-line bg-white p-4" aria-labelledby="bc-area-0"><h5 id="bc-area-0" class="mb-2 text-sm font-bold text-brand-dark">Growth Marketing e Performance</h5><p class="text-sm leading-6 text-brand-soft">Google Ads, Meta Ads e LinkedIn Ads; aquisição multicanal; funis e conversões; indicadores e qualidade dos leads; integração com inteligência comercial.</p></section><section class="rounded-[18px] border border-brand-line bg-white p-4" aria-labelledby="bc-area-1"><h5 id="bc-area-1" class="mb-2 text-sm font-bold text-brand-dark">Desenvolvimento Web e Engenharia de Software</h5><p class="text-sm leading-6 text-brand-soft">Reestruturação do frontend institucional com React, TypeScript e Vite; componentes reutilizáveis; landing pages e formulários; responsividade e acessibilidade; versionamento, testes, revisão e ambientes de publicação.</p></section><section class="rounded-[18px] border border-brand-line bg-white p-4" aria-labelledby="bc-area-2"><h5 id="bc-area-2" class="mb-2 text-sm font-bold text-brand-dark">Inteligência Artificial</h5><p class="text-sm leading-6 text-brand-soft">Desenvolvimento da Plataforma de Auditoria Inteligente de Leads com IA; análise e classificação de oportunidades; arquitetura de soluções inteligentes e integração planejada com processos operacionais, com etapas em homologação.</p></section><section class="rounded-[18px] border border-brand-line bg-white p-4" aria-labelledby="bc-area-3"><h5 id="bc-area-3" class="mb-2 text-sm font-bold text-brand-dark">Automação e Integração de Sistemas</h5><p class="text-sm leading-6 text-brand-soft">Workflows n8n, APIs e webhooks; automação da captação e tratamento de leads; integração de formulários ao Salesforce; padronização do fluxo de dados.</p></section><section class="rounded-[18px] border border-brand-line bg-white p-4" aria-labelledby="bc-area-4"><h5 id="bc-area-4" class="mb-2 text-sm font-bold text-brand-dark">SEO, GEO e AIO</h5><p class="text-sm leading-6 text-brand-soft">Estratégia de posicionamento orgânico; indexação, metadados, sitemap, canonicals e dados estruturados; links internos, organização semântica e auditoria técnica; otimização de conteúdo, desempenho e Core Web Vitals.</p></section><section class="rounded-[18px] border border-brand-line bg-white p-4" aria-labelledby="bc-area-5"><h5 id="bc-area-5" class="mb-2 text-sm font-bold text-brand-dark">Inteligência de Dados e Tracking</h5><p class="text-sm leading-6 text-brand-soft">Padronização de UTMs; Google Tag Manager; eventos de conversão; integração de marketing e CRM; atribuição e jornada de leads; mecanismos de deduplicação.</p></section><section class="rounded-[18px] border border-brand-line bg-white p-4" aria-labelledby="bc-area-6"><h5 id="bc-area-6" class="mb-2 text-sm font-bold text-brand-dark">Infraestrutura e Arquitetura Tecnológica</h5><p class="text-sm leading-6 text-brand-soft">Soluções com Google Cloud, Firebase Auth, FastAPI e Cloud SQL; preparação de Docker e Cloud Run; gestão de GitHub, ambientes de homologação e processos de publicação. Implantação operacional sujeita à validação.</p></section><section class="rounded-[18px] border border-brand-line bg-white p-4" aria-labelledby="bc-area-7"><h5 id="bc-area-7" class="mb-2 text-sm font-bold text-brand-dark">Marketing de Conteúdo e Estratégia Editorial</h5><p class="text-sm leading-6 text-brand-soft">Planejamento editorial para o setor de energia; pesquisa, produção e revisão de artigos; modernização do blog; curadoria de fontes; autoridade temática e otimização SEO, GEO e AIO.</p></section><section class="rounded-[18px] border border-brand-line bg-white p-4" aria-labelledby="bc-area-8"><h5 id="bc-area-8" class="mb-2 text-sm font-bold text-brand-dark">Qualidade, Segurança e Governança Digital</h5><p class="text-sm leading-6 text-brand-soft">Auditoria de aplicações e integrações; riscos de credenciais; regressão, acessibilidade e desempenho; documentação técnica; processos e rastreabilidade de ativos digitais.</p></section></div></section>
+<section aria-labelledby="bc-cases"><h4 id="bc-cases" class="text-base font-bold text-brand-dark">Projetos em destaque</h4><div class="mt-4 grid gap-4 md:grid-cols-2"><article class="rounded-[18px] border border-brand-line bg-white p-5"><h5 class="text-sm font-bold text-brand-dark">Reestruturação do site institucional</h5><p class="mt-2 text-sm leading-6 text-brand-soft">Modernização do frontend, experiência do usuário, acessibilidade, desempenho e arquitetura para mecanismos de busca.</p></article><article class="rounded-[18px] border border-brand-line bg-white p-5"><h5 class="text-sm font-bold text-brand-dark">Plataforma de Auditoria Inteligente de Leads</h5><p class="mt-2 text-sm leading-6 text-brand-soft">Projeto de auditoria, análise e qualificação de oportunidades comerciais com recursos ainda em homologação.</p><a class="mt-3 inline-flex items-center rounded-full border border-brand-primary/20 px-4 py-2 text-xs font-semibold text-brand-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-primary" href="demos/lead-intelligence/index.html">Explorar estudo de caso <span aria-hidden="true" class="ml-2">↗</span></a></article><article class="rounded-[18px] border border-brand-line bg-white p-5"><h5 class="text-sm font-bold text-brand-dark">Ecossistema de rastreamento e atribuição</h5><p class="mt-2 text-sm leading-6 text-brand-soft">UTMs, conversões, formulários e integração entre canais e CRM.</p></article><article class="rounded-[18px] border border-brand-line bg-white p-5"><h5 class="text-sm font-bold text-brand-dark">Arquitetura de automação e integrações</h5><p class="mt-2 text-sm leading-6 text-brand-soft">Workflows, APIs, webhooks e comunicação entre sistemas.</p></article><article class="rounded-[18px] border border-brand-line bg-white p-5"><h5 class="text-sm font-bold text-brand-dark">Modernização do blog institucional</h5><p class="mt-2 text-sm leading-6 text-brand-soft">Arquitetura editorial, navegação, indexação e otimização para SEO, GEO e AIO.</p></article></div></section>
+<section aria-labelledby="bc-tech"><h4 id="bc-tech" class="text-base font-bold text-brand-dark">Competências e tecnologias</h4><div class="mt-4 grid gap-5 lg:grid-cols-2"><section><h5 class="mb-3 text-sm font-semibold text-brand-dark">Desenvolvimento</h5><div class="flex flex-wrap gap-2"><span class="rounded-full border border-brand-line bg-white px-3 py-1.5 text-xs font-medium text-brand-soft">React</span><span class="rounded-full border border-brand-line bg-white px-3 py-1.5 text-xs font-medium text-brand-soft">TypeScript</span><span class="rounded-full border border-brand-line bg-white px-3 py-1.5 text-xs font-medium text-brand-soft">Vite</span><span class="rounded-full border border-brand-line bg-white px-3 py-1.5 text-xs font-medium text-brand-soft">Python</span><span class="rounded-full border border-brand-line bg-white px-3 py-1.5 text-xs font-medium text-brand-soft">FastAPI</span><span class="rounded-full border border-brand-line bg-white px-3 py-1.5 text-xs font-medium text-brand-soft">Git</span><span class="rounded-full border border-brand-line bg-white px-3 py-1.5 text-xs font-medium text-brand-soft">GitHub</span><span class="rounded-full border border-brand-line bg-white px-3 py-1.5 text-xs font-medium text-brand-soft">APIs REST</span></div></section><section><h5 class="mb-3 text-sm font-semibold text-brand-dark">Infraestrutura</h5><div class="flex flex-wrap gap-2"><span class="rounded-full border border-brand-line bg-white px-3 py-1.5 text-xs font-medium text-brand-soft">Google Cloud</span><span class="rounded-full border border-brand-line bg-white px-3 py-1.5 text-xs font-medium text-brand-soft">Firebase</span><span class="rounded-full border border-brand-line bg-white px-3 py-1.5 text-xs font-medium text-brand-soft">Cloud SQL</span><span class="rounded-full border border-brand-line bg-white px-3 py-1.5 text-xs font-medium text-brand-soft">Cloud Run</span><span class="rounded-full border border-brand-line bg-white px-3 py-1.5 text-xs font-medium text-brand-soft">Docker</span></div></section><section><h5 class="mb-3 text-sm font-semibold text-brand-dark">Inteligência artificial e automação</h5><div class="flex flex-wrap gap-2"><span class="rounded-full border border-brand-line bg-white px-3 py-1.5 text-xs font-medium text-brand-soft">Inteligência Artificial Generativa</span><span class="rounded-full border border-brand-line bg-white px-3 py-1.5 text-xs font-medium text-brand-soft">n8n</span><span class="rounded-full border border-brand-line bg-white px-3 py-1.5 text-xs font-medium text-brand-soft">Webhooks</span><span class="rounded-full border border-brand-line bg-white px-3 py-1.5 text-xs font-medium text-brand-soft">Integração de sistemas</span></div></section><section><h5 class="mb-3 text-sm font-semibold text-brand-dark">Marketing e dados</h5><div class="flex flex-wrap gap-2"><span class="rounded-full border border-brand-line bg-white px-3 py-1.5 text-xs font-medium text-brand-soft">Growth Marketing</span><span class="rounded-full border border-brand-line bg-white px-3 py-1.5 text-xs font-medium text-brand-soft">Google Ads</span><span class="rounded-full border border-brand-line bg-white px-3 py-1.5 text-xs font-medium text-brand-soft">Meta Ads</span><span class="rounded-full border border-brand-line bg-white px-3 py-1.5 text-xs font-medium text-brand-soft">LinkedIn Ads</span><span class="rounded-full border border-brand-line bg-white px-3 py-1.5 text-xs font-medium text-brand-soft">Google Analytics</span><span class="rounded-full border border-brand-line bg-white px-3 py-1.5 text-xs font-medium text-brand-soft">Google Tag Manager</span><span class="rounded-full border border-brand-line bg-white px-3 py-1.5 text-xs font-medium text-brand-soft">Salesforce</span><span class="rounded-full border border-brand-line bg-white px-3 py-1.5 text-xs font-medium text-brand-soft">Data Analytics</span></div></section><section><h5 class="mb-3 text-sm font-semibold text-brand-dark">Estratégia digital</h5><div class="flex flex-wrap gap-2"><span class="rounded-full border border-brand-line bg-white px-3 py-1.5 text-xs font-medium text-brand-soft">SEO</span><span class="rounded-full border border-brand-line bg-white px-3 py-1.5 text-xs font-medium text-brand-soft">GEO</span><span class="rounded-full border border-brand-line bg-white px-3 py-1.5 text-xs font-medium text-brand-soft">AIO</span><span class="rounded-full border border-brand-line bg-white px-3 py-1.5 text-xs font-medium text-brand-soft">UX/UI Design</span><span class="rounded-full border border-brand-line bg-white px-3 py-1.5 text-xs font-medium text-brand-soft">CRO</span><span class="rounded-full border border-brand-line bg-white px-3 py-1.5 text-xs font-medium text-brand-soft">Acessibilidade</span><span class="rounded-full border border-brand-line bg-white px-3 py-1.5 text-xs font-medium text-brand-soft">Arquitetura da informação</span></div></section></div></section>
+<p class="border-t border-brand-line pt-4 text-xs leading-6 text-brand-soft">Projetos apresentados pela perspectiva das contribuições profissionais. Recursos em homologação não representam sistemas produtivos concluídos. Nenhum dado confidencial foi incluído.</p></div></details></article>
+          <article class="reveal rounded-[24px] border border-brand-line bg-white p-5 shadow-soft transition-all hover:border-brand-primary/30 sm:p-8" aria-labelledby="experiencia-box-comunicacao">
+<div class="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-start"><div><p class="mb-2 text-xs font-semibold uppercase tracking-[0.13em] text-brand-soft">Mercado imobiliário</p><h3 id="experiencia-box-comunicacao" class="text-lg font-bold text-brand-dark sm:text-xl">Gestora de Marketing e Performance</h3><p class="mt-1 font-semibold text-brand-primary">Box Comunicação</p></div><span class="wk-experience-meta">Experiência profissional anterior</span></div>
+<p class="max-w-4xl text-sm leading-7 text-brand-soft">Atuação estratégica em marketing digital e performance para o mercado imobiliário, com foco em lançamentos de empreendimentos, aquisição de clientes, geração de demanda e inteligência comercial. Responsável pela estruturação de estratégias digitais de ponta a ponta, desde o planejamento de campanhas e a captação de leads até a integração com o CRM de vendas.</p>
+<div class="mt-7 grid gap-6 border-t border-brand-line pt-6 lg:grid-cols-2"><section aria-labelledby="box-0"><h4 id="box-0" class="mb-3 text-sm font-bold text-brand-dark">Estratégia e aquisição</h4><ul class="grid list-none gap-2 pl-0 text-sm leading-6 text-brand-soft"><li>Planejamento estratégico de lançamentos imobiliários.</li><li>Gestão e otimização de campanhas Google Ads e Meta Ads.</li><li>Estruturação de funis de aquisição e conversão.</li><li>Gestão de investimentos em mídia digital.</li><li>Segmentação de públicos e estratégias de remarketing.</li><li>Planejamento de landing pages e jornadas de conversão.</li></ul></section><section aria-labelledby="box-1"><h4 id="box-1" class="mb-3 text-sm font-bold text-brand-dark">Dados e inteligência comercial</h4><ul class="grid list-none gap-2 pl-0 text-sm leading-6 text-brand-soft"><li>Integração entre plataformas de publicidade e CRM de vendas.</li><li>Monitoramento da qualidade dos leads e do desempenho comercial.</li><li>Análise de CPL, CPA, CTR, ROI e conversões.</li><li>Elaboração de relatórios gerenciais e inteligência de performance.</li><li>Alinhamento estratégico entre marketing e equipes comerciais.</li></ul></section></div>
+<section class="mt-7 border-t border-brand-line pt-6" aria-labelledby="box-competencias"><h4 id="box-competencias" class="mb-3 text-sm font-bold text-brand-dark">Competências e tecnologias</h4><div class="flex flex-wrap gap-2" aria-label="Competências profissionais"><span class="rounded-full border border-brand-line bg-slate-50 px-3 py-1.5 text-xs font-medium text-brand-soft">Growth Marketing</span><span class="rounded-full border border-brand-line bg-slate-50 px-3 py-1.5 text-xs font-medium text-brand-soft">Performance Marketing</span><span class="rounded-full border border-brand-line bg-slate-50 px-3 py-1.5 text-xs font-medium text-brand-soft">Google Ads</span><span class="rounded-full border border-brand-line bg-slate-50 px-3 py-1.5 text-xs font-medium text-brand-soft">Meta Ads</span><span class="rounded-full border border-brand-line bg-slate-50 px-3 py-1.5 text-xs font-medium text-brand-soft">CRM</span><span class="rounded-full border border-brand-line bg-slate-50 px-3 py-1.5 text-xs font-medium text-brand-soft">Lead Generation</span><span class="rounded-full border border-brand-line bg-slate-50 px-3 py-1.5 text-xs font-medium text-brand-soft">Data Analytics</span><span class="rounded-full border border-brand-line bg-slate-50 px-3 py-1.5 text-xs font-medium text-brand-soft">Marketing Strategy</span><span class="rounded-full border border-brand-line bg-slate-50 px-3 py-1.5 text-xs font-medium text-brand-soft">Conversion Optimization</span><span class="rounded-full border border-brand-line bg-slate-50 px-3 py-1.5 text-xs font-medium text-brand-soft">Real Estate Marketing</span></div></section>
+</article>
 
-          <article class="reveal rounded-[24px] border border-brand-line bg-white p-5 shadow-soft transition-all hover:border-brand-primary/30 sm:p-8">
-            <div class="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-              <div>
-                <h3 class="text-lg font-bold text-brand-dark sm:text-xl">Gestora de Tráfego Pago</h3>
-                <p class="font-semibold text-brand-primary">CiaG3</p>
-              </div>
-              <span class="inline-flex w-fit rounded-full bg-slate-100 px-4 py-1.5 text-sm font-bold text-brand-soft">abril de 2023 a maio de 2025</span>
-            </div>
-            <p class="text-sm leading-7 text-brand-soft">
-              Gestão completa de campanhas de tráfego pago, com foco em segurança, estruturação e aplicação de boas práticas para evitar bloqueios e invasões. Desenvolvimento e implementação de estratégias de conversão de leads e vendas, priorizando desempenho e resultados mensuráveis.
-            </p>
-          </article>
+          <article class="reveal rounded-[24px] border border-brand-line bg-white p-5 shadow-soft transition-all hover:border-brand-primary/30 sm:p-8" aria-labelledby="cia-exp"><div class="mb-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-start"><div><h3 id="cia-exp" class="text-lg font-bold text-brand-dark sm:text-xl">Gestora de Tráfego Pago</h3><p class="mt-1 font-semibold text-brand-primary">CiaG3</p></div><span class="wk-experience-meta"><time datetime="2023-04">Abril de 2023</time> a <time datetime="2025-05">Maio de 2025</time></span></div><p class="text-sm leading-7 text-brand-soft">Atuação estratégica em mídia paga, marketing de performance e aquisição de clientes, com foco em escalabilidade, segurança dos ativos digitais e eficiência comercial. Responsável pelo planejamento, implementação, monitoramento e otimização de campanhas, integrando dados, estratégias de conversão e governança digital.</p><details class="mt-5 rounded-[18px] border border-brand-line bg-slate-50/70 p-4 sm:p-5"><summary class="cursor-pointer text-sm font-bold text-brand-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-primary">Explorar responsabilidades e competências <span aria-hidden="true" class="ml-2 text-brand-primary">▾</span></summary><div class="mt-5"><h4 class="mb-3 text-sm font-bold text-brand-dark">Principais atividades</h4><ul class="list-disc space-y-2 pl-5 text-sm leading-6 text-brand-soft"><li>Planejamento e gestão de campanhas de tráfego pago.</li><li>Estruturação e gerenciamento de contas e ativos publicitários.</li><li>Segurança de ativos digitais para prevenir bloqueios, invasões e restrições.</li><li>Estratégias de aquisição, geração de leads e conversão em vendas.</li><li>Segmentação de públicos, remarketing e otimização de funis.</li><li>Gestão de investimento e distribuição do orçamento de mídia.</li><li>Monitoramento de CPL, CPA, CTR, ROAS e ROI.</li><li>Análise e otimização contínua de campanhas.</li><li>Estratégias para eficiência comercial e crescimento sustentável.</li><li>Gestão de riscos operacionais e preservação de ativos digitais.</li></ul><h4 class="mb-3 mt-6 text-sm font-bold text-brand-dark">Competências</h4><div class="flex flex-wrap gap-2"><span class="rounded-full border border-brand-line bg-white px-3 py-1.5 text-xs font-medium text-brand-soft">Gestão de Tráfego Pago</span><span class="rounded-full border border-brand-line bg-white px-3 py-1.5 text-xs font-medium text-brand-soft">Performance Marketing</span><span class="rounded-full border border-brand-line bg-white px-3 py-1.5 text-xs font-medium text-brand-soft">Growth Marketing</span><span class="rounded-full border border-brand-line bg-white px-3 py-1.5 text-xs font-medium text-brand-soft">Media Buying</span><span class="rounded-full border border-brand-line bg-white px-3 py-1.5 text-xs font-medium text-brand-soft">Segurança de Ativos Digitais</span><span class="rounded-full border border-brand-line bg-white px-3 py-1.5 text-xs font-medium text-brand-soft">Data Analytics</span><span class="rounded-full border border-brand-line bg-white px-3 py-1.5 text-xs font-medium text-brand-soft">Lead Generation</span><span class="rounded-full border border-brand-line bg-white px-3 py-1.5 text-xs font-medium text-brand-soft">CRO</span><span class="rounded-full border border-brand-line bg-white px-3 py-1.5 text-xs font-medium text-brand-soft">Gestão Estratégica de Campanhas</span></div></div></details></article>
 
-          <article class="reveal rounded-[24px] border border-brand-line bg-white p-5 shadow-soft transition-all hover:border-brand-primary/30 sm:p-8">
-            <div class="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-              <div>
-                <h3 class="text-lg font-bold text-brand-dark sm:text-xl">Gerente de Marketing Digital</h3>
-                <p class="font-semibold text-brand-primary">SOUB Digital</p>
-              </div>
-              <span class="inline-flex w-fit rounded-full bg-slate-100 px-4 py-1.5 text-sm font-bold text-brand-soft">fevereiro de 2019 a julho de 2021</span>
-            </div>
-            <p class="text-sm leading-7 text-brand-soft">
-              Gestão estratégica de campanhas e inteligência de dados. Especialista no desenvolvimento de estratégias para conversão de leads e otimização de vendas. Responsável pela implementação e monitoramento de ações digitais para impulsionar o funil de vendas, utilizando Google Analytics para análise aprofundada de comportamento e Google Tag Manager para gestão eficiente de rastreamento.
-            </p>
-          </article>
+          <article class="reveal rounded-[24px] border border-brand-line bg-white p-5 shadow-soft transition-all hover:border-brand-primary/30 sm:p-8" aria-labelledby="soub-exp">
+<div class="mb-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+<div><h3 id="soub-exp" class="text-lg font-bold text-brand-dark sm:text-xl">Gerente de Marketing Digital</h3><p class="mt-1 font-semibold text-brand-primary">SOUB Digital</p></div>
+<span class="wk-experience-meta"><time datetime="2019-02">Fevereiro de 2019</time> a <time datetime="2021-07">Julho de 2021</time></span></div>
+<p class="text-sm leading-7 text-brand-soft">Atuação estratégica na gestão de marketing digital, inteligência de dados e performance comercial, com foco na aquisição de clientes, conversão de leads e otimização de vendas. Responsável pelo planejamento, implementação e monitoramento de ações digitais, conectando marketing, tecnologia e análise de dados para aprimorar a jornada do consumidor e o desempenho comercial.</p>
+<details class="mt-5 rounded-[18px] border border-brand-line bg-slate-50/70 p-4 sm:p-5">
+<summary class="cursor-pointer rounded-lg text-sm font-bold text-brand-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-primary">Explorar responsabilidades e competências <span class="ml-2 text-brand-primary" aria-hidden="true">▾</span></summary>
+<div class="mt-5 space-y-6"><section aria-labelledby="soub-responsabilidades"><h4 id="soub-responsabilidades" class="mb-4 text-sm font-bold text-brand-dark">Principais responsabilidades</h4>
+<div class="grid gap-5 lg:grid-cols-2"><section class="rounded-[18px] border border-brand-line bg-white p-4" aria-labelledby="soub-group-0"><h5 id="soub-group-0" class="mb-3 text-sm font-bold text-brand-dark">Estratégia e aquisição</h5><ul class="list-disc space-y-2 pl-5 text-sm leading-6 text-brand-soft"><li>Planejamento e gerenciamento de estratégias de marketing digital.</li><li>Gestão, implementação e otimização de campanhas publicitárias.</li><li>Desenvolvimento de estratégias de aquisição, nutrição e conversão de leads.</li><li>Estruturação e otimização de funis de marketing e vendas.</li><li>Análise do comportamento do consumidor e da jornada de compra.</li></ul></section><section class="rounded-[18px] border border-brand-line bg-white p-4" aria-labelledby="soub-group-1"><h5 id="soub-group-1" class="mb-3 text-sm font-bold text-brand-dark">Dados e performance</h5><ul class="list-disc space-y-2 pl-5 text-sm leading-6 text-brand-soft"><li>Configuração e gerenciamento de rastreamento com Google Tag Manager.</li><li>Análise de dados e desempenho digital utilizando Google Analytics.</li><li>Monitoramento de indicadores estratégicos de marketing e vendas.</li><li>Identificação de oportunidades de melhoria nas jornadas de conversão.</li><li>Desenvolvimento de estratégias de segmentação e posicionamento digital.</li><li>Elaboração de relatórios gerenciais e análises de performance.</li></ul></section><section class="rounded-[18px] border border-brand-line bg-white p-4" aria-labelledby="soub-group-2"><h5 id="soub-group-2" class="mb-3 text-sm font-bold text-brand-dark">Integração e melhoria contínua</h5><ul class="list-disc space-y-2 pl-5 text-sm leading-6 text-brand-soft"><li>Integração entre estratégias de marketing e objetivos comerciais.</li><li>Otimização contínua de processos e campanhas orientada por dados.</li></ul></section></div></section>
+<section aria-labelledby="soub-competencias"><h4 id="soub-competencias" class="mb-3 text-sm font-bold text-brand-dark">Competências</h4><div class="flex flex-wrap gap-2"><span class="rounded-full border border-brand-line bg-white px-3 py-1.5 text-xs font-medium text-brand-soft">Gestão de Marketing Digital</span><span class="rounded-full border border-brand-line bg-white px-3 py-1.5 text-xs font-medium text-brand-soft">Planejamento Estratégico</span><span class="rounded-full border border-brand-line bg-white px-3 py-1.5 text-xs font-medium text-brand-soft">Growth Marketing</span><span class="rounded-full border border-brand-line bg-white px-3 py-1.5 text-xs font-medium text-brand-soft">Performance Marketing</span><span class="rounded-full border border-brand-line bg-white px-3 py-1.5 text-xs font-medium text-brand-soft">Google Analytics</span><span class="rounded-full border border-brand-line bg-white px-3 py-1.5 text-xs font-medium text-brand-soft">Google Tag Manager</span><span class="rounded-full border border-brand-line bg-white px-3 py-1.5 text-xs font-medium text-brand-soft">Data Analytics</span><span class="rounded-full border border-brand-line bg-white px-3 py-1.5 text-xs font-medium text-brand-soft">Digital Strategy</span><span class="rounded-full border border-brand-line bg-white px-3 py-1.5 text-xs font-medium text-brand-soft">Lead Generation</span><span class="rounded-full border border-brand-line bg-white px-3 py-1.5 text-xs font-medium text-brand-soft">CRO</span><span class="rounded-full border border-brand-line bg-white px-3 py-1.5 text-xs font-medium text-brand-soft">Inteligência Comercial</span></div></section>
+<p class="border-t border-brand-line pt-4 text-sm leading-6 text-brand-soft">Atuação gerencial fundamentada em inteligência analítica, planejamento estratégico e tecnologia, integrando marketing, comportamento do consumidor e desempenho comercial.</p>
+</div></details></article>
         </div>
       </div>
     </section>
@@ -1263,7 +1320,7 @@ body.creative-digital-lab #certificacoes .credential-additional-grid p{margin-to
             <h3>Lead Intelligence AI</h3>
             <p>Plataforma para importação, organização e auditoria inteligente de leads, com histórico, filas de revisão e arquitetura preparada para evolução das integrações.</p>
             <div class="wk-project-tags" aria-label="Tecnologias e áreas"><span>FastAPI</span><span>Next.js</span><span>TypeScript</span><span>SQLAlchemy</span><span>UX/UI</span></div>
-            <a href="https://github.com/wanessakarenn-ship-it/Plataforma-de-Auditoria-Inteligente-de-Leads-com-IA" target="_blank" rel="noopener noreferrer" class="wk-project-link">Conhecer o repositório <span aria-hidden="true">↗</span></a>
+            <a href="demos/lead-intelligence/index.html" class="wk-project-link">Explorar estudo de caso interativo <span aria-hidden="true">↗</span></a><a href="https://github.com/wanessakarenn-ship-it/Plataforma-de-Auditoria-Inteligente-de-Leads-com-IA/tree/feat/sprint-03-homologacao-completa" target="_blank" rel="noopener noreferrer" class="wk-project-link" style="margin-left:12px">Código e homologação <span aria-hidden="true">↗</span></a><p style="font-size:12px;line-height:1.7;color:#8895b5;margin-top:12px">Prévia com dados sintéticos. Integração operacional ainda em homologação.</p>
           </div>
           <div class="wk-project-spotlight__visual" aria-hidden="true">
             <div class="wk-interface-top"><i></i><i></i><i></i><span>LEAD INTELLIGENCE / SYSTEM OVERVIEW</span></div>
@@ -1279,7 +1336,7 @@ body.creative-digital-lab #certificacoes .credential-additional-grid p{margin-to
               <div class="rounded-xl border border-fuchsia-300/20 bg-fuchsia-400/10 px-3 py-3"><strong class="block text-sm text-brand-dark">AIO</strong><span class="mt-1 block text-xs text-brand-soft">Organização de informações para sistemas de IA</span></div>
             </div>
             <p class="mt-5 text-xs font-semibold text-brand-soft">Interfaces web, UX/UI, SEO, GEO e AIO</p></article>
-          <article class="reveal card-hover rounded-[26px] border border-brand-line bg-white p-6 shadow-soft sm:p-8"><p class="text-xs font-bold uppercase tracking-widest text-brand-primary">Ferramentas internas</p><h3 class="mt-3 text-xl font-black text-brand-dark">Studio Visual</h3><p class="mt-3 text-sm leading-7 text-brand-soft">Evolução de editor de landing pages com layouts flexíveis, componentes reutilizáveis e controles visuais.</p><p class="mt-5 text-xs font-semibold text-brand-soft">Editor visual, componentes e UX</p></article>
+          <article class="reveal card-hover rounded-[26px] border border-brand-line bg-white p-6 shadow-soft sm:p-8"><p class="text-xs font-bold uppercase tracking-widest text-brand-primary">Ferramentas internas</p><h3 class="mt-3 text-xl font-black text-brand-dark">Studio Visual</h3><p class="mt-3 text-sm leading-7 text-brand-soft">Evolução de editor de landing pages com layouts flexíveis, componentes reutilizáveis e controles visuais.</p><p class="mt-5 text-xs font-semibold text-brand-soft">Editor visual, componentes e UX</p><a href="demos/studio-visual/index.html" class="mt-5 inline-flex items-center justify-center rounded-full bg-violet-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-violet-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600" aria-label="Experimentar demonstração interativa do Studio Visual">Experimentar editor interativo <span aria-hidden="true" class="ml-2">↗</span></a><p class="mt-3 text-xs leading-5 text-brand-soft">Demonstração independente. Não altera sites publicados.</p></article>
           <article class="reveal card-hover rounded-[26px] border border-brand-line bg-white p-6 shadow-soft sm:p-8"><p class="text-xs font-bold uppercase tracking-widest text-brand-primary">Automação</p><h3 class="mt-3 text-xl font-black text-brand-dark">Simulador e integração de leads</h3><p class="mt-3 text-sm leading-7 text-brand-soft">Formulários, webhooks e fluxos de validação e integração de dados entre n8n e Salesforce.</p><p class="mt-5 text-xs font-semibold text-brand-soft">APIs, n8n e Salesforce</p></article>
           <article class="reveal card-hover rounded-[26px] border border-brand-line bg-white p-6 shadow-soft sm:p-8"><p class="text-xs font-bold uppercase tracking-widest text-brand-primary">Mensuração</p><h3 class="mt-3 text-xl font-black text-brand-dark">Performance e rastreamento</h3><p class="mt-3 text-sm leading-7 text-brand-soft">Estruturação de campanhas, UTMs, eventos de conversão e leitura de dados para otimização digital.</p><p class="mt-5 text-xs font-semibold text-brand-soft">Google Ads, Meta Ads, LinkedIn Ads e GTM</p></article>
         </div>
@@ -1291,43 +1348,56 @@ body.creative-digital-lab #certificacoes .credential-additional-grid p{margin-to
         <p class="lab-eyebrow">06 / Conhecimento em evolução</p><h2 class="section-title fluid-section-title font-black text-brand-dark">Minha formação.</h2>
       </div>
 
-      <div class="timeline relative ml-1 space-y-7 pl-10">
-        <article class="reveal relative rounded-[24px] border border-brand-line/70 bg-white p-5 shadow-card sm:p-8">
+      <div class="timeline wk-education-timeline relative ml-1 space-y-7 pl-10">
+        <article class="reveal wk-learning-card relative rounded-[24px] border border-brand-line/70 bg-white p-5 shadow-card sm:p-8">
           <span class="timeline-dot" aria-hidden="true"></span>
-          <p class="text-xs font-extrabold uppercase tracking-[0.18em] text-brand-primary">Concluído em 2026, com 240 horas</p>
-          <h3 class="mt-2 text-xl font-black text-brand-dark">Residência Tecnológica do Bolsa Futuro Digital</h3>
-          <p class="mt-2 text-sm font-bold text-brand-secondary">Softex, Centro de Excelência em Tecnologia de Software de Pernambuco</p>
-          <p class="mt-3 text-sm leading-7 text-brand-soft">Etapa de Residência Tecnológica realizada entre abril e junho de 2026, voltada à prática de desenvolvimento de soluções tecnológicas.</p>
+          <div class="wk-learning-card__top"><span class="wk-learning-card__eyebrow">01 / Imersão profissional</span><span class="wk-learning-card__meta">240 horas · Abr a Jun 2026</span></div>
+          <h3 class="mt-3 text-xl font-black text-brand-dark">Residência Tecnológica | Bolsa Futuro Digital</h3>
+          <p class="mt-2 text-sm font-bold text-brand-secondary">Softex · Programa Bolsa Futuro Digital</p>
+          <p class="mt-3 text-sm leading-7 text-brand-soft">Etapa de residência tecnológica dedicada à aplicação prática de conhecimentos em desenvolvimento de software e à resolução de desafios tecnológicos. Apresentada como experiência formativa, sem pressupor vínculo empregatício.</p>
+          <div class="wk-learning-tags" aria-label="Áreas da residência"><span>Desenvolvimento de software</span><span>Prática tecnológica</span><span>Resolução de problemas</span></div>
         </article>
-        <article class="reveal relative rounded-[24px] border border-brand-line/70 bg-white p-5 shadow-card sm:p-8">
+        <article class="reveal wk-learning-card relative rounded-[24px] border border-brand-line/70 bg-white p-5 shadow-card sm:p-8">
           <span class="timeline-dot" aria-hidden="true"></span>
-          <div class="flex flex-wrap items-center gap-3"><p class="text-xs font-extrabold uppercase tracking-[0.18em] text-brand-primary">Concluído em janeiro de 2026, com 200 horas</p><span class="rounded-lg bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-800">Média geral: 9,79</span></div>
+          <div class="wk-learning-card__top"><span class="wk-learning-card__eyebrow">02 / Especialização técnica</span><span class="wk-learning-card__meta">200 horas · Ago 2025 a Jan 2026</span></div>
           <h3 class="mt-3 text-xl font-black text-brand-dark">Backend JavaScript | Bolsa Futuro Digital</h3>
-          <p class="mt-2 text-sm font-bold text-brand-secondary">Aponti e Softex | Bolsa Futuro Digital</p>
-          <p class="mt-3 text-sm leading-7 text-brand-soft">Capacitação realizada de agosto de 2025 a janeiro de 2026, com 144 horas de desenvolvimento Backend com Node.js e 56 horas de conteúdos complementares. Formação em JavaScript, Node.js, TypeScript, Git e GitLab, bancos de dados, engenharia de software, WebServices e prática de projeto. Conteúdos complementares em metodologias ágeis, inteligência artificial, testes, infraestrutura e soft skills. Média do curso: 9,79; média complementar: 10,00.</p>
-        </article>
-        <article class="reveal relative rounded-[24px] border border-brand-line/70 bg-white p-5 shadow-card sm:p-8">
-          <span class="timeline-dot" aria-hidden="true"></span>
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <p class="text-xs font-extrabold uppercase tracking-[0.18em] text-brand-primary">Graduação em andamento</p>
-            <span class="inline-flex w-fit rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 text-xs font-bold text-cyan-200">46,93% concluído</span>
+          <p class="mt-2 text-sm font-bold text-brand-secondary">Aponti e Softex · Bolsa Futuro Digital</p>
+          <p class="mt-3 text-sm leading-7 text-brand-soft">Formação em JavaScript, Node.js, TypeScript, Git, GitLab, bancos de dados, engenharia de software e WebServices, com 144 horas de desenvolvimento backend e 56 horas de conteúdos complementares em metodologias ágeis, testes, infraestrutura e inteligência artificial.</p>
+          <div class="wk-learning-card__stat"><strong>9,79 / 10</strong><span>Média geral da formação</span></div>
+          <div class="wk-learning-tags" aria-label="Tecnologias estudadas"><span>JavaScript</span><span>Node.js</span><span>TypeScript</span><span>APIs e dados</span></div>
+          <div class="wk-learning-feature">
+            <p class="wk-learning-feature__label">Projeto integrador</p>
+            <h4>CDA | Ciclo de Desempenho e Avaliação</h4>
+            <p>Proposta acadêmica de plataforma web para gestão de desempenho, competências e desenvolvimento profissional. O escopo contempla ciclos de avaliação, metas, feedbacks, indicadores e matriz Nine Box para analisar desempenho e potencial.</p>
+            <p class="wk-learning-feature__note">Concepção e escopo do projeto apresentados; não representa todos os módulos como implementados ou homologados.</p>
           </div>
+        </article>
+        <article class="reveal wk-learning-card relative rounded-[24px] border border-brand-line/70 bg-white p-5 shadow-card sm:p-8">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="wk-learning-card__top"><span class="wk-learning-card__eyebrow">03 / Graduação</span><span class="wk-learning-card__meta">Em andamento</span></div>
           <h3 class="mt-3 text-xl font-black text-brand-dark">Análise e Desenvolvimento de Sistemas</h3>
           <p class="mt-2 text-sm font-bold text-brand-secondary">UNIASSELVI</p>
-          <p class="mt-3 text-sm leading-7 text-brand-soft">Graduação em andamento, com estudos em análise de sistemas, programação e desenvolvimento de software.</p>
-          <div class="mt-5" aria-label="Progresso da graduação: 46,93% concluído, conforme painel acadêmico de novembro de 2026">
-            <div class="h-2.5 overflow-hidden rounded-full bg-slate-700/60" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="46.93" aria-label="46,93% da graduação concluída">
-              <div class="h-full rounded-full bg-gradient-to-r from-violet-500 via-fuchsia-500 to-cyan-400" style="width:46.93%"></div>
-            </div>
-            <p class="mt-2 text-xs text-brand-soft">Progresso informado pelo painel acadêmico em novembro de 2026. Sem previsão de formatura confirmada.</p>
+          <p class="mt-3 text-sm leading-7 text-brand-soft">Graduação com estudos em análise de sistemas, programação e desenvolvimento de software.</p>
+          <div class="wk-degree-progress mt-5" aria-label="Progresso acadêmico informado em novembro de 2026">
+            <div class="wk-degree-progress__heading"><strong>46,93%</strong><span>Progresso informado em nov. 2026</span></div>
+            <div class="wk-degree-progress__track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="46.93" aria-label="46,93% da graduação concluída"><div class="wk-degree-progress__fill" style="width:46.93%"></div></div>
+            <p class="mt-2 text-xs text-brand-soft">Sem previsão de formatura confirmada.</p>
           </div>
         </article>
-        <article class="reveal relative rounded-[24px] border border-brand-line/70 bg-white p-5 shadow-card sm:p-8">
+        <article class="reveal wk-learning-card relative rounded-[24px] border border-brand-line/70 bg-white p-5 shadow-card sm:p-8">
           <span class="timeline-dot" aria-hidden="true"></span>
-          <p class="text-xs font-extrabold uppercase tracking-[0.18em] text-brand-primary">Formação técnica concluída em março de 2025</p>
-          <h3 class="mt-2 text-xl font-black text-brand-dark">Técnico Integrado em Transporte Rodoviário</h3>
-          <p class="mt-2 text-sm font-bold text-brand-secondary">Instituto Federal de Goiás (IFG), Câmpus Goiânia</p>
-          <p class="mt-3 text-sm leading-7 text-brand-soft">Formação técnica integrada ao ensino médio, com conhecimentos de logística, transporte, planejamento e gestão operacional.</p>
+          <div class="wk-learning-card__top"><span class="wk-learning-card__eyebrow">04 / Formação técnica</span><span class="wk-learning-card__meta">Concluída em mar. 2025</span></div>
+          <h3 class="mt-3 text-xl font-black text-brand-dark">Técnico Integrado em Transporte Rodoviário</h3>
+          <p class="mt-2 text-sm font-bold text-brand-secondary">Instituto Federal de Goiás (IFG) · Câmpus Goiânia</p>
+          <p class="mt-3 text-sm leading-7 text-brand-soft">Formação técnica integrada, com estudos em logística, transporte rodoviário, planejamento operacional, engenharia de tráfego, estatística e gestão de processos.</p>
+          <div class="wk-learning-feature wk-learning-feature--field">
+            <p class="wk-learning-feature__label">Estágio curricular obrigatório · Laboratório de Mobilidade</p>
+            <h4>Pesquisa de tráfego e análise de dados viários</h4>
+            <p>Mapeamento dos movimentos veiculares, contagem volumétrica em cruzamentos, organização e análise de informações de tráfego e estimativa do número de pesquisadores necessários para coleta de campo.</p>
+            <div class="wk-learning-card__stat"><strong>300 horas</strong><span>Cumpridas · Relatório aprovado em 06/03/2025</span></div>
+            <p class="wk-learning-feature__note">Atividade curricular realizada no IFG, distinta de vínculo profissional remunerado.</p>
+          </div>
+          <div class="wk-learning-tags" aria-label="Competências aplicadas"><span>Logística</span><span>Mobilidade urbana</span><span>Análise de dados</span><span>Estatística aplicada</span></div>
         </article>
       </div>
     </section>

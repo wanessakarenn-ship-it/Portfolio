@@ -1,0 +1,229 @@
+/* WK Creative Digital Lab · Reference-led composition v3.0
+   Full-content portfolio. Visual language matches approved desktop concept. */
+body.creative-digital-lab {
+  --wk-reference-night:#0b0d24;
+  --wk-reference-violet:#b56cf2;
+  --wk-reference-copy:#dfd9ef;
+}
+body.creative-digital-lab main{display:flex;flex-direction:column;overflow:visible!important}
+body.creative-digital-lab main > section{min-width:0}
+body.creative-digital-lab main > .wk-refined-hero{order:1}
+body.creative-digital-lab main > #projetos{order:2}
+body.creative-digital-lab main > #experiencia{order:3}
+body.creative-digital-lab main > #formacao{order:4}
+body.creative-digital-lab main > .wk-editorial-profile{order:5}
+body.creative-digital-lab main > #sobre{order:6}
+body.creative-digital-lab main > #atuacao{order:7}
+body.creative-digital-lab main > #competencias{order:8}
+body.creative-digital-lab main > #certificacoes{order:9}
+body.creative-digital-lab main > #contato{order:10}
+body.creative-digital-lab > header.sticky{
+  background:rgba(7,8,26,.91)!important;
+  border-bottom:1px solid rgba(179,125,240,.15)!important;
+  box-shadow:none!important;
+}
+body.creative-digital-lab header.sticky .site-container{max-width:1320px;min-height:66px}
+body.creative-digital-lab header.sticky .wk-mark{width:57px;height:auto}
+body.creative-digital-lab header.sticky .brand-subtitle{
+  font-size:9px!important;letter-spacing:.2em!important;color:#c2b5de!important;
+}
+body.creative-digital-lab header.sticky h1{
+  font-size:15px!important;font-weight:650!important;letter-spacing:.15em!important;
+  text-transform:uppercase;
+}
+body.creative-digital-lab header.sticky .nav-link{
+  font-weight:500!important;color:#ded7ef!important;
+}
+body.creative-digital-lab header.sticky .nav-link:is(:hover,.active){color:#e2b4ff!important}
+body.creative-digital-lab header.sticky a[href*="wa.me"]{
+  border-radius:10px!important;background:#7732bc!important;color:#fff!important;
+  padding:10px 18px!important;box-shadow:none!important;
+}
+/* The new first screen centers the monogram and identity. The original profile is below. */
+body.creative-digital-lab section.wk-refined-hero.hero-grid{
+  position:relative!important;isolation:isolate;overflow:hidden;
+  background:
+    radial-gradient(ellipse 35% 55% at 9% 55%,rgba(219,133,59,.16),transparent 85%),
+    radial-gradient(ellipse 36% 52% at 85% 36%,rgba(70,57,185,.46),transparent 88%),
+    radial-gradient(ellipse 62% 52% at 52% 16%,rgba(43,70,176,.3),transparent 83%),
+    linear-gradient(130deg,#0b0b21 0%,#17163b 52%,#100f28 100%)!important;
+  padding:0!important;
+}
+body.creative-digital-lab section.wk-refined-hero::before{
+  content:"";position:absolute;inset:0!important;
+  background:
+    radial-gradient(ellipse at 10% 84%,rgba(239,133,53,.11),transparent 21%),
+    radial-gradient(ellipse at 70% 65%,rgba(161,69,221,.16),transparent 36%),
+    linear-gradient(to bottom,transparent 0%,rgba(9,8,31,.08) 75%,#0c1027 100%)!important;
+  pointer-events:none;z-index:-1;
+}
+body.creative-digital-lab section.wk-refined-hero::after{
+  content:"";position:absolute;top:9%;right:-5%;width:24%;height:72%;
+  border-left:1px solid rgba(196,102,250,.48);
+  border-radius:52% 0 0 52%;transform:skewY(-17deg);
+  box-shadow:-25px 0 80px rgba(121,61,195,.055);
+  pointer-events:none;z-index:-1;
+}
+body.creative-digital-lab .wk-refined-hero .cdl-aurora{display:none!important;}
+body.creative-digital-lab .wk-refined-hero .wk-reference-masthead{
+  padding-top:clamp(65px,6.4vw,105px)!important;
+  padding-bottom:clamp(54px,5.4vw,85px)!important;
+  border-bottom:0!important;
+  width:min(calc(100% - 48px),1080px);
+  position:relative;
+}
+body.creative-digital-lab .wk-refined-hero .wk-reference-masthead__mark{
+  width:clamp(145px,18vw,230px)!important;
+  filter:drop-shadow(0 8px 25px rgba(117,60,210,.15));
+  margin-bottom:16px!important;
+}
+body.creative-digital-lab .wk-refined-hero .wk-reference-masthead__name{
+  font-size:clamp(1.6rem,3.2vw,2.75rem)!important;
+  line-height:1.25;letter-spacing:.25em!important;
+  font-weight:400!important;color:#f8f7fc!important;
+}
+body.creative-digital-lab .wk-refined-hero .wk-reference-masthead__studio{
+  font-size:clamp(.9rem,1.75vw,1.26rem)!important;
+  letter-spacing:.37em!important;color:#e3dcf0!important;margin-top:8px;
+}
+body.creative-digital-lab .wk-refined-hero .wk-reference-masthead__motto{
+  position:relative;margin-top:clamp(39px,4vw,58px)!important;
+  font-style:italic;font-size:clamp(1.08rem,1.65vw,1.32rem)!important;
+  color:#ebe3f5!important;max-width:700px!important;
+}
+body.creative-digital-lab .wk-refined-hero .wk-reference-masthead__motto::before{
+  content:"";display:block;margin:0 auto 20px;width:64px;height:2px;
+  background:linear-gradient(90deg,#8d4dc9,#d17df1);
+}
+body.creative-digital-lab .wk-reference-actions{
+  display:flex;align-items:center;justify-content:center;gap:18px;
+  flex-wrap:wrap;margin-top:27px;
+}
+body.creative-digital-lab .wk-reference-actions a{
+  display:inline-flex;align-items:center;justify-content:center;gap:14px;
+  padding:13px 22px;min-height:48px;border-radius:11px;
+  border:1px solid rgba(184,117,240,.72);font-size:14px;font-weight:650;
+  transition:background-color .2s,border-color .2s,transform .2s;
+}
+body.creative-digital-lab .wk-reference-actions a:first-child{
+  color:#fff;background:linear-gradient(100deg,#9445d1,#5e20aa);
+}
+body.creative-digital-lab .wk-reference-actions a:last-child{
+  color:#f6f2fb;background:rgba(12,11,31,.48);
+}
+body.creative-digital-lab .wk-reference-actions a:hover{
+  transform:translateY(-2px);border-color:#d3a5f6;
+}
+body.creative-digital-lab .wk-refined-hero .wk-reference-masthead__signature{
+  margin-top:clamp(50px,5vw,74px)!important;padding-top:17px!important;
+  border-top:2px solid #a264d9!important;color:#c7bbd9!important;
+}
+body.creative-digital-lab .wk-expertise-band{
+  position:relative;z-index:2;padding-top:8px;padding-bottom:55px;
+  width:min(calc(100% - 48px),1200px);
+}
+body.creative-digital-lab .wk-expertise-band__title{
+  font-size:11px;font-weight:600;letter-spacing:.38em;
+  color:#eee9f6;text-align:center;margin-bottom:36px;
+}
+body.creative-digital-lab .wk-expertise-band__grid{
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:stretch;
+}
+body.creative-digital-lab .wk-expertise-band__grid a{
+  display:flex;align-items:center;justify-content:flex-start;flex-direction:column;
+  gap:16px;padding:5px 13px 13px;min-width:0;
+  border-right:1px solid rgba(167,141,215,.23);
+  color:#f4eefb;font-size:14px;font-weight:650;line-height:1.45;text-align:center;
+}
+body.creative-digital-lab .wk-expertise-band__grid a:last-child{border-right:0}
+body.creative-digital-lab .wk-expertise-band__grid i{
+  color:#c778f6;font-size:25px;line-height:1.2;
+}
+body.creative-digital-lab .wk-expertise-band__grid a:hover{
+  color:#f1c9ff!important;background:rgba(183,104,230,.045);
+}
+body.creative-digital-lab .wk-editorial-profile{
+  background:#11142c!important;padding:0!important;
+  border-top:1px solid rgba(171,143,208,.17)!important;
+  border-bottom:1px solid rgba(171,143,208,.17)!important;
+}
+body.creative-digital-lab .wk-editorial-profile .cdl-hero-content{
+  max-width:1160px;width:min(calc(100% - 48px),1160px);
+  padding-top:clamp(60px,7vw,100px)!important;
+  padding-bottom:clamp(60px,7vw,100px)!important;
+  grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+  align-items:center;gap:clamp(28px,5vw,70px);
+}
+body.creative-digital-lab .wk-editorial-profile .cdl-live-label{
+  font-size:11px!important;color:#c19be8!important;
+}
+body.creative-digital-lab .wk-editorial-profile .cdl-hero-title{
+  font-size:clamp(2.2rem,4vw,4rem)!important;line-height:1.12!important;
+}
+body.creative-digital-lab .wk-editorial-profile .cdl-studio-panel{
+  background:rgba(22,22,49,.84)!important;
+}
+body.creative-digital-lab .wk-editorial-profile .cdl-portrait-card{
+  max-height:520px;aspect-ratio:1!important;
+}
+body.creative-digital-lab .wk-editorial-profile .cdl-feature-cards{
+  opacity:.96;
+}
+/* Projects as the first substantial work section, not another decorative dashboard. */
+body.creative-digital-lab #projetos{border-top:1px solid rgba(171,143,208,.16)!important;}
+body.creative-digital-lab #projetos > .site-container{
+  padding-top:clamp(65px,7vw,104px)!important;padding-bottom:clamp(65px,7vw,104px)!important;
+}
+body.creative-digital-lab #projetos .wk-project-spotlight{
+  background:#1b1b38!important;border-color:rgba(190,144,228,.21)!important;
+}
+body.creative-digital-lab #projetos .wk-project-grid > article{
+  background:#1b1d38!important;border-color:rgba(190,144,228,.17)!important;
+}
+body.creative-digital-lab :is(#experiencia,#formacao,#sobre,#atuacao,#competencias,#certificacoes) .section-title{
+  max-width:24ch!important;
+}
+@media(max-width:1023px){
+ body.creative-digital-lab .wk-expertise-band__grid{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}
+ body.creative-digital-lab .wk-expertise-band__grid a:nth-child(3n){border-right:0}
+ body.creative-digital-lab .wk-editorial-profile .cdl-hero-content{
+   display:flex;flex-direction:column;max-width:760px;gap:38px;align-items:stretch;
+ }
+ body.creative-digital-lab .wk-editorial-profile .cdl-feature{width:min(100%,540px);margin-inline:auto}
+}
+@media(max-width:639px){
+ body.creative-digital-lab .wk-refined-hero .wk-reference-masthead{
+   width:calc(100% - 36px);padding-top:48px!important;padding-bottom:45px!important;
+ }
+ body.creative-digital-lab .wk-refined-hero .wk-reference-masthead__mark{width:150px!important}
+ body.creative-digital-lab .wk-refined-hero .wk-reference-masthead__name{
+   font-size:clamp(1.25rem,5.2vw,1.85rem)!important;letter-spacing:.18em!important;
+ }
+ body.creative-digital-lab .wk-refined-hero .wk-reference-masthead__studio{
+   font-size:.83rem!important;letter-spacing:.2em!important;
+ }
+ body.creative-digital-lab .wk-refined-hero .wk-reference-masthead__motto{
+   margin-top:34px!important;font-size:1rem!important;
+ }
+ body.creative-digital-lab .wk-reference-actions{gap:11px;margin-top:24px}
+ body.creative-digital-lab .wk-reference-actions a{
+   font-size:.77rem;padding:11px 14px;min-height:44px;gap:9px;
+ }
+ body.creative-digital-lab .wk-refined-hero .wk-reference-masthead__signature{
+   margin-top:42px!important;font-size:.61rem!important;letter-spacing:.13em!important;
+ }
+ body.creative-digital-lab .wk-expertise-band{width:calc(100% - 28px);padding-bottom:38px}
+ body.creative-digital-lab .wk-expertise-band__title{font-size:.62rem;margin-bottom:23px}
+ body.creative-digital-lab .wk-expertise-band__grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 0}
+ body.creative-digital-lab .wk-expertise-band__grid a{
+   padding:4px 6px 10px;font-size:.72rem;gap:11px;
+ }
+ body.creative-digital-lab .wk-expertise-band__grid i{font-size:21px}
+ body.creative-digital-lab .wk-editorial-profile .cdl-hero-content{
+   width:calc(100% - 36px);padding-top:48px!important;padding-bottom:48px!important;
+ }
+ body.creative-digital-lab .wk-editorial-profile .cdl-hero-title{font-size:clamp(2rem,8vw,2.9rem)!important}
+}
+@media(prefers-reduced-motion:reduce){
+ body.creative-digital-lab .wk-reference-actions a{transition:none!important}
+}
