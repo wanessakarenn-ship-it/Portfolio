@@ -13,7 +13,7 @@ for(const width of widths){
  const faults=[];
  page.on('pageerror',e=>faults.push(e.message));
  const response=await page.goto(base,{waitUntil:'networkidle',timeout:45000});
- await page.screenshot({path:join(out,\`portfolio-\${width}.png\`),fullPage:true,animations:'disabled'});
+ await page.screenshot({path:join(out,`portfolio-${width}.png`),fullPage:true,animations:'disabled'});
  const result=await page.evaluate(()=>{
   const root=document.documentElement;
   const images=[...document.images];
@@ -26,18 +26,18 @@ for(const width of widths){
    professionalRecords:document.querySelectorAll('#experiencia > .site-container > .space-y-6 > article').length
   };
  });
- if(!response?.ok())errors.push(\`\${width}: HTTP \${response?.status()}\`);
- if(result.overflowing)errors.push(\`\${width}: horizontal overflow, content \${result.contentWidth}px\`);
- if(result.h1!==1)errors.push(\`\${width}: wrong h1 count \${result.h1}\`);
- if(result.brokenImages.length)errors.push(\`\${width}: missing images \${result.brokenImages.join(', ')}\`);
- if(result.projectCount!==2)errors.push(\`\${width}: expected two projects\`);
- if(result.professionalRecords<4)errors.push(\`\${width}: professional records missing\`);
+ if(!response?.ok())errors.push(`${width}: HTTP ${response?.status()}`);
+ if(result.overflowing)errors.push(`${width}: horizontal overflow, content ${result.contentWidth}px`);
+ if(result.h1!==1)errors.push(`${width}: wrong h1 count ${result.h1}`);
+ if(result.brokenImages.length)errors.push(`${width}: missing images ${result.brokenImages.join(', ')}`);
+ if(result.projectCount!==2)errors.push(`${width}: expected two projects`);
+ if(result.professionalRecords<4)errors.push(`${width}: professional records missing`);
  if(width<1024){
   const menu=page.locator('#menu-toggle');
   await menu.click();
-  if(await menu.getAttribute('aria-expanded')!=='true')errors.push(\`\${width}: mobile menu did not expand\`);
+  if(await menu.getAttribute('aria-expanded')!=='true')errors.push(`${width}: mobile menu did not expand`);
  }
- errors.push(...faults.map(e=>\`\${width}: JS \${e}\`));
+ errors.push(...faults.map(e=>`${width}: JS ${e}`));
  console.log(JSON.stringify({width,...result,jsErrors:faults.length}));
  await page.close();
 }
