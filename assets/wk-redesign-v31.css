@@ -433,3 +433,36 @@ body.creative-digital-lab .wk-office-header-mark{
   }
   body.creative-digital-lab .wk-refined-hero .wk-expertise-band{margin-top:180px!important}
 }
+
+/* Studio Visual: showcase examples extracted from its public demonstration frontend. */
+body.creative-digital-lab #projetos .wk-studio-examples{
+  margin-top:8px;padding:17px 0 7px;border-top:1px solid rgba(197,162,229,.2);
+}
+body.creative-digital-lab #projetos .wk-studio-examples h4{
+  color:#f1e9f9;font-size:14px;font-weight:700;margin:0 0 13px;
+}
+body.creative-digital-lab #projetos .wk-studio-examples__grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;
+}
+body.creative-digital-lab #projetos .wk-studio-examples__grid>div{
+  display:flex;flex-direction:column;gap:7px;
+  border:1px solid rgba(184,136,226,.17);background:#24213f;
+  padding:13px 11px;border-radius:9px;min-width:0;
+}
+body.creative-digital-lab #projetos .wk-studio-examples__grid i{
+  color:#c495f1;font-size:17px;
+}
+body.creative-digital-lab #projetos .wk-studio-examples__grid strong{
+  color:#f2ecfa;font-size:12px;line-height:1.35;font-weight:700;
+}
+body.creative-digital-lab #projetos .wk-studio-examples__grid span{
+  color:#c1b8d2;font-size:11px;line-height:1.5;
+}
+body.creative-digital-lab #projetos .wk-studio-examples>p{
+  font-size:12px;color:#bfb5d2;line-height:1.7;margin-top:14px;
+}
+@media(max-width:639px){
+ body.creative-digital-lab #projetos .wk-studio-examples__grid{grid-template-columns:1fr}
+ body.creative-digital-lab #projetos .wk-studio-examples__grid>div{padding:12px}
+ body.creative-digital-lab #projetos .wk-redesign-project__links a{width:100%;justify-content:space-between}
+}
