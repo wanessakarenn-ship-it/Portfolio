@@ -6,6 +6,7 @@ import {resolve, dirname} from 'node:path';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const html=readFileSync(resolve(root,'index.html'),'utf8');
 const css=readFileSync(resolve(root,'assets/wk-design-system-v3.css'),'utf8');
+const studio=readFileSync(resolve(root,'demos/studio-visual/index.html'),'utf8');
 const checks=[];
 function check(name,fn){try{fn();checks.push(['PASS',name]);}catch(error){checks.push(['FAIL',name,error.message]);}}
 check('One primary heading',()=>assert.equal((html.match(/<h1\b/g)||[]).length,1));
@@ -42,6 +43,19 @@ check('Accessibility foundations',()=>{
  assert.ok(html.includes('aria-expanded="false"'));
  assert.ok(html.includes('aria-controls="mobile-menu"'));
  assert.ok(css.includes(':focus-visible'));
+});
+check('Studio case has no repository CTA and opens published frontend',()=>{
+ assert.ok(!html.includes('>Ver repositório'),'main project repository CTA still present');
+ assert.ok(!studio.includes('>Ver repositório'),'case repository CTA still present');
+ assert.ok(studio.includes('https://studio-visual-preview.vercel.app/'));
+ assert.ok(studio.includes('https://studio-visual-preview.vercel.app/studio-v2.html'));
+});
+check('Studio case editorial sections, controls and examples remain',()=>{
+ for(const value of ['visao-geral','exemplos','blocos','experimentar'])assert.ok(studio.includes('id="'+value+'"'),value);
+ for(const value of ['Landing page institucional','Blog de tecnologia','Campanha de lançamento'])assert.ok(studio.includes(value),value);
+ for(const value of ['id="desktop"','id="mobile"','id="undo"','id="redo"','id="reset"','id="export"'])assert.ok(studio.includes(value),value);
+ const ids=[...studio.matchAll(/\\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,new Set(ids).size);
+ for(const [,id] of studio.matchAll(/href="#([^"]+)"/g))assert.ok(ids.includes(id),'Broken anchor '+id);
 });
 for(const [status,name,error] of checks)console.log(status+' '+name+(error?': '+error:''));
 if(checks.some(x=>x[0]==='FAIL'))process.exitCode=1;
