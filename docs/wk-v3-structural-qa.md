@@ -34,3 +34,13 @@ A fotografia institucional original, experiências com detalhes expansíveis, fo
 
 ## Homologação
 Aprovação exige inspeção das capturas, navegação funcional em dispositivos reais ou equivalentes, revisão do visual da referência e autorização explícita da titular da marca. Não fazer merge na produção antes disso.
+
+
+## Atualização: estudo de caso Studio Visual
+- Página `demos/studio-visual/index.html` redesenhada com hero editorial, proposta de produto, três exemplos fictícios declarados como ilustrações e acesso ao frontend `https://studio-visual-preview.vercel.app/`.
+- Links para o editor publicado e âncoras para exemplos, biblioteca de blocos e simulador de edição.
+- Área interativa de demonstração com os controles originais mantidos: seleção de seções, personalização, desfazer, refazer, modo mobile e exportação JSON.
+- Botão **Ver repositório** removido da seção Studio Visual no arquivo `index.html`. Não houve exclusão do código do projeto.
+- Teste estático adicionado para avaliar integridade de IDs/âncoras da página, presença dos três exemplos e ausência do CTA removido.
+- Teste de navegador ampliado para capturas do estudo de caso nas larguras 390, 768 e 1440 pixels e teste de edição local. Aguardar resultados do workflow mais recente para homologação.
+- Referências visuais geradas no próprio HTML e CSS são *ilustrações*, não screenshots do aplicativo.
