@@ -57,5 +57,19 @@ check('Studio case editorial sections, controls and examples remain',()=>{
  const ids=[...studio.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,new Set(ids).size);
  for(const [,id] of studio.matchAll(/href="#([^"]+)"/g))assert.ok(ids.includes(id),'Broken anchor '+id);
 });
+check('Recovery uses official WK mark and six compact specialties',()=>{
+ assert.ok(html.includes('class="wk-approved-mark"'));
+ assert.ok(html.includes('class="wk-header-official-mark"'));
+ const hero=html.slice(html.indexOf('id="inicio"'),html.indexOf('id="projetos"'));
+ assert.equal((hero.match(/<svg viewBox="0 0 24 24"/g)||[]).length,6);
+ for(const phrase of ['Web e sistemas','Experiência e design','Engenharia de soluções','Inteligência aplicada','Processos e integrações','Negócios e performance'])assert.ok(hero.includes(phrase),phrase);
+ assert.ok(!hero.includes('cdl-aurora'),'obsolete decorative SVG was not removed');
+});
+check('Studio preview remains accessible without project repository CTA',()=>{
+ const studio=html.slice(html.indexOf('id="studio-card-title"'),html.indexOf('wk-redesign-project__disclaimer',html.indexOf('id="studio-card-title"')));
+ assert.ok(studio.includes('studio-visual-preview.vercel.app'));
+ assert.ok(!studio.includes('>Ver repositório'));
+ assert.ok(studio.includes('wk-studio-examples'));
+});
 for(const [status,name,error] of checks)console.log(status+' '+name+(error?': '+error:''));
 if(checks.some(x=>x[0]==='FAIL'))process.exitCode=1;
