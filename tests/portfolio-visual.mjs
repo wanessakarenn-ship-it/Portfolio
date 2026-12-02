@@ -37,6 +37,15 @@ for(const width of widths){
   await menu.click();
   if(await menu.getAttribute('aria-expanded')!=='true')errors.push(`${width}: mobile menu did not expand`);
  }
+ if(width===390||width===1440){
+   await page.locator('#inicio .wk-reference-masthead').screenshot({path:join(out,`wk-recovery-hero-${width}.png`),animations:'disabled'});
+   await page.locator('#inicio .wk-expertise-band').screenshot({path:join(out,`wk-recovery-expertise-${width}.png`),animations:'disabled'});
+   await page.locator('#projetos .wk-redesign-projects').screenshot({path:join(out,`wk-recovery-projects-${width}.png`),animations:'disabled'});
+   const specialties=await page.locator('.wk-expertise-band__grid a').count();
+   if(specialties!==6)errors.push(`Recovery ${width}: expected six specialties, got ${specialties}`);
+   const source=await page.locator('.wk-approved-mark').getAttribute('src');
+   if(source!=='assets/wk-editorial.svg')errors.push(`Recovery ${width}: official brand missing`);
+ }
  errors.push(...faults.map(e=>`${width}: JS ${e}`));
  console.log(JSON.stringify({width,...result,jsErrors:faults.length}));
  await page.close();
