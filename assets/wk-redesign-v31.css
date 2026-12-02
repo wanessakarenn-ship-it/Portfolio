@@ -236,3 +236,200 @@ body.creative-digital-lab .wk-redesign-project__type{letter-spacing:.055em!impor
 @media(max-width:639px){
  body.creative-digital-lab .wk-reference-masthead__signature{letter-spacing:.055em!important}
 }
+
+/* v32 · Definitive office reference composition, scoped to existing portfolio.
+   The user reference contains baked-in UI lettering. Mask its top half to keep the
+   photographic desk, plants, lamp and laptop without visually duplicating live text. */
+body.creative-digital-lab{
+  --wk-office-ink:#080B19;
+  --wk-office-paper:#F5F7FF;
+  --wk-office-violet:#A276FF;
+}
+body.creative-digital-lab header.sticky .site-container{
+  max-width:1440px!important;min-height:72px!important;gap:clamp(18px,3vw,42px);
+}
+body.creative-digital-lab .wk-office-header-mark{
+  display:inline-flex;align-items:baseline;justify-content:center;
+  min-width:56px;line-height:1;color:#fff;
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:clamp(2.35rem,3vw,3.2rem);font-weight:500;letter-spacing:-.12em;
+}
+body.creative-digital-lab .wk-office-header-mark span{color:#B983F4;}
+body.creative-digital-lab header.sticky .brand-subtitle{font-family:Inter,sans-serif!important;color:#D0BCEF!important;letter-spacing:.15em!important;}
+body.creative-digital-lab header.sticky h1{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:clamp(1.35rem,1.65vw,1.75rem)!important;font-weight:500!important;
+  letter-spacing:.12em!important;
+}
+body.creative-digital-lab .wk-primary-nav{gap:clamp(16px,2.1vw,34px);}
+body.creative-digital-lab .wk-primary-nav .nav-link{
+  color:#F0EAF7!important;font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:clamp(1.1rem,1.5vw,1.45rem)!important;font-weight:550!important;
+  position:relative;padding:9px 0;
+}
+body.creative-digital-lab .wk-primary-nav .nav-link:hover{color:#D9AAFF!important;}
+body.creative-digital-lab .wk-primary-nav .nav-link::after{
+  content:"";position:absolute;left:0;right:100%;height:2px;bottom:3px;
+  background:#A276FF;transition:right .2s;
+}
+body.creative-digital-lab .wk-primary-nav .nav-link:is(:hover,.active)::after{right:0;}
+body.creative-digital-lab header.sticky .wk-header-contact{
+  display:inline-flex;align-items:center;gap:12px;padding:11px 22px!important;
+  border:1px solid rgba(197,133,249,.48);border-radius:999px!important;
+  background:linear-gradient(105deg,#7C3AED,#5123B0)!important;color:#fff!important;
+  font-family:Inter,sans-serif;font-weight:600;font-size:14px;line-height:1.2;
+}
+body.creative-digital-lab header.sticky .wk-header-contact:hover{background:#9349e1!important;}
+/* Hero: live semantic title over photographic desk scene. */
+body.creative-digital-lab section.wk-refined-hero.hero-grid{
+  min-height:min(100vh,1090px);
+  background:
+    radial-gradient(ellipse at 50% 12%,rgba(30,36,95,.25),transparent 60%),
+    linear-gradient(110deg,#080a1a 0%,#111126 49%,#100e29 100%)!important;
+  isolation:isolate;
+}
+body.creative-digital-lab section.wk-refined-hero.hero-grid::before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:url("wk-office-reference.svg")!important;
+  background-size:cover!important;
+  background-repeat:no-repeat!important;
+  background-position:center bottom!important;
+  opacity:1!important;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,transparent 43%,rgba(0,0,0,.22) 56%,#000 73%,#000 100%);
+  mask-image:linear-gradient(to bottom,transparent 0%,transparent 43%,rgba(0,0,0,.22) 56%,#000 73%,#000 100%);
+}
+body.creative-digital-lab section.wk-refined-hero.hero-grid::after{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  top:18%;right:-5%;width:17%;height:38%;
+  border-left:1px solid rgba(164,92,237,.45);border-radius:60% 0 0 60%;
+  transform:rotate(15deg);
+}
+body.creative-digital-lab .wk-refined-hero .wk-reference-masthead{
+  padding-top:clamp(35px,4.5vw,68px)!important;
+  padding-bottom:clamp(48px,6vw,82px)!important;
+  max-width:1050px!important;
+  text-shadow:0 2px 16px rgba(3,5,23,.45);
+}
+body.creative-digital-lab .wk-office-monogram{
+  display:block;line-height:.82;font-size:clamp(6.3rem,10vw,10rem);
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-weight:450;letter-spacing:-.15em;color:#FDFBFF;
+  margin-bottom:clamp(16px,2.1vw,29px);padding-right:.11em;
+}
+body.creative-digital-lab .wk-office-monogram span{color:#B782F0;}
+body.creative-digital-lab .wk-refined-hero .wk-reference-masthead__name{
+  font-family:'Cormorant Garamond',Georgia,serif!important;
+  font-size:clamp(2rem,3.1vw,3.15rem)!important;
+  letter-spacing:.19em!important;font-weight:500!important;
+  line-height:1.12!important;
+}
+body.creative-digital-lab .wk-refined-hero .wk-reference-masthead__studio{
+  color:#D2B8ED!important;font-size:clamp(.88rem,1.45vw,1.2rem)!important;
+  letter-spacing:.36em!important;
+}
+body.creative-digital-lab .wk-refined-hero .wk-reference-masthead__motto{
+  font-family:'Cormorant Garamond',Georgia,serif!important;
+  font-size:clamp(1.6rem,2.5vw,2.65rem)!important;
+  font-style:normal!important;line-height:1.26!important;
+  font-weight:450!important;color:#FAF6FF!important;
+  max-width:970px!important;margin-top:clamp(20px,2.8vw,39px)!important;
+}
+body.creative-digital-lab .wk-refined-hero .wk-reference-masthead__motto::before{
+  background:linear-gradient(90deg,#8733D4,#D16CEA)!important;
+  box-shadow:0 0 14px rgba(161,81,224,.35)!important;
+  width:65px;height:2px;margin-bottom:18px;
+}
+body.creative-digital-lab .wk-reference-masthead__description{
+  color:#D9D5E4;font:400 clamp(.9rem,1.2vw,1.08rem)/1.65 Inter,sans-serif;
+  max-width:660px;margin:15px auto 0;text-wrap:balance;
+}
+body.creative-digital-lab .wk-refined-hero .wk-reference-actions{
+  margin-top:clamp(18px,2vw,29px)!important;gap:20px;
+}
+body.creative-digital-lab .wk-refined-hero .wk-reference-actions a{
+  border-radius:999px!important;font-size:clamp(.79rem,.95vw,.96rem)!important;
+  padding:13px 23px!important;
+}
+body.creative-digital-lab .wk-refined-hero .wk-reference-actions a:first-child{
+  background:linear-gradient(110deg,#8337D9,#6223C7)!important;
+  box-shadow:0 0 18px rgba(145,65,228,.15)!important;
+}
+body.creative-digital-lab .wk-refined-hero .wk-reference-actions a:last-child{
+  background:rgba(8,9,28,.62)!important;
+}
+body.creative-digital-lab .wk-refined-hero .wk-reference-masthead__signature{
+  display:none!important;
+}
+body.creative-digital-lab .wk-refined-hero .wk-expertise-band{
+  margin-top:clamp(120px,22vw,280px);
+  padding-top:25px!important;
+  background:linear-gradient(to bottom,rgba(12,13,35,.01),rgba(12,13,35,.94) 57%,#101229)!important;
+  border-top:0!important;
+}
+body.creative-digital-lab .wk-refined-hero .wk-expertise-band__title{
+  color:#EEE9FA!important;
+}
+body.creative-digital-lab .wk-refined-hero .wk-expertise-band__grid a{
+  background:transparent!important;border-right-color:rgba(205,178,237,.27)!important;
+}
+body.creative-digital-lab .wk-refined-hero .wk-expertise-band__grid i{
+  color:#C27BF2!important;
+}
+body.creative-digital-lab .wk-office-monogram,
+body.creative-digital-lab .wk-office-header-mark{
+  -webkit-font-smoothing:antialiased;
+}
+@media(max-width:1023px){
+  body.creative-digital-lab header.sticky .wk-header-contact{display:none!important;}
+  body.creative-digital-lab .wk-refined-hero .wk-expertise-band{margin-top:150px;}
+}
+@media(max-width:639px){
+  body.creative-digital-lab header.sticky .site-container{min-height:68px!important;}
+  body.creative-digital-lab .wk-office-header-mark{min-width:40px;font-size:2.45rem;}
+  body.creative-digital-lab header.sticky h1{font-size:1.18rem!important;letter-spacing:.055em!important;}
+  body.creative-digital-lab header.sticky .brand-subtitle{font-size:8px!important;}
+  body.creative-digital-lab section.wk-refined-hero.hero-grid{
+    min-height:790px;background-color:#0b0c23!important;
+  }
+  body.creative-digital-lab section.wk-refined-hero.hero-grid::before{
+    background-size:auto 100%!important;
+    background-position:61% bottom!important;
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0%,transparent 43%,rgba(0,0,0,.13) 55%,#000 75%);
+    mask-image:linear-gradient(to bottom,transparent 0%,transparent 43%,rgba(0,0,0,.13) 55%,#000 75%);
+  }
+  body.creative-digital-lab .wk-refined-hero .wk-reference-masthead{
+    padding-top:47px!important;padding-bottom:28px!important;
+  }
+  body.creative-digital-lab .wk-office-monogram{
+    font-size:clamp(5.3rem,21vw,7.4rem);margin-bottom:18px;
+  }
+  body.creative-digital-lab .wk-refined-hero .wk-reference-masthead__name{
+    font-size:clamp(1.65rem,7.5vw,2.2rem)!important;
+    letter-spacing:.11em!important;
+  }
+  body.creative-digital-lab .wk-refined-hero .wk-reference-masthead__studio{
+    letter-spacing:.2em!important;font-size:.9rem!important;
+  }
+  body.creative-digital-lab .wk-refined-hero .wk-reference-masthead__motto{
+    font-size:clamp(1.5rem,6.1vw,2rem)!important;margin-top:26px!important;
+  }
+  body.creative-digital-lab .wk-reference-masthead__description{
+    font-size:.88rem;line-height:1.6;margin-top:12px;
+  }
+  body.creative-digital-lab .wk-refined-hero .wk-reference-actions{
+    gap:10px;margin-top:23px!important;
+  }
+  body.creative-digital-lab .wk-refined-hero .wk-reference-actions a{
+    min-height:44px;padding:11px 13px!important;font-size:.76rem!important;
+  }
+  body.creative-digital-lab .wk-refined-hero .wk-expertise-band{
+    margin-top:220px!important;
+    padding-bottom:36px;
+  }
+}
+@media(max-width:360px){
+  body.creative-digital-lab .wk-refined-hero .wk-reference-actions a{
+    padding:10px!important;font-size:.7rem!important;
+  }
+  body.creative-digital-lab .wk-refined-hero .wk-expertise-band{margin-top:180px!important}
+}
