@@ -1,0 +1,42 @@
+name: WK v3 Portfolio QA
+on:
+  push:
+    branches:
+      - feat/wk-structural-v3
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Structural checks
+        run: node tests/portfolio-smoke.mjs
+  visual:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser QA dependency
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Serve portfolio
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/wk-portfolio-http.log 2>&1 &
+          sleep 2
+      - name: Browser checks and screenshots
+        run: node tests/portfolio-visual.mjs
+      - name: Upload viewport evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wk-v3-viewport-screenshots
+          path: qa-screenshots/
+          if-no-files-found: warn
