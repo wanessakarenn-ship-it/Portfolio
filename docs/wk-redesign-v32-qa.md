@@ -8,7 +8,7 @@ Refinar a direção visual aprovada com escritório noturno, monograma WK editor
 - Cabeçalho com Início, Projetos, Experiência, Formação e Sobre, além de Contato, preservando menu mobile.
 - Monograma WK em tipografia editorial serifada nos elementos de marca, branco com detalhe violeta.
 - Hero com slogan oficial, descrição completa, botões internos e composição fotográfica noturna extraída da imagem anexada.
-- Novo arquivo `assets/wk-office-reference.svg` embute uma versão AVIF compactada da referência do usuário. A fotografia contém texto original da referência; o CSS usa máscara para esconder a área superior impressa e reservar a parte inferior como cenário. Essa solução é provisória do ponto de vista de qualidade de imagem.
+- Novo arquivo binário `assets/wk-office-reference.avif` deriva da imagem fornecida pelo usuário. A fotografia contém textos incorporados à própria referência; a máscara CSS oculta a área superior e usa o restante como cenário. A compactação atual prioriza transferência leve, mas exige avaliação de nitidez para produção.
 - Estilos adicionados ao `assets/wk-redesign-v31.css` para a versão v32; links internos mantidos.
 - Carregamento de Cormorant Garamond para marca, mantendo Inter para UI e JetBrains Mono para pequenos rótulos.
 - Seções de experiência, CDA, IFG, Bolsa Futuro Digital, certificados e projetos preservadas.
@@ -24,7 +24,7 @@ Refinar a direção visual aprovada com escritório noturno, monograma WK editor
 ## Limitações que impedem aprovação definitiva
 - A imagem da referência foi compactada para 480px e embutida em SVG, o que reduz nitidez em desktop grande; uma versão WebP/AVIF otimizada na resolução original seria preferível.
 - Não houve inspeção de renderização final de Vercel em Chrome nos sete breakpoints exigidos, nem execução do Lighthouse, axe ou leitor de tela.
-- Compatibilidade de AVIF embutido em SVG como CSS background exige teste de navegador antes da aprovação.
+- O AVIF agora é servido como imagem estática nativa. Sua decodificação e nitidez ainda exigem inspeção real de navegador antes da aprovação.
 - O deploy de prévia indica publicação do commit, mas não certifica a fidelidade visual.
 - Código legado contém múltiplas gerações de estilos CSS. Consolidar e remover regras redundantes apenas em etapa de regressão, sem sacrificar conteúdo.
 
