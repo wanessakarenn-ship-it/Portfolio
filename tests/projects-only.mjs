@@ -1,0 +1,15 @@
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+const html=readFileSync('index.html','utf8');
+const a=html.indexOf('<section id="projetos"'),b=html.indexOf('<section id="sobre"',a);
+assert.ok(a>=0&&b>a,'Seção pública de projetos');
+const projects=html.slice(a,b);
+const headings=[...projects.matchAll(/<h3(?:\s[^>]*)?>([\s\S]*?)<\/h3>/g)].map(x=>x[1].replace(/<[^>]*>/g,'').trim());
+assert.ok(!headings.some(x=>/^git(?:hub)?$/i.test(x)),'Projeto Git indevidamente listado');
+assert.ok(headings.includes('Lead Intelligence AI'));
+assert.ok(headings.includes('Studio Visual'));
+assert.equal((projects.match(/class="wk-redesign-project"/g)||[]).length,2);
+const start=html.indexOf('<section id="competencias"'),end=html.indexOf('<section id="atuacao"',start);
+assert.ok(start>=0&&end>start);
+assert.ok(html.slice(start,end).includes('Git, GitHub e GitLab'));
+console.log('PASS: dois projetos destacados, nenhum card Git e habilidade de versionamento preservada');
