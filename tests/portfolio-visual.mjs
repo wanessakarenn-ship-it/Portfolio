@@ -14,6 +14,23 @@ for(const width of widths){
  page.on('pageerror',e=>faults.push(e.message));
  const response=await page.goto(base,{waitUntil:'networkidle',timeout:45000});
  await page.screenshot({path:join(out,`portfolio-${width}.png`),fullPage:true,animations:'disabled'});
+ const fold=await page.evaluate(()=>{
+  const hero=document.querySelector('#inicio');
+  const top=document.querySelector('header.sticky');
+  const masthead=hero?.querySelector('.wk-reference-masthead');
+  return {
+   heroHeight:Math.round(hero?.getBoundingClientRect().height||0),
+   headerHeight:Math.round(top?.getBoundingClientRect().height||0),
+   mastheadCentered:Math.abs((masthead?.getBoundingClientRect().left||0)+(masthead?.getBoundingClientRect().width||0)/2-window.innerWidth/2)<=3,
+   brandAsset:document.querySelector('#inicio .wk-approved-mark')?.getAttribute('src'),
+   heading:document.querySelector('#inicio h1')?.textContent?.trim(),
+   firstFoldBg:getComputedStyle(hero,'::before').backgroundImage
+  };
+ });
+ if(!fold.mastheadCentered)errors.push(`${width}: masthead not centered`);
+ if(fold.brandAsset!=='assets/wk-editorial.svg')errors.push(`${width}: incorrect brand asset`);
+ if(fold.heroHeight<Math.min(560,window.innerHeight*.73))errors.push(`${width}: hero too short`);
+ console.log(JSON.stringify({firstFold:true,viewport:width,...fold}));
  const result=await page.evaluate(()=>{
   const root=document.documentElement;
   const images=[...document.images];
@@ -39,7 +56,7 @@ for(const width of widths){
  }
  if(width===390||width===1440){
    await page.locator('#inicio .wk-reference-masthead').screenshot({path:join(out,`wk-recovery-hero-${width}.png`),animations:'disabled'});
-   await page.locator('#inicio .wk-expertise-band').screenshot({path:join(out,`wk-recovery-expertise-${width}.png`),animations:'disabled'});
+   await page.locator('.wk-expertise-band').screenshot({path:join(out,`wk-recovery-expertise-${width}.png`),animations:'disabled'});
    await page.locator('#projetos .wk-redesign-projects').screenshot({path:join(out,`wk-recovery-projects-${width}.png`),animations:'disabled'});
    const specialties=await page.locator('.wk-expertise-band__grid a').count();
    if(specialties!==6)errors.push(`Recovery ${width}: expected six specialties, got ${specialties}`);

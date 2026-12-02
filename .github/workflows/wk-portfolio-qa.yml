@@ -1,9 +1,10 @@
-name: WK Visual Recovery QA
+name: WK First Fold QA
 on:
   push:
     branches:
       - feat/wk-structural-v3
       - fix/wk-recuperacao-visual
+      - feat/wk-hero-primeira-dobra
   workflow_dispatch:
 permissions:
   contents: read
