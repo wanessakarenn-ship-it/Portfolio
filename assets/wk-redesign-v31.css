@@ -290,7 +290,7 @@ body.creative-digital-lab section.wk-refined-hero.hero-grid{
 }
 body.creative-digital-lab section.wk-refined-hero.hero-grid::before{
   content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background-image:url("wk-office-reference.svg")!important;
+  background-image:url("wk-office-reference.avif")!important;
   background-size:cover!important;
   background-repeat:no-repeat!important;
   background-position:center bottom!important;
