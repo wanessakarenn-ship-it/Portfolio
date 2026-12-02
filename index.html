@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&amp;family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap"
     rel="stylesheet"
   />
   <link
@@ -962,37 +962,32 @@ body.creative-digital-lab #certificacoes .credential-additional-grid p{margin-to
   <header class="sticky top-0 z-50 border-b border-brand-line/70 bg-white/85 backdrop-blur-xl">
     <div class="site-container flex min-h-[72px] items-center justify-between gap-3 py-3 lg:min-h-[80px]">
       <a href="#inicio" class="flex shrink-0 items-center gap-3" aria-label="Ir para o início do portfólio">
-        <img class="wk-mark" src="assets/wk-editorial.svg" alt="" width="53" height="39" decoding="async">
+        <span class="wk-office-header-mark" aria-hidden="true">W<span>K</span></span>
         <div class="min-w-0">
           <p class="brand-subtitle text-[10px] font-semibold uppercase tracking-[0.16em] text-brand-primary">Creative Digital Lab</p>
           <h1 class="whitespace-nowrap text-sm font-extrabold tracking-tight text-brand-dark sm:text-lg">Wanessa Karen</h1>
         </div>
       </a>
 
-      <nav class="hidden items-center gap-4 2xl:gap-5 2xl:flex" aria-label="Navegação principal">
-        <a href="#sobre" class="nav-link text-sm font-medium text-brand-soft transition hover:text-brand-primary">Sobre</a>
-        <a href="#atuacao" class="nav-link text-sm font-medium text-brand-soft transition hover:text-brand-primary">Dia a dia</a>
-        <a href="#experiencia" class="nav-link text-sm font-medium text-brand-soft transition hover:text-brand-primary">Experiência</a>
-        <a href="#competencias" class="nav-link text-sm font-medium text-brand-soft transition hover:text-brand-primary">Competências</a>
-        <a href="#projetos" class="nav-link text-sm font-medium text-brand-soft transition hover:text-brand-primary">Projetos</a>
-        <a href="#formacao" class="nav-link text-sm font-medium text-brand-soft transition hover:text-brand-primary">Formação</a>
-        <a href="#certificacoes" class="nav-link text-sm font-medium text-brand-soft transition hover:text-brand-primary">Certificações</a>
-        <a href="#contato" class="nav-link text-sm font-medium text-brand-soft transition hover:text-brand-primary">Contato</a>
+      <nav class="wk-primary-nav hidden items-center gap-6 lg:flex" aria-label="Navegação principal">
+        <a href="#inicio" class="nav-link">Início</a>
+        <a href="#projetos" class="nav-link">Projetos</a>
+        <a href="#experiencia" class="nav-link">Experiência</a>
+        <a href="#formacao" class="nav-link">Formação</a>
+        <a href="#sobre" class="nav-link">Sobre</a>
       </nav>
 
       <div class="flex shrink-0 items-center gap-3">
         <a
-          href="https://wa.me/5562993079183"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="hidden rounded-full bg-brand-primary px-5 py-3 text-sm font-semibold text-white shadow-soft transition hover:-translate-y-0.5 hover:bg-brand-primaryDark xl:inline-flex"
+          href="#contato"
+          class="wk-header-contact hidden lg:inline-flex"
         >
-          <i class="fa-brands fa-whatsapp mr-2" aria-hidden="true"></i>Falar no WhatsApp
+          Contato <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
         </a>
 
         <button
           id="menu-toggle"
-          class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-brand-line bg-white text-brand-dark transition hover:border-brand-primary hover:text-brand-primary 2xl:hidden"
+          class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-brand-line bg-white text-brand-dark transition hover:border-brand-primary hover:text-brand-primary lg:hidden"
           type="button"
           aria-label="Abrir menu"
           aria-controls="mobile-menu"
@@ -1046,10 +1041,11 @@ body.creative-digital-lab #certificacoes .credential-additional-grid p{margin-to
         </svg>
       </div>
       <div class="wk-reference-masthead site-container" aria-label="Identidade Wanessa Karen Creative Digital Lab">
-        <img class="wk-reference-masthead__mark" src="assets/wk-editorial.svg" width="210" height="139" alt="Monograma WK" decoding="async">
+        <span class="wk-office-monogram" role="img" aria-label="Monograma WK">W<span>K</span></span>
         <h2 id="hero-title" class="wk-reference-masthead__name">Wanessa Karen</h2>
         <p class="wk-reference-masthead__studio">Creative Digital Lab</p>
         <p class="wk-reference-masthead__motto">Tecnologia, criatividade e inteligência em movimento.</p>
+        <p class="wk-reference-masthead__description">Desenvolvo experiências digitais, sistemas e soluções inteligentes que conectam estratégia, design e tecnologia.</p>
         
         <div class="wk-reference-actions"><a href="#projetos">Conheça meus projetos <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a><a href="#contato">Entre em contato <i class="fa-regular fa-comment-dots" aria-hidden="true"></i></a></div><p class="wk-reference-masthead__signature">DESENVOLVIMENTO <span aria-hidden="true">·</span> PRODUTO <span aria-hidden="true">·</span> GROWTH</p>
       </div>
@@ -1355,8 +1351,22 @@ body.creative-digital-lab #certificacoes .credential-additional-grid p{margin-to
               <h3 id="studio-card-title">Studio Visual</h3>
               <p>Evolução de um editor de landing pages com layouts flexíveis, componentes reutilizáveis, controles de edição e arquitetura de frontend.</p>
               <div class="wk-redesign-project__tags"><span>Editor visual</span><span>Componentes</span><span>UX/UI</span><span>Frontend</span></div>
-              <div class="wk-redesign-project__links"><a href="demos/studio-visual/index.html">Experimentar editor interativo <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a><a href="https://github.com/wanessakarenn-ship-it/Studio-Visual/tree/feat/studio-foundation" target="_blank" rel="noopener noreferrer">Ver repositório <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
-              <p class="wk-redesign-project__disclaimer">Demonstração independente. Não altera sites publicados.</p>
+              <div class="wk-studio-examples" aria-labelledby="wk-studio-examples-heading">
+                <h4 id="wk-studio-examples-heading">Exemplos disponíveis na prévia</h4>
+                <div class="wk-studio-examples__grid">
+                  <div><i class="fa-solid fa-window-maximize" aria-hidden="true"></i><strong>Landing page institucional</strong><span>Exemplo de página e composição visual</span></div>
+                  <div><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i><strong>Blog de tecnologia</strong><span>Exemplo de conteúdo editorial</span></div>
+                  <div><i class="fa-solid fa-bullhorn" aria-hidden="true"></i><strong>Campanha de lançamento</strong><span>Exemplo de projeto de conversão</span></div>
+                </div>
+                <p>O ambiente de demonstração reúne Design Studio, Content Studio, Search Intelligence, gerador de UTMs e acesso ao editor funcional. Publicação, analytics, leads integrados e Copilot apresentam áreas planejadas, sem backend conectado.</p>
+              </div>
+              <div class="wk-redesign-project__links">
+                <a href="https://studio-visual-preview.vercel.app/" target="_blank" rel="noopener noreferrer">Abrir frontend do Studio Visual <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                <a href="https://studio-visual-preview.vercel.app/studio-v2.html" target="_blank" rel="noopener noreferrer">Experimentar editor funcional <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                <a href="demos/studio-visual/index.html">Explorar estudo no portfólio <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                <a href="https://github.com/wanessakarenn-ship-it/Studio-Visual/tree/feat/studio-foundation" target="_blank" rel="noopener noreferrer">Ver repositório <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+              </div>
+              <p class="wk-redesign-project__disclaimer">Frontend demonstrativo com projetos fictícios. O editor tem funcionalidades locais, enquanto integrações SaaS permanecem em evolução.</p>
             </div>
           </article>
         </div>
