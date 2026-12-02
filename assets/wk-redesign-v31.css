@@ -209,3 +209,21 @@ body.creative-digital-lab #formacao .wk-learning-card__meta{background:#25233d!i
 @media(prefers-reduced-motion:reduce){
  body.creative-digital-lab #projetos .wk-redesign-project__links a{transition:none!important}
 }
+/* Cropped from the supplied art reference: real foliage, books, warm lamp and laptop
+   appear at the edges while the center remains clear for accessible brand text. */
+body.creative-digital-lab section.wk-refined-hero.hero-grid{
+ background-image:
+  linear-gradient(180deg,rgba(8,9,26,.07) 0%,rgba(10,9,30,.08) 63%,rgba(10,12,33,.64) 100%),
+  url("wk-scene-reference.svg")!important;
+ background-size:cover!important;
+ background-position:center center!important;
+ background-repeat:no-repeat!important;
+}
+body.creative-digital-lab section.wk-refined-hero::before{
+ background:radial-gradient(ellipse at 50% 26%,rgba(27,23,68,.2),rgba(13,12,35,.03) 59%)!important;
+}
+@media(max-width:639px){
+ body.creative-digital-lab section.wk-refined-hero.hero-grid{
+  background-position:center center!important;
+ }
+}
