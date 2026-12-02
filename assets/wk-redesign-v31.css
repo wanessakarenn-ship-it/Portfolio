@@ -227,3 +227,12 @@ body.creative-digital-lab section.wk-refined-hero::before{
   background-position:center center!important;
  }
 }
+
+/* Mono is reserved for low-emphasis technical navigation, not body copy. */
+body.creative-digital-lab :is(.wk-redesign-project__type,.wk-expertise-band__title,.wk-reference-masthead__signature){
+  font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Consolas,monospace;
+}
+body.creative-digital-lab .wk-redesign-project__type{letter-spacing:.055em!important}
+@media(max-width:639px){
+ body.creative-digital-lab .wk-reference-masthead__signature{letter-spacing:.055em!important}
+}
