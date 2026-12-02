@@ -1,0 +1,211 @@
+/* WK | Creative Digital Lab. Reference-led redesign v3.1.
+   Semantic HTML, no content loss. Single layer for this redesign on top of the existing site. */
+:root{--wk31-bg:#0b0c24;--wk31-ink:#12152d;--wk31-surface:#1b1b36;--wk31-border:rgba(188,156,227,.24);--wk31-violet:#b877ee;--wk31-copy:#cfc9df;--wk31-white:#f5f7ff}
+body.creative-digital-lab{background:var(--wk31-bg)!important;color:var(--wk31-white)}
+body.creative-digital-lab main{display:flex!important;flex-direction:column;overflow:clip!important}
+body.creative-digital-lab main>section{min-width:0}
+body.creative-digital-lab main>.wk-refined-hero{order:1}
+body.creative-digital-lab main>#projetos{order:2}
+body.creative-digital-lab main>#sobre{order:3}
+body.creative-digital-lab main>#experiencia{order:4}
+body.creative-digital-lab main>#atuacao{order:5}
+body.creative-digital-lab main>#competencias{order:6}
+body.creative-digital-lab main>#formacao{order:7}
+body.creative-digital-lab main>#certificacoes{order:8}
+body.creative-digital-lab main>#perfil-detalhado{order:9}
+body.creative-digital-lab main>#contato{order:10}
+body.creative-digital-lab :is(#projetos,#experiencia,#formacao,#atuacao,#competencias,#certificacoes,#sobre,#perfil-detalhado){scroll-margin-top:84px}
+body.creative-digital-lab :is(#projetos,#experiencia,#formacao,#atuacao,#competencias,#certificacoes,#perfil-detalhado) .section-title::after{background:#a376d7!important;opacity:.6}
+body.creative-digital-lab :is(#projetos,#experiencia,#formacao,#atuacao,#competencias,#certificacoes,#perfil-detalhado) .text-brand-secondary{color:#cbb1ef!important}
+body.creative-digital-lab>header.sticky{background:rgba(7,9,26,.94)!important;box-shadow:none!important;backdrop-filter:blur(15px)}
+body.creative-digital-lab>header.sticky .nav-link{color:#e2dbea!important}
+body.creative-digital-lab>header.sticky .nav-link:is(:hover,.active){color:#cd94fa!important}
+/* Visual signature: photographic ambience on the sides, calm readable center.
+   The provided reference informs composition; assets use no generated personal likeness. */
+body.creative-digital-lab section.wk-refined-hero.hero-grid{
+  position:relative;isolation:isolate;
+  background:radial-gradient(ellipse at 51% 4%,rgba(45,66,167,.38),transparent 49%),radial-gradient(ellipse at 6% 52%,rgba(233,142,73,.16),transparent 30%),radial-gradient(ellipse at 93% 65%,rgba(150,77,211,.25),transparent 41%),linear-gradient(130deg,#090d23,#1b153b 47%,#100e29)!important;
+  padding-bottom:0!important;
+}
+body.creative-digital-lab section.wk-refined-hero::after{
+  content:"";position:absolute;pointer-events:none;
+  width:21%;height:65%;right:-7%;top:13%;
+  border-left:1.5px solid rgba(176,100,246,.55);border-radius:60% 0 0 40%;
+  transform:rotate(13deg);
+}
+body.creative-digital-lab .wk-refined-hero .wk-reference-masthead{
+  padding-top:clamp(54px,7vw,107px)!important;
+  padding-bottom:48px!important;
+  border-bottom:0!important;
+  max-width:900px;
+}
+body.creative-digital-lab .wk-refined-hero .wk-reference-masthead__mark{
+  width:clamp(150px,17vw,224px)!important;margin-bottom:15px!important;
+}
+body.creative-digital-lab .wk-refined-hero .wk-reference-masthead__name{
+  font-size:clamp(1.5rem,3vw,2.65rem)!important;
+  font-weight:400!important;letter-spacing:.245em!important;
+}
+body.creative-digital-lab .wk-refined-hero .wk-reference-masthead__studio{
+  font-size:clamp(.86rem,1.5vw,1.2rem)!important;letter-spacing:.34em!important;
+}
+body.creative-digital-lab .wk-refined-hero .wk-reference-masthead__motto{
+  margin-top:45px!important;font-size:clamp(1.08rem,1.7vw,1.34rem)!important;
+  font-style:italic;color:#f3ecfa!important;
+}
+body.creative-digital-lab .wk-refined-hero .wk-reference-masthead__motto::before{
+  content:"";display:block;width:64px;height:2px;margin:0 auto 21px;
+  background:linear-gradient(90deg,#8c39c0,#da74dd);
+}
+body.creative-digital-lab .wk-refined-hero .wk-reference-actions{margin-top:25px}
+body.creative-digital-lab .wk-refined-hero .wk-reference-masthead__signature{margin-top:55px!important}
+body.creative-digital-lab .wk-refined-hero .wk-expertise-band{
+  border-top:1px solid rgba(194,157,233,.16);padding-top:31px;padding-bottom:45px;
+}
+body.creative-digital-lab .wk-refined-hero .wk-expertise-band__title{margin-bottom:26px}
+body.creative-digital-lab .wk-refined-hero .wk-expertise-band__grid a{
+  gap:9px;padding:7px 12px 14px;font-size:13px;
+}
+body.creative-digital-lab .wk-refined-hero .wk-expertise-band__grid i{font-size:23px;color:#bb78ed}
+body.creative-digital-lab .wk-refined-hero .wk-reference-actions a:focus-visible,
+body.creative-digital-lab .wk-refined-hero .wk-expertise-band a:focus-visible{outline:3px solid #49e3e5;outline-offset:4px}
+/* Feature cards: exactly two, real destinations and scoped technical qualifications. */
+body.creative-digital-lab #projetos{background:#101229!important}
+body.creative-digital-lab #projetos>.site-container{max-width:1170px;padding-top:clamp(62px,7vw,100px)}
+body.creative-digital-lab #projetos .reveal.mb-10.max-w-3xl{max-width:780px}
+body.creative-digital-lab #projetos .wk-redesign-projects{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(16px,2.3vw,28px);margin-bottom:26px;
+}
+body.creative-digital-lab #projetos .wk-redesign-project{
+  min-width:0;overflow:hidden;border:1px solid rgba(196,143,238,.3);
+  border-radius:17px;background:#1b1a37;display:flex;flex-direction:column;
+}
+body.creative-digital-lab #projetos .wk-redesign-project__visual{
+  height:clamp(200px,21vw,285px);padding:27px;
+  position:relative;display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+body.creative-digital-lab #projetos .wk-redesign-project__visual--lead{
+  background:radial-gradient(ellipse at 10% 0%,rgba(221,132,73,.28),transparent 43%),radial-gradient(ellipse at 85% 88%,rgba(113,67,206,.32),transparent 54%),#12132f;
+}
+body.creative-digital-lab #projetos .wk-redesign-project__visual--studio{
+  background:radial-gradient(ellipse at 100% 15%,rgba(187,77,204,.34),transparent 52%),radial-gradient(ellipse at 0% 100%,rgba(78,85,190,.4),transparent 60%),#10132d;
+}
+body.creative-digital-lab #projetos .wk-redesign-project__screen,
+body.creative-digital-lab #projetos .wk-redesign-studio-mock{
+  width:min(94%,360px);min-height:180px;padding:12px;
+  background:#151736;border:1px solid #5b488c;border-radius:11px;
+  box-shadow:0 20px 48px rgba(3,3,19,.4);transform:perspective(900px) rotateX(4deg) rotateY(-7deg);
+}
+body.creative-digital-lab #projetos .wk-redesign-project__toolbar,
+body.creative-digital-lab #projetos .wk-redesign-studio-mock__top{
+  display:flex;align-items:center;gap:4px;border-bottom:1px solid #34315b;padding:1px 1px 10px;
+  color:#bfb4da;
+}
+body.creative-digital-lab #projetos .wk-redesign-project__toolbar span{height:5px;width:5px;border-radius:50%;background:#a17bd5}
+body.creative-digital-lab #projetos .wk-redesign-project__toolbar small{margin-left:auto;font-size:8px;letter-spacing:.08em}
+body.creative-digital-lab #projetos .wk-redesign-project__metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:13px}
+body.creative-digital-lab #projetos .wk-redesign-project__metrics>div{border:1px solid #3c355f;border-radius:5px;padding:9px 5px;background:#232044}
+body.creative-digital-lab #projetos .wk-redesign-project__metrics small{display:block;color:#c4b3e2;font-size:7px}
+body.creative-digital-lab #projetos .wk-redesign-project__metrics strong{color:#f1eafb;font-size:10px}
+body.creative-digital-lab #projetos .wk-redesign-project__graph{display:flex;align-items:flex-end;height:50px;gap:6px;margin:12px 6px 4px}
+body.creative-digital-lab #projetos .wk-redesign-project__graph i{flex:1;height:var(--h,50%);background:linear-gradient(#a66af2,#5b33b3);border-radius:2px 2px 0 0}
+body.creative-digital-lab #projetos .wk-redesign-project__graph i:nth-child(1){--h:34%}
+body.creative-digital-lab #projetos .wk-redesign-project__graph i:nth-child(2){--h:58%}
+body.creative-digital-lab #projetos .wk-redesign-project__graph i:nth-child(3){--h:47%}
+body.creative-digital-lab #projetos .wk-redesign-project__graph i:nth-child(4){--h:78%}
+body.creative-digital-lab #projetos .wk-redesign-project__graph i:nth-child(5){--h:63%}
+body.creative-digital-lab #projetos .wk-redesign-project__graph i:nth-child(6){--h:90%}
+body.creative-digital-lab #projetos .wk-redesign-project__graph i:nth-child(7){--h:72%}
+body.creative-digital-lab #projetos .wk-redesign-project__graph i:nth-child(8){--h:96%}
+body.creative-digital-lab #projetos .wk-redesign-project__screen-footer{display:flex;gap:7px}
+body.creative-digital-lab #projetos .wk-redesign-project__screen-footer span{height:3px;flex:1;background:#35345d}
+body.creative-digital-lab #projetos .wk-redesign-studio-mock{transform:perspective(900px) rotateX(4deg) rotateY(6deg)}
+body.creative-digital-lab #projetos .wk-redesign-studio-mock__top{justify-content:space-between;font-size:11px}
+body.creative-digital-lab #projetos .wk-redesign-studio-mock__top small{font-size:8px;letter-spacing:.14em}
+body.creative-digital-lab #projetos .wk-redesign-studio-mock__layout{display:grid;grid-template-columns:33px 1fr 45px;gap:9px;margin-top:13px;min-height:115px}
+body.creative-digital-lab #projetos .wk-redesign-studio-mock__tools,
+body.creative-digital-lab #projetos .wk-redesign-studio-mock__props{background:#22203d;display:flex;flex-direction:column;gap:8px;padding:9px 7px;border-radius:5px}
+body.creative-digital-lab #projetos .wk-redesign-studio-mock__tools i,
+body.creative-digital-lab #projetos .wk-redesign-studio-mock__props i{height:8px;background:#68528c;border-radius:2px}
+body.creative-digital-lab #projetos .wk-redesign-studio-mock__page{
+  display:flex;flex-direction:column;gap:8px;padding:15px;background:linear-gradient(145deg,#62439a,#292456);border-radius:5px
+}
+body.creative-digital-lab #projetos .wk-redesign-studio-mock__page strong{color:#fff;font-size:11px}
+body.creative-digital-lab #projetos .wk-redesign-studio-mock__page span{height:4px;background:#aa8cd4;border-radius:4px}
+body.creative-digital-lab #projetos .wk-redesign-studio-mock__page span:nth-of-type(2){width:64%}
+body.creative-digital-lab #projetos .wk-redesign-studio-mock__page b{font-size:8px;color:#fff;background:#9e65dc;width:max-content;padding:5px;border-radius:3px}
+body.creative-digital-lab #projetos .wk-redesign-project__body{
+  display:flex;flex:1;flex-direction:column;gap:12px;padding:clamp(20px,2.6vw,31px);
+}
+body.creative-digital-lab #projetos .wk-redesign-project__type{
+  font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#cc9af0
+}
+body.creative-digital-lab #projetos .wk-redesign-project__body h3{color:#fbf7ff!important;font-size:clamp(1.27rem,2vw,1.65rem);font-weight:750;line-height:1.22}
+body.creative-digital-lab #projetos .wk-redesign-project__body>p:not(.wk-redesign-project__type){color:#d0c9df;line-height:1.75;font-size:14px}
+body.creative-digital-lab #projetos .wk-redesign-project__tags{display:flex;flex-wrap:wrap;gap:7px}
+body.creative-digital-lab #projetos .wk-redesign-project__tags span{border:1px solid #4b416d;border-radius:5px;padding:5px 8px;color:#e2d5f3;font-size:11px}
+body.creative-digital-lab #projetos .wk-redesign-project__links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+body.creative-digital-lab #projetos .wk-redesign-project__links a{
+  display:inline-flex;align-items:center;gap:8px;padding:10px 13px;border:1px solid #7a58ad;
+  border-radius:8px;color:#f7eaff;font-size:12px;font-weight:650;line-height:1.35
+}
+body.creative-digital-lab #projetos .wk-redesign-project__links a:hover{background:#5d3789}
+body.creative-digital-lab #projetos .wk-redesign-project__links a:focus-visible{outline:3px solid #49e3e5;outline-offset:2px}
+body.creative-digital-lab #projetos .wk-redesign-project__disclaimer{font-size:11px!important;color:#b5aacd!important}
+body.creative-digital-lab #projetos .wk-project-grid{margin-top:29px!important}
+body.creative-digital-lab #projetos .wk-project-grid article{border:1px solid rgba(183,133,229,.17)!important}
+/* Portrait at left, editorial introduction and competencies at right. */
+body.creative-digital-lab #sobre.wk-editorial-profile{background:#12132c!important}
+body.creative-digital-lab #sobre.wk-editorial-profile .cdl-hero-content{
+  display:grid!important;grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr)!important;
+  gap:clamp(35px,5vw,83px)!important;align-items:center!important;
+  max-width:1180px;padding-top:clamp(76px,7vw,120px)!important;padding-bottom:clamp(76px,7vw,120px)!important
+}
+body.creative-digital-lab #sobre.wk-editorial-profile .cdl-feature{grid-column:1!important;grid-row:1!important;width:100%;max-width:520px}
+body.creative-digital-lab #sobre.wk-editorial-profile .cdl-intro{grid-column:2!important;grid-row:1!important}
+body.creative-digital-lab #sobre.wk-editorial-profile .cdl-portrait-card{aspect-ratio:.86!important;border-radius:20px!important;border:1px solid rgba(182,133,229,.32)!important}
+body.creative-digital-lab #sobre.wk-editorial-profile .cdl-feature-cards{display:none!important}
+body.creative-digital-lab #sobre.wk-editorial-profile .cdl-intro .cdl-hero-title{font-size:clamp(2.4rem,4.2vw,4.5rem)!important;line-height:1.11!important}
+body.creative-digital-lab #sobre.wk-editorial-profile .cdl-intro .cdl-studio-panel{display:none!important}
+body.creative-digital-lab #sobre.wk-editorial-profile .cdl-intro .wk-redesign-profile-skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:25px}
+body.creative-digital-lab #sobre.wk-editorial-profile .wk-redesign-profile-skills div{border:1px solid rgba(182,133,229,.19);background:#1c1b39;padding:15px;border-radius:9px}
+body.creative-digital-lab #sobre.wk-editorial-profile .wk-redesign-profile-skills strong{display:block;color:#d8b0f5;font-size:13px;margin-bottom:8px}
+body.creative-digital-lab #sobre.wk-editorial-profile .wk-redesign-profile-skills span{display:block;color:#d4ccdf;font-size:12px;line-height:1.55}
+body.creative-digital-lab #sobre.wk-editorial-profile .wk-redesign-profile-link{
+  display:inline-flex;gap:11px;align-items:center;color:#f7e9ff;border:1px solid #7b58a8;
+  border-radius:9px;padding:12px 18px;margin-top:20px;font-size:13px;font-weight:650
+}
+body.creative-digital-lab #sobre.wk-editorial-profile .wk-redesign-profile-link:hover{background:#553473}
+/* Unified card surfaces, avoid abrupt competing violet and cyan on career. */
+body.creative-digital-lab #experiencia>.site-container>.space-y-6>article,
+body.creative-digital-lab #formacao .wk-learning-card{background:#191a33!important;border:1px solid rgba(183,144,221,.18)!important}
+body.creative-digital-lab #experiencia .wk-experience-meta,
+body.creative-digital-lab #formacao .wk-learning-card__meta{background:#25233d!important;color:#f2eaf9!important;border-color:#55476f!important}
+/* SEO, contrast and reading rhythm on narrow screens. */
+@media(max-width:1023px){
+ body.creative-digital-lab #sobre.wk-editorial-profile .cdl-hero-content{grid-template-columns:1fr!important;max-width:760px;gap:40px!important}
+ body.creative-digital-lab #sobre.wk-editorial-profile .cdl-feature{grid-column:1!important;grid-row:1!important;max-width:470px;margin:auto}
+ body.creative-digital-lab #sobre.wk-editorial-profile .cdl-intro{grid-column:1!important;grid-row:2!important}
+ body.creative-digital-lab #projetos .wk-redesign-projects{grid-template-columns:1fr}
+ body.creative-digital-lab #projetos .wk-redesign-project__visual{height:285px}
+}
+@media(max-width:639px){
+ body.creative-digital-lab .wk-refined-hero .wk-reference-masthead{padding-top:45px!important;padding-bottom:43px!important}
+ body.creative-digital-lab .wk-refined-hero .wk-reference-masthead__name{letter-spacing:.13em!important}
+ body.creative-digital-lab .wk-refined-hero .wk-reference-masthead__studio{letter-spacing:.15em!important}
+ body.creative-digital-lab .wk-refined-hero .wk-reference-masthead__motto{font-style:normal}
+ body.creative-digital-lab .wk-refined-hero .wk-reference-masthead__signature{font-size:9px!important;letter-spacing:.1em!important}
+ body.creative-digital-lab #projetos .wk-redesign-project__visual{height:218px;padding:18px}
+ body.creative-digital-lab #projetos .wk-redesign-project__screen,
+ body.creative-digital-lab #projetos .wk-redesign-studio-mock{min-height:155px}
+ body.creative-digital-lab #sobre.wk-editorial-profile .cdl-hero-content{width:calc(100% - 36px);padding-block:56px!important}
+ body.creative-digital-lab #sobre.wk-editorial-profile .cdl-intro .wk-redesign-profile-skills{grid-template-columns:1fr}
+ body.creative-digital-lab #sobre.wk-editorial-profile .cdl-intro .cdl-hero-title{font-size:clamp(2.1rem,8vw,3.2rem)!important}
+ body.creative-digital-lab #sobre.wk-editorial-profile .cdl-portrait-card{max-height:400px}
+ body.creative-digital-lab #projetos .wk-redesign-project__body{padding:22px}
+}
+@media(prefers-reduced-motion:reduce){
+ body.creative-digital-lab #projetos .wk-redesign-project__links a{transition:none!important}
+}
