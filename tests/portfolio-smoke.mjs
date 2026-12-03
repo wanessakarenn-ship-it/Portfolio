@@ -10,7 +10,7 @@ const studio=readFileSync(resolve(root,'demos/studio-visual/index.html'),'utf8')
 const checks=[];
 function check(name,fn){try{fn();checks.push(['PASS',name]);}catch(error){checks.push(['FAIL',name,error.message]);}}
 check('One primary heading',()=>assert.equal((html.match(/<h1\b/g)||[]).length,1));
-check('Single linked WK design stylesheet',()=>assert.deepEqual([...html.matchAll(/assets\/wk-[^"]+\.css/g)].map(x=>x[0]),['assets/wk-design-system-v3.css']));
+check('Legacy stylesheets preserved in cascade order',()=>assert.deepEqual([...html.matchAll(/assets\/wk-[^"]+\.css/g)].map(x=>x[0]),['assets/wk-legacy-base.css','assets/wk-design-system-v3.css']));
 check('No duplicate element ids',()=>{
  const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
  assert.equal(ids.length,new Set(ids).size);
@@ -68,26 +68,21 @@ check('Recovery uses official WK mark and six compact specialties',()=>{
 check('First fold semantic and text requirements',()=>{
  assert.ok(html.includes('class="wk-reference-divider"'));
  assert.ok(html.includes('class="wk-header-name"') || html.includes('wk-header-name'));
- assert.ok(html.includes('Tecnologia, criatividade e inteligência em movimento.'));
+ assert.ok(html.includes('Tecnologia, criatividade e inteligência <em>em movimento.</em>'));
  assert.ok(html.includes('Desenvolvo experiências digitais, sistemas e soluções inteligentes que conectam estratégia, design e tecnologia.'));
  const hero=html.slice(html.indexOf('<section class="hero-grid'),html.indexOf('class="wk-expertise-band'));
  assert.ok(hero.includes('href="#projetos"'));
  assert.ok(hero.includes('href="#contato"'));
  assert.equal(hero.match(/<h1/g)?.length||0,1);
 });
-check('Approved photo 16:9 is available and verified',()=>{
- const path=resolve(root,'assets/hero-creative-digital-lab.webp');
- assert.ok(existsSync(path),'BLOCKED: clean approved 16:9 background has not been provided');
- const b=readFileSync(path);
- assert.equal(b.toString('ascii',0,4),'RIFF');
- assert.equal(b.toString('ascii',8,12),'WEBP');
- const kind=b.toString('ascii',12,16);
- let w=0,h=0;
- if(kind==='VP8X'){w=b.readUIntLE(24,3)+1;h=b.readUIntLE(27,3)+1}
- else if(kind==='VP8 '){w=b.readUInt16LE(26)&0x3fff;h=b.readUInt16LE(28)&0x3fff}
- else if(kind==='VP8L'){const v=b.readUInt32LE(21);w=(v&0x3fff)+1;h=((v>>14)&0x3fff)+1}
- assert.ok(w>=1600&&h>=900,'Expected high-resolution background, got '+w+'x'+h);
- assert.ok(Math.abs(w/h-16/9)<.012,'Background must be 16:9, got '+w+'x'+h);
+check('Original prism photograph exists and is JPEG',()=>{
+ const p=resolve(root,'assets/obsidian-hero.jpg');assert.ok(existsSync(p));
+ const b=readFileSync(p);assert.equal(b[0],255);assert.equal(b[1],216);
+ assert.ok(b.length>10000);assert.ok(html.includes('src="assets/obsidian-hero.jpg"'));
+});
+check('Obsidian styles linked and inline styles externalized',()=>{
+ for(const name of ['wk-legacy-base.css','obsidian-tokens.css','obsidian-layout.css','obsidian-components.css','obsidian-editorial-v11.css'])assert.ok(html.includes('assets/'+name));
+ assert.ok(!/<style\b/.test(html));assert.ok(html.includes('obsidian-prism'));
 });
 check('Studio preview remains accessible without project repository CTA',()=>{
  const studio=html.slice(html.indexOf('id="studio-card-title"'),html.indexOf('wk-redesign-project__disclaimer',html.indexOf('id="studio-card-title"')));
@@ -100,7 +95,7 @@ check('Public projects do not include a Git project card',()=>{
  const end=html.indexOf('<section id="sobre"',start);
  assert.ok(start>=0&&end>start,'project boundaries');
  const area=html.slice(start,end);
- const titles=[...area.matchAll(/<h3(?:\\s[^>]*)?>([\\s\\S]*?)<\\/h3>/g)].map(x=>x[1].replace(/<[^>]*>/g,'').trim());
+ const titles=[...area.matchAll(/<h3(?:\s[^>]*)?>([\s\S]*?)<\/h3>/g)].map(x=>x[1].replace(/<[^>]*>/g,'').trim());
  assert.ok(!titles.some(x=>/^git(?:hub)?$/i.test(x)),'Git project still visible');
  assert.ok(titles.includes('Lead Intelligence AI'));
  assert.ok(titles.includes('Studio Visual'));

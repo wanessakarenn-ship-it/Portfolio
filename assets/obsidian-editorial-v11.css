@@ -1,0 +1,68 @@
+/* Obsidian Prism 1.1: editorial revision, scoped to the portfolio. */
+body.creative-digital-lab.obsidian-prism.obsidian-v11 {--header-height:76px;overflow-x:clip}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 > header.sticky{background:var(--obsidian-bg)!important;border-color:var(--obsidian-line)!important}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 > header .site-container{max-width:1440px;min-height:76px}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 section.wk-refined-hero.hero-grid{display:grid!important;grid-template-columns:minmax(0, .85fr) minmax(0,1.15fr);min-height:0!important;align-items:stretch;max-width:1600px;margin:0 auto;overflow:visible}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 .wk-reference-masthead.site-container{padding:clamp(36px,5vw,84px) clamp(24px,4vw,64px)!important}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 .wk-approved-mark{width:78px;margin-bottom:18px!important}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 .wk-reference-masthead__name{font-size:clamp(1rem,1.5vw,1.5rem)!important}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 .wk-reference-masthead__motto{font-size:clamp(2.9rem,4.5vw,5.2rem)!important;max-width:15ch!important;line-height:1.02!important;text-wrap:balance}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 .wk-reference-masthead__motto em{font-style:italic;color:var(--obsidian-accent)}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 .wk-reference-masthead__description{font-size:clamp(.95rem,1.15vw,1.1rem)!important}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 .obsidian-hero-media{min-height:0;display:block;position:relative;border:0;margin:0;background:var(--obsidian-bg);isolation:isolate}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 .obsidian-hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:43% center}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 .obsidian-hero-media::after{background:linear-gradient(90deg,rgba(16,14,23,.35),transparent 22%);inset:0}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 .wk-reference-actions a{min-height:48px}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 .wk-expertise-band{padding:32px 0!important}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 main>section:not(#inicio)>.site-container{padding-block:clamp(48px,6vw,88px)!important}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 main>section.site-container{padding-block:clamp(48px,6vw,88px)!important}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 .section-title{font-size:clamp(2.6rem,4.5vw,4.7rem)!important}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 #projetos .wk-redesign-projects{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,44px)}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 #projetos .wk-redesign-project__visual{aspect-ratio:16/10;min-height:0;padding:clamp(14px,2vw,30px);background:var(--obsidian-surface)!important}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 #projetos .wk-redesign-project__body{gap:12px}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 #projetos .wk-redesign-project__screen,body.creative-digital-lab.obsidian-prism.obsidian-v11 #projetos .wk-redesign-studio-mock{max-width:100%!important;width:100%!important}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 #projetos .wk-redesign-project__body h3{font-size:clamp(2.2rem,3.2vw,3.3rem)!important}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 #projetos .wk-project-grid>article{border-top:1px solid var(--obsidian-line)!important}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 #sobre .cdl-hero-content{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)!important;align-items:start;gap:clamp(32px,6vw,90px)}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 #sobre .cdl-feature{width:100%!important;max-width:none!important}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 #sobre .cdl-portrait-card{width:100%!important;max-width:none!important;min-height:0!important;aspect-ratio:4/5!important;overflow:hidden}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 #sobre .cdl-portrait-card img{width:100%!important;height:100%!important;max-width:none!important;aspect-ratio:4/5!important;object-position:center top;object-fit:cover!important}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 #sobre .cdl-portrait-caption{background:rgba(16,14,23,.88)!important}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 #sobre .cdl-studio-header,body.creative-digital-lab.obsidian-prism.obsidian-v11 #sobre .cdl-studio-tiles{background:none!important}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 #perfil-detalhado{border-top:1px solid var(--obsidian-line);padding-top:32px!important}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 #perfil-detalhado>.grid{gap:clamp(24px,5vw,72px)}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 #perfil-detalhado>.grid>.reveal:first-child{padding:0!important}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 #experiencia .space-y-6>article{position:relative;padding-left:clamp(18px,3vw,42px)!important;border-left:1px solid var(--obsidian-line)!important}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 #experiencia .space-y-6>article::before{content:"";position:absolute;top:32px;left:-4px;width:7px;height:7px;background:var(--obsidian-metal);border-radius:50%}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 #experiencia .space-y-6>article h3{font:500 clamp(1.6rem,2.5vw,2.35rem)/1.15 var(--obsidian-serif)!important}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 #competencias .wk-skill-groups{gap:24px 56px!important}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 #competencias .wk-skill-group__heading,body.creative-digital-lab.obsidian-prism.obsidian-v11 #atuacao article h3{font:500 clamp(1.5rem,2vw,2rem)/1.2 var(--obsidian-serif)!important}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 #atuacao .lab-workflow{background:var(--obsidian-surface)!important;border:1px solid var(--obsidian-line)!important;box-shadow:none!important}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 #formacao .wk-learning-card,body.creative-digital-lab.obsidian-prism.obsidian-v11 #certificacoes .credential-group{border-bottom:1px solid var(--obsidian-line)!important}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 #formacao :is(.wk-learning-feature,.wk-learning-card__stat,.wk-learning-tags span),body.creative-digital-lab.obsidian-prism.obsidian-v11 #certificacoes :is(.credential-numbers>div,.credential-record,.credential-record-meta span,.credential-additional){background:var(--obsidian-surface)!important;background-image:none!important;border-color:var(--obsidian-line)!important;box-shadow:none!important;color:var(--obsidian-muted)!important}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 #formacao .wk-degree-progress__fill{background:var(--obsidian-accent)!important}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 #contato>div{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:30px;background:var(--obsidian-bg)!important;border:0!important;border-block:1px solid var(--obsidian-line)!important;padding:clamp(32px,5vw,64px) 0!important}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 #contato h3{font:500 clamp(2.5rem,4vw,4.2rem)/1.08 var(--obsidian-serif)!important;color:var(--obsidian-text)!important}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 #contato a{background:var(--obsidian-accent)!important;color:var(--obsidian-bg)!important;border-radius:3px!important;box-shadow:none!important}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 footer a{border:0!important;border-bottom:1px solid var(--obsidian-line)!important;border-radius:0!important}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 .obsidian-lab{border-block:1px solid var(--obsidian-line);background:var(--obsidian-surface)!important}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 .obsidian-lab-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,6vw,88px);margin-top:24px}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 .obsidian-lab h2{font:500 clamp(2.7rem,5vw,5rem)/1.05 var(--obsidian-serif)!important;margin-bottom:24px}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 .obsidian-lab p{color:var(--obsidian-muted);line-height:1.75;margin-bottom:16px}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 .obsidian-method>div{padding:18px 0;border-bottom:1px solid var(--obsidian-line)}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 .obsidian-method small{font-family:var(--obsidian-mono);color:var(--obsidian-metal)}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 .obsidian-method h3{font:500 1.7rem/1.2 var(--obsidian-serif)!important;margin:5px 0}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 .obsidian-lab-link{display:inline-block;color:var(--obsidian-text);border-bottom:1px solid var(--obsidian-metal);padding:8px 0}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 :is(.bg-gradient-to-r,.bg-gradient-to-b,.bg-gradient-to-br){background-image:none!important}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 :is(.cdl-live-dot,.cdl-online i){box-shadow:none!important;background:var(--obsidian-metal)!important}
+@media(max-width:767px){
+body.creative-digital-lab.obsidian-prism.obsidian-v11 section.wk-refined-hero.hero-grid{grid-template-columns:minmax(0,1fr)!important}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 .wk-reference-masthead.site-container{padding:36px 20px!important}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 .wk-reference-masthead__motto{font-size:clamp(2.6rem,9vw,3.7rem)!important}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 .obsidian-hero-media{aspect-ratio:16/9;min-height:0}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 .obsidian-hero-media img{object-fit:contain;object-position:center}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 .obsidian-hero-media::after{display:none}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 #projetos .wk-redesign-projects,body.creative-digital-lab.obsidian-prism.obsidian-v11 #sobre .cdl-hero-content,body.creative-digital-lab.obsidian-prism.obsidian-v11 .obsidian-lab-grid,body.creative-digital-lab.obsidian-prism.obsidian-v11 #contato>div{grid-template-columns:minmax(0,1fr)!important}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 #sobre .cdl-portrait-card{max-width:440px!important;margin-inline:auto}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 #projetos .wk-redesign-project__visual{aspect-ratio:auto;min-height:210px}
+}
