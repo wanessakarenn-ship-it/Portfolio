@@ -1,0 +1,3 @@
+# Obsidian Prism v1.1
+Revisão editorial aprovada em 03/12/2026. Base: eb7d58d (QA v1.0 aprovado).
+Hero com fotografia ampliada ocupando o painel, recorte responsivo; galeria horizontal ampla; retrato existente ampliado; continuidade entre apresentação e trajetória; experiência em linha editorial; seção institucional Creative Digital Lab; formação, certificações, contato e rodapé refinados. Conteúdo, IDs e links originais preservados. Capturas reais dos produtos não disponíveis/verificadas nesta etapa: permanecem prévias ilustrativas. CSS legado ainda presente; regras de revisão escopadas e gradientes visíveis tratados seletivamente, sem alegar remoção total. QA e aprovação visual pendentes após commit. Sem merge em main.

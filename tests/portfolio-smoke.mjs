@@ -68,7 +68,7 @@ check('Recovery uses official WK mark and six compact specialties',()=>{
 check('First fold semantic and text requirements',()=>{
  assert.ok(html.includes('class="wk-reference-divider"'));
  assert.ok(html.includes('class="wk-header-name"') || html.includes('wk-header-name'));
- assert.ok(html.includes('Tecnologia, criatividade e inteligência em movimento.'));
+ assert.ok(html.includes('Tecnologia, criatividade e inteligência <em>em movimento.</em>'));
  assert.ok(html.includes('Desenvolvo experiências digitais, sistemas e soluções inteligentes que conectam estratégia, design e tecnologia.'));
  const hero=html.slice(html.indexOf('<section class="hero-grid'),html.indexOf('class="wk-expertise-band'));
  assert.ok(hero.includes('href="#projetos"'));
@@ -81,7 +81,7 @@ check('Original prism photograph exists and is JPEG',()=>{
  assert.ok(b.length>10000);assert.ok(html.includes('src="assets/obsidian-hero.jpg"'));
 });
 check('Obsidian styles linked and inline styles externalized',()=>{
- for(const name of ['wk-legacy-base.css','obsidian-tokens.css','obsidian-layout.css','obsidian-components.css'])assert.ok(html.includes('assets/'+name));
+ for(const name of ['wk-legacy-base.css','obsidian-tokens.css','obsidian-layout.css','obsidian-components.css','obsidian-editorial-v11.css'])assert.ok(html.includes('assets/'+name));
  assert.ok(!/<style\b/.test(html));assert.ok(html.includes('obsidian-prism'));
 });
 check('Studio preview remains accessible without project repository CTA',()=>{

@@ -65,9 +65,10 @@
   <link rel="stylesheet" href="assets/obsidian-tokens.css" />
   <link rel="stylesheet" href="assets/obsidian-layout.css" />
   <link rel="stylesheet" href="assets/obsidian-components.css" />
+  <link rel="stylesheet" href="assets/obsidian-editorial-v11.css" />
 </head>
 
-<body class="antialiased selection:bg-brand-primary/20 selection:text-brand-dark creative-digital-lab obsidian-prism">
+<body class="antialiased selection:bg-brand-primary/20 selection:text-brand-dark creative-digital-lab obsidian-prism obsidian-v11">
   <a href="#inicio" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-xl focus:bg-white focus:px-4 focus:py-3 focus:text-brand-dark">Pular para o conteúdo</a>
   <header class="sticky top-0 z-50 border-b border-brand-line/70 bg-white/85 backdrop-blur-xl">
     <div class="site-container flex min-h-[72px] items-center justify-between gap-3 py-3 lg:min-h-[80px]">
@@ -137,7 +138,7 @@
         <h1 id="hero-title" class="wk-reference-masthead__name">Wanessa Karen</h1>
         <p class="wk-reference-masthead__studio">Creative Digital Lab</p>
         <span class="wk-reference-divider" aria-hidden="true"></span>
-        <p class="wk-reference-masthead__motto">Tecnologia, criatividade e inteligência em movimento.</p>
+        <p class="wk-reference-masthead__motto">Tecnologia, criatividade e inteligência <em>em movimento.</em></p>
         <p class="wk-reference-masthead__description">Desenvolvo experiências digitais, sistemas e soluções inteligentes que conectam estratégia, design e tecnologia.</p>
         
         <div class="wk-reference-actions"><a href="#projetos">Conheça meus projetos <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a><a href="#contato">Entre em contato <i class="fa-regular fa-comment-dots" aria-hidden="true"></i></a></div>
@@ -172,7 +173,7 @@
               </div>
             </div>
             <div class="wk-redesign-project__body">
-              <p class="obsidian-preview-label">Representação ilustrativa da interface</p>
+              <p class="obsidian-preview-label">Prévia conceitual da interface</p>
               <p class="wk-redesign-project__type">Software e inteligência artificial</p>
               <h3 id="lead-card-title">Lead Intelligence AI</h3>
               <p>Plataforma para importação, organização e auditoria inteligente de leads, com histórico, filas de revisão e arquitetura preparada para evolução das integrações.</p>
@@ -272,7 +273,7 @@
       </div>
     </section>
 
-    <section id="perfil-detalhado" class="site-container py-16 lg:py-24">
+    <section id="perfil-detalhado" aria-label="Continuação da apresentação profissional" class="site-container py-16 lg:py-24">
       <div class="grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(300px,0.85fr)] lg:gap-12">
         <div class="reveal rounded-[28px] border border-brand-line/70 bg-white p-5 shadow-card sm:p-8">
           <p class="lab-eyebrow">04 / Minha trajetória</p><h2 class="section-title fluid-section-title font-black text-brand-dark">Muito além do código.</h2>
@@ -440,6 +441,19 @@
       </div>
     </section>
 
+    <section id="creative-digital-lab" class="obsidian-lab" aria-labelledby="obsidian-lab-title">
+  <div class="site-container">
+    <p class="lab-eyebrow">Creative Digital Lab / Visão e metodologia</p>
+    <div class="obsidian-lab-grid">
+      <div><h2 id="obsidian-lab-title">Um laboratório de possibilidades.</h2>
+      <p>O Creative Digital Lab conecta estratégia, design e engenharia na criação de websites, sistemas, aplicativos e experiências digitais inteligentes.</p>
+      <p>Da investigação do problema à implementação e validação, a proposta é desenvolver soluções com propósito, cuidado visual e rigor técnico.</p>
+      <a href="#contato" class="obsidian-lab-link">Vamos conversar <span aria-hidden="true">↗</span></a></div>
+      <div class="obsidian-method"><div><small>01</small><h3>Investigar</h3><p>Compreender contexto, necessidades e objetivos.</p></div><div><small>02</small><h3>Projetar</h3><p>Conectar arquitetura, experiência e estratégia.</p></div><div><small>03</small><h3>Construir e validar</h3><p>Desenvolver, testar e evoluir com evidências.</p></div></div>
+    </div>
+  </div>
+</section>
+
     <section id="formacao" class="site-container py-16 lg:py-24">
       <div class="reveal mb-12 max-w-2xl">
         <p class="lab-eyebrow">07 / Formação acadêmica</p><h2 class="section-title fluid-section-title font-black text-brand-dark">Minha formação.</h2>
@@ -599,7 +613,7 @@
 
   <footer class="border-t border-brand-line bg-white">
     <div class="site-container flex flex-col gap-5 py-8 text-sm text-brand-soft lg:flex-row lg:items-center lg:justify-between">
-      <p>© 2026 Wanessa Karen.</p>
+      <p>© 2026 Wanessa Karen | Creative Digital Lab.</p>
       <div class="flex flex-wrap items-center gap-3">
         <a
           href="https://www.linkedin.com/in/wanessa-karen-b70264272"

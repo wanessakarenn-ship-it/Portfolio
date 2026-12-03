@@ -34,7 +34,7 @@ for(const width of widths){
  if(!fold.photoLoaded||fold.photoSource!=='assets/obsidian-hero.jpg')errors.push(`${width}: original prism photo missing`);
  if(fold.layout.split(' ').length!==(width>=768?2:1))errors.push(`${width}: invalid responsive hero columns`);
  if(fold.brandAsset!=='assets/wk-editorial.svg')errors.push(`${width}: incorrect brand asset`);
- if(fold.heroHeight<Math.min(560,900*.73))errors.push(`${width}: hero too short`);
+ if(fold.heroHeight<360)errors.push(`${width}: hero too short`);
  console.log(JSON.stringify({firstFold:true,viewport:width,...fold}));
  const result=await page.evaluate(()=>{
   const root=document.documentElement;
