@@ -37,3 +37,7 @@ body.creative-digital-lab.obsidian-prism .wk-expertise-band__grid a small{color:
  body.creative-digital-lab.obsidian-prism .wk-reference-actions a{flex:1 1 180px;width:auto!important}
 }
 @media(prefers-reduced-motion:reduce){body.creative-digital-lab.obsidian-prism .wk-reference-actions a{transition:none!important}}
+
+/* Maintain the complete photographic composition at every width. */
+.obsidian-hero-media{display:grid;place-items:center;background:var(--obsidian-surface)}
+.obsidian-hero-media img{position:relative;inset:auto;width:100%;height:auto;object-fit:contain;object-position:center}

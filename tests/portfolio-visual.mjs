@@ -13,7 +13,9 @@ for(const width of widths){
  const faults=[];
  page.on('pageerror',e=>faults.push(e.message));
  const response=await page.goto(base,{waitUntil:'networkidle',timeout:45000});
+ await page.evaluate(()=>document.fonts.ready);
  await page.screenshot({path:join(out,`portfolio-${width}.png`),fullPage:true,animations:'disabled'});
+ await page.locator('#inicio').screenshot({path:join(out,`obsidian-hero-${width}.png`),animations:'disabled'});
  const fold=await page.evaluate(()=>{
   const hero=document.querySelector('#inicio');
   const top=document.querySelector('header.sticky');
@@ -21,15 +23,18 @@ for(const width of widths){
   return {
    heroHeight:Math.round(hero?.getBoundingClientRect().height||0),
    headerHeight:Math.round(top?.getBoundingClientRect().height||0),
-   mastheadCentered:Math.abs((masthead?.getBoundingClientRect().left||0)+(masthead?.getBoundingClientRect().width||0)/2-window.innerWidth/2)<=3,
+   layout:getComputedStyle(hero).gridTemplateColumns,
+   photoLoaded:!!hero.querySelector('.obsidian-hero-media img')?.naturalWidth,
+   photoSource:hero.querySelector('.obsidian-hero-media img')?.getAttribute('src'),
    brandAsset:document.querySelector('#inicio .wk-approved-mark')?.getAttribute('src'),
    heading:document.querySelector('#inicio h1')?.textContent?.trim(),
    firstFoldBg:getComputedStyle(hero,'::before').backgroundImage
   };
  });
- if(!fold.mastheadCentered)errors.push(`${width}: masthead not centered`);
+ if(!fold.photoLoaded||fold.photoSource!=='assets/obsidian-hero.jpg')errors.push(`${width}: original prism photo missing`);
+ if(fold.layout.split(' ').length!==(width>=768?2:1))errors.push(`${width}: invalid responsive hero columns`);
  if(fold.brandAsset!=='assets/wk-editorial.svg')errors.push(`${width}: incorrect brand asset`);
- if(fold.heroHeight<Math.min(560,window.innerHeight*.73))errors.push(`${width}: hero too short`);
+ if(fold.heroHeight<Math.min(560,900*.73))errors.push(`${width}: hero too short`);
  console.log(JSON.stringify({firstFold:true,viewport:width,...fold}));
  const result=await page.evaluate(()=>{
   const root=document.documentElement;
@@ -53,6 +58,8 @@ for(const width of widths){
   const menu=page.locator('#menu-toggle');
   await menu.click();
   if(await menu.getAttribute('aria-expanded')!=='true')errors.push(`${width}: mobile menu did not expand`);
+  await menu.click();
+  if(await menu.getAttribute('aria-expanded')!=='false')errors.push(`${width}: mobile menu did not close`);
  }
  if(width===390||width===1440){
    await page.locator('#inicio .wk-reference-masthead').screenshot({path:join(out,`wk-recovery-hero-${width}.png`),animations:'disabled'});

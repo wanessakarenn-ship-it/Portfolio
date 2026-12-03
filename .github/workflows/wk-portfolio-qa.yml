@@ -1,10 +1,11 @@
-name: WK First Fold QA
+name: WK Portfolio QA
 on:
   push:
     branches:
       - feat/wk-structural-v3
       - fix/wk-recuperacao-visual
       - feat/wk-hero-primeira-dobra
+      - feat/wk-obsidian-prism
   workflow_dispatch:
 permissions:
   contents: read
@@ -40,6 +41,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: wk-v3-viewport-screenshots
+          name: wk-viewport-screenshots
           path: qa-screenshots/
           if-no-files-found: warn
