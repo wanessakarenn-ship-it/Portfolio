@@ -10,7 +10,7 @@ const studio=readFileSync(resolve(root,'demos/studio-visual/index.html'),'utf8')
 const checks=[];
 function check(name,fn){try{fn();checks.push(['PASS',name]);}catch(error){checks.push(['FAIL',name,error.message]);}}
 check('One primary heading',()=>assert.equal((html.match(/<h1\b/g)||[]).length,1));
-check('Single linked WK design stylesheet',()=>assert.deepEqual([...html.matchAll(/assets\/wk-[^"]+\.css/g)].map(x=>x[0]),['assets/wk-design-system-v3.css']));
+check('Legacy stylesheets preserved in cascade order',()=>assert.deepEqual([...html.matchAll(/assets\/wk-[^"]+\.css/g)].map(x=>x[0]),['assets/wk-legacy-base.css','assets/wk-design-system-v3.css']));
 check('No duplicate element ids',()=>{
  const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
  assert.equal(ids.length,new Set(ids).size);
