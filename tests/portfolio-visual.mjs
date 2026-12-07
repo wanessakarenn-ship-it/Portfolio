@@ -14,6 +14,7 @@ for(const width of widths){
  page.on('pageerror',e=>faults.push(e.message));
  const response=await page.goto(base,{waitUntil:'networkidle',timeout:45000});
  await page.evaluate(()=>document.fonts.ready);
+ await page.evaluate(async()=>{await Promise.all([...document.images].map(img=>{img.loading='eager';return img.decode().catch(()=>{});}));});
  await page.screenshot({path:join(out,`portfolio-${width}.png`),fullPage:true,animations:'disabled'});
  await page.locator('#inicio').screenshot({path:join(out,`obsidian-hero-${width}.png`),animations:'disabled'});
  const fold=await page.evaluate(()=>{
