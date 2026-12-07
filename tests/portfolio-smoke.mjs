@@ -78,7 +78,7 @@ check('First fold semantic and text requirements',()=>{
 check('Original prism photograph exists and is JPEG',()=>{
  const p=resolve(root,'assets/obsidian-hero.jpg');assert.ok(existsSync(p));
  const b=readFileSync(p);assert.equal(b[0],255);assert.equal(b[1],216);
- assert.ok(b.length>10000);assert.ok(html.includes('src="assets/obsidian-hero.jpg"'));
+ assert.ok(b.length>10000);assert.ok(html.includes('href="assets/obsidian-hero.jpg"'));assert.ok(readFileSync(resolve(root,'assets/obsidian-editorial-v11.css'),'utf8').includes('url("./obsidian-hero.jpg")'));
 });
 check('Obsidian styles linked and inline styles externalized',()=>{
  for(const name of ['wk-legacy-base.css','obsidian-tokens.css','obsidian-layout.css','obsidian-components.css','obsidian-editorial-v11.css'])assert.ok(html.includes('assets/'+name));
@@ -105,5 +105,6 @@ check('Git versioning remains a technical skill',()=>{
  const skills=html.slice(html.indexOf('<section id="competencias"'),html.indexOf('<section id="atuacao"'));
  assert.ok(skills.includes('Git, GitHub e GitLab'));
 });
+check('Immersive hero and three configurable platform buttons',()=>{assert.ok(!html.includes('class="obsidian-hero-media"'));assert.ok(!html.includes('class="wk-redesign-project__visual '));assert.equal((html.match(/data-platform="[^"]+" disabled/g)||[]).length,3);assert.ok(existsSync(resolve(root,'assets/project-links.js')));});
 for(const [status,name,error] of checks)console.log(status+' '+name+(error?': '+error:''));
 if(checks.some(x=>x[0]==='FAIL'))process.exitCode=1;

@@ -25,18 +25,21 @@ for(const width of widths){
    heroHeight:Math.round(hero?.getBoundingClientRect().height||0),
    headerHeight:Math.round(top?.getBoundingClientRect().height||0),
    layout:getComputedStyle(hero).gridTemplateColumns,
-   photoLoaded:!!hero.querySelector('.obsidian-hero-media img')?.naturalWidth,
-   photoSource:hero.querySelector('.obsidian-hero-media img')?.getAttribute('src'),
+   photoLoaded:getComputedStyle(hero).backgroundImage.includes('obsidian-hero.jpg'),
+   photoSource:getComputedStyle(hero).backgroundImage,
    brandAsset:document.querySelector('#inicio .wk-approved-mark')?.getAttribute('src'),
    heading:document.querySelector('#inicio h1')?.textContent?.trim(),
    firstFoldBg:getComputedStyle(hero,'::before').backgroundImage
   };
  });
- if(!fold.photoLoaded||fold.photoSource!=='assets/obsidian-hero.jpg')errors.push(`${width}: original prism photo missing`);
- if(fold.layout.split(' ').length!==(width>=768?2:1))errors.push(`${width}: invalid responsive hero columns`);
+ if(!fold.photoLoaded||!fold.photoSource.includes('obsidian-hero.jpg'))errors.push(`${width}: original prism photo missing`);
+ if(fold.layout.split(' ').length!==1)errors.push(`${width}: invalid responsive hero columns`);
  if(fold.brandAsset!=='assets/wk-editorial.svg')errors.push(`${width}: incorrect brand asset`);
  if(fold.heroHeight<360)errors.push(`${width}: hero too short`);
  console.log(JSON.stringify({firstFold:true,viewport:width,...fold}));
+ const buttons=await page.locator('button[data-platform]:disabled').count();
+ if(buttons!==3)errors.push(`${width}: expected three unconfigured platform buttons`);
+ if(await page.locator('.wk-redesign-project__visual,.obsidian-hero-media').count())errors.push(`${width}: obsolete visual panels remain`);
  const result=await page.evaluate(()=>{
   const root=document.documentElement;
   const images=[...document.images];

@@ -67,6 +67,8 @@
   <link rel="stylesheet" href="assets/obsidian-layout.css" />
   <link rel="stylesheet" href="assets/obsidian-components.css" />
   <link rel="stylesheet" href="assets/obsidian-editorial-v11.css" />
+  <link rel="preload" as="image" href="assets/obsidian-hero.jpg" fetchpriority="high" />
+  <script defer src="assets/project-links.js"></script>
 </head>
 
 <body class="antialiased selection:bg-brand-primary/20 selection:text-brand-dark creative-digital-lab obsidian-prism obsidian-v11">
@@ -141,10 +143,11 @@
         <span class="wk-reference-divider" aria-hidden="true"></span>
         <p class="wk-reference-masthead__motto">Tecnologia, criatividade e inteligência <em>em movimento.</em></p>
         <p class="wk-reference-masthead__description">Desenvolvo experiências digitais, sistemas e soluções inteligentes que conectam estratégia, design e tecnologia.</p>
+        <nav class="obsidian-project-shortcuts" aria-label="Projetos digitais"><a href="#lead-card-title">Lead Intelligence AI</a><a href="#studio-card-title">Studio Visual</a><a href="#projeto-cda">CDA</a></nav>
         
         <div class="wk-reference-actions"><a href="#projetos">Conheça meus projetos <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a><a href="#contato">Entre em contato <i class="fa-regular fa-comment-dots" aria-hidden="true"></i></a></div>
       </div>
-      <div class="obsidian-hero-media"><img src="assets/obsidian-hero.jpg" width="1672" height="941" alt="Escritório criativo com luz prismática e notebook" fetchpriority="high" decoding="async"></div>
+      
     </section>
 
     <nav class="wk-expertise-band site-container" aria-label="Áreas de especialidade">
@@ -165,16 +168,8 @@
         <div class="reveal mb-10 max-w-3xl"><p class="lab-eyebrow">03 / Projetos em destaque</p><h2 class="section-title fluid-section-title font-black text-brand-dark">Soluções reais. Engenharia aplicada.</h2><p class="mt-6 text-base leading-8 text-brand-soft">Projetos que demonstram como transformo problemas em sistemas, produtos e experiências digitais. Resultados quantitativos são apresentados somente quando verificados.</p></div>
         <div class="wk-redesign-projects" aria-label="Projetos principais">
           <article class="wk-redesign-project" aria-labelledby="lead-card-title">
-            <div class="wk-redesign-project__visual wk-redesign-project__visual--lead" aria-label="Representação ilustrativa de um painel do Lead Intelligence AI" role="img">
-              <div class="wk-redesign-project__screen">
-                <div class="wk-redesign-project__toolbar"><span></span><span></span><span></span><small>LEAD INTELLIGENCE AI</small></div>
-                <div class="wk-redesign-project__metrics"><div><small>IMPORTAÇÃO</small><strong>Dados</strong></div><div><small>AUDITORIA</small><strong>Revisão</strong></div><div><small>HISTÓRICO</small><strong>Eventos</strong></div></div>
-                <div class="wk-redesign-project__graph"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-                <div class="wk-redesign-project__screen-footer"><span></span><span></span><span></span></div>
-              </div>
-            </div>
             <div class="wk-redesign-project__body">
-              <p class="obsidian-preview-label">Prévia conceitual da interface</p>
+              
               <p class="wk-redesign-project__type">Software e inteligência artificial</p>
               <h3 id="lead-card-title">Lead Intelligence AI</h3>
               <p>Plataforma para importação, organização e auditoria inteligente de leads, com histórico, filas de revisão e arquitetura preparada para evolução das integrações.</p>
@@ -184,17 +179,12 @@
                 <a href="https://github.com/wanessakarenn-ship-it/Plataforma-de-Auditoria-Inteligente-de-Leads-com-IA/tree/feat/sprint-03-homologacao-completa" target="_blank" rel="noopener noreferrer">Código e homologação <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
               </div>
               <p class="wk-redesign-project__disclaimer">Prévia com dados sintéticos. Integração operacional ainda em homologação.</p>
+<div class="obsidian-platform-action"><button type="button" data-platform="lead" disabled>Acessar plataforma <span aria-hidden="true">↗</span></button><small data-platform-status="lead">Link disponível após implantação.</small></div>
             </div>
           </article>
           <article class="wk-redesign-project" aria-labelledby="studio-card-title">
-            <div class="wk-redesign-project__visual wk-redesign-project__visual--studio" aria-label="Ilustração conceitual da interface do Studio Visual" role="img">
-              <div class="wk-redesign-studio-mock">
-                <div class="wk-redesign-studio-mock__top"><small>STUDIO VISUAL</small><span>● ● ●</span></div>
-                <div class="wk-redesign-studio-mock__layout"><div class="wk-redesign-studio-mock__tools"><i></i><i></i><i></i><i></i></div><div class="wk-redesign-studio-mock__page"><strong>Design com liberdade</strong><span></span><span></span><b>Explorar</b></div><div class="wk-redesign-studio-mock__props"><i></i><i></i><i></i><i></i></div></div>
-              </div>
-            </div>
             <div class="wk-redesign-project__body">
-              <p class="obsidian-preview-label">Representação ilustrativa da interface</p>
+              
               <p class="wk-redesign-project__type">Editor visual autoral</p>
               <h3 id="studio-card-title">Studio Visual</h3>
               <p>Evolução de um editor de landing pages com layouts flexíveis, componentes reutilizáveis, controles de edição e arquitetura de frontend.</p>
@@ -215,9 +205,11 @@
                 
               </div>
               <p class="wk-redesign-project__disclaimer">Frontend demonstrativo com projetos fictícios. O editor tem funcionalidades locais, enquanto integrações SaaS permanecem em evolução.</p>
+<div class="obsidian-platform-action"><button type="button" data-platform="studio" disabled>Acessar plataforma <span aria-hidden="true">↗</span></button><small data-platform-status="studio">Link disponível após implantação.</small></div>
             </div>
           </article>
         </div>
+        <article class="obsidian-cda" id="projeto-cda"><p class="wk-redesign-project__type">Projeto integrador</p><h3>CDA | Ciclo de Desempenho e Avaliação</h3><p>Proposta acadêmica de plataforma web para gestão de desempenho, competências e desenvolvimento profissional. O escopo contempla ciclos de avaliação, metas, feedbacks, indicadores e matriz Nine Box para analisar desempenho e potencial.</p><p class="wk-redesign-project__disclaimer">Concepção e escopo do projeto apresentados; não representa todos os módulos como implementados ou homologados.</p><div class="obsidian-platform-action"><button type="button" data-platform="cda" disabled>Acessar plataforma <span aria-hidden="true">↗</span></button><small data-platform-status="cda">Link disponível após implantação.</small></div></article>
         <p class="wk-disclosure">Os projetos apresentam escopo e decisões técnicas; resultados quantitativos aparecem somente quando verificados.</p>
         <h3 class="wk-secondary-projects-heading">Outros trabalhos e experiências técnicas</h3>
         <div class="wk-project-grid grid gap-6 md:grid-cols-2" aria-label="Outros projetos e experiências técnicas">

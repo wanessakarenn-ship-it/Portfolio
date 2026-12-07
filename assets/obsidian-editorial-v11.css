@@ -2,25 +2,15 @@
 body.creative-digital-lab.obsidian-prism.obsidian-v11 {--header-height:76px;}
 body.creative-digital-lab.obsidian-prism.obsidian-v11 > header.sticky{background:var(--obsidian-bg)!important;border-color:var(--obsidian-line)!important}
 body.creative-digital-lab.obsidian-prism.obsidian-v11 > header .site-container{max-width:1440px;min-height:76px}
-body.creative-digital-lab.obsidian-prism.obsidian-v11 section.wk-refined-hero.hero-grid{display:grid!important;grid-template-columns:minmax(0, 1fr) minmax(0,1fr);min-height:0!important;align-items:stretch;max-width:1600px;margin:0 auto;overflow:visible}
-body.creative-digital-lab.obsidian-prism.obsidian-v11 .wk-reference-masthead.site-container{padding:clamp(32px,4vw,64px) clamp(24px,4vw,64px)!important}
-body.creative-digital-lab.obsidian-prism.obsidian-v11 .wk-approved-mark{width:78px;margin-bottom:18px!important}
-body.creative-digital-lab.obsidian-prism.obsidian-v11 .wk-reference-masthead__name{font-size:clamp(1rem,1.5vw,1.5rem)!important}
-body.creative-digital-lab.obsidian-prism.obsidian-v11 .wk-reference-masthead__motto{font-size:clamp(2.5rem,4vw,4.6rem)!important;max-width:19ch!important;line-height:1.08!important;text-wrap:balance}
 body.creative-digital-lab.obsidian-prism.obsidian-v11 .wk-reference-masthead__motto em{font-style:italic;color:var(--obsidian-accent)}
 body.creative-digital-lab.obsidian-prism.obsidian-v11 .wk-reference-masthead__description{font-size:clamp(.95rem,1.15vw,1.1rem)!important}
-body.creative-digital-lab.obsidian-prism.obsidian-v11 .obsidian-hero-media{min-height:0;display:block;position:relative;border:0;margin:0;background:var(--obsidian-bg);isolation:isolate}
-body.creative-digital-lab.obsidian-prism.obsidian-v11 .obsidian-hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:43% center}
-body.creative-digital-lab.obsidian-prism.obsidian-v11 .obsidian-hero-media::after{background:linear-gradient(90deg,rgba(16,14,23,.35),transparent 22%);inset:0}
 body.creative-digital-lab.obsidian-prism.obsidian-v11 .wk-reference-actions a{min-height:48px}
 body.creative-digital-lab.obsidian-prism.obsidian-v11 .wk-expertise-band{padding:32px 0!important}
 body.creative-digital-lab.obsidian-prism.obsidian-v11 main>section:not(#inicio)>.site-container{padding-block:clamp(48px,6vw,88px)!important}
 body.creative-digital-lab.obsidian-prism.obsidian-v11 main>section.site-container{padding-block:clamp(48px,6vw,88px)!important}
 body.creative-digital-lab.obsidian-prism.obsidian-v11 .section-title{font-size:clamp(2.6rem,4.5vw,4.7rem)!important}
 body.creative-digital-lab.obsidian-prism.obsidian-v11 #projetos .wk-redesign-projects{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,44px)}
-body.creative-digital-lab.obsidian-prism.obsidian-v11 #projetos .wk-redesign-project__visual{aspect-ratio:16/10;min-height:0;padding:clamp(14px,2vw,30px);background:var(--obsidian-surface)!important}
 body.creative-digital-lab.obsidian-prism.obsidian-v11 #projetos .wk-redesign-project__body{gap:12px}
-body.creative-digital-lab.obsidian-prism.obsidian-v11 #projetos .wk-redesign-project__screen,body.creative-digital-lab.obsidian-prism.obsidian-v11 #projetos .wk-redesign-studio-mock{max-width:100%!important;width:100%!important}
 body.creative-digital-lab.obsidian-prism.obsidian-v11 #projetos .wk-redesign-project__body h3{font-size:clamp(2.2rem,3.2vw,3.3rem)!important}
 body.creative-digital-lab.obsidian-prism.obsidian-v11 #projetos .wk-project-grid>article{border-top:1px solid var(--obsidian-line)!important}
 body.creative-digital-lab.obsidian-prism.obsidian-v11 #sobre .cdl-hero-content{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;align-items:start;gap:clamp(32px,6vw,90px)}
@@ -56,15 +46,8 @@ body.creative-digital-lab.obsidian-prism.obsidian-v11 .obsidian-lab-link{display
 body.creative-digital-lab.obsidian-prism.obsidian-v11 :is(.bg-gradient-to-r,.bg-gradient-to-b,.bg-gradient-to-br){background-image:none!important}
 body.creative-digital-lab.obsidian-prism.obsidian-v11 :is(.cdl-live-dot,.cdl-online i){box-shadow:none!important;background:var(--obsidian-metal)!important}
 @media(max-width:767px){
-body.creative-digital-lab.obsidian-prism.obsidian-v11 section.wk-refined-hero.hero-grid{grid-template-columns:minmax(0,1fr)!important}
-body.creative-digital-lab.obsidian-prism.obsidian-v11 .wk-reference-masthead.site-container{padding:36px 20px!important}
-body.creative-digital-lab.obsidian-prism.obsidian-v11 .wk-reference-masthead__motto{font-size:clamp(2.3rem,8vw,3.4rem)!important}
-body.creative-digital-lab.obsidian-prism.obsidian-v11 .obsidian-hero-media{aspect-ratio:16/9;min-height:0}
-body.creative-digital-lab.obsidian-prism.obsidian-v11 .obsidian-hero-media img{object-fit:contain;object-position:center}
-body.creative-digital-lab.obsidian-prism.obsidian-v11 .obsidian-hero-media::after{display:none}
 body.creative-digital-lab.obsidian-prism.obsidian-v11 #projetos .wk-redesign-projects,body.creative-digital-lab.obsidian-prism.obsidian-v11 #sobre .cdl-hero-content,body.creative-digital-lab.obsidian-prism.obsidian-v11 .obsidian-lab-grid,body.creative-digital-lab.obsidian-prism.obsidian-v11 #contato>div{grid-template-columns:minmax(0,1fr)!important}
 body.creative-digital-lab.obsidian-prism.obsidian-v11 #sobre .cdl-portrait-card{max-width:440px!important;margin-inline:auto}
-body.creative-digital-lab.obsidian-prism.obsidian-v11 #projetos .wk-redesign-project__visual{aspect-ratio:auto;min-height:210px}
 }
 
 /* Main optimization: typography, reading rhythm and residual legacy surfaces. */
@@ -72,8 +55,6 @@ body.creative-digital-lab.obsidian-prism.obsidian-v11 {font-family:var(--obsidia
 body.creative-digital-lab.obsidian-prism.obsidian-v11 .wk-reference-masthead__description{line-height:1.65!important;max-width:52ch!important}
 body.creative-digital-lab.obsidian-prism.obsidian-v11 .wk-reference-actions{flex-wrap:wrap!important}
 body.creative-digital-lab.obsidian-prism.obsidian-v11 .wk-reference-actions a{font-size:.9rem!important;white-space:normal}
-body.creative-digital-lab.obsidian-prism.obsidian-v11 .obsidian-hero-media{min-height:400px}
-body.creative-digital-lab.obsidian-prism.obsidian-v11 .obsidian-hero-media img{object-position:50% center}
 body.creative-digital-lab.obsidian-prism.obsidian-v11 main>section:not(#inicio)>.site-container,body.creative-digital-lab.obsidian-prism.obsidian-v11 main>section.site-container{padding-block:clamp(44px,5vw,80px)!important}
 body.creative-digital-lab.obsidian-prism.obsidian-v11 .section-title{font-size:clamp(2.1rem,3.8vw,4rem)!important;line-height:1.12!important}
 body.creative-digital-lab.obsidian-prism.obsidian-v11 #sobre.wk-editorial-profile .cdl-hero-content{gap:clamp(24px,4vw,64px)!important;align-items:center}
@@ -89,10 +70,45 @@ body.creative-digital-lab.obsidian-prism.obsidian-v11 #contato>div{background:va
 body.creative-digital-lab.obsidian-prism.obsidian-v11 #contato :is(h3,p){color:var(--obsidian-bg)!important}
 body.creative-digital-lab.obsidian-prism.obsidian-v11 #contato a{background:var(--obsidian-bg)!important;color:var(--obsidian-text)!important}
 @media(max-width:767px){
-body.creative-digital-lab.obsidian-prism.obsidian-v11 .obsidian-hero-media{min-height:0!important;aspect-ratio:16/9}
 body.creative-digital-lab.obsidian-prism.obsidian-v11 #sobre.wk-editorial-profile .cdl-hero-content{grid-template-columns:minmax(0,1fr)!important}
 body.creative-digital-lab.obsidian-prism.obsidian-v11 #sobre.wk-editorial-profile .cdl-intro{grid-column:1!important;grid-row:2!important}
 body.creative-digital-lab.obsidian-prism.obsidian-v11 #sobre.wk-editorial-profile .cdl-feature{grid-column:1!important;grid-row:1!important}
 body.creative-digital-lab.obsidian-prism.obsidian-v11 #contato>div{grid-template-columns:minmax(0,1fr)!important}
 body.creative-digital-lab.obsidian-prism.obsidian-v11 #contato>div>div{min-width:0!important}
+}
+
+/* Immersive single-column hero and text-first project presentation. */
+body.creative-digital-lab.obsidian-prism.obsidian-v11 section#inicio.wk-refined-hero.hero-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;place-items:center;position:relative;isolation:isolate;width:100%;max-width:none;margin:0;min-height:85vh!important;min-height:85svh!important;padding:0!important;background:linear-gradient(90deg,rgba(16,14,23,.56),rgba(16,14,23,.76) 50%,rgba(16,14,23,.46)),url("./obsidian-hero.jpg") center/cover no-repeat!important}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 #inicio.wk-refined-hero::before,body.creative-digital-lab.obsidian-prism.obsidian-v11 #inicio.wk-refined-hero::after{content:none!important}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 #inicio .wk-reference-masthead.site-container{position:relative;display:flex!important;flex-direction:column;align-items:center!important;justify-content:center!important;text-align:center!important;width:100%!important;max-width:850px!important;margin:0 auto!important;padding:clamp(48px,7vw,96px) 24px!important}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 #inicio .wk-approved-mark{width:clamp(100px,10vw,140px)!important;height:auto!important;margin:0 auto 18px!important}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 #inicio .wk-reference-masthead__name{font:500 clamp(1.5rem,2.5vw,2.25rem)/1.2 var(--obsidian-serif)!important;letter-spacing:.13em!important;text-align:center!important;color:var(--obsidian-text)!important}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 #inicio .wk-reference-masthead__studio{font-size:.85rem!important;text-align:center!important;letter-spacing:.18em!important}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 #inicio .wk-reference-divider{margin:22px auto 0!important}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 #inicio .wk-reference-masthead__motto{font:500 clamp(2.2rem,4.4vw,4rem)/1.1 var(--obsidian-serif)!important;max-width:24ch!important;text-align:center!important;margin:24px auto 0!important;text-wrap:balance}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 #inicio .wk-reference-masthead__description{font-size:clamp(1rem,1.3vw,1.18rem)!important;text-align:center!important;max-width:60ch!important;margin:18px auto 0!important;color:var(--obsidian-text)!important}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 #inicio .wk-reference-actions{justify-content:center!important;margin:22px auto 0!important}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 .obsidian-project-shortcuts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:24px auto 0}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 .obsidian-project-shortcuts a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border:1px solid var(--obsidian-accent);border-radius:4px;background:#100e17aa;color:var(--obsidian-text);font-size:.9rem}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 .obsidian-project-shortcuts a:hover{background:var(--obsidian-surface)}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 #projetos .wk-redesign-projects{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,64px)}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 #projetos .wk-redesign-project__body{padding:0!important;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 #projetos .wk-redesign-project{padding:24px 0!important;min-width:0;background:none!important;border-top:1px solid var(--obsidian-line)!important}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 #projetos .obsidian-cda{padding:32px 0;border-block:1px solid var(--obsidian-line);margin:32px 0;display:grid;gap:14px}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 #projetos .obsidian-cda h3{font:500 clamp(2rem,3vw,3rem)/1.15 var(--obsidian-serif)!important}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 #projetos .obsidian-cda p{color:var(--obsidian-muted)}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 .obsidian-platform-action{display:grid;gap:8px;justify-items:start;margin-top:12px}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 .obsidian-platform-action button,body.creative-digital-lab.obsidian-prism.obsidian-v11 .obsidian-platform-action a{display:inline-flex;align-items:center;gap:14px;min-height:46px;padding:12px 20px;background:var(--obsidian-accent);border:1px solid var(--obsidian-accent);border-radius:4px;color:var(--obsidian-bg);font-weight:600}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 .obsidian-platform-action button:disabled{background:var(--obsidian-surface);color:var(--obsidian-muted);cursor:not-allowed;border-color:var(--obsidian-line)}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 .obsidian-platform-action small{font-size:.82rem;color:var(--obsidian-muted)}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 #creative-digital-lab.obsidian-lab{background:linear-gradient(90deg,#100e17ee,#100e17bb),url("./wk-office-reference.avif") center/cover no-repeat!important}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 :is(#lead-card-title,#studio-card-title,#projeto-cda){scroll-margin-top:100px}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 >header.sticky{background:rgba(16,14,23,.94)!important}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 >header.sticky:not(.obsidian-scrolled){background:rgba(16,14,23,.76)!important}
+@media(max-width:767px){
+body.creative-digital-lab.obsidian-prism.obsidian-v11 section#inicio.wk-refined-hero.hero-grid{min-height:0!important;background-position:center!important}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 #inicio .wk-reference-masthead.site-container{padding:48px 18px!important}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 #inicio .wk-reference-masthead__motto{font-size:clamp(2rem,8vw,3rem)!important}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 #projetos .wk-redesign-projects{grid-template-columns:minmax(0,1fr)!important}
+body.creative-digital-lab.obsidian-prism.obsidian-v11 .obsidian-project-shortcuts a{flex:1 1 130px}
 }

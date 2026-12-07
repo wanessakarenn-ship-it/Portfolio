@@ -2,6 +2,7 @@ name: WK Portfolio QA
 on:
   push:
     branches:
+      - main
       - feat/wk-structural-v3
       - fix/wk-recuperacao-visual
       - feat/wk-hero-primeira-dobra
