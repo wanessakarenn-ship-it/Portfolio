@@ -4,7 +4,7 @@ const html=readFileSync('index.html','utf8');
 const a=html.indexOf('<section id="projetos"'),b=html.indexOf('<section id="sobre"',a);
 assert.ok(a>=0&&b>a,'Seção pública de projetos');
 const projects=html.slice(a,b);
-const headings=[...projects.matchAll(/<h3(?:\s[^>]*)?>([\s\S]*?)<\/h3>/g)].map(x=>x[1].replace(/<[^>]*>/g,'').trim());
+const headings=[...projects.matchAll(/<h3(?:\s[^>]*)?>([\s\S]*?)<\/h3>/g)].map(x=>x[1].replace(/<[^>]*>/g,'').replace(/^\d+ \/ /,'').trim());
 assert.ok(!headings.some(x=>/^git(?:hub)?$/i.test(x)),'Projeto Git indevidamente listado');
 assert.ok(headings.includes('Lead Intelligence AI'));
 assert.ok(headings.includes('Studio Visual'));
