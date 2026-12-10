@@ -6,15 +6,30 @@ const widths=[320,390,768,1024,1280,1440,1920];
 const base=process.env.PORTFOLIO_QA_URL || 'http://127.0.0.1:4173/';
 const out='qa-screenshots';
 mkdirSync(out,{recursive:true});
-const browser=await chromium.launch({headless:true});
+const browser=await chromium.launch({headless:true, executablePath:process.env.PORTFOLIO_CHROMIUM || undefined});
+const ignoreHTTPSErrors=process.env.PORTFOLIO_IGNORE_TLS==='1';
 let errors=[];
 for(const width of widths){
- const page=await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1});
+ const page=await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1,ignoreHTTPSErrors});
  const faults=[];
  page.on('pageerror',e=>faults.push(e.message));
+ page.on('requestfailed',r=>faults.push(r.url()+' '+r.failure().errorText));
+ page.on('response',r=>{if(r.status()>=400)faults.push(r.url()+' '+r.status());});
+ await page.addInitScript(()=>{
+  window.portfolioMetrics={lcp:0,cls:0};
+  new PerformanceObserver(list=>{window.portfolioMetrics.lcp=list.getEntries().at(-1).startTime;}).observe({type:'largest-contentful-paint',buffered:true});
+  new PerformanceObserver(list=>{for(const entry of list.getEntries()){if(!entry.hadRecentInput)window.portfolioMetrics.cls+=entry.value;}}).observe({type:'layout-shift',buffered:true});
+ });
  const response=await page.goto(base,{waitUntil:'networkidle',timeout:45000});
  await page.evaluate(()=>document.fonts.ready);
  await page.evaluate(async()=>{await Promise.all([...document.images].map(img=>{img.loading='eager';return img.decode().catch(()=>{});}));});
+ const metrics=await page.evaluate(()=>({
+  ...window.portfolioMetrics,
+  fcp:performance.getEntriesByName('first-contentful-paint')[0]?.startTime,
+  lab:getComputedStyle(document.querySelector('#creative-digital-lab')).backgroundImage
+ }));
+ if(!metrics.lab.includes('wk-office-reference.avif'))errors.push(`${width}: institutional photo missing`);
+ console.log(JSON.stringify({metrics:true,width,...metrics}));
  await page.screenshot({path:join(out,`portfolio-${width}.png`),fullPage:true,animations:'disabled'});
  await page.locator('#inicio').screenshot({path:join(out,`obsidian-hero-${width}.png`),animations:'disabled'});
  const fold=await page.evaluate(()=>{
@@ -62,9 +77,12 @@ for(const width of widths){
   const menu=page.locator('#menu-toggle');
   await menu.click();
   if(await menu.getAttribute('aria-expanded')!=='true')errors.push(`${width}: mobile menu did not expand`);
-  await menu.click();
+  await page.keyboard.press('Escape');
   if(await menu.getAttribute('aria-expanded')!=='false')errors.push(`${width}: mobile menu did not close`);
+  if(!await menu.evaluate(el=>el===document.activeElement))errors.push(`${width}: mobile menu did not restore focus`);
  }
+ await page.locator('#projetos').evaluate(section=>window.scrollTo({top:section.offsetTop,behavior:'instant'}));
+ await page.waitForFunction(()=>document.querySelector('.nav-link[href="#projetos"][aria-current="location"]'));
  if(width===390||width===1440){
    await page.locator('#inicio .wk-reference-masthead').screenshot({path:join(out,`wk-recovery-hero-${width}.png`),animations:'disabled'});
    await page.locator('.wk-expertise-band').screenshot({path:join(out,`wk-recovery-expertise-${width}.png`),animations:'disabled'});
@@ -80,7 +98,7 @@ for(const width of widths){
 }
 // Studio Visual case study: verify responsive editorial layout and live demo controls.
 for(const width of [390,768,1440]){
- const page=await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1});
+ const page=await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1,ignoreHTTPSErrors});
  const faults=[];
  page.on('pageerror',error=>faults.push(error.message));
  const response=await page.goto(new URL('demos/studio-visual/index.html',base).toString(),{waitUntil:'networkidle',timeout:45000});
@@ -102,6 +120,20 @@ for(const width of [390,768,1440]){
  errors.push(...faults.map(e=>`Studio ${width}: JS ${e}`));
  console.log(JSON.stringify({caseStudy:true,viewport:width,...details,jsErrors:faults.length}));
  await page.close();
+}
+// Verify real transition from unavailable to configured without contacting a platform.
+const configured = await browser.newPage({ignoreHTTPSErrors});
+await configured.route('**/assets/project-links.js', async route => {
+ const response = await route.fetch();
+ const source = await response.text();
+ await route.fulfill({response, body:source.replace('lead: ""', 'lead: "https://example.test/"').replace('studio: ""', 'studio: "http://example.test/"')});
+});
+await configured.goto(base);
+const leadLink = configured.locator('a[data-platform="lead"]');
+if(await leadLink.getAttribute('href')!=='https://example.test/' ||
+   await configured.locator('[data-platform-status="lead"]').count() ||
+   !await configured.locator('button[data-platform="studio"]').isDisabled()){
+ errors.push('Project access: expected HTTPS link and disabled HTTP alternative');
 }
 await browser.close();
 if(errors.length){console.error('FAIL',errors.join('\n'));process.exitCode=1;}

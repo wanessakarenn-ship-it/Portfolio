@@ -5,12 +5,12 @@ import {resolve, dirname} from 'node:path';
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const html=readFileSync(resolve(root,'index.html'),'utf8');
-const css=readFileSync(resolve(root,'assets/wk-design-system-v3.css'),'utf8');
+const css=readFileSync(resolve(root,'assets/obsidian-prism.css'),'utf8');
 const studio=readFileSync(resolve(root,'demos/studio-visual/index.html'),'utf8');
 const checks=[];
 function check(name,fn){try{fn();checks.push(['PASS',name]);}catch(error){checks.push(['FAIL',name,error.message]);}}
 check('One primary heading',()=>assert.equal((html.match(/<h1\b/g)||[]).length,1));
-check('Legacy stylesheets preserved in cascade order',()=>assert.deepEqual([...html.matchAll(/assets\/wk-[^"]+\.css/g)].map(x=>x[0]),['assets/wk-legacy-base.css','assets/wk-design-system-v3.css']));
+check('Compiled utility CSS and the design system load locally',()=>assert.deepEqual([...html.matchAll(/href="(assets\/[^"]+\.css)"/g)].map(x=>x[1]),['assets/obsidian-utilities.css','assets/obsidian-prism.css']));
 check('No duplicate element ids',()=>{
  const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
  assert.equal(ids.length,new Set(ids).size);
@@ -37,7 +37,7 @@ check('Static image assets exist',()=>{
 check('CSS blocks balanced and breakpoints present',()=>{
  let depth=0;for(const c of css){if(c==='{')depth++;if(c==='}')assert.ok(--depth>=0)}
  assert.equal(depth,0);
- for(const p of ['max-width:360px','max-width:767px','max-width:1023px','prefers-reduced-motion'])assert.ok(css.includes(p),p);
+ for(const p of ['max-width: 480px','min-width: 800px','prefers-reduced-motion'])assert.ok(css.includes(p),p);
 });
 check('Accessibility foundations',()=>{
  assert.ok(html.includes('aria-expanded="false"'));
@@ -78,10 +78,11 @@ check('First fold semantic and text requirements',()=>{
 check('Original prism photograph exists and is JPEG',()=>{
  const p=resolve(root,'assets/obsidian-hero.jpg');assert.ok(existsSync(p));
  const b=readFileSync(p);assert.equal(b[0],255);assert.equal(b[1],216);
- assert.ok(b.length>10000);assert.ok(html.includes('href="assets/obsidian-hero.jpg"'));assert.ok(readFileSync(resolve(root,'assets/obsidian-editorial-v11.css'),'utf8').includes('url("./obsidian-hero.jpg")'));
+ assert.ok(b.length>10000);assert.ok(html.includes('href="assets/obsidian-hero.jpg"'));assert.ok(css.includes('url("./obsidian-hero.jpg")'));
 });
 check('Obsidian styles linked and inline styles externalized',()=>{
- for(const name of ['wk-legacy-base.css','obsidian-tokens.css','obsidian-layout.css','obsidian-components.css','obsidian-editorial-v11.css'])assert.ok(html.includes('assets/'+name));
+ assert.ok(!html.includes('cdn.tailwindcss.com'));
+ assert.ok(css.includes('url("./wk-office-reference.avif")'));
  assert.ok(!/<style\b/.test(html));assert.ok(html.includes('obsidian-prism'));
 });
 check('Studio preview remains accessible without project repository CTA',()=>{
@@ -95,7 +96,7 @@ check('Public projects do not include a Git project card',()=>{
  const end=html.indexOf('<section id="sobre"',start);
  assert.ok(start>=0&&end>start,'project boundaries');
  const area=html.slice(start,end);
- const titles=[...area.matchAll(/<h3(?:\s[^>]*)?>([\s\S]*?)<\/h3>/g)].map(x=>x[1].replace(/<[^>]*>/g,'').trim());
+ const titles=[...area.matchAll(/<h3(?:\s[^>]*)?>([\s\S]*?)<\/h3>/g)].map(x=>x[1].replace(/<[^>]*>/g,'').replace(/^\d+ \/ /,'').trim());
  assert.ok(!titles.some(x=>/^git(?:hub)?$/i.test(x)),'Git project still visible');
  assert.ok(titles.includes('Lead Intelligence AI'));
  assert.ok(titles.includes('Studio Visual'));

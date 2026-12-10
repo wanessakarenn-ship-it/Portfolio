@@ -4,11 +4,11 @@ Portfólio pessoal desenvolvido para apresentar minha trajetória e projetos em 
 
 O projeto também é um espaço para experimentar soluções de interface, organização de conteúdo e experiências responsivas.
 
-**[Acessar o portfólio](https://portfolio-wanessa-sigma.vercel.app/)**
+**[Acessar o portfólio](https://creativedigitallab.com.br/)**
 
 ## Sobre o projeto
 
-A interface segue a identidade **Creative Digital Lab**, com tema escuro, gradientes em roxo e ciano, tipografia de destaque, cartões informativos e transições discretas.
+A interface segue a identidade **Creative Digital Lab**, com a paleta mineral Obsidian Prism, fotografia prismática, tipografia editorial e transições discretas.
 
 O site reúne apresentação profissional, áreas de atuação, rotina de trabalho, projetos, experiências, formação, certificações e contato. O conteúdo é organizado em seções navegáveis, com atenção à leitura em telas de diferentes tamanhos.
 
@@ -23,49 +23,42 @@ O site reúne apresentação profissional, áreas de atuação, rotina de trabal
 | **Font Awesome** | Ícones da interface e dos links |
 | **Google Fonts (Inter)** | Tipografia |
 | **Git e GitHub** | Versionamento e publicação do código |
-| **Vercel** | Hospedagem do site público |
+| **Hostinger** | Hospedagem do site público |
 
-O projeto é uma **página estática**, sem necessidade de servidor de aplicação ou processo de build para execução local. Tailwind CSS, fontes e ícones são carregados por CDN.
+O projeto é uma **página estática**, sem necessidade de servidor de aplicação ou processo de build para execução local. O CSS utilitário é compilado e versionado. Fontes e ícones são carregados de serviços externos.
 
 ## Funcionalidades e cuidados de interface
 
 - **Design responsivo:** adaptação de layout, imagens, tipografia e navegação para celular, tablet e desktop.
 - **Navegação por seções:** links internos e indicação visual da seção ativa.
 - **Menu móvel:** abertura e fechamento por botão, links de navegação e tecla Esc.
-- **Interações visuais:** transições de entrada durante a rolagem e efeitos de hover.
+- **Interações visuais:** estados de navegação, foco e hover.
 - **Acessibilidade:** rótulos em controles, estados de foco visíveis e respeito à preferência por movimento reduzido (`prefers-reduced-motion`).
 - **Metadados básicos:** título, descrição e configuração de viewport.
 
-## Estrutura do repositório
+## Estrutura e execução
 
-```text
-Portfolio/
-├── assets/
-│   ├── retrato-profissional.svg
-│   └── retrato-profissional.webp
-├── index.html
-└── README.md
+- `index.html` reúne o conteúdo editorial do portfólio.
+- `assets/obsidian-prism.css` define o sistema visual. `assets/obsidian-utilities.css` contém as utilidades compiladas usadas na página principal.
+- `assets/navigation.js` controla o menu e a indicação da seção ativa.
+- `assets/project-links.js` aceita as URLs HTTPS definitivas de Lead Intelligence AI, Studio Visual e CDA. Os endereços começam vazios.
+- `demos/` contém os estudos de caso, independentes da folha de estilo da página principal.
+- `tests/` contém as verificações estruturais e de navegador.
+
+Sirva a raiz com `python3 -m http.server 4173 --bind 127.0.0.1` e abra `http://127.0.0.1:4173/`. O site publicado dispensa build no servidor. Após alterar as classes utilitárias no HTML, regenere o CSS local com:
+
+```sh
+npx --yes tailwindcss@3.4.19 -i assets/obsidian-utilities.input.css -o assets/obsidian-utilities.css --minify
 ```
 
-O arquivo `index.html` reúne a estrutura HTML, as personalizações de CSS e o JavaScript da página.
-
-## Como executar localmente
-
-1. Clone o repositório:
-
-   ```bash
-   git clone https://github.com/wanessakarenn-ship-it/Portfolio.git
-   ```
-
-2. Abra a pasta `Portfolio`.
-3. Abra o arquivo `index.html` no navegador.
-
-É necessária uma conexão com a internet para carregar as bibliotecas externas via CDN.
+Os testes estruturais rodam com `node tests/portfolio-smoke.mjs` e `node tests/projects-only.mjs`. O workflow WK Portfolio QA executa as verificações de navegador e disponibiliza as capturas como artefato.
 
 ## Publicação
 
-- **Site oficial:** https://portfolio-wanessa-sigma.vercel.app/
-- **Código-fonte:** https://github.com/wanessakarenn-ship-it/Portfolio
+- **Domínio oficial** · https://creativedigitallab.com.br/
+- **Hospedagem** · Hostinger
+- **Branch de produção** · `main`
+- **Código-fonte** · https://github.com/wanessakarenn-ship-it/Portfolio
 
 ## Contato
 
