@@ -83,6 +83,15 @@ for(const width of widths){
  }
  await page.locator('#projetos').evaluate(section=>window.scrollTo({top:section.offsetTop,behavior:'instant'}));
  await page.waitForFunction(()=>document.querySelector('.nav-link[href="#projetos"][aria-current="location"]'));
+ if (width === 390) {
+   const toggle = page.locator('#menu-toggle');
+   await toggle.focus();
+   await page.keyboard.press('Enter');
+   await page.locator('#mobile-menu a[href="#projetos"]').focus();
+   await page.keyboard.press('Enter');
+   await page.waitForFunction(()=>document.activeElement?.id === 'projetos');
+   if (await toggle.getAttribute('aria-expanded') !== 'false') errors.push('390: menu remained open after selecting Projects');
+ }
  if(width===390||width===1440){
    const sections = ['projetos','sobre','perfil-detalhado','experiencia','competencias','atuacao','creative-digital-lab','formacao','certificacoes','contato'];
    await page.addStyleTag({content:'header.sticky { visibility: hidden }'});
@@ -90,6 +99,14 @@ for(const width of widths){
      await page.locator('#'+id).screenshot({path:join(out,`${id}-${width}.png`),animations:'disabled'});
    }
    await page.locator('style').last().evaluate(el=>el.remove());
+   const specialtyLayout = await page.locator('.wk-expertise-band__grid a').evaluateAll(links =>
+     links.every(link => {
+       const title = link.querySelector('strong').getBoundingClientRect();
+       const detail = link.querySelector('small').getBoundingClientRect();
+       return detail.top >= title.bottom;
+     })
+   );
+   if(!specialtyLayout)errors.push(`${width}: specialty descriptions must sit below the titles`);
    const specialties=await page.locator('.wk-expertise-band__grid a').count();
    if(specialties!==6)errors.push(`Recovery ${width}: expected six specialties, got ${specialties}`);
    const source=await page.locator('.wk-approved-mark').getAttribute('src');

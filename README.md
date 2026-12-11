@@ -19,13 +19,13 @@ O site reúne apresentação profissional, áreas de atuação, rotina de trabal
 | **HTML5** | Estrutura e organização semântica das seções |
 | **CSS3** | Estilos personalizados, gradientes, transições, animações e media queries |
 | **Tailwind CSS** | Classes utilitárias, componentes e layouts responsivos |
-| **JavaScript (vanilla)** | Menu móvel, navegação ativa e efeitos de entrada durante a rolagem |
-| **Font Awesome** | Ícones da interface e dos links |
-| **Google Fonts (Inter)** | Tipografia |
+| **JavaScript (vanilla)** | Menu móvel, navegação ativa e retorno de foco |
+| **Font Awesome 6.7.2** | Símbolos SVG locais, com licença CC BY 4.0 em `assets/licenses/` |
+| **Cormorant Garamond, Inter e JetBrains Mono** | Fontes WOFF2 locais |
 | **Git e GitHub** | Versionamento e publicação do código |
 | **Hostinger** | Hospedagem do site público |
 
-O projeto é uma **página estática**, sem necessidade de servidor de aplicação ou processo de build para execução local. O CSS utilitário é compilado e versionado. As três famílias da página principal são servidas localmente. Os ícones e os estudos de caso mantêm as próprias dependências externas.
+O projeto é uma **página estática**, sem necessidade de servidor de aplicação ou processo de build para execução local. O CSS utilitário é compilado e versionado. As três famílias da página principal são servidas localmente. Os ícones do portfólio são símbolos SVG incorporados ao HTML. Os estudos de caso têm carregamento independente.
 
 ## Funcionalidades e cuidados de interface
 
@@ -44,6 +44,7 @@ O projeto é uma **página estática**, sem necessidade de servidor de aplicaç�
 - `assets/project-links.js` aceita as URLs HTTPS definitivas de Lead Intelligence AI, Studio Visual e CDA. Os endereços começam vazios.
 - `demos/` contém os estudos de caso, independentes da folha de estilo da página principal.
 - `tests/` contém as verificações estruturais e de navegador.
+- `robots.txt`, `sitemap.xml` e os metadados em `index.html` definem a descoberta da página institucional. Os estudos de caso mantêm seu controle de indexação.
 
 Sirva a raiz com `python3 -m http.server 4173 --bind 127.0.0.1` e abra `http://127.0.0.1:4173/`. O site publicado dispensa build no servidor. Após alterar as classes utilitárias no HTML, regenere o CSS local com:
 
@@ -59,6 +60,10 @@ Os testes estruturais rodam com `node tests/portfolio-smoke.mjs` e `node tests/p
 - **Hospedagem** · Hostinger
 - **Branch de produção** · `main`
 - **Código-fonte** · https://github.com/wanessakarenn-ship-it/Portfolio
+
+A Hostinger acompanha a `main` por implantação automática. Atualize o conteúdo no HTML, mantenha âncoras e escopos profissionais consistentes e rode o QA no PR. Após aprovação expressa, incorpore o PR e confira o commit servido no domínio oficial. Para voltar à 3.0, abra um PR de reversão do merge da 3.1 e confira o resultado contra `backup/obsidian-prism-v30-998774c` antes de publicar.
+
+Veja a [homologação da 3.1](docs/obsidian-prism-v31-homologacao.md) para os tokens de identidade, evidências, métricas e limitações.
 
 ## Contato
 
