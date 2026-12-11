@@ -120,9 +120,16 @@ header.sticky > .site-container { min-height: var(--header); padding-block: 8px;
 .brand-subtitle { color: var(--champagne); }
 .nav-link { color: var(--muted); font-size: .9375rem; }
 .nav-link[aria-current="location"] { color: var(--ivory); text-decoration: underline; text-decoration-color: var(--champagne); text-underline-offset: .5em; }
-.wk-header-contact { padding: 7px 14px; gap: 8px; align-items: center; border: 1px solid var(--amethyst); }
+.wk-primary-nav a, #mobile-menu nav a, .wk-redesign-project__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  gap: 6px;
+}
+.wk-redesign-project__links a { max-width: 100%; overflow-wrap: anywhere; }
+.wk-header-contact { min-height: 46px; padding: 7px 14px; gap: 8px; align-items: center; border: 1px solid var(--amethyst); }
 #menu-toggle { min-width: 46px; min-height: 46px; background: transparent; }
-#menu-toggle[aria-expanded="true"] i::before { content: "\\f00d"; }
+#menu-toggle[aria-expanded="true"] i::before { content: "\f00d"; }
 #mobile-menu { border-top: 1px solid var(--amethyst); max-height: calc(100dvh - var(--header)); overflow: auto; }
 #mobile-menu nav > a:last-child { color: var(--obsidian); }
 
@@ -154,7 +161,7 @@ header.sticky > .site-container { min-height: var(--header); padding-block: 8px;
 .wk-reference-actions, .cdl-hero-actions, .obsidian-project-shortcuts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 .wk-reference-actions { margin-top: 24px; }
 .obsidian-project-shortcuts { margin-block: 32px 8px; }
-.obsidian-project-shortcuts a { font: 500 .8125rem/1.4 var(--mono); color: var(--amethyst); min-height: 44px; display: inline-flex; align-items: center; border-bottom: 1px solid var(--amethyst); }
+.obsidian-project-shortcuts a { font: 500 .8125rem/1.4 var(--mono); color: var(--amethyst); min-height: 46px; display: inline-flex; align-items: center; border-bottom: 1px solid var(--amethyst); }
 .wk-reference-actions a, .cdl-hero-actions a, .obsidian-platform-action :is(a, button), #contato a {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   min-height: 46px; padding: 8px 16px; border: 1px solid var(--lavender);
@@ -334,6 +341,6 @@ footer { background: var(--obsidian); }
   .wk-project-grid > article { padding-inline: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  html.scroll-smooth { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
