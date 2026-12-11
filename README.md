@@ -25,7 +25,7 @@ O site reúne apresentação profissional, áreas de atuação, rotina de trabal
 | **Git e GitHub** | Versionamento e publicação do código |
 | **Hostinger** | Hospedagem do site público |
 
-O projeto é uma **página estática**, sem necessidade de servidor de aplicação ou processo de build para execução local. O CSS utilitário é compilado e versionado. Fontes e ícones são carregados de serviços externos.
+O projeto é uma **página estática**, sem necessidade de servidor de aplicação ou processo de build para execução local. O CSS utilitário é compilado e versionado. As três famílias da página principal são servidas localmente. Os ícones e os estudos de caso mantêm as próprias dependências externas.
 
 ## Funcionalidades e cuidados de interface
 

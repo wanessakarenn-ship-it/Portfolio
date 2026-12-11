@@ -1,23 +1,25 @@
+const rgb = name => `rgb(var(--${name}) / <alpha-value>)`;
+
 module.exports = {
   content: ['./index.html'],
   theme: {
     colors: {
       transparent: 'transparent',
       white: '#EDE7DF',
-      slate: { 50: '#100E17', 100: '#24202C' },
+      slate: { 50: rgb('surface'), 100: rgb('surface-alt') },
       brand: {
-        dark: '#EDE7DF',
-        slate: '#EDE7DF',
-        soft: '#C5BDCC',
-        muted: '#C5BDCC',
-        line: '#4B3D60',
-        light: '#24202C',
-        primary: '#B8A6C6',
-        primaryDark: '#C5BDCC',
-        secondary: '#C6A688',
-        accent: '#B8A6C6',
-        sky: '#B8A6C6',
-        rose: '#C6A688'
+        dark: rgb('ink'),
+        slate: rgb('ink'),
+        soft: rgb('copy'),
+        muted: rgb('copy'),
+        line: rgb('rule'),
+        light: rgb('surface-alt'),
+        primary: rgb('accent'),
+        primaryDark: rgb('copy'),
+        secondary: rgb('metal'),
+        accent: rgb('accent'),
+        sky: rgb('accent'),
+        rose: rgb('metal')
       }
     },
     boxShadow: { none: 'none' }

@@ -4,7 +4,7 @@ import {join} from 'node:path';
 
 const widths=[320,390,768,1024,1280,1440,1920];
 const base=process.env.PORTFOLIO_QA_URL || 'http://127.0.0.1:4173/';
-const out='qa-screenshots';
+const out=process.env.PORTFOLIO_QA_OUTPUT || 'qa-screenshots';
 mkdirSync(out,{recursive:true});
 const browser=await chromium.launch({headless:true, executablePath:process.env.PORTFOLIO_CHROMIUM || undefined});
 const ignoreHTTPSErrors=process.env.PORTFOLIO_IGNORE_TLS==='1';
@@ -84,9 +84,12 @@ for(const width of widths){
  await page.locator('#projetos').evaluate(section=>window.scrollTo({top:section.offsetTop,behavior:'instant'}));
  await page.waitForFunction(()=>document.querySelector('.nav-link[href="#projetos"][aria-current="location"]'));
  if(width===390||width===1440){
-   await page.locator('#inicio .wk-reference-masthead').screenshot({path:join(out,`wk-recovery-hero-${width}.png`),animations:'disabled'});
-   await page.locator('.wk-expertise-band').screenshot({path:join(out,`wk-recovery-expertise-${width}.png`),animations:'disabled'});
-   await page.locator('#projetos .wk-redesign-projects').screenshot({path:join(out,`wk-recovery-projects-${width}.png`),animations:'disabled'});
+   const sections = ['projetos','sobre','perfil-detalhado','experiencia','competencias','atuacao','creative-digital-lab','formacao','certificacoes','contato'];
+   await page.addStyleTag({content:'header.sticky { visibility: hidden }'});
+   for (const id of sections) {
+     await page.locator('#'+id).screenshot({path:join(out,`${id}-${width}.png`),animations:'disabled'});
+   }
+   await page.locator('style').last().evaluate(el=>el.remove());
    const specialties=await page.locator('.wk-expertise-band__grid a').count();
    if(specialties!==6)errors.push(`Recovery ${width}: expected six specialties, got ${specialties}`);
    const source=await page.locator('.wk-approved-mark').getAttribute('src');

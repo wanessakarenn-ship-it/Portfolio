@@ -37,7 +37,7 @@ check('Static image assets exist',()=>{
 check('CSS blocks balanced and breakpoints present',()=>{
  let depth=0;for(const c of css){if(c==='{')depth++;if(c==='}')assert.ok(--depth>=0)}
  assert.equal(depth,0);
- for(const p of ['max-width: 480px','min-width: 800px','prefers-reduced-motion'])assert.ok(css.includes(p),p);
+ for(const p of ['max-width: 799px','min-width: 800px','prefers-reduced-motion'])assert.ok(css.includes(p),p);
 });
 check('Accessibility foundations',()=>{
  assert.ok(html.includes('aria-expanded="false"'));
@@ -70,7 +70,7 @@ check('First fold semantic and text requirements',()=>{
  assert.ok(html.includes('class="wk-header-name"') || html.includes('wk-header-name'));
  assert.ok(html.includes('Tecnologia, criatividade e inteligência <em>em movimento.</em>'));
  assert.ok(html.includes('Desenvolvo experiências digitais, sistemas e soluções inteligentes que conectam estratégia, design e tecnologia.'));
- const hero=html.slice(html.indexOf('<section class="hero-grid'),html.indexOf('class="wk-expertise-band'));
+ const hero=html.slice(html.indexOf('<section class="prism-hero'),html.indexOf('class="wk-expertise-band'));
  assert.ok(hero.includes('href="#projetos"'));
  assert.ok(hero.includes('href="#contato"'));
  assert.equal(hero.match(/<h1/g)?.length||0,1);
