@@ -90,6 +90,14 @@ for(const width of widths){
      await page.locator('#'+id).screenshot({path:join(out,`${id}-${width}.png`),animations:'disabled'});
    }
    await page.locator('style').last().evaluate(el=>el.remove());
+   const specialtyLayout = await page.locator('.wk-expertise-band__grid a').evaluateAll(links =>
+     links.every(link => {
+       const title = link.querySelector('strong').getBoundingClientRect();
+       const detail = link.querySelector('small').getBoundingClientRect();
+       return detail.top >= title.bottom;
+     })
+   );
+   if(!specialtyLayout)errors.push(`${width}: specialty descriptions must sit below the titles`);
    const specialties=await page.locator('.wk-expertise-band__grid a').count();
    if(specialties!==6)errors.push(`Recovery ${width}: expected six specialties, got ${specialties}`);
    const source=await page.locator('.wk-approved-mark').getAttribute('src');

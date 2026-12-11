@@ -37,7 +37,7 @@ check('Static image assets exist',()=>{
 check('CSS blocks balanced and breakpoints present',()=>{
  let depth=0;for(const c of css){if(c==='{')depth++;if(c==='}')assert.ok(--depth>=0)}
  assert.equal(depth,0);
- for(const p of ['max-width: 799px','min-width: 800px','prefers-reduced-motion'])assert.ok(css.includes(p),p);
+ for(const p of ['max-width: 639px','min-width: 640px','min-width: 1024px','prefers-reduced-motion'])assert.ok(css.includes(p),p);
 });
 check('Accessibility foundations',()=>{
  assert.ok(html.includes('aria-expanded="false"'));
