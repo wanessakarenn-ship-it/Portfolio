@@ -134,32 +134,47 @@ header.sticky > .site-container { min-height: var(--header); padding-block: 8px;
 #mobile-menu nav > a:last-child { color: var(--obsidian); }
 
 #inicio {
-  min-height: 94vh;
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
   min-height: 94svh;
   display: grid;
-  align-items: end;
-  padding-block: calc(var(--header) + 58px) clamp(48px, 8vh, 96px);
-  background: linear-gradient(90deg, rgb(16 14 23 / 94%), rgb(16 14 23 / 70%) 39%, rgb(16 14 23 / 12%) 80%),
-              linear-gradient(0deg, rgb(16 14 23 / 52%), transparent 46%),
-              url("./obsidian-hero.jpg") center / cover no-repeat var(--obsidian);
+  align-items: center;
+  padding-block: calc(var(--header) + 48px) 64px;
+  background:
+    radial-gradient(ellipse at 50% 12%, #382b482e, transparent 70%),
+    radial-gradient(ellipse at 0% 95%, #392b50, transparent 45%),
+    radial-gradient(ellipse at 100% 8%, #42344f, transparent 42%),
+    var(--obsidian);
 }
+#inicio::before, #inicio::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  width: 64%;
+  height: 160%;
+  transform: rotate(32deg);
+  background: linear-gradient(90deg, transparent 58%, #ac91cf12 80%, #dec9f128 99.8%, #eed9b878);
+  border-right: 1px solid #f0dab33d;
+  box-shadow: 36px 0 0 #c7aee909, 37px 0 0 #ddc0f323, 94px 0 0 #9173ad0d;
+}
+#inicio::before { right: 86%; bottom: -54%; }
+#inicio::after { left: 86%; top: -54%; transform: rotate(212deg); }
 .wk-reference-masthead {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--column-gap);
-  justify-items: start;
-  align-content: end;
+  justify-items: center;
+  text-align: center;
 }
-.wk-reference-masthead > * { grid-column: 1 / span 8; }
 .wk-approved-mark { width: clamp(64px, 6vw, 96px); height: auto; margin-block-end: 12px; }
 .wk-reference-masthead__name { font: 600 .875rem/1.4 var(--sans); text-transform: uppercase; letter-spacing: .14em; }
 .wk-reference-masthead__studio { font: 500 .75rem/1.5 var(--mono); color: var(--champagne); letter-spacing: .08em; text-transform: uppercase; margin-top: 4px; }
 .wk-reference-divider { width: 48px; height: 1px; background: var(--champagne); margin-block: 20px; }
-.wk-reference-masthead__motto { max-width: 20ch; font: 500 clamp(3.5rem, 6.1vw, 5.5rem)/.99 var(--editorial); letter-spacing: -.027em; text-wrap: auto; }
+.wk-reference-masthead__motto { max-width: 24ch; font: 500 clamp(3.5rem, 6.2vw, 6rem)/1.02 var(--editorial); letter-spacing: -.027em; text-wrap: balance; }
 .wk-reference-masthead__motto em { color: var(--lavender); white-space: nowrap; }
-.wk-reference-masthead__description { max-width: 43ch; margin-top: 20px; color: var(--ivory); }
+.wk-reference-masthead__description { max-width: 54ch; margin-top: 24px; color: var(--muted); text-wrap: pretty; }
 .wk-reference-actions, .cdl-hero-actions, .obsidian-project-shortcuts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
-.wk-reference-actions { margin-top: 24px; }
+.wk-reference-actions { margin-top: 32px; justify-content: center; }
 .obsidian-project-shortcuts { margin-block: 32px 8px; }
 .obsidian-project-shortcuts a { font: 500 .8125rem/1.4 var(--mono); color: var(--amethyst); min-height: 46px; display: inline-flex; align-items: center; border-bottom: 1px solid var(--amethyst); }
 .wk-reference-actions a, .cdl-hero-actions a, .obsidian-platform-action :is(a, button), #contato a {
@@ -215,9 +230,25 @@ header.sticky > .site-container { min-height: var(--header); padding-block: 8px;
 .cdl-intro, .cdl-feature { display: grid; gap: 16px; }
 .cdl-hero-title span { color: var(--lavender); }
 .cdl-hero-description, .wk-hero-tagline { max-width: var(--measure); color: var(--muted); }
-.cdl-portrait-card img { width: 100%; height: auto; display: block; }
-.cdl-portrait-caption { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; padding-block: 12px; border-bottom: 1px solid var(--amethyst); }
-.cdl-portrait-caption span, .cdl-feature-card span, .cdl-studio-header { font: 500 .75rem/1.5 var(--mono); color: var(--champagne); }
+.cdl-feature { align-self: center; gap: 24px; }
+.cdl-feature .wk-redesign-profile-skills { grid-template-columns: 1fr; counter-reset: practice; }
+.cdl-feature .wk-redesign-profile-skills > div {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  align-items: baseline;
+  padding-block: 16px 8px;
+  color: var(--muted);
+}
+.wk-redesign-profile-skills > div::before {
+  counter-increment: practice;
+  content: counter(practice, decimal-leading-zero);
+  font: 500 .75rem var(--mono);
+  color: var(--champagne);
+}
+.wk-redesign-profile-skills strong { font: 500 2rem/1.15 var(--editorial); color: var(--ivory); }
+.wk-redesign-profile-skills span { grid-column: 2; margin-top: 4px; }
+.cdl-studio-header { flex-wrap: wrap; }
+.cdl-feature-card span, .cdl-studio-header { font: 500 .75rem/1.5 var(--mono); color: var(--champagne); }
 .wk-redesign-profile-skills, .cdl-studio-tiles, .cdl-feature-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(130px,100%),1fr)); gap: 12px; }
 .wk-redesign-profile-skills > div, .cdl-studio-tiles > div, .cdl-feature-card { border-top: 1px solid var(--amethyst); padding-top: 10px; font-size: .875rem; }
 .wk-redesign-profile-skills strong, .cdl-feature-card strong, .cdl-studio-tiles span { display: block; }
@@ -253,10 +284,7 @@ header.sticky > .site-container { min-height: var(--header); padding-block: 8px;
 .service-register h3 { font: 500 clamp(1.55rem, 3vw, 2.5rem)/1.05 var(--editorial); }
 .service-register p { max-width: var(--measure); }
 
-#creative-digital-lab {
-  background: linear-gradient(90deg, rgb(16 14 23 / 95%) 3%, rgb(16 14 23 / 73%) 50%, rgb(16 14 23 / 22%) 100%),
-              url("./wk-office-reference.avif") center / cover no-repeat var(--obsidian);
-}
+#creative-digital-lab { background: radial-gradient(ellipse at 96% 80%, #372c46, transparent 54%), var(--obsidian); }
 #creative-digital-lab > .site-container { display: grid; align-content: center; min-height: min(87svh, 850px); }
 .obsidian-lab-grid { display: grid; gap: 36px var(--column-gap); align-items: start; }
 .obsidian-lab-grid h2 { font-size: clamp(2.5rem, 5.6vw, 5rem); }
@@ -328,15 +356,10 @@ footer { background: var(--obsidian); }
   :root { --header: 64px; }
   #inicio {
     padding-block: calc(var(--header) + 54px) 40px;
-    background-image: linear-gradient(0deg, rgb(16 14 23 / 97%) 2%, rgb(16 14 23 / 82%) 42%, rgb(16 14 23 / 22%) 87%), url("./obsidian-hero.jpg");
-    background-position: 55% center;
   }
-  .wk-reference-masthead { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .wk-reference-masthead > * { grid-column: 1 / -1; }
-  .wk-reference-masthead__motto { max-width: 17ch; font-size: clamp(2.25rem, 8.2vw, 3.5rem); }
-  .wk-reference-masthead__description { max-width: 38ch; }
-  .wk-reference-actions a { padding-inline: 10px; }
-  .cdl-portrait-caption { flex-wrap: wrap; }
+  .wk-reference-masthead__motto { max-width: 19ch; font-size: clamp(2rem, 9vw, 3.5rem); }
+  .wk-reference-actions { width: min(100%, 310px); gap: 12px; }
+  .wk-reference-actions a { width: 100%; }
   .experience-heading > div, .experience-heading > .wk-experience-meta { grid-column: 1; grid-row: auto; }
   .wk-project-grid > article { padding-inline: 0; }
 }
