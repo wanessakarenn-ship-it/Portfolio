@@ -15,7 +15,14 @@ function setMenu(open) {
 
 toggle.addEventListener('click', () => setMenu(menu.hidden));
 menu.addEventListener('click', event => {
-  if (event.target.closest('a')) setMenu(false);
+  const link = event.target.closest('a');
+  if (!link) return;
+  setMenu(false);
+  if (!link.hash) return;
+  const target = document.getElementById(link.hash.slice(1));
+  if (!target) return;
+  target.tabIndex = -1;
+  requestAnimationFrame(() => target.focus({ preventScroll: true }));
 });
 document.addEventListener('keydown', event => {
   if (event.key !== 'Escape' || menu.hidden) return;

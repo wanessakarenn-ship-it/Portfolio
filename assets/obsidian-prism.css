@@ -124,7 +124,10 @@ header.sticky > .site-container { min-height: var(--header); padding-block: 8px;
 .nav-link[aria-current="location"] { color: var(--ivory); text-decoration: underline; text-decoration-color: var(--champagne); text-underline-offset: .5em; }
 .wk-header-contact { padding: 7px 14px; gap: 8px; align-items: center; border: 1px solid var(--amethyst); }
 #menu-toggle { min-width: 46px; min-height: 46px; background: transparent; }
-#menu-toggle[aria-expanded="true"] i::before { content: "\\f00d"; }
+/* Brand and interface glyphs reuse the local SVG symbols in index.html. */
+.wk-icon { display: inline-block; width: 1em; height: 1em; vertical-align: -.125em; flex: none; fill: currentColor; }
+#menu-toggle .wk-menu-close, #menu-toggle[aria-expanded="true"] .wk-menu-open { display: none; }
+#menu-toggle[aria-expanded="true"] .wk-menu-close { display: inline-block; }
 #mobile-menu { border-top: 1px solid var(--amethyst); max-height: calc(100dvh - var(--header)); overflow: auto; }
 #mobile-menu nav > a:last-child { color: var(--obsidian); }
 
@@ -134,7 +137,7 @@ header.sticky > .site-container { min-height: var(--header); padding-block: 8px;
   display: grid;
   align-items: center;
   padding-block: calc(var(--header) + 36px) 48px;
-  background: linear-gradient(90deg, rgb(16 14 23 / 92%), rgb(16 14 23 / 76%) 34%, rgb(16 14 23 / 8%) 76%),
+  background: linear-gradient(90deg, rgb(16 14 23 / 94%), rgb(16 14 23 / 80%) 46%, rgb(16 14 23 / 67%) 60%, rgb(16 14 23 / 8%) 82%),
               linear-gradient(0deg, rgb(16 14 23 / 52%), transparent 46%),
               url("./obsidian-hero.jpg") center / cover no-repeat var(--obsidian);
 }
@@ -361,10 +364,11 @@ footer { background: var(--obsidian); }
     min-height: min(80svh, 704px);
     padding-block: calc(var(--header) + 72px) 36px;
     align-items: center;
-    background-image: linear-gradient(0deg, rgb(16 14 23 / 96%), rgb(16 14 23 / 79%) 44%, rgb(16 14 23 / 12%) 91%), url("./obsidian-hero.jpg");
+    background-image: linear-gradient(0deg, rgb(16 14 23 / 96%), rgb(16 14 23 / 81%) 46%, rgb(16 14 23 / 69%) 72%, rgb(16 14 23 / 12%) 96%), url("./obsidian-hero.jpg");
     background-position: 52% center;
   }
   .wk-reference-masthead__motto { max-width: none; font-size: clamp(2.25rem, 9.3vw, 2.875rem); text-wrap: balance; }
+  .wk-reference-masthead__studio { color: var(--ivory); }
   .wk-reference-masthead__description { max-width: 39ch; margin-top: 16px; }
   .wk-reference-actions { margin-top: 16px; gap: 8px; }
   .wk-reference-actions a { padding-inline: 9px; }

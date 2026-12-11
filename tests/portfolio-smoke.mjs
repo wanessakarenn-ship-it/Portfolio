@@ -9,6 +9,16 @@ const css=readFileSync(resolve(root,'assets/obsidian-prism.css'),'utf8');
 const studio=readFileSync(resolve(root,'demos/studio-visual/index.html'),'utf8');
 const checks=[];
 function check(name,fn){try{fn();checks.push(['PASS',name]);}catch(error){checks.push(['FAIL',name,error.message]);}}
+check('Public discovery uses the production canonical and documented profile',()=>{
+ const canonical = 'https://creativedigitallab.com.br/';
+ assert.ok(html.includes(`<link rel="canonical" href="${canonical}"`));
+ assert.ok(html.includes('name="twitter:card"'));
+ const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+ assert.equal(graph.find(node=>node['@type']==='ProfilePage').url, canonical);
+ assert.equal(graph.find(node=>node['@type']==='Person').name, 'Wanessa Karen');
+ assert.ok(readFileSync(resolve(root,'robots.txt'),'utf8').includes(`Sitemap: ${canonical}sitemap.xml`));
+ assert.ok(readFileSync(resolve(root,'sitemap.xml'),'utf8').includes(`<loc>${canonical}</loc>`));
+});
 check('One primary heading',()=>assert.equal((html.match(/<h1\b/g)||[]).length,1));
 check('Compiled utility CSS and the design system load locally',()=>assert.deepEqual([...html.matchAll(/href="(assets\/[^"]+\.css)"/g)].map(x=>x[1]),['assets/obsidian-utilities.css','assets/obsidian-prism.css']));
 check('No duplicate element ids',()=>{

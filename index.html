@@ -10,14 +10,9 @@
     content="Portfólio profissional de Wanessa Karen: marketing digital, desenvolvimento web, dados, integrações e automação."
   />
 
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
   <link rel="preload" as="font" href="assets/fonts/cormorant-garamond.woff2" type="font/woff2" crossorigin />
   <link rel="preload" as="font" href="assets/fonts/cormorant-garamond-italic.woff2" type="font/woff2" crossorigin />
   <link rel="preload" as="font" href="assets/fonts/inter.woff2" type="font/woff2" crossorigin />
-  <link
-    rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-  />
 
   <link rel="canonical" href="https://creativedigitallab.com.br/" />
   <meta property="og:type" content="website" />
@@ -26,6 +21,38 @@
   <meta property="og:url" content="https://creativedigitallab.com.br/" />
   <meta property="og:image" content="https://creativedigitallab.com.br/assets/obsidian-hero.jpg" />
   <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Creative Digital Lab" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Wanessa Karen | Creative Digital Lab" />
+  <meta name="twitter:description" content="Portfólio profissional de Wanessa Karen em tecnologia, desenvolvimento web, marketing digital, dados e automação." />
+  <meta name="twitter:image" content="https://creativedigitallab.com.br/assets/obsidian-hero.jpg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfilePage",
+        "@id": "https://creativedigitallab.com.br/#perfil",
+        "url": "https://creativedigitallab.com.br/",
+        "name": "Wanessa Karen | Creative Digital Lab",
+        "inLanguage": "pt-BR",
+        "mainEntity": {"@id": "https://creativedigitallab.com.br/#wanessa-karen"}
+      },
+      {
+        "@type": "Person",
+        "@id": "https://creativedigitallab.com.br/#wanessa-karen",
+        "name": "Wanessa Karen",
+        "url": "https://creativedigitallab.com.br/",
+        "image": "https://creativedigitallab.com.br/assets/retrato-profissional.webp",
+        "sameAs": [
+          "https://www.linkedin.com/in/wanessa-karen-b70264272",
+          "https://github.com/wanessakarenn-ship-it"
+        ],
+        "knowsAbout": ["Desenvolvimento web", "Marketing digital", "Dados", "Automação"]
+      }
+    ]
+  }
+  </script>
   <link rel="stylesheet" href="assets/obsidian-utilities.css" />
   <link rel="stylesheet" href="assets/obsidian-prism.css" />
   <link rel="preload" as="image" href="assets/obsidian-hero.jpg" fetchpriority="high" />
@@ -36,7 +63,7 @@
   <a href="#conteudo" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-brand-light focus:px-4 focus:py-3 focus:text-brand-dark">Pular para o conteúdo</a>
   <header class="sticky top-0 z-50 border-b border-brand-line/70 bg-brand-light/85 backdrop-blur-xl">
     <div class="site-container flex min-h-[72px] items-center justify-between gap-3 py-3 lg:min-h-[80px]">
-      <a href="#inicio" class="flex shrink-0 items-center gap-3" aria-label="Ir para o início do portfólio">
+      <a href="#inicio" class="flex shrink-0 items-center gap-3" >
         <img class="wk-header-official-mark" src="assets/wk-editorial.svg" width="64" height="43" alt="" decoding="async">
         <div class="min-w-0">
           <p class="whitespace-nowrap text-sm font-extrabold tracking-tight text-brand-dark sm:text-lg wk-header-name">WANESSA KAREN</p>
@@ -57,7 +84,7 @@
           href="#contato"
           class="nav-link wk-header-contact hidden lg:inline-flex"
         >
-          Contato <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          Contato <svg class="wk-icon" aria-hidden="true" focusable="false"><use href="#wk-icon-solid-arrow-right"></use></svg>
         </a>
 
         <button
@@ -68,7 +95,7 @@
           aria-controls="mobile-menu"
           aria-expanded="false"
         >
-          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+          <svg class="wk-icon wk-menu-open" aria-hidden="true" focusable="false"><use href="#wk-icon-solid-bars"></use></svg><svg class="wk-icon wk-menu-close" aria-hidden="true" focusable="false"><use href="#wk-icon-solid-xmark"></use></svg>
         </button>
       </div>
     </div>
@@ -89,7 +116,7 @@
           rel="noopener noreferrer"
           class="mt-3 inline-flex items-center justify-center bg-brand-primary px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-primaryDark"
         >
-          <i class="fa-brands fa-whatsapp mr-2" aria-hidden="true"></i>Falar no WhatsApp
+          <svg class="wk-icon mr-2" aria-hidden="true" focusable="false"><use href="#wk-icon-brands-whatsapp"></use></svg>Falar no WhatsApp
         </a>
       </nav>
     </div>
@@ -97,14 +124,14 @@
 
   <main id="conteudo" tabindex="-1">
     <section class="prism-hero" id="inicio" aria-labelledby="hero-title">
-      <div class="wk-reference-masthead site-container" aria-label="Identidade Wanessa Karen Creative Digital Lab">
+      <div role="group" class="wk-reference-masthead site-container" aria-label="Identidade Wanessa Karen Creative Digital Lab">
         <img class="wk-approved-mark" src="assets/wk-editorial.svg" alt="Monograma WK" width="210" height="139" decoding="async">
         <p class="wk-reference-masthead__name">Wanessa Karen</p>
         <p class="wk-reference-masthead__studio">Creative Digital Lab</p>
         <span class="wk-reference-divider" aria-hidden="true"></span>
         <h1 id="hero-title" class="wk-reference-masthead__motto">Tecnologia, criatividade e inteligência <em>em movimento.</em></h1>
         <p class="wk-reference-masthead__description">Desenvolvo experiências digitais, sistemas e soluções inteligentes que conectam estratégia, design e tecnologia.</p>
-        <div class="wk-reference-actions"><a href="#projetos">Conheça meus projetos <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a><a href="#contato">Entre em contato <i class="fa-regular fa-comment-dots" aria-hidden="true"></i></a></div>
+        <div class="wk-reference-actions"><a href="#projetos">Conheça meus projetos <svg class="wk-icon" aria-hidden="true" focusable="false"><use href="#wk-icon-solid-arrow-right"></use></svg></a><a href="#contato">Entre em contato <svg class="wk-icon" aria-hidden="true" focusable="false"><use href="#wk-icon-regular-comment-dots"></use></svg></a></div>
       </div>
       
     </section>
@@ -126,7 +153,7 @@
       <div class="site-container py-16 lg:py-24">
         <div class="reveal work-heading"><p class="lab-eyebrow">03 / Projetos em destaque</p><h2 class="section-title fluid-section-title font-black text-brand-dark">Da estratégia à engenharia.</h2><p class="work-signature">Soluções reais. Engenharia aplicada.</p><p class="mt-6 text-base leading-8 text-brand-soft">Projetos que demonstram como transformo problemas em sistemas, produtos e experiências digitais. Resultados quantitativos são apresentados somente quando verificados.</p></div>
         <nav class="obsidian-project-shortcuts" aria-label="Projetos digitais"><a href="#lead-card-title">Lead Intelligence AI</a><a href="#studio-card-title">Studio Visual</a><a href="#projeto-cda">CDA</a></nav>
-        <div class="wk-redesign-projects" aria-label="Projetos principais">
+        <div role="group" class="wk-redesign-projects" aria-label="Projetos principais">
           <article class="wk-redesign-project" aria-labelledby="lead-card-title">
             <div class="wk-redesign-project__body">
               <div class="project-identity">
@@ -138,8 +165,8 @@
                 <dl class="project-spec"><div><dt>Arquitetura</dt><dd>Frontend administrativo em Next.js com Firebase Auth e API FastAPI. A integração com PostgreSQL e as migrações Alembic seguem em homologação.</dd></div></dl>
                 <div class="wk-redesign-project__tags"><span>FastAPI</span><span>Next.js</span><span>TypeScript</span><span>SQLAlchemy</span><span>UX/UI</span></div>
                 <div class="wk-redesign-project__links">
-                  <a href="demos/lead-intelligence/index.html">Explorar estudo de caso <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                  <a href="https://github.com/wanessakarenn-ship-it/Plataforma-de-Auditoria-Inteligente-de-Leads-com-IA/tree/feat/sprint-03-homologacao-completa" target="_blank" rel="noopener noreferrer">Código e homologação <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                  <a href="demos/lead-intelligence/index.html">Explorar estudo de caso <svg class="wk-icon" aria-hidden="true" focusable="false"><use href="#wk-icon-solid-arrow-up-right-from-square"></use></svg></a>
+                  <a href="https://github.com/wanessakarenn-ship-it/Plataforma-de-Auditoria-Inteligente-de-Leads-com-IA/tree/feat/sprint-03-homologacao-completa" target="_blank" rel="noopener noreferrer">Código e homologação <svg class="wk-icon" aria-hidden="true" focusable="false"><use href="#wk-icon-solid-arrow-up-right-from-square"></use></svg></a>
                 </div>
                 <p class="wk-redesign-project__disclaimer">Prévia com dados sintéticos. Integração operacional ainda em homologação.</p>
                 <div class="obsidian-platform-action"><button type="button" aria-describedby="lead-platform-status" data-platform="lead" disabled>Acessar plataforma <span aria-hidden="true">↗</span></button><small id="lead-platform-status" data-platform-status="lead">Link disponível após implantação.</small></div>
@@ -158,16 +185,16 @@
                 <div class="wk-redesign-project__tags"><span>Editor visual</span><span>Componentes</span><span>UX/UI</span><span>Frontend</span></div>
                 <details class="wk-studio-examples" aria-labelledby="wk-studio-examples-heading"><summary id="wk-studio-examples-heading">Exemplos disponíveis na prévia</summary>
                   <div class="wk-studio-examples__grid">
-                    <div><i class="fa-solid fa-window-maximize" aria-hidden="true"></i><strong>Landing page institucional</strong><span>Exemplo de página e composição visual</span></div>
-                    <div><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i><strong>Blog de tecnologia</strong><span>Exemplo de conteúdo editorial</span></div>
-                    <div><i class="fa-solid fa-bullhorn" aria-hidden="true"></i><strong>Campanha de lançamento</strong><span>Exemplo de projeto de conversão</span></div>
+                    <div><svg class="wk-icon" aria-hidden="true" focusable="false"><use href="#wk-icon-solid-window-maximize"></use></svg><strong>Landing page institucional</strong><span>Exemplo de página e composição visual</span></div>
+                    <div><svg class="wk-icon" aria-hidden="true" focusable="false"><use href="#wk-icon-solid-pen-to-square"></use></svg><strong>Blog de tecnologia</strong><span>Exemplo de conteúdo editorial</span></div>
+                    <div><svg class="wk-icon" aria-hidden="true" focusable="false"><use href="#wk-icon-solid-bullhorn"></use></svg><strong>Campanha de lançamento</strong><span>Exemplo de projeto de conversão</span></div>
                   </div>
                   <p>O ambiente de demonstração reúne Design Studio, Content Studio, Search Intelligence, gerador de UTMs e acesso ao editor funcional. Publicação, analytics, leads integrados e Copilot apresentam áreas planejadas, sem backend conectado.</p>
                 </details>
                 <div class="wk-redesign-project__links">
-                  <a href="https://studio-visual-preview.vercel.app/" target="_blank" rel="noopener noreferrer">Abrir frontend do Studio Visual <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                  <a href="https://studio-visual-preview.vercel.app/studio-v2.html" target="_blank" rel="noopener noreferrer">Experimentar editor funcional <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-                  <a href="demos/studio-visual/index.html">Explorar estudo no portfólio <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                  <a href="https://studio-visual-preview.vercel.app/" target="_blank" rel="noopener noreferrer">Abrir frontend do Studio Visual <svg class="wk-icon" aria-hidden="true" focusable="false"><use href="#wk-icon-solid-arrow-up-right-from-square"></use></svg></a>
+                  <a href="https://studio-visual-preview.vercel.app/studio-v2.html" target="_blank" rel="noopener noreferrer">Experimentar editor funcional <svg class="wk-icon" aria-hidden="true" focusable="false"><use href="#wk-icon-solid-arrow-up-right-from-square"></use></svg></a>
+                  <a href="demos/studio-visual/index.html">Explorar estudo no portfólio <svg class="wk-icon" aria-hidden="true" focusable="false"><use href="#wk-icon-solid-arrow-up-right-from-square"></use></svg></a>
                 </div>
                 <p class="wk-redesign-project__disclaimer">Frontend demonstrativo com projetos fictícios. O editor tem funcionalidades locais, enquanto integrações SaaS permanecem em evolução.</p>
                 <div class="obsidian-platform-action"><button type="button" aria-describedby="studio-platform-status" data-platform="studio" disabled>Acessar plataforma <span aria-hidden="true">↗</span></button><small id="studio-platform-status" data-platform-status="studio">Link disponível após implantação.</small></div>
@@ -189,7 +216,7 @@
         </article>
         <p class="wk-disclosure">Os projetos apresentam escopo e decisões técnicas; resultados quantitativos aparecem somente quando verificados.</p>
         <h3 class="wk-secondary-projects-heading">Outros trabalhos e experiências técnicas</h3>
-        <div class="wk-project-grid" aria-label="Outros trabalhos e contribuições profissionais">
+        <div role="group" class="wk-project-grid" aria-label="Outros trabalhos e contribuições profissionais">
           <article class="reveal card-hover border border-brand-line bg-brand-light p-6 sm:p-8"><p class="text-xs font-bold uppercase tracking-widest text-brand-primary">Experiência digital</p><h3 class="mt-3 text-xl font-black text-brand-dark">Reconstrução completa do site da BC Energia</h3><p class="mt-3 text-sm leading-7 text-brand-soft">Reconstrução completa do site institucional, com arquitetura visual, componentes, responsividade e UX. Trabalho de otimização técnica e editorial para SEO, GEO e AIO, com atenção à descoberta em mecanismos de busca e sistemas de IA.</p><div class="mt-5 grid gap-2 sm:grid-cols-3">
               <div class="border border-brand-line bg-brand-light px-3 py-3"><strong class="block text-sm text-brand-dark">SEO</strong><span class="mt-1 block text-xs text-brand-soft">Estrutura técnica, conteúdo e indexação</span></div>
               <div class="border border-brand-line bg-brand-light px-3 py-3"><strong class="block text-sm text-brand-dark">GEO</strong><span class="mt-1 block text-xs text-brand-soft">Conteúdo compreensível para mecanismos generativos</span></div>
@@ -207,26 +234,26 @@
       <div class="site-container cdl-hero-content">
         <div class="cdl-intro reveal">
           <p class="cdl-live-label"><span class="cdl-live-dot" aria-hidden="true"></span> WANESSA KAREN · CREATIVE DIGITAL LAB</p>
-          <p class="cdl-experience-pill"><i class="fa-solid fa-star" aria-hidden="true"></i> +7 ANOS EM MARKETING DIGITAL</p>
+          <p class="cdl-experience-pill"><svg class="wk-icon" aria-hidden="true" focusable="false"><use href="#wk-icon-solid-star"></use></svg> +7 ANOS EM MARKETING DIGITAL</p>
           <h2 id="intro-title" class="cdl-hero-title">Entre o código, a estratégia e <span>a criação.</span></h2>
           <p class="cdl-hero-description">Desenvolvo experiências digitais, sistemas e soluções inteligentes que conectam tecnologia, design e visão de negócio.</p>
           <p class="wk-hero-tagline">Projetos autorais e experiências digitais desenvolvidos com visão estratégica, cuidado visual e rigor técnico.</p>
           <div class="cdl-hero-actions">
-            <a href="#projetos" class="cdl-action-primary"><i class="fa-solid fa-rocket" aria-hidden="true"></i> Explorar projetos <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-            <a href="#contato" class="cdl-action-secondary"><i class="fa-regular fa-envelope" aria-hidden="true"></i> Entrar em contato</a>
+            <a href="#projetos" class="cdl-action-primary"><svg class="wk-icon" aria-hidden="true" focusable="false"><use href="#wk-icon-solid-rocket"></use></svg> Explorar projetos <svg class="wk-icon" aria-hidden="true" focusable="false"><use href="#wk-icon-solid-arrow-right"></use></svg></a>
+            <a href="#contato" class="cdl-action-secondary"><svg class="wk-icon" aria-hidden="true" focusable="false"><use href="#wk-icon-regular-envelope"></use></svg> Entrar em contato</a>
           </div>
-          <div class="wk-redesign-profile-skills" aria-label="Três dimensões da minha atuação">
+          <div role="group" class="wk-redesign-profile-skills" aria-label="Três dimensões da minha atuação">
             <div><strong>Desenvolvo</strong><span>Sistemas e produtos digitais.</span></div>
             <div><strong>Transformo</strong><span>Ideias em soluções funcionais.</span></div>
             <div><strong>Entrego</strong><span>Projetos orientados a objetivos e evidências.</span></div>
           </div>
-          <a class="wk-redesign-profile-link" href="#experiencia">Conheça minha trajetória <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-          <div class="cdl-studio-panel" aria-label="Especialidades do meu estúdio digital">
+          <a class="wk-redesign-profile-link" href="#experiencia">Conheça minha trajetória <svg class="wk-icon" aria-hidden="true" focusable="false"><use href="#wk-icon-solid-arrow-right"></use></svg></a>
+          <div role="group" class="cdl-studio-panel" aria-label="Especialidades do meu estúdio digital">
             <div class="cdl-studio-header"><span class="cdl-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>WK / DIGITAL PRACTICE</span><span class="cdl-online"><i aria-hidden="true"></i> DESIGN + CODE</span></div>
             <div class="cdl-studio-tiles">
-              <div><i class="fa-solid fa-code" aria-hidden="true"></i><span>Desenvolvimento<br>Web</span></div>
-              <div><i class="fa-solid fa-arrow-trend-up" aria-hidden="true"></i><span>Marketing Digital</span></div>
-              <div><i class="fa-solid fa-gear" aria-hidden="true"></i><span>Automação &amp;<br>Integrações</span></div>
+              <div><svg class="wk-icon" aria-hidden="true" focusable="false"><use href="#wk-icon-solid-code"></use></svg><span>Desenvolvimento<br>Web</span></div>
+              <div><svg class="wk-icon" aria-hidden="true" focusable="false"><use href="#wk-icon-solid-arrow-trend-up"></use></svg><span>Marketing Digital</span></div>
+              <div><svg class="wk-icon" aria-hidden="true" focusable="false"><use href="#wk-icon-solid-gear"></use></svg><span>Automação &amp;<br>Integrações</span></div>
             </div>
           </div>
         </div>
@@ -236,8 +263,8 @@
             <div class="cdl-portrait-caption"><span>WANESSA KAREN</span><strong>Estratégia. Tecnologia.<br>Transformação digital.</strong><i aria-hidden="true"></i></div>
           </div>
           <div class="cdl-feature-cards">
-            <div class="cdl-feature-card"><i class="fa-solid fa-briefcase" aria-hidden="true"></i><div><span>EXPERTISE</span><strong>Marketing &amp;<br>Tecnologia</strong></div></div>
-            <div class="cdl-feature-card"><i class="fa-solid fa-bolt" aria-hidden="true"></i><div><span>FOCO</span><strong>Alta Performance &amp;<br>Tech</strong></div></div>
+            <div class="cdl-feature-card"><svg class="wk-icon" aria-hidden="true" focusable="false"><use href="#wk-icon-solid-briefcase"></use></svg><div><span>EXPERTISE</span><strong>Marketing &amp;<br>Tecnologia</strong></div></div>
+            <div class="cdl-feature-card"><svg class="wk-icon" aria-hidden="true" focusable="false"><use href="#wk-icon-solid-bolt"></use></svg><div><span>FOCO</span><strong>Alta Performance &amp;<br>Tech</strong></div></div>
           </div>
         </div>
       </div>
@@ -306,7 +333,7 @@
 <div class="experience-heading"><div><p class="mb-2 text-xs font-semibold uppercase tracking-[0.13em] text-brand-soft">Mercado imobiliário</p><h3 id="experiencia-box-comunicacao" class="text-lg font-bold text-brand-dark sm:text-xl">Gestora de Marketing e Performance</h3><p class="mt-1 font-semibold text-brand-primary">Box Comunicação</p></div><span class="wk-experience-meta">Experiência profissional anterior</span></div>
 <p class="max-w-4xl text-sm leading-7 text-brand-soft">Atuação estratégica em marketing digital e performance para o mercado imobiliário, com foco em lançamentos de empreendimentos, aquisição de clientes, geração de demanda e inteligência comercial. Responsável pela estruturação de estratégias digitais de ponta a ponta, desde o planejamento de campanhas e a captação de leads até a integração com o CRM de vendas.</p>
 <div class="mt-7 grid gap-6 border-t border-brand-line pt-6 lg:grid-cols-2"><section aria-labelledby="box-0"><h4 id="box-0" class="mb-3 text-sm font-bold text-brand-dark">Estratégia e aquisição</h4><ul class="grid list-none gap-2 pl-0 text-sm leading-6 text-brand-soft"><li>Planejamento estratégico de lançamentos imobiliários.</li><li>Gestão e otimização de campanhas Google Ads e Meta Ads.</li><li>Estruturação de funis de aquisição e conversão.</li><li>Gestão de investimentos em mídia digital.</li><li>Segmentação de públicos e estratégias de remarketing.</li><li>Planejamento de landing pages e jornadas de conversão.</li></ul></section><section aria-labelledby="box-1"><h4 id="box-1" class="mb-3 text-sm font-bold text-brand-dark">Dados e inteligência comercial</h4><ul class="grid list-none gap-2 pl-0 text-sm leading-6 text-brand-soft"><li>Integração entre plataformas de publicidade e CRM de vendas.</li><li>Monitoramento da qualidade dos leads e do desempenho comercial.</li><li>Análise de CPL, CPA, CTR, ROI e conversões.</li><li>Elaboração de relatórios gerenciais e inteligência de performance.</li><li>Alinhamento estratégico entre marketing e equipes comerciais.</li></ul></section></div>
-<section class="mt-7 border-t border-brand-line pt-6" aria-labelledby="box-competencias"><h4 id="box-competencias" class="mb-3 text-sm font-bold text-brand-dark">Competências e tecnologias</h4><div class="flex flex-wrap gap-2" aria-label="Competências profissionais"><span class="border border-brand-line bg-slate-50 px-3 py-1.5 text-xs font-medium text-brand-soft">Growth Marketing</span><span class="border border-brand-line bg-slate-50 px-3 py-1.5 text-xs font-medium text-brand-soft">Performance Marketing</span><span class="border border-brand-line bg-slate-50 px-3 py-1.5 text-xs font-medium text-brand-soft">Google Ads</span><span class="border border-brand-line bg-slate-50 px-3 py-1.5 text-xs font-medium text-brand-soft">Meta Ads</span><span class="border border-brand-line bg-slate-50 px-3 py-1.5 text-xs font-medium text-brand-soft">CRM</span><span class="border border-brand-line bg-slate-50 px-3 py-1.5 text-xs font-medium text-brand-soft">Lead Generation</span><span class="border border-brand-line bg-slate-50 px-3 py-1.5 text-xs font-medium text-brand-soft">Data Analytics</span><span class="border border-brand-line bg-slate-50 px-3 py-1.5 text-xs font-medium text-brand-soft">Marketing Strategy</span><span class="border border-brand-line bg-slate-50 px-3 py-1.5 text-xs font-medium text-brand-soft">Conversion Optimization</span><span class="border border-brand-line bg-slate-50 px-3 py-1.5 text-xs font-medium text-brand-soft">Real Estate Marketing</span></div></section>
+<section class="mt-7 border-t border-brand-line pt-6" aria-labelledby="box-competencias"><h4 id="box-competencias" class="mb-3 text-sm font-bold text-brand-dark">Competências e tecnologias</h4><div role="group" class="flex flex-wrap gap-2" aria-label="Competências profissionais"><span class="border border-brand-line bg-slate-50 px-3 py-1.5 text-xs font-medium text-brand-soft">Growth Marketing</span><span class="border border-brand-line bg-slate-50 px-3 py-1.5 text-xs font-medium text-brand-soft">Performance Marketing</span><span class="border border-brand-line bg-slate-50 px-3 py-1.5 text-xs font-medium text-brand-soft">Google Ads</span><span class="border border-brand-line bg-slate-50 px-3 py-1.5 text-xs font-medium text-brand-soft">Meta Ads</span><span class="border border-brand-line bg-slate-50 px-3 py-1.5 text-xs font-medium text-brand-soft">CRM</span><span class="border border-brand-line bg-slate-50 px-3 py-1.5 text-xs font-medium text-brand-soft">Lead Generation</span><span class="border border-brand-line bg-slate-50 px-3 py-1.5 text-xs font-medium text-brand-soft">Data Analytics</span><span class="border border-brand-line bg-slate-50 px-3 py-1.5 text-xs font-medium text-brand-soft">Marketing Strategy</span><span class="border border-brand-line bg-slate-50 px-3 py-1.5 text-xs font-medium text-brand-soft">Conversion Optimization</span><span class="border border-brand-line bg-slate-50 px-3 py-1.5 text-xs font-medium text-brand-soft">Real Estate Marketing</span></div></section>
 </article>
 
           <article class="reveal border border-brand-line bg-brand-light p-5 transition-all hover:border-brand-primary/30 sm:p-8" aria-labelledby="cia-exp"><div class="experience-heading"><div><h3 id="cia-exp" class="text-lg font-bold text-brand-dark sm:text-xl">Gestora de Tráfego Pago</h3><p class="mt-1 font-semibold text-brand-primary">CiaG3</p></div><span class="wk-experience-meta"><time datetime="2023-04">Abril de 2023</time> a <time datetime="2025-05">Maio de 2025</time></span></div><p class="text-sm leading-7 text-brand-soft">Atuação estratégica em mídia paga, marketing de performance e aquisição de clientes, com foco em escalabilidade, segurança dos ativos digitais e eficiência comercial. Responsável pelo planejamento, implementação, monitoramento e otimização de campanhas, integrando dados, estratégias de conversão e governança digital.</p><details class="mt-5 border border-brand-line bg-slate-50/70 p-4 sm:p-5"><summary class="cursor-pointer text-sm font-bold text-brand-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-primary">Explorar responsabilidades e competências <span aria-hidden="true" class="ml-2 text-brand-primary">▾</span></summary><div class="mt-5"><h4 class="mb-3 text-sm font-bold text-brand-dark">Principais atividades</h4><ul class="list-disc space-y-2 pl-5 text-sm leading-6 text-brand-soft"><li>Planejamento e gestão de campanhas de tráfego pago.</li><li>Estruturação e gerenciamento de contas e ativos publicitários.</li><li>Segurança de ativos digitais para prevenir bloqueios, invasões e restrições.</li><li>Estratégias de aquisição, geração de leads e conversão em vendas.</li><li>Segmentação de públicos, remarketing e otimização de funis.</li><li>Gestão de investimento e distribuição do orçamento de mídia.</li><li>Monitoramento de CPL, CPA, CTR, ROAS e ROI.</li><li>Análise e otimização contínua de campanhas.</li><li>Estratégias para eficiência comercial e crescimento sustentável.</li><li>Gestão de riscos operacionais e preservação de ativos digitais.</li></ul><h4 class="mb-3 mt-6 text-sm font-bold text-brand-dark">Competências</h4><div class="flex flex-wrap gap-2"><span class="border border-brand-line bg-brand-light px-3 py-1.5 text-xs font-medium text-brand-soft">Gestão de Tráfego Pago</span><span class="border border-brand-line bg-brand-light px-3 py-1.5 text-xs font-medium text-brand-soft">Performance Marketing</span><span class="border border-brand-line bg-brand-light px-3 py-1.5 text-xs font-medium text-brand-soft">Growth Marketing</span><span class="border border-brand-line bg-brand-light px-3 py-1.5 text-xs font-medium text-brand-soft">Media Buying</span><span class="border border-brand-line bg-brand-light px-3 py-1.5 text-xs font-medium text-brand-soft">Segurança de Ativos Digitais</span><span class="border border-brand-line bg-brand-light px-3 py-1.5 text-xs font-medium text-brand-soft">Data Analytics</span><span class="border border-brand-line bg-brand-light px-3 py-1.5 text-xs font-medium text-brand-soft">Lead Generation</span><span class="border border-brand-line bg-brand-light px-3 py-1.5 text-xs font-medium text-brand-soft">CRO</span><span class="border border-brand-line bg-brand-light px-3 py-1.5 text-xs font-medium text-brand-soft">Gestão Estratégica de Campanhas</span></div></div></details></article>
@@ -335,12 +362,12 @@
           </div>
         </div>
 
-        <div class="skills-grid wk-skill-groups" aria-label="Competências organizadas por área">
-          <article class="wk-skill-group reveal"><div class="wk-skill-group__heading"><i class="fa-solid fa-code" aria-hidden="true"></i><h3>Desenvolvimento e Engenharia</h3></div><ul><li>Node.js, Express e TypeScript</li><li>JavaScript, React e desenvolvimento frontend</li><li>Engenharia de Software e APIs REST</li><li>SQL Databases e modelagem de dados</li></ul></article>
-          <article class="wk-skill-group reveal"><div class="wk-skill-group__heading"><i class="fa-solid fa-chart-line" aria-hidden="true"></i><h3>Dados e Inteligência Artificial</h3></div><ul><li>GA4 e Google Tag Manager</li><li>Tracking de funil e dashboarding</li><li>Análise de dados e auditoria inteligente de leads</li><li>Automação com n8n e Salesforce</li></ul></article>
-          <article class="wk-skill-group reveal"><div class="wk-skill-group__heading"><i class="fa-solid fa-pen-ruler" aria-hidden="true"></i><h3>UX/UI e Produto Digital</h3></div><ul><li>Arquitetura de interfaces e experiência do usuário</li><li>Componentes reutilizáveis e responsividade</li><li>Editor visual e desenvolvimento de produtos digitais</li></ul></article>
-          <article class="wk-skill-group reveal"><div class="wk-skill-group__heading"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i><h3>Infraestrutura e Entrega</h3></div><ul><li>Git, GitHub e GitLab</li><li>Integrações, webhooks e APIs</li><li>Testes, versionamento e fluxos de deploy</li></ul></article>
-          <article class="wk-skill-group reveal"><div class="wk-skill-group__heading"><i class="fa-solid fa-bullseye" aria-hidden="true"></i><h3>Marketing e Estratégia</h3></div><ul><li>Google Ads, Meta Ads e LinkedIn Ads</li><li>Escala de investimento e segurança de ativos</li><li>SEO, GEO, mensuração e performance</li><li>Estratégia de crescimento e conversão</li></ul></article>
+        <div role="group" class="skills-grid wk-skill-groups" aria-label="Competências organizadas por área">
+          <article class="wk-skill-group reveal"><div class="wk-skill-group__heading"><svg class="wk-icon" aria-hidden="true" focusable="false"><use href="#wk-icon-solid-code"></use></svg><h3>Desenvolvimento e Engenharia</h3></div><ul><li>Node.js, Express e TypeScript</li><li>JavaScript, React e desenvolvimento frontend</li><li>Engenharia de Software e APIs REST</li><li>SQL Databases e modelagem de dados</li></ul></article>
+          <article class="wk-skill-group reveal"><div class="wk-skill-group__heading"><svg class="wk-icon" aria-hidden="true" focusable="false"><use href="#wk-icon-solid-chart-line"></use></svg><h3>Dados e Inteligência Artificial</h3></div><ul><li>GA4 e Google Tag Manager</li><li>Tracking de funil e dashboarding</li><li>Análise de dados e auditoria inteligente de leads</li><li>Automação com n8n e Salesforce</li></ul></article>
+          <article class="wk-skill-group reveal"><div class="wk-skill-group__heading"><svg class="wk-icon" aria-hidden="true" focusable="false"><use href="#wk-icon-solid-pen-ruler"></use></svg><h3>UX/UI e Produto Digital</h3></div><ul><li>Arquitetura de interfaces e experiência do usuário</li><li>Componentes reutilizáveis e responsividade</li><li>Editor visual e desenvolvimento de produtos digitais</li></ul></article>
+          <article class="wk-skill-group reveal"><div class="wk-skill-group__heading"><svg class="wk-icon" aria-hidden="true" focusable="false"><use href="#wk-icon-solid-diagram-project"></use></svg><h3>Infraestrutura e Entrega</h3></div><ul><li>Git, GitHub e GitLab</li><li>Integrações, webhooks e APIs</li><li>Testes, versionamento e fluxos de deploy</li></ul></article>
+          <article class="wk-skill-group reveal"><div class="wk-skill-group__heading"><svg class="wk-icon" aria-hidden="true" focusable="false"><use href="#wk-icon-solid-bullseye"></use></svg><h3>Marketing e Estratégia</h3></div><ul><li>Google Ads, Meta Ads e LinkedIn Ads</li><li>Escala de investimento e segurança de ativos</li><li>SEO, GEO, mensuração e performance</li><li>Estratégia de crescimento e conversão</li></ul></article>
         </div>
       </div>
     </section>
@@ -432,7 +459,7 @@
           </div>
           <div class="education-content">
           <p class="mt-3 text-sm leading-7 text-brand-soft">Etapa de residência tecnológica dedicada à aplicação prática de conhecimentos em desenvolvimento de software e à resolução de desafios tecnológicos. Apresentada como experiência formativa, sem pressupor vínculo empregatício.</p>
-          <div class="wk-learning-tags" aria-label="Áreas da residência"><span>Desenvolvimento de software</span><span>Prática tecnológica</span><span>Resolução de problemas</span></div></div>
+          <div role="group" class="wk-learning-tags" aria-label="Áreas da residência"><span>Desenvolvimento de software</span><span>Prática tecnológica</span><span>Resolução de problemas</span></div></div>
         </article>
         <article class="reveal wk-learning-card relative border border-brand-line/70 bg-brand-light p-5 sm:p-8">
           <div class="education-identity">
@@ -443,7 +470,7 @@
           <div class="education-content">
           <p class="mt-3 text-sm leading-7 text-brand-soft">Formação em JavaScript, Node.js, TypeScript, Git, GitLab, bancos de dados, engenharia de software e WebServices, com 144 horas de desenvolvimento backend e 56 horas de conteúdos complementares em metodologias ágeis, testes, infraestrutura e inteligência artificial.</p>
           <div class="wk-learning-card__stat"><strong>9,79 / 10</strong><span>Média geral da formação</span></div>
-          <div class="wk-learning-tags" aria-label="Tecnologias estudadas"><span>JavaScript</span><span>Node.js</span><span>TypeScript</span><span>APIs e dados</span></div>
+          <div role="group" class="wk-learning-tags" aria-label="Tecnologias estudadas"><span>JavaScript</span><span>Node.js</span><span>TypeScript</span><span>APIs e dados</span></div>
           <div class="wk-learning-feature">
             <p class="wk-learning-feature__label">Projeto integrador</p>
             <h4>CDA | Ciclo de Desempenho e Avaliação</h4>
@@ -459,7 +486,7 @@
           </div>
           <div class="education-content">
           <p class="mt-3 text-sm leading-7 text-brand-soft">Graduação com estudos em análise de sistemas, programação e desenvolvimento de software.</p>
-          <div class="wk-degree-progress mt-5" aria-label="Progresso acadêmico informado em novembro de 2026">
+          <div role="group" class="wk-degree-progress mt-5" aria-label="Progresso acadêmico informado em novembro de 2026">
             <div class="wk-degree-progress__heading"><strong>46,93%</strong><span>Progresso informado em nov. 2026</span></div>
             <div class="wk-degree-progress__track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="46.93" aria-label="46,93% da graduação concluída"><div class="wk-degree-progress__fill" style="width:46.93%"></div></div>
             <p class="mt-2 text-xs text-brand-soft">Sem previsão de formatura confirmada.</p>
@@ -480,7 +507,7 @@
             <div class="wk-learning-card__stat"><strong>300 horas</strong><span>Cumpridas · Relatório aprovado em 06/03/2025</span></div>
             <p class="wk-learning-feature__note">Atividade curricular realizada no IFG, distinta de vínculo profissional remunerado.</p>
           </div>
-          <div class="wk-learning-tags" aria-label="Competências aplicadas"><span>Logística</span><span>Mobilidade urbana</span><span>Análise de dados</span><span>Estatística aplicada</span></div></div>
+          <div role="group" class="wk-learning-tags" aria-label="Competências aplicadas"><span>Logística</span><span>Mobilidade urbana</span><span>Análise de dados</span><span>Estatística aplicada</span></div></div>
         </article>
       </div>
       </div>
@@ -498,11 +525,11 @@
             <p class="credential-kicker">FORMAÇÃO TECNOLÓGICA</p>
             <h3>440 horas de formação e residência tecnológica</h3>
             <p>O programa Bolsa Futuro Digital reúne uma formação de 200 horas em desenvolvimento com JavaScript e uma etapa de residência tecnológica de 240 horas. As duas etapas foram concluídas em momentos diferentes.</p>
-            <div class="credential-topics" aria-label="Conteúdos da formação tecnológica">
+            <div role="group" class="credential-topics" aria-label="Conteúdos da formação tecnológica">
               <span>JavaScript</span><span>Node.js</span><span>TypeScript</span><span>Bancos de dados</span><span>Git</span><span>WebServices</span>
             </div>
           </div>
-          <div class="credential-numbers" aria-label="Distribuição das horas de formação">
+          <div role="group" class="credential-numbers" aria-label="Distribuição das horas de formação">
             <div><strong>200<span>h</span></strong><span>Formação concluída em 2026</span></div>
             <div><strong>240<span>h</span></strong><span>Residência tecnológica em 2026</span></div>
           </div>
@@ -517,13 +544,13 @@
         <div class="credential-groups">
           <article class="credential-group reveal">
             <div class="credential-group-heading">
-              <div class="credential-icon"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></div>
+              <div class="credential-icon"><svg class="wk-icon" aria-hidden="true" focusable="false"><use href="#wk-icon-solid-chart-line"></use></svg></div>
               <div><p>ESTRATÉGIA E AQUISIÇÃO DIGITAL</p><h4>Marketing, SEO e performance</h4></div>
             </div>
             <div class="credential-list">
               <div class="credential-record">
                 <div><h5>Marketing Digital</h5><p>Instituto Federal de Mato Grosso do Sul (IFMS), 2025. SEO, conteúdo, comunicação digital e design de posts.</p></div>
-                <div class="credential-record-meta"><span>60 horas</span><a href="https://verifica.ifms.edu.br/cursoslivres/69057ee2-25a8-412c-b4b8-4e9e0aa81307" target="_blank" rel="noopener noreferrer">Validar <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
+                <div class="credential-record-meta"><span>60 horas</span><a href="https://verifica.ifms.edu.br/cursoslivres/69057ee2-25a8-412c-b4b8-4e9e0aa81307" target="_blank" rel="noopener noreferrer">Validar <svg class="wk-icon" aria-hidden="true" focusable="false"><use href="#wk-icon-solid-arrow-up-right-from-square"></use></svg></a></div>
               </div>
               <div class="credential-record">
                 <div><h5>Curso Completo de Marketing Digital</h5><p>Udemy, 2025. Formação complementar em marketing digital.</p></div>
@@ -533,13 +560,13 @@
           </article>
           <article class="credential-group reveal">
             <div class="credential-group-heading">
-              <div class="credential-icon"><i class="fa-solid fa-code" aria-hidden="true"></i></div>
+              <div class="credential-icon"><svg class="wk-icon" aria-hidden="true" focusable="false"><use href="#wk-icon-solid-code"></use></svg></div>
               <div><p>DESENVOLVIMENTO DE SOFTWARE</p><h4>Programação e fundamentos web</h4></div>
             </div>
             <div class="credential-list">
               <div class="credential-record">
                 <div><h5>Desenvolvimento de interfaces e servidores</h5><p>DevMedia, 2026. Fundamentos e diferenças entre as áreas de desenvolvimento.</p></div>
-                <div class="credential-record-meta"><span>7 horas</span><a href="https://www.devmedia.com.br/cert/?id=190518" target="_blank" rel="noopener noreferrer">Validar <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
+                <div class="credential-record-meta"><span>7 horas</span><a href="https://www.devmedia.com.br/cert/?id=190518" target="_blank" rel="noopener noreferrer">Validar <svg class="wk-icon" aria-hidden="true" focusable="false"><use href="#wk-icon-solid-arrow-up-right-from-square"></use></svg></a></div>
               </div>
               <div class="credential-record">
                 <div><h5>Desenvolvimento web com Ruby on Rails</h5><p>Instituto Federal de Goiás, 2025. Minicurso da Semana de Tecnologia da Informação.</p></div>
@@ -553,7 +580,7 @@
           </article>
         </div>
         <details class="credential-additional reveal">
-          <summary><span><i class="fa-solid fa-folder-open" aria-hidden="true"></i> Outras formações e certificações anteriores</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+          <summary><span><svg class="wk-icon" aria-hidden="true" focusable="false"><use href="#wk-icon-solid-folder-open"></use></svg> Outras formações e certificações anteriores</span><svg class="wk-icon" aria-hidden="true" focusable="false"><use href="#wk-icon-solid-chevron-down"></use></svg></summary>
           <div class="credential-additional-grid">
             <div><h4>Google Ads: Pesquisa, Shopping e Apps</h4><p>Certificações emitidas em 2024, com validade encerrada em 2025. Mantidas como histórico de capacitação.</p></div>
             <div><h4>Cientista do Marketing</h4><p>Staage, 2025. Curso de uma hora sobre marketing orientado por análise.</p></div>
@@ -577,7 +604,7 @@
             rel="noopener noreferrer"
             class="contact-link"
           >
-            <span>Chamar no WhatsApp</span><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+            <span>Chamar no WhatsApp</span><svg class="wk-icon" aria-hidden="true" focusable="false"><use href="#wk-icon-brands-whatsapp"></use></svg>
           </a>
             <a
           href="https://www.linkedin.com/in/wanessa-karen-b70264272"
@@ -585,7 +612,7 @@
           rel="noopener noreferrer"
           class="contact-link"
         >
-          <span>LinkedIn</span><i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+          <span>LinkedIn</span><svg class="wk-icon" aria-hidden="true" focusable="false"><use href="#wk-icon-brands-linkedin"></use></svg>
         </a>
         <a
           href="https://github.com/wanessakarenn-ship-it"
@@ -593,7 +620,7 @@
           rel="noopener noreferrer"
           class="contact-link"
         >
-          <span>GitHub</span><i class="fa-brands fa-github" aria-hidden="true"></i>
+          <span>GitHub</span><svg class="wk-icon" aria-hidden="true" focusable="false"><use href="#wk-icon-brands-github"></use></svg>
         </a>
         </div>
       </div>
@@ -610,6 +637,34 @@
       <p>© 2026 Wanessa Karen | Creative Digital Lab.</p>
     </div>
   </footer>
+
+  <svg hidden aria-hidden="true" focusable="false">
+      <symbol id="wk-icon-brands-github" viewBox="0 0 496 512"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></symbol>
+      <symbol id="wk-icon-brands-linkedin" viewBox="0 0 448 512"><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"/></symbol>
+      <symbol id="wk-icon-brands-whatsapp" viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></symbol>
+      <symbol id="wk-icon-regular-comment-dots" viewBox="0 0 512 512"><path d="M168.2 384.9c-15-5.4-31.7-3.1-44.6 6.4c-8.2 6-22.3 14.8-39.4 22.7c5.6-14.7 9.9-31.3 11.3-49.4c1-12.9-3.3-25.7-11.8-35.5C60.4 302.8 48 272 48 240c0-79.5 83.3-160 208-160s208 80.5 208 160s-83.3 160-208 160c-31.6 0-61.3-5.5-87.8-15.1zM26.3 423.8c-1.6 2.7-3.3 5.4-5.1 8.1l-.3 .5c-1.6 2.3-3.2 4.6-4.8 6.9c-3.5 4.7-7.3 9.3-11.3 13.5c-4.6 4.6-5.9 11.4-3.4 17.4c2.5 6 8.3 9.9 14.8 9.9c5.1 0 10.2-.3 15.3-.8l.7-.1c4.4-.5 8.8-1.1 13.2-1.9c.8-.1 1.6-.3 2.4-.5c17.8-3.5 34.9-9.5 50.1-16.1c22.9-10 42.4-21.9 54.3-30.6c31.8 11.5 67 17.9 104.1 17.9c141.4 0 256-93.1 256-208S397.4 32 256 32S0 125.1 0 240c0 45.1 17.7 86.8 47.7 120.9c-1.9 24.5-11.4 46.3-21.4 62.9zM144 272a32 32 0 1 0 0-64 32 32 0 1 0 0 64zm144-32a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zm80 32a32 32 0 1 0 0-64 32 32 0 1 0 0 64z"/></symbol>
+      <symbol id="wk-icon-regular-envelope" viewBox="0 0 512 512"><path d="M64 112c-8.8 0-16 7.2-16 16l0 22.1L220.5 291.7c20.7 17 50.4 17 71.1 0L464 150.1l0-22.1c0-8.8-7.2-16-16-16L64 112zM48 212.2L48 384c0 8.8 7.2 16 16 16l384 0c8.8 0 16-7.2 16-16l0-171.8L322 328.8c-38.4 31.5-93.7 31.5-132 0L48 212.2zM0 128C0 92.7 28.7 64 64 64l384 0c35.3 0 64 28.7 64 64l0 256c0 35.3-28.7 64-64 64L64 448c-35.3 0-64-28.7-64-64L0 128z"/></symbol>
+      <symbol id="wk-icon-solid-arrow-right" viewBox="0 0 448 512"><path d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></symbol>
+      <symbol id="wk-icon-solid-arrow-trend-up" viewBox="0 0 576 512"><path d="M384 160c-17.7 0-32-14.3-32-32s14.3-32 32-32l160 0c17.7 0 32 14.3 32 32l0 160c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-82.7L342.6 374.6c-12.5 12.5-32.8 12.5-45.3 0L192 269.3 54.6 406.6c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3l160-160c12.5-12.5 32.8-12.5 45.3 0L320 306.7 466.7 160 384 160z"/></symbol>
+      <symbol id="wk-icon-solid-arrow-up-right-from-square" viewBox="0 0 512 512"><path d="M320 0c-17.7 0-32 14.3-32 32s14.3 32 32 32l82.7 0L201.4 265.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L448 109.3l0 82.7c0 17.7 14.3 32 32 32s32-14.3 32-32l0-160c0-17.7-14.3-32-32-32L320 0zM80 32C35.8 32 0 67.8 0 112L0 432c0 44.2 35.8 80 80 80l320 0c44.2 0 80-35.8 80-80l0-112c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 112c0 8.8-7.2 16-16 16L80 448c-8.8 0-16-7.2-16-16l0-320c0-8.8 7.2-16 16-16l112 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L80 32z"/></symbol>
+      <symbol id="wk-icon-solid-bars" viewBox="0 0 448 512"><path d="M0 96C0 78.3 14.3 64 32 64l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 128C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 288c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32L32 448c-17.7 0-32-14.3-32-32s14.3-32 32-32l384 0c17.7 0 32 14.3 32 32z"/></symbol>
+      <symbol id="wk-icon-solid-bolt" viewBox="0 0 448 512"><path d="M349.4 44.6c5.9-13.7 1.5-29.7-10.6-38.5s-28.6-8-39.9 1.8l-256 224c-10 8.8-13.6 22.9-8.9 35.3S50.7 288 64 288l111.5 0L98.6 467.4c-5.9 13.7-1.5 29.7 10.6 38.5s28.6 8 39.9-1.8l256-224c10-8.8 13.6-22.9 8.9-35.3s-16.6-20.7-30-20.7l-111.5 0L349.4 44.6z"/></symbol>
+      <symbol id="wk-icon-solid-briefcase" viewBox="0 0 512 512"><path d="M184 48l144 0c4.4 0 8 3.6 8 8l0 40L176 96l0-40c0-4.4 3.6-8 8-8zm-56 8l0 40L64 96C28.7 96 0 124.7 0 160l0 96 192 0 128 0 192 0 0-96c0-35.3-28.7-64-64-64l-64 0 0-40c0-30.9-25.1-56-56-56L184 0c-30.9 0-56 25.1-56 56zM512 288l-192 0 0 32c0 17.7-14.3 32-32 32l-64 0c-17.7 0-32-14.3-32-32l0-32L0 288 0 416c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-128z"/></symbol>
+      <symbol id="wk-icon-solid-bullhorn" viewBox="0 0 512 512"><path d="M480 32c0-12.9-7.8-24.6-19.8-29.6s-25.7-2.2-34.9 6.9L381.7 53c-48 48-113.1 75-181 75l-8.7 0-32 0-96 0c-35.3 0-64 28.7-64 64l0 96c0 35.3 28.7 64 64 64l0 128c0 17.7 14.3 32 32 32l64 0c17.7 0 32-14.3 32-32l0-128 8.7 0c67.9 0 133 27 181 75l43.6 43.6c9.2 9.2 22.9 11.9 34.9 6.9s19.8-16.6 19.8-29.6l0-147.6c18.6-8.8 32-32.5 32-60.4s-13.4-51.6-32-60.4L480 32zm-64 76.7L416 240l0 131.3C357.2 317.8 280.5 288 200.7 288l-8.7 0 0-96 8.7 0c79.8 0 156.5-29.8 215.3-83.3z"/></symbol>
+      <symbol id="wk-icon-solid-bullseye" viewBox="0 0 512 512"><path d="M448 256A192 192 0 1 0 64 256a192 192 0 1 0 384 0zM0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256zm256 80a80 80 0 1 0 0-160 80 80 0 1 0 0 160zm0-224a144 144 0 1 1 0 288 144 144 0 1 1 0-288zM224 256a32 32 0 1 1 64 0 32 32 0 1 1 -64 0z"/></symbol>
+      <symbol id="wk-icon-solid-chart-line" viewBox="0 0 512 512"><path d="M64 64c0-17.7-14.3-32-32-32S0 46.3 0 64L0 400c0 44.2 35.8 80 80 80l400 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L80 416c-8.8 0-16-7.2-16-16L64 64zm406.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L320 210.7l-57.4-57.4c-12.5-12.5-32.8-12.5-45.3 0l-112 112c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L240 221.3l57.4 57.4c12.5 12.5 32.8 12.5 45.3 0l128-128z"/></symbol>
+      <symbol id="wk-icon-solid-chevron-down" viewBox="0 0 512 512"><path d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"/></symbol>
+      <symbol id="wk-icon-solid-code" viewBox="0 0 640 512"><path d="M392.8 1.2c-17-4.9-34.7 5-39.6 22l-128 448c-4.9 17 5 34.7 22 39.6s34.7-5 39.6-22l128-448c4.9-17-5-34.7-22-39.6zm80.6 120.1c-12.5 12.5-12.5 32.8 0 45.3L562.7 256l-89.4 89.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l112-112c12.5-12.5 12.5-32.8 0-45.3l-112-112c-12.5-12.5-32.8-12.5-45.3 0zm-306.7 0c-12.5-12.5-32.8-12.5-45.3 0l-112 112c-12.5 12.5-12.5 32.8 0 45.3l112 112c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256l89.4-89.4c12.5-12.5 12.5-32.8 0-45.3z"/></symbol>
+      <symbol id="wk-icon-solid-diagram-project" viewBox="0 0 576 512"><path d="M0 80C0 53.5 21.5 32 48 32l96 0c26.5 0 48 21.5 48 48l0 16 192 0 0-16c0-26.5 21.5-48 48-48l96 0c26.5 0 48 21.5 48 48l0 96c0 26.5-21.5 48-48 48l-96 0c-26.5 0-48-21.5-48-48l0-16-192 0 0 16c0 1.7-.1 3.4-.3 5L272 288l96 0c26.5 0 48 21.5 48 48l0 96c0 26.5-21.5 48-48 48l-96 0c-26.5 0-48-21.5-48-48l0-96c0-1.7 .1-3.4 .3-5L144 224l-96 0c-26.5 0-48-21.5-48-48L0 80z"/></symbol>
+      <symbol id="wk-icon-solid-folder-open" viewBox="0 0 576 512"><path d="M88.7 223.8L0 375.8 0 96C0 60.7 28.7 32 64 32l117.5 0c17 0 33.3 6.7 45.3 18.7l26.5 26.5c12 12 28.3 18.7 45.3 18.7L416 96c35.3 0 64 28.7 64 64l0 32-336 0c-22.8 0-43.8 12.1-55.3 31.8zm27.6 16.1C122.1 230 132.6 224 144 224l400 0c11.5 0 22 6.1 27.7 16.1s5.7 22.2-.1 32.1l-112 192C453.9 474 443.4 480 432 480L32 480c-11.5 0-22-6.1-27.7-16.1s-5.7-22.2 .1-32.1l112-192z"/></symbol>
+      <symbol id="wk-icon-solid-gear" viewBox="0 0 512 512"><path d="M495.9 166.6c3.2 8.7 .5 18.4-6.4 24.6l-43.3 39.4c1.1 8.3 1.7 16.8 1.7 25.4s-.6 17.1-1.7 25.4l43.3 39.4c6.9 6.2 9.6 15.9 6.4 24.6c-4.4 11.9-9.7 23.3-15.8 34.3l-4.7 8.1c-6.6 11-14 21.4-22.1 31.2c-5.9 7.2-15.7 9.6-24.5 6.8l-55.7-17.7c-13.4 10.3-28.2 18.9-44 25.4l-12.5 57.1c-2 9.1-9 16.3-18.2 17.8c-13.8 2.3-28 3.5-42.5 3.5s-28.7-1.2-42.5-3.5c-9.2-1.5-16.2-8.7-18.2-17.8l-12.5-57.1c-15.8-6.5-30.6-15.1-44-25.4L83.1 425.9c-8.8 2.8-18.6 .3-24.5-6.8c-8.1-9.8-15.5-20.2-22.1-31.2l-4.7-8.1c-6.1-11-11.4-22.4-15.8-34.3c-3.2-8.7-.5-18.4 6.4-24.6l43.3-39.4C64.6 273.1 64 264.6 64 256s.6-17.1 1.7-25.4L22.4 191.2c-6.9-6.2-9.6-15.9-6.4-24.6c4.4-11.9 9.7-23.3 15.8-34.3l4.7-8.1c6.6-11 14-21.4 22.1-31.2c5.9-7.2 15.7-9.6 24.5-6.8l55.7 17.7c13.4-10.3 28.2-18.9 44-25.4l12.5-57.1c2-9.1 9-16.3 18.2-17.8C227.3 1.2 241.5 0 256 0s28.7 1.2 42.5 3.5c9.2 1.5 16.2 8.7 18.2 17.8l12.5 57.1c15.8 6.5 30.6 15.1 44 25.4l55.7-17.7c8.8-2.8 18.6-.3 24.5 6.8c8.1 9.8 15.5 20.2 22.1 31.2l4.7 8.1c6.1 11 11.4 22.4 15.8 34.3zM256 336a80 80 0 1 0 0-160 80 80 0 1 0 0 160z"/></symbol>
+      <symbol id="wk-icon-solid-pen-ruler" viewBox="0 0 512 512"><path d="M469.3 19.3l23.4 23.4c25 25 25 65.5 0 90.5l-56.4 56.4L322.3 75.7l56.4-56.4c25-25 65.5-25 90.5 0zM44.9 353.2L299.7 98.3 413.7 212.3 158.8 467.1c-6.7 6.7-15.1 11.6-24.2 14.2l-104 29.7c-8.4 2.4-17.4 .1-23.6-6.1s-8.5-15.2-6.1-23.6l29.7-104c2.6-9.2 7.5-17.5 14.2-24.2zM249.4 103.4L103.4 249.4 16 161.9c-18.7-18.7-18.7-49.1 0-67.9L94.1 16c18.7-18.7 49.1-18.7 67.9 0l19.8 19.8c-.3 .3-.7 .6-1 .9l-64 64c-6.2 6.2-6.2 16.4 0 22.6s16.4 6.2 22.6 0l64-64c.3-.3 .6-.7 .9-1l45.1 45.1zM408.6 262.6l45.1 45.1c-.3 .3-.7 .6-1 .9l-64 64c-6.2 6.2-6.2 16.4 0 22.6s16.4 6.2 22.6 0l64-64c.3-.3 .6-.7 .9-1L496 350.1c18.7 18.7 18.7 49.1 0 67.9L417.9 496c-18.7 18.7-49.1 18.7-67.9 0l-87.4-87.4L408.6 262.6z"/></symbol>
+      <symbol id="wk-icon-solid-pen-to-square" viewBox="0 0 512 512"><path d="M471.6 21.7c-21.9-21.9-57.3-21.9-79.2 0L362.3 51.7l97.9 97.9 30.1-30.1c21.9-21.9 21.9-57.3 0-79.2L471.6 21.7zm-299.2 220c-6.1 6.1-10.8 13.6-13.5 21.9l-29.6 88.8c-2.9 8.6-.6 18.1 5.8 24.6s15.9 8.7 24.6 5.8l88.8-29.6c8.2-2.7 15.7-7.4 21.9-13.5L437.7 172.3 339.7 74.3 172.4 241.7zM96 64C43 64 0 107 0 160L0 416c0 53 43 96 96 96l256 0c53 0 96-43 96-96l0-96c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 96c0 17.7-14.3 32-32 32L96 448c-17.7 0-32-14.3-32-32l0-256c0-17.7 14.3-32 32-32l96 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L96 64z"/></symbol>
+      <symbol id="wk-icon-solid-rocket" viewBox="0 0 512 512"><path d="M156.6 384.9L125.7 354c-8.5-8.5-11.5-20.8-7.7-32.2c3-8.9 7-20.5 11.8-33.8L24 288c-8.6 0-16.6-4.6-20.9-12.1s-4.2-16.7 .2-24.1l52.5-88.5c13-21.9 36.5-35.3 61.9-35.3l82.3 0c2.4-4 4.8-7.7 7.2-11.3C289.1-4.1 411.1-8.1 483.9 5.3c11.6 2.1 20.6 11.2 22.8 22.8c13.4 72.9 9.3 194.8-111.4 276.7c-3.5 2.4-7.3 4.8-11.3 7.2l0 82.3c0 25.4-13.4 49-35.3 61.9l-88.5 52.5c-7.4 4.4-16.6 4.5-24.1 .2s-12.1-12.2-12.1-20.9l0-107.2c-14.1 4.9-26.4 8.9-35.7 11.9c-11.2 3.6-23.4 .5-31.8-7.8zM384 168a40 40 0 1 0 0-80 40 40 0 1 0 0 80z"/></symbol>
+      <symbol id="wk-icon-solid-star" viewBox="0 0 576 512"><path d="M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z"/></symbol>
+      <symbol id="wk-icon-solid-window-maximize" viewBox="0 0 512 512"><path d="M64 32C28.7 32 0 60.7 0 96L0 416c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-320c0-35.3-28.7-64-64-64L64 32zM96 96l320 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L96 160c-17.7 0-32-14.3-32-32s14.3-32 32-32z"/></symbol>
+      <symbol id="wk-icon-solid-xmark" viewBox="0 0 384 512"><path d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"/></symbol>
+  </svg>
 
   <script defer src="assets/navigation.js"></script>
 </body>
