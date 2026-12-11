@@ -12,7 +12,7 @@ Na 2.0, a fotografia prismática preenchia a abertura, mas os três atalhos comp
 - Projetos, experiência, formação e certificações usam marfim editorial. Sobre e trajetória formam um capítulo contínuo em grafite. Especialidades, serviços e contato usam obsidiana.
 - Os registros de projeto separam título e documentação técnica. A experiência reserva uma coluna para períodos quando há espaço. Os serviços usam uma sequência numerada com divisórias.
 - A fotografia institucional cobre a seção do laboratório, com quatro etapas de trabalho sobrepostas. O retrato aprovado aparece inteiro na seção Sobre.
-- O CSS utilitário local compartilha os papéis cromáticos da folha de identidade. O HTML e o JavaScript continuam estáticos. O arquivo de URLs das plataformas, as imagens oficiais e os dois estudos de caso permanecem idênticos aos da versão de referência.
+- O CSS utilitário local compartilha os papéis cromáticos da folha de identidade. As famílias Cormorant Garamond, Inter e JetBrains Mono são servidas localmente em WOFF2, com suas licenças. O HTML e o JavaScript continuam estáticos. O arquivo de URLs das plataformas, as imagens oficiais e os dois estudos de caso permanecem idênticos aos da versão de referência.
 
 ## Referências visuais
 

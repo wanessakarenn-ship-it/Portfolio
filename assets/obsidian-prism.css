@@ -1,3 +1,37 @@
+/* Local Latin font subsets for the Portuguese portfolio */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url(./fonts/cormorant-garamond-italic.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 500 600;
+  font-display: swap;
+  src: url(./fonts/cormorant-garamond.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url(./fonts/inter.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(./fonts/jetbrains-mono.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /* Institutional palette and typography */
 :root {
   color-scheme: dark;
@@ -184,6 +218,7 @@ header.sticky > .site-container { min-height: var(--header); padding-block: 8px;
 
 #experiencia .space-y-6 > article { background: transparent; border: 0; border-top: 1px solid var(--amethyst); margin-top: 0; padding: 32px 0; }
 .experience-heading { display: grid; gap: 8px 24px; align-items: baseline; margin-bottom: 16px; }
+.experience-heading > div > span { display: block; }
 .experience-heading h3 { font: 500 clamp(1.75rem, 3.3vw, 2.75rem)/1.05 var(--editorial); }
 .experience-heading > div { grid-column: 2; grid-row: 1; }
 .experience-heading > .wk-experience-meta { grid-column: 1; grid-row: 1; font: 500 .8125rem/1.6 var(--mono); color: var(--amethyst); }
