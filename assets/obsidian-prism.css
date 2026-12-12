@@ -110,8 +110,8 @@ main > section:not(#inicio) > .site-container { padding-block: var(--section); }
 .colophon, .annotation, .wk-learning-feature__note, .wk-redesign-project__disclaimer {
   font: 400 .875rem/1.6 var(--sans); color: var(--accent);
 }
-.skip-link { position: fixed; top: 12px; left: 12px; z-index: 120; padding: 12px 20px; color: var(--obsidian); background: var(--ivory); transform: translateY(-160%); }
-.skip-link:focus { transform: none; }
+.skip-link { position: fixed; top: 12px; left: 12px; z-index: 120; padding: 12px 20px; color: var(--obsidian); background: var(--ivory); clip-path: inset(50%); }
+.skip-link:focus { clip-path: none; }
 header.sticky { position: fixed; inset: 0 0 auto; background: linear-gradient(var(--night),transparent); z-index: 50; transition: background-color .2s; }
 header.obsidian-scrolled, header.menu-open { background: var(--night); }
 .top-line, .wordmark, .nav-tools, .wk-primary-nav { display: flex; align-items: center; }

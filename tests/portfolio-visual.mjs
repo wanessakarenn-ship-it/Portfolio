@@ -107,8 +107,16 @@ for(const width of widths){
    await page.emulateMedia({reducedMotion:'no-preference'});
  }
  {
+  const skip=page.locator('.skip-link');
+  const clipped=()=>skip.evaluate(e=>getComputedStyle(e).clipPath!=='none');
+  if(!await clipped())errors.push(width+'px: skip link visible out of focus');
+  await page.keyboard.press('Tab');
+  if(await clipped()||!await skip.evaluate(e=>e===document.activeElement)){
+    errors.push(width+'px: skip link did not appear on first Tab');
+  }
   const menu=page.locator('#menu-toggle');
   await menu.focus();
+  if(!await clipped())errors.push(width+'px: skip link still visible after focus left');
   await page.keyboard.press('Enter');
   if(await menu.getAttribute('aria-expanded')!=='true')errors.push(`${width}: mobile menu did not expand`);
   await page.keyboard.press('Tab');
