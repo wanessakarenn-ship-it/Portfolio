@@ -21,8 +21,20 @@ check('Portrait stays archived and is never requested, including on mobile',()=>
  // A portrait orientation media query names a viewport, not an image.
  const assetCSS=css.replace(/\(orientation:\s*portrait\)/gi,'');
  assert.ok(!/retrato|portrait|profissional\.webp/i.test(html+assetCSS+nav+projects));
- assert.deepEqual([...html.matchAll(/<img [^>]*src="([^"]+)"/g)].map(m=>m[1]),['assets/wk-editorial.svg','assets/wk-editorial.svg']);
+ assert.deepEqual([...html.matchAll(/<img [^>]*src="([^"]+)"/g)].map(m=>m[1]),[
+   'assets/wk-editorial.svg','assets/estudo-leads.webp','assets/estudo-studio.webp','assets/wk-editorial.svg'
+ ]);
  for(const [,asset] of css.matchAll(/url\(["']?\.\/([^"')]+)/g))assert.ok(existsSync(resolve(root,'assets',asset.split('?')[0])),asset);
+});
+check('The gallery opens the actual cases and the service questions expand without JS',()=>{
+ const gallery=[...html.matchAll(/<a class="case-view" href="([^"]+)"[^>]*>([\s\S]+?)<\/a>/g)];
+ assert.deepEqual(gallery.map(m=>m[1]),['demos/lead-intelligence/index.html','demos/studio-visual/index.html']);
+ for (const [,url,card] of gallery){
+  assert.ok(existsSync(resolve(root,url)));
+  assert.match(card,/<img alt="" width="\d+" height="\d+" loading="lazy"[^>]*>/);
+ }
+ assert.equal((html.match(/<summary><h3>.*?<span class="question">/g)||[]).length,6);
+ assert.ok(css.includes('url("./placas-opticas.webp")'));
 });
 check('Profile schema, project links and sitemap describe the same site',()=>{
  const graph=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)[1])['@graph'];

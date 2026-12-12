@@ -127,6 +127,18 @@ for(const width of widths){
   if(await menu.getAttribute('aria-expanded')!=='false')errors.push(`${width}: mobile menu did not close`);
   if(!await menu.evaluate(el=>el===document.activeElement))errors.push(`${width}: mobile menu did not restore focus`);
  }
+ // Enlarge all content without losing the original resting-state screenshots.
+ const sectionsToTest = page.locator('.case-notes, .story-more, .service-register details, .academic-project');
+ if(await sectionsToTest.count()!==11)errors.push(width+'px: missing disclosure');
+ for(const item of await sectionsToTest.all()){
+   await item.locator('summary').press('Enter');
+   if(!await item.evaluate(el=>el.open))errors.push(width+'px: inaccessible detail');
+ }
+ if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))errors.push(width+'px: overflow after expansion');
+ for(const item of await sectionsToTest.all()){
+   await item.locator('summary').press('Space');
+   if(await item.evaluate(el=>el.open))errors.push(width+'px: detail did not close');
+ }
  await page.locator('#projetos').evaluate(section=>window.scrollTo({top:section.offsetTop,behavior:'instant'}));
  await page.waitForFunction(()=>document.querySelector('.nav-link[href="#projetos"][aria-current="location"]'));
  if(width===390||width===1440){

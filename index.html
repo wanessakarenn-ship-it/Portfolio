@@ -18,7 +18,7 @@
     <meta property="og:description" content="Tecnologia, criatividade e inteligência em movimento. Projetos digitais, trajetória e experiência profissional de Wanessa Karen.">
     <meta property="og:url" content="https://creativedigitallab.com.br/">
     <meta property="og:locale" content="pt_BR">
-    <link rel="stylesheet" href="assets/obsidian-prism.css?v=atelier-6">
+    <link rel="stylesheet" href="assets/obsidian-prism.css?v=estudio-7">
     <script defer src="assets/project-links.js"></script>
     <meta property="og:image" content="https://creativedigitallab.com.br/assets/obsidian-hero.jpg">
     <meta property="og:image:width" content="1672">
@@ -105,7 +105,7 @@
         <a href="#inicio" class="wordmark" aria-label="Creative Digital Lab — Início">
           <span class="wk-header-official-mark"><img class="wk-approved-mark" src="assets/wk-editorial.svg" width="96" height="64" alt="Monograma WK"></span>
           <span class="wk-header-name">Creative Digital Lab</span>
-        </a>
+       </a>
         <nav class="wk-primary-nav" aria-label="Navegação principal">
           <a class="nav-link" href="#inicio">Início</a>
           <a class="nav-link" href="#projetos">Projetos</a>
@@ -140,7 +140,7 @@
         <div class="wk-reference-masthead site-container" aria-label="Identidade Wanessa Karen Creative Digital Lab" role="group">
           <div class="optic" aria-hidden="true"></div>
           <p class="wk-reference-masthead__name">Wanessa Karen</p>
-          <h1 id="hero-title" class="wk-reference-masthead__motto"><span>Tecnologia,</span> <span class="script-word">criatividade</span> <span>e inteligência</span> <em>em movimento.</em></h1>
+          <h1 id="hero-title" class="wk-reference-masthead__motto"><span>Tecnologia,</span> <span>criatividade</span> <span>e inteligência</span> <em>em movimento.</em></h1>
           <p class="wk-reference-masthead__description">Desenvolvo experiências digitais, sistemas e soluções inteligentes que conectam estratégia, design e tecnologia.</p>
           <div class="wk-reference-actions">
             <a href="#projetos">Conheça meus projetos</a>
@@ -181,31 +181,39 @@
             <article class="wk-redesign-project" aria-labelledby="lead-card-title">
               <div class="wk-redesign-project__body">
                 <div class="project-story">
+                  <a class="case-view" href="demos/lead-intelligence/index.html" aria-label="Explorar estudo de caso de Lead Intelligence AI">
+                    <span class="case-frame">
+                      <img alt="" width="963" height="594" loading="lazy" decoding="async" src="assets/estudo-leads.webp">
+                    </span>
+                    <span class="case-action">Explorar estudo de caso</span>
+                  </a>
                   <p class="wk-redesign-project__type">Software e inteligência artificial</p>
                   <h3 id="lead-card-title">Lead Intelligence AI</h3>
                   <p class="abstract">Plataforma para importação, organização e auditoria inteligente de leads, com histórico, filas de revisão e arquitetura preparada para evolução das integrações.</p>
                   <div class="wk-redesign-project__links">
-                    <a href="demos/lead-intelligence/index.html" aria-label="Explorar estudo de caso de Lead Intelligence AI">Explorar estudo de caso</a>
                     <a href="https://github.com/wanessakarenn-ship-it/Plataforma-de-Auditoria-Inteligente-de-Leads-com-IA/tree/feat/sprint-03-homologacao-completa" target="_blank" rel="noopener noreferrer">Código e homologação</a>
                   </div>
                 </div>
                 <div class="project-tech">
-                  <dl class="project-spec">
-                    <div>
-                      <dt>Arquitetura</dt>
-                      <dd>Frontend administrativo em Next.js com Firebase Auth e API FastAPI. A integração com PostgreSQL e as migrações Alembic seguem em homologação.</dd>
+                  <details class="case-notes">
+                    <summary>Arquitetura e tecnologias</summary>
+                    <dl class="project-spec">
+                      <div>
+                        <dt>Arquitetura</dt>
+                        <dd>Frontend administrativo em Next.js com Firebase Auth e API FastAPI. A integração com PostgreSQL e as migrações Alembic seguem em homologação.</dd>
+                      </div>
+                    </dl>
+                    <div class="wk-redesign-project__tags">
+                      <span>FastAPI</span>
+                      <span>Next.js</span>
+                      <span>TypeScript</span>
+                      <span>SQLAlchemy</span>
+                      <span>UX/UI</span>
                     </div>
-                  </dl>
-                  <div class="wk-redesign-project__tags">
-                    <span>FastAPI</span>
-                    <span>Next.js</span>
-                    <span>TypeScript</span>
-                    <span>SQLAlchemy</span>
-                    <span>UX/UI</span>
-                  </div>
+                  </details>
                   <p class="wk-redesign-project__disclaimer">Prévia com dados sintéticos. Integração operacional ainda em homologação.</p>
                   <div class="obsidian-platform-action">
-                    <button type="button" aria-describedby="lead-platform-status" data-platform="lead" disabled>Acessar plataforma<span aria-hidden="true">↗</span></button>
+                    <button type="button" aria-describedby="lead-platform-status" data-platform="lead" disabled>Acessar plataforma</button>
                     <small id="lead-platform-status" data-platform-status="lead">Link disponível após implantação.</small>
                   </div>
                 </div>
@@ -214,28 +222,36 @@
             <article class="wk-redesign-project" aria-labelledby="studio-card-title">
               <div class="wk-redesign-project__body">
                 <div class="project-story">
+                  <a class="case-view" href="demos/studio-visual/index.html" aria-label="Explorar estudo de caso de Studio Visual">
+                    <span class="case-frame">
+                      <img alt="" width="1316" height="557" loading="lazy" decoding="async" src="assets/estudo-studio.webp">
+                    </span>
+                    <span class="case-action">Explorar estudo de caso</span>
+                  </a>
                   <p class="wk-redesign-project__type">Editor visual autoral</p>
                   <h3 id="studio-card-title">Studio Visual</h3>
                   <p class="abstract">Evolução de um editor de landing pages com layouts flexíveis, componentes reutilizáveis, controles de edição e arquitetura de frontend.</p>
                   <div class="wk-redesign-project__links">
-                    <a href="demos/studio-visual/index.html" aria-label="Explorar estudo de caso de Studio Visual">Explorar estudo de caso</a>
                     <a href="https://studio-visual-preview.vercel.app/studio-v2.html" target="_blank" rel="noopener noreferrer">Testar o editor</a>
                     <a href="https://studio-visual-preview.vercel.app/" target="_blank" rel="noopener noreferrer">Abrir Studio Visual</a>
                   </div>
                 </div>
                 <div class="project-tech">
-                  <dl class="project-spec">
-                    <div>
-                      <dt>Arquitetura</dt>
-                      <dd>Frontend modular com biblioteca de blocos e controles de edição local. Os módulos disponíveis estão detalhados na prévia.</dd>
+                  <details class="case-notes">
+                    <summary>Arquitetura e tecnologias</summary>
+                    <dl class="project-spec">
+                      <div>
+                        <dt>Arquitetura</dt>
+                        <dd>Frontend modular com biblioteca de blocos e controles de edição local. Os módulos disponíveis estão detalhados na prévia.</dd>
+                      </div>
+                    </dl>
+                    <div class="wk-redesign-project__tags">
+                      <span>Editor visual</span>
+                      <span>Componentes</span>
+                      <span>UX/UI</span>
+                      <span>Frontend</span>
                     </div>
-                  </dl>
-                  <div class="wk-redesign-project__tags">
-                    <span>Editor visual</span>
-                    <span>Componentes</span>
-                    <span>UX/UI</span>
-                    <span>Frontend</span>
-                  </div>
+                  </details>
                   <details class="wk-studio-examples" aria-labelledby="wk-studio-examples-heading">
                     <summary id="wk-studio-examples-heading">Exemplos disponíveis na prévia</summary>
                     <div class="wk-studio-examples__grid">
@@ -256,7 +272,7 @@
                   </details>
                   <p class="wk-redesign-project__disclaimer">Frontend demonstrativo com projetos fictícios. O editor tem funcionalidades locais, enquanto integrações SaaS permanecem em evolução.</p>
                   <div class="obsidian-platform-action">
-                    <button type="button" aria-describedby="studio-platform-status" data-platform="studio" disabled>Acessar plataforma<span aria-hidden="true">↗</span></button>
+                    <button type="button" aria-describedby="studio-platform-status" data-platform="studio" disabled>Acessar plataforma</button>
                     <small id="studio-platform-status" data-platform-status="studio">Link disponível após implantação.</small>
                   </div>
                 </div>
@@ -279,7 +295,7 @@
               <p class="project-tools">Gestão de competências · Indicadores · Matriz Nine Box</p>
               <p class="wk-redesign-project__disclaimer">A apresentação descreve a concepção e o escopo do projeto, sem atestar a implementação ou a homologação de todos os módulos.</p>
               <div class="obsidian-platform-action">
-                <button type="button" aria-describedby="cda-platform-status" data-platform="cda" disabled>Acessar plataforma<span aria-hidden="true">↗</span></button>
+                <button type="button" aria-describedby="cda-platform-status" data-platform="cda" disabled>Acessar plataforma</button>
                 <small id="cda-platform-status" data-platform-status="cda">Link disponível após implantação.</small>
               </div>
             </div>
@@ -338,6 +354,7 @@
               <a href="#contato" class="cdl-action-secondary">Entrar em contato</a>
             </div>
           </div>
+          <div class="layer-study" aria-hidden="true"></div>
           <div class="cdl-feature">
             <p class="cdl-experience-pill"><strong>+7</strong><span>ANOS EM MARKETING DIGITAL</span></p>
             <div class="wk-redesign-profile-skills" aria-label="Três dimensões da minha atuação" role="group">
@@ -397,18 +414,18 @@
                 <p>
               Sou uma profissional movida pela sinergia entre tecnologia, dados e comportamento humano. Com mais de 7 anos de experiência em marketing digital, gestão de tráfego pago e inteligência de performance, desenvolvi ao longo da minha trajetória uma visão estratégica orientada a resultados, crescimento e tomada de decisão baseada em métricas.
             </p>
-                <p>
+                <details class="story-more">
+                  <summary>Minha transição para a tecnologia</summary>
+                  <p>
               Nos últimos anos, atuei diretamente na construção, otimização e escala de campanhas digitais, compreendendo profundamente a jornada do consumidor, aquisição de clientes e performance de canais. Essa vivência me proporcionou uma visão prática de negócio, mercado e geração de valor.
             </p>
-                <p>
+                  <p>
               Movida pelo desejo de evoluir e ampliar minha capacidade de impacto, iniciei minha transição para a área de tecnologia, direcionando minha formação para desenvolvimento de software e análise de sistemas. Hoje, uno conhecimento técnico e visão estratégica para criar soluções que não apenas funcionam, mas resolvem problemas reais e sustentam crescimento.
             </p>
-                <p>
+                  <p>
               Minha formação combina teoria, prática intensiva e atualização constante, com destaque para residência em desenvolvimento de servidores com JavaScript, estudos em Análise e Desenvolvimento de Sistemas e especializações complementares em tecnologia e performance.
             </p>
-                <p>
-              Meu diferencial está em conectar marketing, desenvolvimento, dados e estratégia em uma mesma visão de negócio, tornando meu perfil mais adaptável, atual e competitivo.
-            </p>
+                </details>
               </div>
             </div>
             <div class="marginalia">
@@ -425,6 +442,9 @@
                 <p>Rastreamento, integração de plataformas e análise de dados para apoiar decisões.</p>
               </article>
             </div>
+            <p class="perspective">
+              Meu diferencial está em conectar marketing, desenvolvimento, dados e estratégia em uma mesma visão de negócio, tornando meu perfil mais adaptável, atual e competitivo.
+            </p>
           </div>
         </div>
       </section>
@@ -501,7 +521,7 @@
                       <div>
                         <h5>Plataforma de Auditoria Inteligente de Leads</h5>
                         <p>Projeto de auditoria, análise e qualificação de oportunidades comerciais com recursos ainda em homologação.</p>
-                        <a href="demos/lead-intelligence/index.html">Explorar estudo de caso <span aria-hidden="true">↗</span></a>
+                        <a href="demos/lead-intelligence/index.html">Explorar estudo de caso</a>
                       </div>
                       <div>
                         <h5>Ecossistema de rastreamento e atribuição</h5>
@@ -821,40 +841,46 @@
           </div>
           <div class="service-register">
             <article>
-              <h3>Desenvolvimento web &amp; UX</h3>
-              <p class="question">Seu site dificulta o próximo passo do cliente?</p>
-              <p>Realizo desenvolvimento e reconstrução completa de interfaces de sites institucionais, landing pages e simuladores, incluindo arquitetura de interfaces, componentes, responsividade e experiência do usuário.</p>
-              <p class="colophon">Interfaces web, layouts e Git/GitHub</p>
+              <details>
+                <summary><h3>Desenvolvimento web &amp; UX <span class="question">Seu site dificulta o próximo passo do cliente?</span></h3></summary>
+                <p>Realizo desenvolvimento e reconstrução completa de interfaces de sites institucionais, landing pages e simuladores, incluindo arquitetura de interfaces, componentes, responsividade e experiência do usuário.</p>
+                <p class="colophon">Interfaces web, layouts e Git/GitHub</p>
+              </details>
             </article>
             <article>
-              <h3>Automações &amp; integrações</h3>
-              <p class="question">Os leads se perdem entre o formulário e o CRM?</p>
-              <p>Desenho e testo fluxos com webhooks, APIs e validação de dados, conectando formulários e jornadas digitais ao n8n e ao Salesforce para apoiar o processo comercial.</p>
-              <p class="colophon">n8n, Salesforce, webhooks e APIs</p>
+              <details>
+                <summary><h3>Automações &amp; integrações <span class="question">Os leads se perdem entre o formulário e o CRM?</span></h3></summary>
+                <p>Desenho e testo fluxos com webhooks, APIs e validação de dados, conectando formulários e jornadas digitais ao n8n e ao Salesforce para apoiar o processo comercial.</p>
+                <p class="colophon">n8n, Salesforce, webhooks e APIs</p>
+              </details>
             </article>
             <article>
-              <h3>Campanhas &amp; performance</h3>
-              <p class="question">Quais campanhas atraem oportunidades relevantes?</p>
-              <p>Estruturo campanhas, analiso a qualidade dos leads e acompanho oportunidades de otimização dos canais pagos, conectando a comunicação aos objetivos comerciais.</p>
-              <p class="colophon">Google Ads, Meta Ads e LinkedIn Ads</p>
+              <details>
+                <summary><h3>Campanhas &amp; performance <span class="question">Quais campanhas atraem oportunidades relevantes?</span></h3></summary>
+                <p>Estruturo campanhas, analiso a qualidade dos leads e acompanho oportunidades de otimização dos canais pagos, conectando a comunicação aos objetivos comerciais.</p>
+                <p class="colophon">Google Ads, Meta Ads e LinkedIn Ads</p>
+              </details>
             </article>
             <article>
-              <h3>Dados &amp; mensuração</h3>
-              <p class="question">As plataformas contam histórias diferentes?</p>
-              <p>Reviso UTMs, eventos de conversão, parâmetros de campanhas e integrações de rastreamento para melhorar a consistência dos dados entre mídia, site e CRM.</p>
-              <p class="colophon">GA4, GTM, UTMs e conversões</p>
+              <details>
+                <summary><h3>Dados &amp; mensuração <span class="question">As plataformas contam histórias diferentes?</span></h3></summary>
+                <p>Reviso UTMs, eventos de conversão, parâmetros de campanhas e integrações de rastreamento para melhorar a consistência dos dados entre mídia, site e CRM.</p>
+                <p class="colophon">GA4, GTM, UTMs e conversões</p>
+              </details>
             </article>
             <article>
-              <h3>Produtos &amp; ferramentas internas</h3>
-              <p class="question">A equipe recria as mesmas páginas a cada campanha?</p>
-              <p>Trabalho na evolução do Studio Visual e de componentes reutilizáveis, com foco em personalização, consistência de interfaces e processos de publicação controlados.</p>
-              <p class="colophon">Studio Visual, componentes e testes</p>
+              <details>
+                <summary><h3>Produtos &amp; ferramentas internas <span class="question">A equipe recria as mesmas páginas a cada campanha?</span></h3></summary>
+                <p>Trabalho na evolução do Studio Visual e de componentes reutilizáveis, com foco em personalização, consistência de interfaces e processos de publicação controlados.</p>
+                <p class="colophon">Studio Visual, componentes e testes</p>
+              </details>
             </article>
             <article>
-              <h3>IA aplicada ao trabalho</h3>
-              <p class="question">Onde a IA pode ajudar a equipe a revisar o trabalho?</p>
-              <p>Utilizo ferramentas de inteligência artificial como apoio à prototipação, análise de problemas, implementação, testes, revisão de conteúdo e documentação técnica.</p>
-              <p class="colophon">IA assistiva, prototipação e documentação</p>
+              <details>
+                <summary><h3>IA aplicada ao trabalho <span class="question">Onde a IA pode ajudar a equipe a revisar o trabalho?</span></h3></summary>
+                <p>Utilizo ferramentas de inteligência artificial como apoio à prototipação, análise de problemas, implementação, testes, revisão de conteúdo e documentação técnica.</p>
+                <p class="colophon">IA assistiva, prototipação e documentação</p>
+              </details>
             </article>
           </div>
           <div class="lab-workflow">
@@ -876,7 +902,7 @@
               <h2 id="obsidian-lab-title" class="section-title">Um laboratório <em>de possibilidades.</em></h2>
               <p>O Creative Digital Lab conecta estratégia, design e engenharia na criação de websites, sistemas, aplicativos e experiências digitais inteligentes.</p>
               <p>Da investigação do problema à implementação e validação, a proposta é desenvolver soluções com propósito, cuidado visual e rigor técnico.</p>
-              <a href="#contato" class="obsidian-lab-link">Vamos conversar <span aria-hidden="true">↗</span></a>
+              <a href="#contato" class="obsidian-lab-link">Vamos conversar</a>
             </div>
             <div class="obsidian-method">
               <div>
@@ -912,7 +938,7 @@
                   <span class="wk-learning-card__eyebrow">Imersão profissional</span>
                   <span class="wk-learning-card__meta">240 horas · Abr a Jun 2026</span>
                 </div>
-                <h3>Residência Tecnológica · Bolsa Futuro Digital</h3>
+                <h3>Residência Tecnológica <span hidden>·</span> <span class="study-program">Bolsa Futuro Digital</span></h3>
                 <p>Softex · Programa Bolsa Futuro Digital</p>
               </div>
               <div class="study-copy">
@@ -930,7 +956,7 @@
                   <span class="wk-learning-card__eyebrow">Especialização técnica</span>
                   <span class="wk-learning-card__meta">200 horas · Ago 2025 a Jan 2026</span>
                 </div>
-                <h3>Backend JavaScript · Bolsa Futuro Digital</h3>
+                <h3>Backend JavaScript <span hidden>·</span> <span class="study-program">Bolsa Futuro Digital</span></h3>
                 <p>Aponti e Softex · Bolsa Futuro Digital</p>
               </div>
               <div class="study-copy">
@@ -945,12 +971,14 @@
                   <span>TypeScript</span>
                   <span>APIs e dados</span>
                 </div>
-                <div class="wk-learning-feature">
-                  <p class="wk-learning-feature__label">Projeto integrador</p>
-                  <h4>CDA · Ciclo de Desempenho e Avaliação</h4>
-                  <p>Proposta acadêmica de plataforma web para gestão de desempenho, competências e desenvolvimento profissional. O escopo contempla ciclos de avaliação, metas, feedbacks, indicadores e matriz Nine Box para analisar desempenho e potencial.</p>
-                  <p class="wk-learning-feature__note">A apresentação descreve a concepção e o escopo do projeto, sem atestar a implementação ou a homologação de todos os módulos.</p>
-                </div>
+                <details class="academic-project">
+                  <summary>Projeto integrador</summary>
+                  <div class="wk-learning-feature">
+                    <h4>CDA · Ciclo de Desempenho e Avaliação</h4>
+                    <p>Proposta acadêmica de plataforma web para gestão de desempenho, competências e desenvolvimento profissional. O escopo contempla ciclos de avaliação, metas, feedbacks, indicadores e matriz Nine Box para analisar desempenho e potencial.</p>
+                    <p class="wk-learning-feature__note">A apresentação descreve a concepção e o escopo do projeto, sem atestar a implementação ou a homologação de todos os módulos.</p>
+                  </div>
+                </details>
               </div>
             </article>
             <article class="wk-learning-card">
@@ -984,16 +1012,18 @@
               </div>
               <div class="study-copy">
                 <p>Formação técnica integrada, com estudos em logística, transporte rodoviário, planejamento operacional, engenharia de tráfego, estatística e gestão de processos.</p>
-                <div class="wk-learning-feature wk-learning-feature--field">
-                  <p class="wk-learning-feature__label">Estágio curricular obrigatório · Laboratório de Mobilidade</p>
-                  <h4>Pesquisa de tráfego e análise de dados viários</h4>
-                  <p>Mapeamento dos movimentos veiculares, contagem volumétrica em cruzamentos, organização e análise de informações de tráfego e estimativa do número de pesquisadores necessários para coleta de campo.</p>
-                  <div class="wk-learning-card__stat">
-                    <strong>300 horas</strong>
-                    <span>Cumpridas · Relatório aprovado em 06/03/2025</span>
+                <details class="academic-project">
+                  <summary>Estágio curricular obrigatório · Laboratório de Mobilidade</summary>
+                  <div class="wk-learning-feature">
+                    <h4>Pesquisa de tráfego e análise de dados viários</h4>
+                    <p>Mapeamento dos movimentos veiculares, contagem volumétrica em cruzamentos, organização e análise de informações de tráfego e estimativa do número de pesquisadores necessários para coleta de campo.</p>
+                    <div class="wk-learning-card__stat">
+                      <strong>300 horas</strong>
+                      <span>Cumpridas · Relatório aprovado em 06/03/2025</span>
+                    </div>
+                    <p class="wk-learning-feature__note">Atividade curricular realizada no IFG, distinta de vínculo profissional remunerado.</p>
                   </div>
-                  <p class="wk-learning-feature__note">Atividade curricular realizada no IFG, distinta de vínculo profissional remunerado.</p>
-                </div>
+                </details>
                 <div class="wk-learning-tags" aria-label="Competências aplicadas" role="group">
                   <span>Logística</span>
                   <span>Mobilidade urbana</span>
@@ -1148,13 +1178,13 @@
           <div class="contact-links">
             <a href="https://wa.me/5562993079183" target="_blank" rel="noopener noreferrer" class="contact-link">
             <span>Chamar no WhatsApp</span>
-          </a>
+         </a>
             <a href="https://www.linkedin.com/in/wanessa-karen-b70264272" target="_blank" rel="noopener noreferrer" class="contact-link">
           <span>LinkedIn</span>
-        </a>
+       </a>
             <a href="https://github.com/wanessakarenn-ship-it" target="_blank" rel="noopener noreferrer" class="contact-link">
           <span>GitHub</span>
-        </a>
+       </a>
           </div>
         </div>
       </section>
