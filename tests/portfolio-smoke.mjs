@@ -46,7 +46,7 @@ check('All expected editorial sections remain',()=>{
  for(const id of ['inicio','projetos','sobre','perfil-detalhado','experiencia','competencias','atuacao','formacao','certificacoes','contato'])assert.ok(html.includes('id="'+id+'"'),id);
 });
 check('Documented career and education content remains',()=>{
- for(const phrase of ['Grupo BC Energia','SOUB Digital','CiaG3','Técnico Integrado em Transporte Rodoviário','Residência Tecnológica','CDA | Ciclo de Desempenho e Avaliação'])assert.ok(html.includes(phrase),phrase);
+ for(const phrase of ['Grupo BC Energia','SOUB Digital','CiaG3','Técnico Integrado em Transporte Rodoviário','Residência Tecnológica','CDA · Ciclo de Desempenho e Avaliação'])assert.ok(html.includes(phrase),phrase);
 });
 check('Two main portfolio projects',()=>assert.equal((html.match(/class="wk-redesign-project"/g)||[]).length,2));
 check('Five skills groups and Studio Visual live examples',()=>{
@@ -92,7 +92,8 @@ check('Recovery uses official WK mark and six compact specialties',()=>{
  assert.ok(!hero.includes('cdl-aurora'),'obsolete decorative SVG was not removed');
 });
 check('First fold semantic and text requirements',()=>{
- assert.ok(html.includes('class="wk-reference-divider"'));
+ assert.ok(html.includes('<p class="wk-reference-masthead__name">Wanessa Karen</p>'));
+ assert.ok(!html.includes('wk-reference-divider'));
  assert.ok(html.includes('class="wk-header-name"') || html.includes('wk-header-name'));
  const title=html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
  assert.equal(title,'Tecnologia, criatividade e inteligência em movimento.');
@@ -101,6 +102,21 @@ check('First fold semantic and text requirements',()=>{
  assert.ok(hero.includes('href="#projetos"'));
  assert.ok(hero.includes('href="#contato"'));
  assert.equal(hero.match(/<h1/g)?.length||0,1);
+});
+check('Editorial labels use names and whitespace, keeping the professional figures',()=>{
+ assert.ok(!/data-index=|class="(?:project-index|service-number)"|<hr\b/.test(html));
+ assert.ok(!/>\s*0\d\s*(?:<|\/)|>\s*1[01]\s*\//.test(html));
+ assert.ok(!/attr\(data-index\)|counter\(|text-decoration:\s*underline/.test(css));
+ const features=studio.match(/<div class="studio-feature-strip"[\s\S]+?<\/div>\s*<\/div>/)?.[0];
+ assert.ok(features&&!/<span>\d+<\/span>/.test(features));
+ for(const text of ['+7','46,93%','9,79 / 10','440 horas','2026-11'])assert.ok(html.includes(text),text);
+});
+check('Case links stay with their descriptions and actions with their project',()=>{
+ for(const project of ['lead','studio','cda']){
+  const card=html.split('aria-labelledby="'+(project==='cda'?'cda-title':project+'-card-title')+'"')[1]?.split('</article>')[0];
+  assert.ok(card&&card.includes('data-platform="'+project+'"'));
+  if(project!=='cda')assert.ok(card.split('class="project-tech"')[0].includes('href="demos/'));
+ }
 });
 check('Original prism photograph exists and is JPEG',()=>{
  const p=resolve(root,'assets/obsidian-hero.jpg');assert.ok(existsSync(p));

@@ -82,6 +82,17 @@ for(const width of widths){
  if(result.brokenImages.length)errors.push(`${width}: missing images ${result.brokenImages.join(', ')}`);
  if(result.projectCount!==2)errors.push(`${width}: expected two projects`);
  if(result.professionalRecords<4)errors.push(`${width}: professional records missing`);
+ const clutter=await page.evaluate(()=>{
+   const boxes=document.querySelectorAll('main article, main section, main nav, main details, main summary, main a, main .terms > *, main .search-notes > *, header nav, footer');
+   const rules=[...boxes].filter(e=>{
+     const style=getComputedStyle(e);
+     return ['Top','Bottom','Left','Right'].some(side=>parseFloat(style['border'+side+'Width'])>0)||
+       style.textDecorationLine.includes('underline');
+   });
+   const labels=[...document.querySelectorAll('.lab-eyebrow,.wk-learning-card__eyebrow,.service-register span,.lab-workflow span,.obsidian-method small')];
+   return {rules:rules.length,numbered:labels.filter(e=>/^\s*\d+\b/.test(e.textContent)).length};
+ });
+ if(clutter.rules||clutter.numbered)errors.push(width+'px: unexpected dividers or numbering '+JSON.stringify(clutter));
  const badActions=await page.locator('button[data-platform]').evaluateAll(buttons=>
    buttons.filter(b=>b.offsetHeight<44 || parseFloat(getComputedStyle(b).paddingInlineStart)<12).length);
  if(badActions)errors.push(width+'px: review platform button size and inset');
