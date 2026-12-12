@@ -10,7 +10,28 @@ const studio=readFileSync(resolve(root,'demos/studio-visual/index.html'),'utf8')
 const checks=[];
 function check(name,fn){try{fn();checks.push(['PASS',name]);}catch(error){checks.push(['FAIL',name,error.message]);}}
 check('One primary heading',()=>assert.equal((html.match(/<h1\b/g)||[]).length,1));
-check('Compiled utility CSS and the design system load locally',()=>assert.deepEqual([...html.matchAll(/href="(assets\/[^"]+\.css)"/g)].map(x=>x[1]),['assets/obsidian-utilities.css','assets/obsidian-prism.css']));
+check('The home page loads a single local stylesheet including its cache key',()=>{
+ const styles=[...html.matchAll(/<link [^>]*rel="stylesheet"[^>]*href="([^"]+)"/g)].map(m=>m[1].split('?')[0]);
+ assert.deepEqual(styles,['assets/obsidian-prism.css']);
+ assert.ok(!/cdnjs|fonts\.googleapis|cdn\.tailwindcss|@import/i.test(html+css));
+});
+check('Portrait stays archived and is never requested, including on mobile',()=>{
+ const nav=readFileSync(resolve(root,'assets/navigation.js'),'utf8');
+ const projects=readFileSync(resolve(root,'assets/project-links.js'),'utf8');
+ assert.ok(!/retrato|portrait|profissional\.webp/i.test(html+css+nav+projects));
+ assert.deepEqual([...html.matchAll(/<img [^>]*src="([^"]+)"/g)].map(m=>m[1]),['assets/wk-editorial.svg','assets/wk-editorial.svg']);
+ for(const [,asset] of css.matchAll(/url\(["']?\.\/([^"')]+)/g))assert.ok(existsSync(resolve(root,'assets',asset.split('?')[0])),asset);
+});
+check('Profile schema, project links and sitemap describe the same site',()=>{
+ const graph=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)[1])['@graph'];
+ const url='https://creativedigitallab.com.br/';
+ assert.equal(graph.find(n=>n['@type']==='ProfilePage').url,url);
+ const projects=graph.find(n=>n['@type']==='ItemList').itemListElement;
+ assert.equal(projects.length,3);
+ for(const project of projects)assert.ok(html.includes('id="'+new URL(project.url).hash.slice(1)+'"'));
+ assert.ok(readFileSync(resolve(root,'robots.txt'),'utf8').includes(url+'sitemap.xml'));
+ assert.ok(readFileSync(resolve(root,'sitemap.xml'),'utf8').includes('<loc>'+url+'</loc>'));
+});
 check('No duplicate element ids',()=>{
  const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
  assert.equal(ids.length,new Set(ids).size);
@@ -27,11 +48,11 @@ check('Documented career and education content remains',()=>{
 });
 check('Two main portfolio projects',()=>assert.equal((html.match(/class="wk-redesign-project"/g)||[]).length,2));
 check('Five skills groups and Studio Visual live examples',()=>{
- assert.equal((html.match(/class="wk-skill-group reveal"/g)||[]).length,5);
+ assert.equal((html.match(/class="wk-skill-group"/g)||[]).length,5);
  for(const p of ['studio-visual-preview.vercel.app','Landing page institucional','Blog de tecnologia','Campanha de lançamento'])assert.ok(html.includes(p),p);
 });
 check('Static image assets exist',()=>{
- for(const [,asset] of html.matchAll(/(?:src|href)="assets\/([^"]+)"/g))assert.ok(existsSync(resolve(root,'assets',asset)),asset);
+ for(const [,asset] of html.matchAll(/(?:src|href)="assets\/([^"]+)"/g))assert.ok(existsSync(resolve(root,'assets',asset.split('?')[0])),asset);
  for(const name of ['wk-office-reference.avif','retrato-profissional.webp'])assert.ok(existsSync(resolve(root,'assets',name)),name);
 });
 check('CSS blocks balanced and breakpoints present',()=>{
@@ -40,6 +61,9 @@ check('CSS blocks balanced and breakpoints present',()=>{
  for(const p of ['max-width: 799px','min-width: 800px','prefers-reduced-motion'])assert.ok(css.includes(p),p);
 });
 check('Accessibility foundations',()=>{
+ assert.ok(html.includes('role="progressbar"')&&html.includes('aria-valuenow="46.93"'));
+ for(const [,label] of html.matchAll(/aria-(?:controls|describedby|labelledby)="([^"]+)"/g))
+  for(const id of label.split(/\s+/))assert.ok(html.includes('id="'+id+'"'),id);
  assert.ok(html.includes('aria-expanded="false"'));
  assert.ok(html.includes('aria-controls="mobile-menu"'));
  assert.ok(css.includes(':focus-visible'));
@@ -86,7 +110,7 @@ check('Obsidian styles linked and inline styles externalized',()=>{
  assert.ok(!/<style\b/.test(html));assert.ok(html.includes('obsidian-prism'));
 });
 check('Studio preview remains accessible without project repository CTA',()=>{
- const studio=html.slice(html.indexOf('id="studio-card-title"'),html.indexOf('wk-redesign-project__disclaimer',html.indexOf('id="studio-card-title"')));
+ const studio=html.slice(html.indexOf('id="studio-card-title"'),html.indexOf('</article>',html.indexOf('id="studio-card-title"')));
  assert.ok(studio.includes('studio-visual-preview.vercel.app'));
  assert.ok(!studio.includes('>Ver repositório'));
  assert.ok(studio.includes('wk-studio-examples'));
