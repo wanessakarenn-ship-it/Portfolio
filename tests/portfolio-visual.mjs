@@ -35,21 +35,30 @@ for(const width of widths){
  const fold=await page.evaluate(()=>{
   const hero=document.querySelector('#inicio');
   const top=document.querySelector('header.sticky');
-  const masthead=hero?.querySelector('.wk-reference-masthead');
+  const mark=top.querySelector('.wk-approved-mark');
+  const optic=hero.querySelector('.optic');
+  const bounds=optic.getBoundingClientRect();
+  const brand=mark.getBoundingClientRect();
   return {
    heroHeight:Math.round(hero?.getBoundingClientRect().height||0),
    headerHeight:Math.round(top?.getBoundingClientRect().height||0),
    layout:getComputedStyle(hero).gridTemplateColumns,
    photoLoaded:getComputedStyle(hero).backgroundImage.includes('obsidian-hero.jpg'),
    photoSource:getComputedStyle(hero).backgroundImage,
-   brandAsset:document.querySelector('#inicio .wk-approved-mark')?.getAttribute('src'),
+   brandAsset:mark.getAttribute('src'),
+   visibleMark:brand.top>=0&&brand.width>0&&brand.height>0&&brand.bottom<=innerHeight,
+   opticalArt:getComputedStyle(optic).backgroundImage.includes('prisma-optico.webp')&&
+     getComputedStyle(optic).mixBlendMode==='screen'&&bounds.width>0&&bounds.height>0&&
+     bounds.left>=0&&bounds.right<=innerWidth+1,
    heading:document.querySelector('#inicio h1')?.textContent?.trim(),
    firstFoldBg:getComputedStyle(hero,'::before').backgroundImage
   };
  });
  if(!fold.photoLoaded||!fold.photoSource.includes('obsidian-hero.jpg'))errors.push(`${width}: original prism photo missing`);
  if(fold.layout.split(' ').length!==1)errors.push(`${width}: invalid responsive hero columns`);
- if(fold.brandAsset!=='assets/wk-editorial.svg')errors.push(`${width}: incorrect brand asset`);
+ if(!fold.opticalArt)errors.push(`${width}: optical art missing, cropped or unblended`);
+ if(fold.heading!=='Tecnologia, criatividade e inteligência em movimento.')errors.push(`${width}: signature changed`);
+ if(!fold.visibleMark||fold.brandAsset!=='assets/wk-editorial.svg')errors.push(`${width}: incorrect brand asset`);
  if(fold.heroHeight<360)errors.push(`${width}: hero too short`);
  console.log(JSON.stringify({firstFold:true,viewport:width,...fold}));
  const buttons=await page.locator('button[data-platform]:disabled').count();
@@ -73,10 +82,47 @@ for(const width of widths){
  if(result.brokenImages.length)errors.push(`${width}: missing images ${result.brokenImages.join(', ')}`);
  if(result.projectCount!==2)errors.push(`${width}: expected two projects`);
  if(result.professionalRecords<4)errors.push(`${width}: professional records missing`);
- if(width<1024){
+ const clutter=await page.evaluate(()=>{
+   const boxes=document.querySelectorAll('main article, main section, main nav, main details, main summary, main a, main .terms > *, main .search-notes > *, header nav, footer');
+   const rules=[...boxes].filter(e=>{
+     const style=getComputedStyle(e);
+     return ['Top','Bottom','Left','Right'].some(side=>parseFloat(style['border'+side+'Width'])>0)||
+       style.textDecorationLine.includes('underline');
+   });
+   const labels=[...document.querySelectorAll('.lab-eyebrow,.wk-learning-card__eyebrow,.service-register span,.lab-workflow span,.obsidian-method small')];
+   return {rules:rules.length,numbered:labels.filter(e=>/^\s*\d+\b/.test(e.textContent)).length};
+ });
+ if(clutter.rules||clutter.numbered)errors.push(width+'px: unexpected dividers or numbering '+JSON.stringify(clutter));
+ const badActions=await page.locator('button[data-platform]').evaluateAll(buttons=>
+   buttons.filter(b=>b.offsetHeight<44 || parseFloat(getComputedStyle(b).paddingInlineStart)<12).length);
+ if(badActions)errors.push(width+'px: review platform button size and inset');
+ if(await page.evaluate(()=>performance.getEntriesByType('resource').some(r=>/retrato|portrait/i.test(r.name)))){
+   errors.push(width+'px: portrait requested');
+ }
+ if(width===1440||width===390){
+   await page.emulateMedia({reducedMotion:'reduce'});
+   const motion=await page.evaluate(()=>[getComputedStyle(document.documentElement).scrollBehavior,
+     getComputedStyle(document.querySelector('.wk-reference-actions a')).transitionDuration]);
+   if(motion[0]!=='auto'||motion[1]!=='0s')errors.push(width+'px: motion preference was ignored');
+   await page.emulateMedia({reducedMotion:'no-preference'});
+ }
+ {
+  const skip=page.locator('.skip-link');
+  const clipped=()=>skip.evaluate(e=>getComputedStyle(e).clipPath!=='none');
+  if(!await clipped())errors.push(width+'px: skip link visible out of focus');
+  await page.keyboard.press('Tab');
+  if(await clipped()||!await skip.evaluate(e=>e===document.activeElement)){
+    errors.push(width+'px: skip link did not appear on first Tab');
+  }
   const menu=page.locator('#menu-toggle');
-  await menu.click();
+  await menu.focus();
+  if(!await clipped())errors.push(width+'px: skip link still visible after focus left');
+  await page.keyboard.press('Enter');
   if(await menu.getAttribute('aria-expanded')!=='true')errors.push(`${width}: mobile menu did not expand`);
+  await page.keyboard.press('Tab');
+  if(!await page.evaluate(()=>document.querySelector('#mobile-menu').contains(document.activeElement))){
+    errors.push(width+'px: menu cannot be entered with Tab');
+  }
   await page.keyboard.press('Escape');
   if(await menu.getAttribute('aria-expanded')!=='false')errors.push(`${width}: mobile menu did not close`);
   if(!await menu.evaluate(el=>el===document.activeElement))errors.push(`${width}: mobile menu did not restore focus`);

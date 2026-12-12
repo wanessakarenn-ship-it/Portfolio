@@ -10,7 +10,30 @@ const studio=readFileSync(resolve(root,'demos/studio-visual/index.html'),'utf8')
 const checks=[];
 function check(name,fn){try{fn();checks.push(['PASS',name]);}catch(error){checks.push(['FAIL',name,error.message]);}}
 check('One primary heading',()=>assert.equal((html.match(/<h1\b/g)||[]).length,1));
-check('Compiled utility CSS and the design system load locally',()=>assert.deepEqual([...html.matchAll(/href="(assets\/[^"]+\.css)"/g)].map(x=>x[1]),['assets/obsidian-utilities.css','assets/obsidian-prism.css']));
+check('The home page loads a single local stylesheet including its cache key',()=>{
+ const styles=[...html.matchAll(/<link [^>]*rel="stylesheet"[^>]*href="([^"]+)"/g)].map(m=>m[1].split('?')[0]);
+ assert.deepEqual(styles,['assets/obsidian-prism.css']);
+ assert.ok(!/cdnjs|fonts\.googleapis|cdn\.tailwindcss|@import/i.test(html+css));
+});
+check('Portrait stays archived and is never requested, including on mobile',()=>{
+ const nav=readFileSync(resolve(root,'assets/navigation.js'),'utf8');
+ const projects=readFileSync(resolve(root,'assets/project-links.js'),'utf8');
+ // A portrait orientation media query names a viewport, not an image.
+ const assetCSS=css.replace(/\(orientation:\s*portrait\)/gi,'');
+ assert.ok(!/retrato|portrait|profissional\.webp/i.test(html+assetCSS+nav+projects));
+ assert.deepEqual([...html.matchAll(/<img [^>]*src="([^"]+)"/g)].map(m=>m[1]),['assets/wk-editorial.svg','assets/wk-editorial.svg']);
+ for(const [,asset] of css.matchAll(/url\(["']?\.\/([^"')]+)/g))assert.ok(existsSync(resolve(root,'assets',asset.split('?')[0])),asset);
+});
+check('Profile schema, project links and sitemap describe the same site',()=>{
+ const graph=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)[1])['@graph'];
+ const url='https://creativedigitallab.com.br/';
+ assert.equal(graph.find(n=>n['@type']==='ProfilePage').url,url);
+ const projects=graph.find(n=>n['@type']==='ItemList').itemListElement;
+ assert.equal(projects.length,3);
+ for(const project of projects)assert.ok(html.includes('id="'+new URL(project.url).hash.slice(1)+'"'));
+ assert.ok(readFileSync(resolve(root,'robots.txt'),'utf8').includes(url+'sitemap.xml'));
+ assert.ok(readFileSync(resolve(root,'sitemap.xml'),'utf8').includes('<loc>'+url+'</loc>'));
+});
 check('No duplicate element ids',()=>{
  const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
  assert.equal(ids.length,new Set(ids).size);
@@ -23,15 +46,15 @@ check('All expected editorial sections remain',()=>{
  for(const id of ['inicio','projetos','sobre','perfil-detalhado','experiencia','competencias','atuacao','formacao','certificacoes','contato'])assert.ok(html.includes('id="'+id+'"'),id);
 });
 check('Documented career and education content remains',()=>{
- for(const phrase of ['Grupo BC Energia','SOUB Digital','CiaG3','Técnico Integrado em Transporte Rodoviário','Residência Tecnológica','CDA | Ciclo de Desempenho e Avaliação'])assert.ok(html.includes(phrase),phrase);
+ for(const phrase of ['Grupo BC Energia','SOUB Digital','CiaG3','Técnico Integrado em Transporte Rodoviário','Residência Tecnológica','CDA · Ciclo de Desempenho e Avaliação'])assert.ok(html.includes(phrase),phrase);
 });
 check('Two main portfolio projects',()=>assert.equal((html.match(/class="wk-redesign-project"/g)||[]).length,2));
 check('Five skills groups and Studio Visual live examples',()=>{
- assert.equal((html.match(/class="wk-skill-group reveal"/g)||[]).length,5);
+ assert.equal((html.match(/class="wk-skill-group"/g)||[]).length,5);
  for(const p of ['studio-visual-preview.vercel.app','Landing page institucional','Blog de tecnologia','Campanha de lançamento'])assert.ok(html.includes(p),p);
 });
 check('Static image assets exist',()=>{
- for(const [,asset] of html.matchAll(/(?:src|href)="assets\/([^"]+)"/g))assert.ok(existsSync(resolve(root,'assets',asset)),asset);
+ for(const [,asset] of html.matchAll(/(?:src|href)="assets\/([^"]+)"/g))assert.ok(existsSync(resolve(root,'assets',asset.split('?')[0])),asset);
  for(const name of ['wk-office-reference.avif','retrato-profissional.webp'])assert.ok(existsSync(resolve(root,'assets',name)),name);
 });
 check('CSS blocks balanced and breakpoints present',()=>{
@@ -40,6 +63,9 @@ check('CSS blocks balanced and breakpoints present',()=>{
  for(const p of ['max-width: 799px','min-width: 800px','prefers-reduced-motion'])assert.ok(css.includes(p),p);
 });
 check('Accessibility foundations',()=>{
+ assert.ok(html.includes('role="progressbar"')&&html.includes('aria-valuenow="46.93"'));
+ for(const [,label] of html.matchAll(/aria-(?:controls|describedby|labelledby)="([^"]+)"/g))
+  for(const id of label.split(/\s+/))assert.ok(html.includes('id="'+id+'"'),id);
  assert.ok(html.includes('aria-expanded="false"'));
  assert.ok(html.includes('aria-controls="mobile-menu"'));
  assert.ok(css.includes(':focus-visible'));
@@ -66,19 +92,44 @@ check('Recovery uses official WK mark and six compact specialties',()=>{
  assert.ok(!hero.includes('cdl-aurora'),'obsolete decorative SVG was not removed');
 });
 check('First fold semantic and text requirements',()=>{
- assert.ok(html.includes('class="wk-reference-divider"'));
+ assert.ok(html.includes('<p class="wk-reference-masthead__name">Wanessa Karen</p>'));
+ assert.ok(!html.includes('wk-reference-divider'));
  assert.ok(html.includes('class="wk-header-name"') || html.includes('wk-header-name'));
- assert.ok(html.includes('Tecnologia, criatividade e inteligência <em>em movimento.</em>'));
+ const title=html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+ assert.equal(title,'Tecnologia, criatividade e inteligência em movimento.');
  assert.ok(html.includes('Desenvolvo experiências digitais, sistemas e soluções inteligentes que conectam estratégia, design e tecnologia.'));
  const hero=html.slice(html.indexOf('<section class="prism-hero'),html.indexOf('class="wk-expertise-band'));
  assert.ok(hero.includes('href="#projetos"'));
  assert.ok(hero.includes('href="#contato"'));
  assert.equal(hero.match(/<h1/g)?.length||0,1);
 });
+check('Editorial labels use names and whitespace, keeping the professional figures',()=>{
+ assert.ok(!/data-index=|class="(?:project-index|service-number)"|<hr\b/.test(html));
+ assert.ok(!/>\s*0\d\s*(?:<|\/)|>\s*1[01]\s*\//.test(html));
+ assert.ok(!/attr\(data-index\)|counter\(|text-decoration:\s*underline/.test(css));
+ const features=studio.match(/<div class="studio-feature-strip"[\s\S]+?<\/div>\s*<\/div>/)?.[0];
+ assert.ok(features&&!/<span>\d+<\/span>/.test(features));
+ for(const text of ['+7','46,93%','9,79 / 10','440 horas','2026-11'])assert.ok(html.includes(text),text);
+});
+check('Case links stay with their descriptions and actions with their project',()=>{
+ for(const project of ['lead','studio','cda']){
+  const card=html.split('aria-labelledby="'+(project==='cda'?'cda-title':project+'-card-title')+'"')[1]?.split('</article>')[0];
+  assert.ok(card&&card.includes('data-platform="'+project+'"'));
+  if(project!=='cda')assert.ok(card.split('class="project-tech"')[0].includes('href="demos/'));
+ }
+});
 check('Original prism photograph exists and is JPEG',()=>{
  const p=resolve(root,'assets/obsidian-hero.jpg');assert.ok(existsSync(p));
  const b=readFileSync(p);assert.equal(b[0],255);assert.equal(b[1],216);
  assert.ok(b.length>10000);assert.ok(html.includes('href="assets/obsidian-hero.jpg"'));assert.ok(css.includes('url("./obsidian-hero.jpg")'));
+});
+check('Decorative prism complements the full-width environment',()=>{
+ const webp=readFileSync(resolve(root,'assets/prisma-optico.webp'));
+ assert.equal(webp.toString('ascii',0,4),'RIFF');
+ assert.equal(webp.toString('ascii',8,12),'WEBP');
+ assert.ok(html.includes('class="optic" aria-hidden="true"'));
+ assert.ok(css.includes('url("./prisma-optico.webp")'));
+ assert.ok(html.includes('href="assets/prisma-optico.webp"'));
 });
 check('Obsidian styles linked and inline styles externalized',()=>{
  assert.ok(!html.includes('cdn.tailwindcss.com'));
@@ -86,7 +137,7 @@ check('Obsidian styles linked and inline styles externalized',()=>{
  assert.ok(!/<style\b/.test(html));assert.ok(html.includes('obsidian-prism'));
 });
 check('Studio preview remains accessible without project repository CTA',()=>{
- const studio=html.slice(html.indexOf('id="studio-card-title"'),html.indexOf('wk-redesign-project__disclaimer',html.indexOf('id="studio-card-title"')));
+ const studio=html.slice(html.indexOf('id="studio-card-title"'),html.indexOf('</article>',html.indexOf('id="studio-card-title"')));
  assert.ok(studio.includes('studio-visual-preview.vercel.app'));
  assert.ok(!studio.includes('>Ver repositório'));
  assert.ok(studio.includes('wk-studio-examples'));
