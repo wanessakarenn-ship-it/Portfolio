@@ -73,10 +73,28 @@ for(const width of widths){
  if(result.brokenImages.length)errors.push(`${width}: missing images ${result.brokenImages.join(', ')}`);
  if(result.projectCount!==2)errors.push(`${width}: expected two projects`);
  if(result.professionalRecords<4)errors.push(`${width}: professional records missing`);
- if(width<1024){
+ const badActions=await page.locator('button[data-platform]').evaluateAll(buttons=>
+   buttons.filter(b=>b.offsetHeight<44 || parseFloat(getComputedStyle(b).paddingInlineStart)<12).length);
+ if(badActions)errors.push(width+'px: review platform button size and inset');
+ if(await page.evaluate(()=>performance.getEntriesByType('resource').some(r=>/retrato|portrait/i.test(r.name)))){
+   errors.push(width+'px: portrait requested');
+ }
+ if(width===1440||width===390){
+   await page.emulateMedia({reducedMotion:'reduce'});
+   const motion=await page.evaluate(()=>[getComputedStyle(document.documentElement).scrollBehavior,
+     getComputedStyle(document.querySelector('.wk-reference-actions a')).transitionDuration]);
+   if(motion[0]!=='auto'||motion[1]!=='0s')errors.push(width+'px: motion preference was ignored');
+   await page.emulateMedia({reducedMotion:'no-preference'});
+ }
+ {
   const menu=page.locator('#menu-toggle');
-  await menu.click();
+  await menu.focus();
+  await page.keyboard.press('Enter');
   if(await menu.getAttribute('aria-expanded')!=='true')errors.push(`${width}: mobile menu did not expand`);
+  await page.keyboard.press('Tab');
+  if(!await page.evaluate(()=>document.querySelector('#mobile-menu').contains(document.activeElement))){
+    errors.push(width+'px: menu cannot be entered with Tab');
+  }
   await page.keyboard.press('Escape');
   if(await menu.getAttribute('aria-expanded')!=='false')errors.push(`${width}: mobile menu did not close`);
   if(!await menu.evaluate(el=>el===document.activeElement))errors.push(`${width}: mobile menu did not restore focus`);

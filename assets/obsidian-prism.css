@@ -76,7 +76,7 @@ h5 { font: 600 1.0625rem/1.4 var(--sans); }
 p, li, dd { text-wrap: pretty; }
 p, ul, dd { color: var(--copy); }
 a { color: inherit; text-underline-offset: .28em; text-decoration-thickness: 1px; }
-button { color: inherit; background: transparent; font: inherit; padding: 0; border: 0; }
+:where(button) { color: inherit; background: transparent; font: inherit; padding: 0; border: 0; }
 a, button, summary { touch-action: manipulation; transition: color .18s, background-color .18s, border-color .18s; }
 button, summary { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
@@ -486,7 +486,7 @@ footer .site-container { display: flex; justify-content: space-between; flex-wra
   .project-end { padding-top: 12px; }
   .wk-redesign-project__links { display: grid; gap: 0; }
   .obsidian-platform-action { align-items: flex-start; flex-direction: column; }
-  .obsidian-platform-action button { width: 100%; }
+  .obsidian-platform-action :is(button,a) { width: 100%; }
   .wk-project-grid, .marginalia, .wk-skill-groups, .credential-groups, .contact-links { grid-template-columns: 1fr; }
   .wk-redesign-profile-skills > div { grid-template-columns: 1fr; }
   .cdl-studio-tiles { grid-template-columns: 1fr; gap: 4px; }
