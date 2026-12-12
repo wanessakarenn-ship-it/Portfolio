@@ -7,7 +7,8 @@
     <title>Wanessa Karen | Creative Digital Lab — Tecnologia e marketing</title>
     <meta name="description" content="Conheça os projetos de Wanessa Karen em desenvolvimento web, automação, dados e marketing digital. Explore os estudos de caso e os serviços do Creative Digital Lab.">
     <link rel="preload" as="font" href="assets/fonts/cormorant-garamond.woff2" type="font/woff2" crossorigin>
-    <link rel="preload" as="image" href="assets/obsidian-hero.jpg" fetchpriority="high">
+    <link rel="preload" as="image" href="assets/obsidian-hero.jpg">
+    <link rel="preload" as="image" href="assets/prisma-optico.webp" fetchpriority="high">
     <link rel="icon" href="assets/wk-editorial.svg" type="image/svg+xml">
     <link rel="preload" as="font" href="assets/fonts/cormorant-garamond-italic.woff2" type="font/woff2" crossorigin>
     <link rel="preload" as="font" href="assets/fonts/inter.woff2" type="font/woff2" crossorigin>
@@ -17,7 +18,7 @@
     <meta property="og:description" content="Tecnologia, criatividade e inteligência em movimento. Projetos digitais, trajetória e experiência profissional de Wanessa Karen.">
     <meta property="og:url" content="https://creativedigitallab.com.br/">
     <meta property="og:locale" content="pt_BR">
-    <link rel="stylesheet" href="assets/obsidian-prism.css?v=atelier-4">
+    <link rel="stylesheet" href="assets/obsidian-prism.css?v=atelier-5">
     <script defer src="assets/project-links.js"></script>
     <meta property="og:image" content="https://creativedigitallab.com.br/assets/obsidian-hero.jpg">
     <meta property="og:image:width" content="1672">
@@ -101,12 +102,9 @@
     <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
     <header class="sticky">
       <div class="site-container top-line">
-        <a href="#inicio" class="wordmark">
-          <img class="wk-header-official-mark" src="assets/wk-editorial.svg" width="64" height="43" alt="" decoding="async">
-          <div>
-            <p class="wk-header-name">WANESSA KAREN</p>
-            <p class="studio-name">Creative Digital Lab</p>
-          </div>
+        <a href="#inicio" class="wordmark" aria-label="Creative Digital Lab — Início">
+          <span class="wk-header-official-mark"><img class="wk-approved-mark" src="assets/wk-editorial.svg" width="96" height="64" alt="Monograma WK"></span>
+          <span class="wk-header-name">Creative Digital Lab</span>
         </a>
         <nav class="wk-primary-nav" aria-label="Navegação principal">
           <a class="nav-link" href="#inicio">Início</a>
@@ -140,17 +138,15 @@
     <main id="conteudo" tabindex="-1">
       <section class="prism-hero" id="inicio" aria-labelledby="hero-title" tabindex="-1">
         <div class="wk-reference-masthead site-container" aria-label="Identidade Wanessa Karen Creative Digital Lab" role="group">
-          <img class="wk-approved-mark" src="assets/wk-editorial.svg" alt="Monograma WK" width="210" height="139" decoding="async">
-          <p class="wk-reference-masthead__name">Wanessa Karen</p>
-          <p class="wk-reference-masthead__studio">Creative Digital Lab</p>
-          <span class="wk-reference-divider" aria-hidden="true"></span>
-          <h1 id="hero-title" class="wk-reference-masthead__motto">Tecnologia, criatividade e inteligência <em>em movimento.</em></h1>
+          <div class="optic" aria-hidden="true"></div>
+          <p class="wk-reference-masthead__name"><span class="wk-reference-divider" aria-hidden="true"></span>Wanessa Karen</p>
+          <h1 id="hero-title" class="wk-reference-masthead__motto"><span>Tecnologia,</span> <span class="script-word">criatividade</span> <span>e inteligência</span> <em>em movimento.</em></h1>
           <p class="wk-reference-masthead__description">Desenvolvo experiências digitais, sistemas e soluções inteligentes que conectam estratégia, design e tecnologia.</p>
           <div class="wk-reference-actions">
             <a href="#projetos">Conheça meus projetos</a>
             <a href="#contato">Entre em contato</a>
           </div>
-          <a class="scroll-link" href="#especialidades" aria-label="Conhecer especialidades"><span aria-hidden="true">↓</span></a>
+          <a class="scroll-link" href="#especialidades" aria-label="Conhecer especialidades"><span class="next-label">Especialidades</span> <span class="next-arrow" aria-hidden="true">↓</span></a>
         </div>
       </section>
       <nav class="wk-expertise-band site-container" aria-label="Áreas de especialidade" id="especialidades">
@@ -169,7 +165,7 @@
           <div class="work-heading">
             <div class="work-lead">
               <p class="lab-eyebrow">03 / Projetos em destaque</p>
-              <h2 class="section-title" id="titulo-projetos">Da estratégia à engenharia.</h2>
+              <h2 class="section-title" id="titulo-projetos">Da estratégia <em>à engenharia.</em></h2>
               <p class="work-signature">Soluções reais. Engenharia aplicada.</p>
             </div>
             <div class="work-deck">
@@ -186,7 +182,7 @@
               <div class="wk-redesign-project__body">
                 <div class="project-story">
                   <p class="wk-redesign-project__type">Software e inteligência artificial</p>
-                  <h3 id="lead-card-title"><span class="project-index">01 / </span>Lead Intelligence AI</h3>
+                  <h3 id="lead-card-title"><span class="project-index">01<span> / </span></span>Lead Intelligence AI</h3>
                   <p class="abstract">Plataforma para importação, organização e auditoria inteligente de leads, com histórico, filas de revisão e arquitetura preparada para evolução das integrações.</p>
                 </div>
                 <div class="project-tech">
@@ -221,7 +217,7 @@
               <div class="wk-redesign-project__body">
                 <div class="project-story">
                   <p class="wk-redesign-project__type">Editor visual autoral</p>
-                  <h3 id="studio-card-title"><span class="project-index">02 / </span>Studio Visual</h3>
+                  <h3 id="studio-card-title"><span class="project-index">02<span> / </span></span>Studio Visual</h3>
                   <p class="abstract">Evolução de um editor de landing pages com layouts flexíveis, componentes reutilizáveis, controles de edição e arquitetura de frontend.</p>
                 </div>
                 <div class="project-tech">
@@ -274,7 +270,7 @@
           <article class="obsidian-cda" id="projeto-cda" aria-labelledby="cda-title">
             <div class="project-story">
               <p class="wk-redesign-project__type">Projeto integrador</p>
-              <h3 id="cda-title"><span class="project-index">03 / </span>CDA | Ciclo de Desempenho e Avaliação</h3>
+              <h3 id="cda-title"><span class="project-index">03<span> / </span></span>CDA | Ciclo de Desempenho e Avaliação</h3>
               <p class="abstract">Proposta acadêmica de plataforma web para gestão de desempenho, competências e desenvolvimento profissional. O escopo contempla ciclos de avaliação, metas, feedbacks, indicadores e matriz Nine Box para analisar desempenho e potencial.</p>
             </div>
             <div class="project-tech">
@@ -399,7 +395,7 @@
           <div class="biography">
             <div class="essay">
               <p class="lab-eyebrow">04 / Minha trajetória</p>
-              <h2 class="section-title" id="titulo-perfil-detalhado">Muito além do código.</h2>
+              <h2 class="section-title" id="titulo-perfil-detalhado">Muito além <em>do código.</em></h2>
               <div class="prose">
                 <p>
               Sou uma profissional movida pela sinergia entre tecnologia, dados e comportamento humano. Com mais de 7 anos de experiência em marketing digital, gestão de tráfego pago e inteligência de performance, desenvolvi ao longo da minha trajetória uma visão estratégica orientada a resultados, crescimento e tomada de decisão baseada em métricas.
@@ -439,7 +435,7 @@
         <div class="site-container">
           <div class="chapter-heading">
             <p class="lab-eyebrow">05 / Experiência profissional</p>
-            <h2 class="section-title" id="titulo-experiencia">Experiência que conecta áreas.</h2>
+            <h2 class="section-title" id="titulo-experiencia">Experiência que <em>conecta áreas.</em></h2>
           </div>
           <div class="space-y-6">
             <article aria-labelledby="bc-exp" class="position">
@@ -757,7 +753,7 @@
           <div class="chapter-heading">
             <div>
               <p class="lab-eyebrow">06 / Competências técnicas</p>
-              <h2 class="section-title" id="titulo-competencias">Skills para ir da ideia à entrega.</h2>
+              <h2 class="section-title" id="titulo-competencias">Skills para ir <em>da ideia à entrega.</em></h2>
             </div>
           </div>
           <div class="wk-skill-groups" aria-label="Competências organizadas por área" role="group">
@@ -822,7 +818,7 @@
           <div class="section-intro">
             <div>
               <p class="lab-eyebrow">07 / Aplicação prática</p>
-              <h2 class="section-title" id="titulo-atuacao">Estratégia, código e operação conectados.</h2>
+              <h2 class="section-title" id="titulo-atuacao">Estratégia, código e <em>operação conectados.</em></h2>
             </div>
             <p>Minha rotina combina a evolução de experiências digitais, o acompanhamento de campanhas e dados e a construção de fluxos que conectam ferramentas e equipes. Atuo do planejamento à validação técnica, com atenção ao impacto de cada entrega para o negócio.</p>
           </div>
@@ -886,7 +882,7 @@
           <p class="lab-eyebrow">08 / Creative Digital Lab / Visão e metodologia</p>
           <div class="obsidian-lab-grid">
             <div>
-              <h2 id="obsidian-lab-title" class="section-title">Um laboratório de possibilidades.</h2>
+              <h2 id="obsidian-lab-title" class="section-title">Um laboratório <em>de possibilidades.</em></h2>
               <p>O Creative Digital Lab conecta estratégia, design e engenharia na criação de websites, sistemas, aplicativos e experiências digitais inteligentes.</p>
               <p>Da investigação do problema à implementação e validação, a proposta é desenvolver soluções com propósito, cuidado visual e rigor técnico.</p>
               <a href="#contato" class="obsidian-lab-link">Vamos conversar <span aria-hidden="true">↗</span></a>
@@ -920,7 +916,7 @@
         <div class="site-container">
           <div class="chapter-heading">
             <p class="lab-eyebrow">09 / Formação acadêmica</p>
-            <h2 class="section-title" id="titulo-formacao">Minha formação.</h2>
+            <h2 class="section-title" id="titulo-formacao">Minha <em>formação.</em></h2>
           </div>
           <div class="wk-education-timeline">
             <article class="wk-learning-card">
@@ -1030,7 +1026,7 @@
           <div class="section-intro">
             <div class="credential-intro">
               <p class="lab-eyebrow">10 / Certificações</p>
-              <h2 class="section-title" id="titulo-certificacoes">Conhecimento que se transforma em prática.</h2>
+              <h2 class="section-title" id="titulo-certificacoes">Conhecimento que <em>se transforma em prática.</em></h2>
             </div>
             <p>Minha evolução combina formação técnica, especialização prática e atualização contínua. As credenciais abaixo complementam a graduação e os projetos que desenvolvo em tecnologia, marketing e automação.</p>
           </div>
@@ -1181,10 +1177,11 @@
     </main>
     <footer>
       <div class="site-container">
+        <img class="footer-mark" src="assets/wk-editorial.svg" width="76" height="50" alt="">
         <p>© 2026 Wanessa Karen | Creative Digital Lab.</p>
         <a href="#inicio">Voltar ao início <span aria-hidden="true">↑</span></a>
       </div>
     </footer>
-    <script defer src="assets/navigation.js?v=atelier-4"></script>
+    <script defer src="assets/navigation.js?v=atelier-5"></script>
   </body>
 </html>

@@ -18,7 +18,9 @@ check('The home page loads a single local stylesheet including its cache key',()
 check('Portrait stays archived and is never requested, including on mobile',()=>{
  const nav=readFileSync(resolve(root,'assets/navigation.js'),'utf8');
  const projects=readFileSync(resolve(root,'assets/project-links.js'),'utf8');
- assert.ok(!/retrato|portrait|profissional\.webp/i.test(html+css+nav+projects));
+ // A portrait orientation media query names a viewport, not an image.
+ const assetCSS=css.replace(/\(orientation:\s*portrait\)/gi,'');
+ assert.ok(!/retrato|portrait|profissional\.webp/i.test(html+assetCSS+nav+projects));
  assert.deepEqual([...html.matchAll(/<img [^>]*src="([^"]+)"/g)].map(m=>m[1]),['assets/wk-editorial.svg','assets/wk-editorial.svg']);
  for(const [,asset] of css.matchAll(/url\(["']?\.\/([^"')]+)/g))assert.ok(existsSync(resolve(root,'assets',asset.split('?')[0])),asset);
 });
@@ -92,7 +94,8 @@ check('Recovery uses official WK mark and six compact specialties',()=>{
 check('First fold semantic and text requirements',()=>{
  assert.ok(html.includes('class="wk-reference-divider"'));
  assert.ok(html.includes('class="wk-header-name"') || html.includes('wk-header-name'));
- assert.ok(html.includes('Tecnologia, criatividade e inteligência <em>em movimento.</em>'));
+ const title=html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+ assert.equal(title,'Tecnologia, criatividade e inteligência em movimento.');
  assert.ok(html.includes('Desenvolvo experiências digitais, sistemas e soluções inteligentes que conectam estratégia, design e tecnologia.'));
  const hero=html.slice(html.indexOf('<section class="prism-hero'),html.indexOf('class="wk-expertise-band'));
  assert.ok(hero.includes('href="#projetos"'));
@@ -103,6 +106,14 @@ check('Original prism photograph exists and is JPEG',()=>{
  const p=resolve(root,'assets/obsidian-hero.jpg');assert.ok(existsSync(p));
  const b=readFileSync(p);assert.equal(b[0],255);assert.equal(b[1],216);
  assert.ok(b.length>10000);assert.ok(html.includes('href="assets/obsidian-hero.jpg"'));assert.ok(css.includes('url("./obsidian-hero.jpg")'));
+});
+check('Decorative prism complements the full-width environment',()=>{
+ const webp=readFileSync(resolve(root,'assets/prisma-optico.webp'));
+ assert.equal(webp.toString('ascii',0,4),'RIFF');
+ assert.equal(webp.toString('ascii',8,12),'WEBP');
+ assert.ok(html.includes('class="optic" aria-hidden="true"'));
+ assert.ok(css.includes('url("./prisma-optico.webp")'));
+ assert.ok(html.includes('href="assets/prisma-optico.webp"'));
 });
 check('Obsidian styles linked and inline styles externalized',()=>{
  assert.ok(!html.includes('cdn.tailwindcss.com'));

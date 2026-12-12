@@ -35,21 +35,30 @@ for(const width of widths){
  const fold=await page.evaluate(()=>{
   const hero=document.querySelector('#inicio');
   const top=document.querySelector('header.sticky');
-  const masthead=hero?.querySelector('.wk-reference-masthead');
+  const mark=top.querySelector('.wk-approved-mark');
+  const optic=hero.querySelector('.optic');
+  const bounds=optic.getBoundingClientRect();
+  const brand=mark.getBoundingClientRect();
   return {
    heroHeight:Math.round(hero?.getBoundingClientRect().height||0),
    headerHeight:Math.round(top?.getBoundingClientRect().height||0),
    layout:getComputedStyle(hero).gridTemplateColumns,
    photoLoaded:getComputedStyle(hero).backgroundImage.includes('obsidian-hero.jpg'),
    photoSource:getComputedStyle(hero).backgroundImage,
-   brandAsset:document.querySelector('#inicio .wk-approved-mark')?.getAttribute('src'),
+   brandAsset:mark.getAttribute('src'),
+   visibleMark:brand.top>=0&&brand.width>0&&brand.height>0&&brand.bottom<=innerHeight,
+   opticalArt:getComputedStyle(optic).backgroundImage.includes('prisma-optico.webp')&&
+     getComputedStyle(optic).mixBlendMode==='screen'&&bounds.width>0&&bounds.height>0&&
+     bounds.left>=0&&bounds.right<=innerWidth+1,
    heading:document.querySelector('#inicio h1')?.textContent?.trim(),
    firstFoldBg:getComputedStyle(hero,'::before').backgroundImage
   };
  });
  if(!fold.photoLoaded||!fold.photoSource.includes('obsidian-hero.jpg'))errors.push(`${width}: original prism photo missing`);
  if(fold.layout.split(' ').length!==1)errors.push(`${width}: invalid responsive hero columns`);
- if(fold.brandAsset!=='assets/wk-editorial.svg')errors.push(`${width}: incorrect brand asset`);
+ if(!fold.opticalArt)errors.push(`${width}: optical art missing, cropped or unblended`);
+ if(fold.heading!=='Tecnologia, criatividade e inteligência em movimento.')errors.push(`${width}: signature changed`);
+ if(!fold.visibleMark||fold.brandAsset!=='assets/wk-editorial.svg')errors.push(`${width}: incorrect brand asset`);
  if(fold.heroHeight<360)errors.push(`${width}: hero too short`);
  console.log(JSON.stringify({firstFold:true,viewport:width,...fold}));
  const buttons=await page.locator('button[data-platform]:disabled').count();

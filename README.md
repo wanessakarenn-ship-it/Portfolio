@@ -8,6 +8,8 @@
 
 A página inicial usa HTML semântico, CSS e JavaScript nativos. O sistema de 12, 8 e 4 colunas adapta a leitura aos capítulos. As fontes Cormorant Garamond, Inter e JetBrains Mono, o monograma WK e as fotografias ambientais são locais. Os arquivos de retratos ficam preservados no repositório, sem referência na apresentação.
 
+A abertura usa o monograma do cabeçalho, o nome de Wanessa e a assinatura em um único título. A composição alterna Inter e Cormorant Garamond em itálico. A fotografia `assets/obsidian-hero.jpg` cobre toda a seção. O prisma de vidro, uma ilustração original gerada com IA e otimizada em `assets/prisma-optico.webp`, recebe mesclagem de luz por CSS. É decorativo, sem foco e sem texto alternativo. Em telas pequenas, entra no fluxo entre o título e a descrição. A fotografia do estúdio continua em `assets/wk-office-reference.avif`.
+
 A página carrega apenas a folha de estilo de Obsidian Prism. A folha utilitária compilada foi preservada como histórico. Os estudos de caso continuam independentes e podem ter dependências externas.
 
 ## Navegação e conteúdo
