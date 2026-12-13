@@ -159,6 +159,14 @@ for(const width of widths){
      if(!await profile.isVisible()||await profile.getAttribute('href')!=='https://www.linkedin.com/in/karen-pacheco-b70264272/')
        errors.push(width+'px: incorrect or hidden LinkedIn link');
    }
+   if(route==='/blog/'){
+     const overlap = await page.locator('.ed-entry').evaluateAll(entries=>entries.some(entry=>{
+       const button=entry.querySelector('[data-save]').getBoundingClientRect();
+       const cover=entry.querySelector('img').getBoundingClientRect();
+       return cover.height<110 || button.bottom>cover.bottom || button.right>cover.right;
+     }));
+     if (overlap) errors.push(width+'px: article bookmark outside its cover');
+   }
    if(route==='/projetos/'){
      const action=page.locator('button[data-platform]:disabled, a[data-platform]');
      const studioLink=page.locator('a[data-platform="studio"]');
@@ -263,6 +271,81 @@ for (const width of [390,1440]) {
  await app.getByRole('link',{name:'Voltar aos projetos'}).click();
  if(new URL(app.url()).pathname!=='/projetos/')errors.push('Studio return to projects');
  await app.close();
+}
+// Interaction and rendering checks for the editorial pages, using only local test data.
+for (const width of [390,1440]) {
+ const reader = await browser.newPage({viewport:{width,height:900},ignoreHTTPSErrors});
+ const select = s => reader.locator(s).first();
+ const fail = description => errors.push(width + 'px: ' + description);
+ reader.setDefaultTimeout(6000);
+ reader.on('pageerror', error => fail(error.message));
+ await reader.addInitScript(() => {
+  window.editorialMetrics = {lcp:0,cls:0};
+  new PerformanceObserver(list => {
+   window.editorialMetrics.lcp = list.getEntries().at(-1).startTime;
+  }).observe({type:'largest-contentful-paint',buffered:true});
+  new PerformanceObserver(list => {
+   for(const entry of list.getEntries()) if (!entry.hadRecentInput) window.editorialMetrics.cls += entry.value;
+  }).observe({type:'layout-shift',buffered:true});
+ });
+ const visit = async route => {
+  await reader.goto(new URL(route,base).href,{waitUntil:'networkidle'});
+  const metrics = await reader.evaluate(() => ({
+   ...window.editorialMetrics, resources:performance.getEntriesByType('resource').length,
+   bytes:performance.getEntriesByType('resource').reduce((n,e)=>n+e.transferSize,0)
+  }));
+  console.log('EDITORIAL', width, route, JSON.stringify(metrics));
+ };
+ await visit('/projetos/');
+ for(const gallery of await reader.locator('.ed-gallery').all()){
+  const button = gallery.locator('[data-expand]');
+  const caption = gallery.locator('figcaption span');
+  const first = await caption.innerText();
+  await gallery.locator('[data-next]').press('Enter');
+  if (await caption.innerText()===first) fail('No next image');
+  await button.press('Enter');
+  await reader.locator('dialog[open]').waitFor();
+  await reader.keyboard.press('ArrowLeft');
+  if (await caption.innerText()!==first) fail('Gallery keyboard navigation');
+  await reader.keyboard.press('Escape');
+  if (!(await button.evaluate(b=>b===document.activeElement))) fail('Gallery focus');
+ }
+ await visit('/experiencia/');
+ await visit('/blog/');
+ const search = select('input[type=search]');
+ const visibleEntries = reader.locator('[data-entry]:visible');
+ await search.fill('automacao');
+ if (await visibleEntries.count()!==1) fail('Article search');
+ await select('[data-filter="Design"]').click();
+ if (!await select('[data-empty]').isVisible()) fail('Empty state');
+ await select('[data-clear]').click();
+ await select('[data-save]').click();
+ await select('[data-filter="Salvos"]').click();
+ if (await visibleEntries.count()!==1) fail('Saved list');
+ await visit('/blog/do-formulario-ao-crm/');
+ if (await select('[data-save]').getAttribute('aria-pressed')!=='true') fail('Bookmark storage');
+ await select('[data-share]').press('Enter');
+ if (!await select('dialog[open]').isVisible() ||
+     await select('[data-address]').inputValue()!=='https://creativedigitallab.com.br/blog/do-formulario-ao-crm/') fail('Shared URL');
+ await reader.keyboard.press('Escape');
+ await select('[data-size]').click();
+ await select('.ed-list input').check();
+ if (!await select('.ed-answer strong').innerText().then(t=>t.startsWith('1 de 4'))) fail('CRM checklist');
+ await select('[data-reset]').click();
+ if (await reader.locator('.ed-list :checked').count()) fail('Checklist reset');
+ await visit('/blog/quando-dividir-uma-pagina/');
+ for (const [field,value] of [['task','nao'],['link','sim'],['extra','nao']]) {
+  await select('input[name="'+field+'"][value="'+value+'"]').check();
+ }
+ if (!(await select('.ed-answer strong').innerText()).includes('âncora')) fail('Navigation recommendation');
+ await visit('/blog/utms-de-campanha/');
+ const dest = select('[name=destino]');
+ await dest.fill('https://example.test/a?c=1&utm_source=old#fim');
+ const u = new URL(await select('[data-url]').inputValue());
+ if (u.searchParams.getAll('utm_source').join()!=='linkedin' || u.hash!=='#fim' || u.searchParams.get('c')!=='1') fail('UTM parameters');
+ await dest.fill('/incompleto');
+ if (!await select('[data-lab] [data-copy]').isDisabled() || await select('[data-url]').inputValue()) fail('Incomplete URL');
+ await reader.close();
 }
 // Verify real transition from unavailable to configured without contacting a platform.
 const configured = await browser.newPage({ignoreHTTPSErrors});

@@ -296,5 +296,28 @@ check('Git versioning remains a technical skill',()=>{
  assert.ok(skills.includes('Git, GitHub e GitLab'));
 });
 check('Immersive hero and three configurable platform buttons',()=>{assert.ok(!html.includes('class="obsidian-hero-media"'));assert.ok(!html.includes('class="wk-redesign-project__visual '));assert.equal((html.match(/data-platform="[^"]+" disabled/g)||[]).length,3);assert.ok(existsSync(resolve(root,'assets/project-links.js')));});
+check('Complete editorial covers, stable bookmarks and local exercises',()=>{
+ const index=pages.get('/blog/');
+ const articles=[...pages].filter(([path])=>/^\/blog\/.+\/$/.test(path));
+ const labs=new Set();
+ const covers=new Set();
+ for(const [path,doc] of articles) {
+   const key=path.split('/')[2];
+   assert.ok(index.includes('data-entry="'+key+'"'));
+   assert.ok([index,doc].every(d=>d.includes('data-save="'+key+'"')));
+   assert.ok(doc.includes('value="'+origin+path+'" data-address'));
+   assert.doesNotMatch(doc,/\{icon\(|<form\b/);
+   const cover=doc.match(/property="og:image" content="([^"]+)"/)[1];
+   assert.ok([index,doc].every(d=>d.includes('src="'+new URL(cover).pathname+'"')),cover);
+   assert.ok(doc.includes('id="pratica"')&&doc.includes('href="#pratica"'));
+   covers.add(cover);
+   labs.add(doc.match(/data-lab="([^"]+)"/)[1]);
+ }
+ assert.equal(covers.size,articles.length);
+ assert.deepEqual([...labs].sort(),['crm','navigation','utm']);
+ assert.equal((gallery.match(/ data-caption="/g)||[]).length,6);
+ assert.equal((html.match(/src="\/assets\/gravura-[^"]+\.svg"/g)||[]).length,6);
+ assert.doesNotMatch(read('assets/editorial.js'),/fetch\(|sendBeacon\(|XMLHttpRequest|innerHTML/);
+});
 for(const [status,name,error] of checks)console.log(status+' '+name+(error?': '+error:''));
 if(checks.some(x=>x[0]==='FAIL'))process.exitCode=1;
