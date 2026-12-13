@@ -5,7 +5,7 @@ const skills=readFileSync('competencias/index.html','utf8');
 const headings=[...projects.matchAll(/<h2(?:\s[^>]*)?>([\s\S]*?)<\/h2>/g)].map(x=>x[1].replace(/<[^>]*>/g,'').replace(/^\d+ \/ /,'').trim());
 assert.ok(!headings.some(x=>/^git(?:hub)?$/i.test(x)),'Projeto Git indevidamente listado');
 assert.ok(headings.includes('Lead Intelligence AI'));
-assert.ok(headings.includes('Studio Visual'));
+assert.ok(headings.includes('Marketing OS'));
 assert.equal((projects.match(/class="wk-redesign-project"/g)||[]).length,2);
 assert.ok(skills.includes('Git, GitHub e GitLab'));
 console.log('PASS: dois projetos destacados, nenhum card Git e habilidade de versionamento preservada');

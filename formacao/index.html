@@ -10,7 +10,7 @@
     <link rel="icon" href="/assets/wk-editorial.svg" type="image/svg+xml">
     <link rel="preload" as="font" href="/assets/fonts/inter.woff2" type="font/woff2" crossorigin>
     <link rel="preload" as="font" href="/assets/fonts/cormorant-garamond-italic.woff2" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/obsidian-prism.css?v=marca-1">
+    <link rel="stylesheet" href="/assets/obsidian-prism.css?v=percurso-1">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Formação acadêmica | Creative Digital Lab">
     <meta property="og:description" content="Residência tecnológica, especialização em backend JavaScript, graduação em andamento e formação técnica no IFG.">
@@ -66,6 +66,7 @@
       ]
     }</script>
     <script defer src="/assets/navigation.js?v=paginas-1"></script>
+    <script defer src="/assets/percurso.js?v=1"></script>
   </head>
   <body class="obsidian-prism interior">
     <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
@@ -119,72 +120,45 @@
         <a class="nav-link fallback-link" href="/blog/">Blog</a>
         <a class="nav-link fallback-link" href="/contato/">Contato</a></nav></noscript>
     <main id="conteudo" tabindex="-1">
-      <section id="formacao" class="editorial-paper" aria-labelledby="titulo-formacao" tabindex="-1">
+      <section class="profile-cover" id="formacao" aria-labelledby="titulo-formacao" tabindex="-1">
         <div class="site-container">
-          <div class="chapter-heading">
+          <div>
             <p class="lab-eyebrow">Formação acadêmica</p>
-            <h1 class="section-title" id="titulo-formacao">Minha <em>formação.</em></h1>
+            <h1 class="section-title" id="titulo-formacao">Dos dados <em>aos sistemas.</em></h1>
+            <p class="profile-lead">Da análise do tráfego nas ruas de Goiânia ao desenvolvimento de sistemas, aprendi a usar dados para entender problemas e testar soluções.</p>
+            <div class="profile-actions">
+              <a class="button primary more" href="#percurso">Ver etapas</a>
+              <a class="more" href="/certificacoes/">Certificações</a>
+            </div>
           </div>
-          <nav class="choices" aria-label="Percurso de formação">
-            <a href="/formacao/" aria-current="page">Formação acadêmica</a>
-            <a href="/certificacoes/">Certificações e cursos</a>
+          <img class="cover-object" src="/assets/livro-de-vidro.webp" width="1296" height="864" alt="" fetchpriority="high">
+        </div>
+      </section>
+      <section class="editorial-paper" id="percurso" aria-label="Etapas da formação" tabindex="-1">
+        <div class="site-container study-layout">
+          <nav class="study-nav" aria-label="Ir para uma etapa da formação">
+            <p class="lab-eyebrow">Percurso acadêmico</p>
+            <div>
+              <a href="#graduacao-ads">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"><path d="M2 9l10-5 10 5-10 5ZM6 11v6q6 4 12 0v-6m4-2v7"/></svg>
+                <span>Graduação<small>Análise de sistemas</small></span>
+              </a>
+              <a href="#residencia-softex">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"><path d="M3 7h18v13H3ZM8 7V4h8v3M3 11q9 4 18 0m-9 1v3"/></svg>
+                <span>Residência<small>Desenvolvimento de software</small></span>
+              </a>
+              <a href="#backend-javascript">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"><path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></svg>
+                <span>Back-end<small>JavaScript e APIs</small></span>
+              </a>
+              <a href="#formacao-ifg">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2ZM9 3v16m6-14v16"/></svg>
+                <span>Curso técnico<small>Transporte rodoviário</small></span>
+              </a>
+            </div>
           </nav>
           <div class="wk-education-timeline">
-            <article class="wk-learning-card" id="residencia-softex">
-              <div class="study-heading">
-                <div class="wk-learning-card__top">
-                  <span class="wk-learning-card__eyebrow">Imersão profissional</span>
-                  <span class="wk-learning-card__meta">240 horas · Abr a Jun 2026</span>
-                </div>
-                <h2>Residência Tecnológica <span hidden>·</span> <span class="study-program">Bolsa Futuro Digital</span></h2>
-                <p>Softex · Programa Bolsa Futuro Digital</p>
-              </div>
-              <div class="study-copy">
-                <p>Durante a residência, apliquei os conhecimentos da formação em back-end com JavaScript. A etapa prática envolveu análise de problemas, organização de projetos e desenvolvimento de soluções digitais.</p>
-                <div class="wk-learning-tags" aria-label="Áreas da residência" role="group">
-                  <span>Desenvolvimento de software</span>
-                  <span>Engenharia de software</span>
-                  <span>Resolução de problemas</span>
-                </div>
-              </div>
-              <div class="learning-links">
-                <a class="more" href="/experiencia/softex/">Ver experiência na Softex</a>
-                <a class="more" href="/certificacoes/#horas">Carga horária do programa</a>
-              </div>
-            </article>
-            <article class="wk-learning-card" id="backend-javascript">
-              <div class="study-heading">
-                <div class="wk-learning-card__top">
-                  <span class="wk-learning-card__eyebrow">Especialização técnica</span>
-                  <span class="wk-learning-card__meta">200 horas · Ago 2025 a Jan 2026</span>
-                </div>
-                <h2>Backend JavaScript <span hidden>·</span> <span class="study-program">Bolsa Futuro Digital</span></h2>
-                <p>Aponti e Softex · Bolsa Futuro Digital</p>
-              </div>
-              <div class="study-copy">
-                <p>Formação em JavaScript, Node.js, TypeScript, Git, GitLab, bancos de dados, engenharia de software e WebServices, com 144 horas de desenvolvimento backend e 56 horas de conteúdos complementares em metodologias ágeis, testes, infraestrutura e inteligência artificial.</p>
-                <div class="wk-learning-card__stat">
-                  <strong>9,79 / 10</strong>
-                  <span>Média geral da formação</span>
-                </div>
-                <div class="wk-learning-tags" aria-label="Tecnologias estudadas" role="group">
-                  <span>JavaScript</span>
-                  <span>Node.js</span>
-                  <span>TypeScript</span>
-                  <span>APIs e dados</span>
-                </div>
-                <details class="academic-project">
-                  <summary>Projeto integrador</summary>
-                  <div class="wk-learning-feature">
-                    <h3>CDA · Ciclo de Desempenho e Avaliação</h3>
-                    <p>Proposta acadêmica de plataforma web para gestão de desempenho, competências e desenvolvimento profissional. O escopo contempla ciclos de avaliação, metas, feedbacks, indicadores e matriz Nine Box para analisar desempenho e potencial.</p>
-                    <p class="wk-learning-feature__note">Na concepção do sistema, trabalhei com programação, bancos de dados, APIs REST e UX/UI.</p>
-                    <a class="more" href="/projetos/#cda-title">Conhecer a proposta do CDA</a>
-                  </div>
-                </details>
-              </div>
-            </article>
-            <article class="wk-learning-card" id="graduacao-ads">
+            <article class="wk-learning-card" id="graduacao-ads" tabindex="-1">
               <div class="study-heading">
                 <div class="wk-learning-card__top">
                   <span class="wk-learning-card__eyebrow">Graduação tecnológica</span>
@@ -204,7 +178,61 @@
                 </div>
               </div>
             </article>
-            <article class="wk-learning-card" id="formacao-ifg">
+            <article class="wk-learning-card" id="residencia-softex" tabindex="-1">
+              <div class="study-heading">
+                <div class="wk-learning-card__top">
+                  <span class="wk-learning-card__eyebrow">Imersão profissional</span>
+                  <span class="wk-learning-card__meta">240 horas · abr. a jun. de 2026</span>
+                </div>
+                <h2>Residência Tecnológica <span class="study-program">Bolsa Futuro Digital</span></h2>
+                <p>Softex</p>
+              </div>
+              <div class="study-copy">
+                <p>Durante a residência, apliquei os conhecimentos da formação em back-end com JavaScript. A etapa prática envolveu análise de problemas, organização de projetos e desenvolvimento de soluções digitais.</p>
+                <div class="wk-learning-tags" aria-label="Áreas da residência" role="group">
+                  <span>Desenvolvimento de software</span>
+                  <span>Engenharia de software</span>
+                  <span>Resolução de problemas</span>
+                </div>
+              </div>
+              <div class="learning-links">
+                <a class="more" href="/experiencia/softex/">Ver experiência na Softex</a>
+                <a class="more" href="/certificacoes/#horas">Carga horária do programa</a>
+              </div>
+            </article>
+            <article class="wk-learning-card" id="backend-javascript" tabindex="-1">
+              <div class="study-heading">
+                <div class="wk-learning-card__top">
+                  <span class="wk-learning-card__eyebrow">Especialização técnica</span>
+                  <span class="wk-learning-card__meta">200 horas · ago. de 2025 a jan. de 2026</span>
+                </div>
+                <h2>Back-end com JavaScript <span class="study-program">Bolsa Futuro Digital</span></h2>
+                <p>Aponti e Softex</p>
+              </div>
+              <div class="study-copy">
+                <p>Dediquei 144 horas ao desenvolvimento back-end com JavaScript, Node.js, TypeScript, Git, GitLab, bancos de dados, engenharia de software e WebServices. Nas outras 56 horas, estudei metodologias ágeis, testes, infraestrutura e inteligência artificial.</p>
+                <div class="wk-learning-card__stat">
+                  <strong>9,79 / 10</strong>
+                  <span>Média geral da formação</span>
+                </div>
+                <div class="wk-learning-tags" aria-label="Tecnologias estudadas" role="group">
+                  <span>JavaScript</span>
+                  <span>Node.js</span>
+                  <span>TypeScript</span>
+                  <span>APIs e dados</span>
+                </div>
+                <details class="academic-project">
+                  <summary>Projeto integrador · CDA</summary>
+                  <div class="wk-learning-feature">
+                    <h3>CDA · Ciclo de Desempenho e Avaliação</h3>
+                    <p>Proposta acadêmica de plataforma web para gestão de desempenho, competências e desenvolvimento profissional. O escopo contempla ciclos de avaliação, metas, feedbacks, indicadores e matriz Nine Box para analisar desempenho e potencial.</p>
+                    <p class="wk-learning-feature__note">Na concepção do sistema, trabalhei com programação, bancos de dados, APIs REST e UX/UI.</p>
+                    <a class="more" href="/projetos/#cda-title">Conhecer a proposta do CDA</a>
+                  </div>
+                </details>
+              </div>
+            </article>
+            <article class="wk-learning-card" id="formacao-ifg" tabindex="-1">
               <div class="study-heading">
                 <div class="wk-learning-card__top">
                   <span class="wk-learning-card__eyebrow">Formação técnica</span>
@@ -220,7 +248,7 @@
                   <span>Média geral do curso técnico</span>
                 </div>
                 <details class="academic-project">
-                  <summary>Estágio curricular obrigatório · Laboratório de Mobilidade</summary>
+                  <summary>Estágio no Laboratório de Mobilidade</summary>
                   <div class="wk-learning-feature">
                     <h3>Pesquisa de tráfego e análise de dados viários</h3>
                     <p>Mapeamento dos movimentos veiculares, contagem volumétrica em cruzamentos, organização e análise de informações de tráfego e estimativa do número de pesquisadores necessários para coleta de campo.</p>
@@ -228,7 +256,7 @@
                       <strong>300 horas</strong>
                       <span>Cumpridas · Relatório aprovado em 06/03/2025</span>
                     </div>
-                    <p class="wk-learning-feature__note">Estágio curricular de outubro de 2024 a fevereiro de 2025 no Câmpus Goiânia.</p>
+                    <p class="wk-learning-feature__note">Estágio curricular obrigatório de outubro de 2024 a fevereiro de 2025 no Câmpus Goiânia.</p>
                     <a class="more" href="/experiencia/ifg/">Ver experiência no IFG</a>
                   </div>
                 </details>
@@ -242,12 +270,16 @@
             </article>
           </div>
         </div>
-      </section><nav class="read-next" aria-label="Conheça também">
-        <div class="site-container"><p class="kicker">Conheça também</p><div>
-            <a class="more" href="/certificacoes/">Certificações</a>
-            <a class="more" href="/experiencia/">Experiência</a>
-            <a class="more" href="/projetos/">Projetos</a>
-          </div></div>
+      </section>
+      <nav class="read-next" aria-label="Conheça também">
+        <div class="site-container">
+          <p class="kicker">Conheça também</p>
+          <div class="next-links">
+            <a href="/certificacoes/"><span>Certificações</span><small>Cursos e credenciais</small></a>
+            <a href="/experiencia/"><span>Experiência</span><small>Trajetória profissional</small></a>
+            <a href="/projetos/"><span>Projetos</span><small>Produtos e demonstrações</small></a>
+          </div>
+        </div>
       </nav>
     </main>
     <footer>

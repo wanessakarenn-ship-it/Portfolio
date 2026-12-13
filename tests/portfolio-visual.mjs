@@ -154,6 +154,44 @@ for(const width of widths){
      const name=route.split('/').filter(Boolean).join('-');
      await page.screenshot({path:join(out,name+'-'+width+'.png'),fullPage:true,animations:'disabled'});
    }
+   if(!isCase) {
+     const targets = page.locator('.read-next .next-links a');
+     const usable = await targets.evaluateAll(links=>links.length===3 && links.every(link=>{
+       const box=link.getBoundingClientRect();
+       return box.height>=44 && box.left>=0 && box.right<=innerWidth+1 && link.scrollWidth<=link.clientWidth+1;
+     }));
+     if(!usable) errors.push(width+'px: next links on '+route);
+   }
+   if(route==='/formacao/') {
+     const study = page.locator('.study-nav a');
+     if(await study.count()!==4 || await page.locator('.study-nav [aria-current="location"]').count()!==1)
+       errors.push(width+'px: education index');
+     if(!await study.evaluateAll(links=>links.every(a=>document.getElementById(a.hash.slice(1))?.matches('.wk-learning-card'))))
+       errors.push(width+'px: education anchor');
+   }
+   if(route==='/certificacoes/') {
+     const input = page.locator('#busca-curso');
+     const count = async expected => {
+       const found = await page.locator('.credential-record:visible').count();
+       if(found!==expected) errors.push(width+'px: expected '+expected+' courses, found '+found);
+     };
+     await count(12);
+     await input.fill('programacao');
+     await count(1);
+     await input.fill('udemy');
+     await count(2);
+     await page.locator('[data-filter="marketing"]').click();
+     await count(1);
+     await input.fill('');
+     await count(4);
+     await page.locator('[data-filter="validar"]').click();
+     await count(2);
+     if(await page.locator('.credential-record:visible a').count()!==2) errors.push(width+'px: validation links');
+     await input.fill('sem-resultado');
+     await count(0);
+     await page.locator('.course-empty button').click();
+     await count(12);
+   }
    if(route==='/estudio/'&&!await page.locator('#creative-digital-lab').evaluate(e=>getComputedStyle(e).backgroundImage.includes('wk-office-reference.avif')))errors.push('Institutional photo missing');
    if(route==='/trabalhos/'){
      const intact=await page.locator('.search-notes').evaluate(notes=>{
@@ -198,7 +236,7 @@ for(const width of widths){
         await page.locator('[data-platform-status="cda"]').count())errors.push('CDA platform link');
      if(await page.locator('button[data-platform]:disabled').count()!==1||
         await studioLink.count()!==1||await studioLink.getAttribute('href')!=='https://creativedigitallab.com.br/studio-visual/'||
-        await page.locator('[data-platform-status="studio"]').count())errors.push('Studio Visual platform link');
+        await page.locator('[data-platform-status="studio"]').count())errors.push('Marketing OS platform link');
      if(await action.count()!==3||await action.evaluateAll(list=>list.some(b=>b.offsetHeight<44||parseFloat(getComputedStyle(b).paddingInlineStart)<12)))errors.push('Platform buttons');
      if(await page.locator('.wk-redesign-project').count()!==2)errors.push('Missing project');
    }
@@ -268,7 +306,7 @@ for(const width of widths){
  console.log(JSON.stringify({width,pages:routes.length+cases.length,detailsCount,serviceTabs,faults,cancelledOnRedirect}));
  await page.close();
 }
-// Studio Visual case study: verify responsive editorial layout and live demo controls.
+// Marketing OS case study: verify responsive editorial layout and live demo controls.
 for(const width of [390,768,1440]){
  const page=await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1,ignoreHTTPSErrors});
  const faults=[];
@@ -296,21 +334,21 @@ for(const width of [390,768,1440]){
 // Follow the installed product's links within the site, including the spelling with a space.
 for (const width of [390,1440]) {
  const app=await browser.newPage({viewport:{width,height:900},ignoreHTTPSErrors});
- app.on('pageerror',error=>errors.push('Studio Visual: '+error.message));
+ app.on('pageerror',error=>errors.push('Marketing OS: '+error.message));
  await app.goto(new URL('/STUDIO%20VISUAL/?utm_source=portfolio#utm',base).href);
  await app.getByRole('heading',{name:'Gerador de UTMs'}).waitFor();
  if(app.url()!==new URL('/studio-visual/?utm_source=portfolio#utm',base).href)errors.push('Studio entry alias');
  if(width<901)await app.getByRole('button',{name:'Abrir menu'}).click();
  await app.getByRole('button',{name:'Visão geral'}).click();
- await app.getByRole('heading',{name:'Seu estúdio digital.'}).waitFor();
- if(await app.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))errors.push('Studio Visual width '+width);
+ await app.getByRole('heading',{name:'Marketing OS'}).waitFor();
+ if(await app.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))errors.push('Marketing OS width '+width);
  await app.screenshot({path:join(out,'workspace-'+width+'.png'),fullPage:true});
  await app.getByRole('link',{name:'Criar página'}).click();
  await app.getByRole('button',{name:'Página em branco'}).waitFor();
  await app.locator('a.brand').click();
  await app.getByRole('link',{name:'Novo artigo'}).click();
  await app.getByRole('button',{name:'Novo artigo',exact:true}).waitFor();
- await app.getByRole('link',{name:'Voltar ao workspace'}).click();
+ await app.getByRole('link',{name:'Voltar à visão geral'}).click();
  if(width<901)await app.getByRole('button',{name:'Abrir menu'}).click();
  await app.getByRole('link',{name:'Voltar aos projetos'}).click();
  if(new URL(app.url()).pathname!=='/projetos/')errors.push('Studio return to projects');

@@ -10,7 +10,7 @@
     <link rel="icon" href="/assets/wk-editorial.svg" type="image/svg+xml">
     <link rel="preload" as="font" href="/assets/fonts/inter.woff2" type="font/woff2" crossorigin>
     <link rel="preload" as="font" href="/assets/fonts/cormorant-garamond-italic.woff2" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/obsidian-prism.css?v=marca-1">
+    <link rel="stylesheet" href="/assets/obsidian-prism.css?v=percurso-1">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Certificações e cursos | Creative Digital Lab">
     <meta property="og:description" content="Cursos de Wanessa Karen em SEO, marketing, estratégia de negócios e desenvolvimento de software. Consulte instituições, datas e cargas horárias.">
@@ -66,6 +66,7 @@
       ]
     }</script>
     <script defer src="/assets/navigation.js?v=paginas-1"></script>
+    <script defer src="/assets/percurso.js?v=1"></script>
   </head>
   <body class="obsidian-prism interior">
     <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
@@ -119,53 +120,45 @@
         <a class="nav-link fallback-link" href="/blog/">Blog</a>
         <a class="nav-link fallback-link" href="/contato/">Contato</a></nav></noscript>
     <main id="conteudo" tabindex="-1">
-      <section id="certificacoes" class="editorial-paper" aria-labelledby="titulo-certificacoes" tabindex="-1">
+      <section class="profile-cover" id="certificacoes" aria-labelledby="titulo-certificacoes" tabindex="-1">
         <div class="site-container">
-          <div class="section-intro">
-            <div class="credential-intro">
-              <p class="lab-eyebrow">Certificações</p>
-              <h1 class="section-title" id="titulo-certificacoes">Conhecimento que <em>se transforma em prática.</em></h1>
-            </div>
-            <p>Do SEO à programação, estes cursos complementam minha formação e os projetos que desenvolvo em tecnologia, marketing e automação.</p>
-          </div>
-          <nav class="choices" aria-label="Percurso de formação">
-            <a href="/formacao/">Formação acadêmica</a>
-            <a href="/certificacoes/" aria-current="page">Certificações e cursos</a>
-          </nav>
-          <div class="credential-overview" id="horas">
-            <div class="credential-overview-copy">
-              <p class="credential-kicker">FORMAÇÃO TECNOLÓGICA</p>
-              <h2>440 horas de formação e residência tecnológica</h2>
-              <p>No programa Bolsa Futuro Digital, estudei desenvolvimento back-end com JavaScript e apliquei esses conhecimentos na residência tecnológica da Softex.</p>
-              <div class="credential-topics" aria-label="Conteúdos da formação tecnológica" role="group">
-                <span>JavaScript</span>
-                <span>Node.js</span>
-                <span>TypeScript</span>
-                <span>Bancos de dados</span>
-                <span>Git</span>
-                <span>WebServices</span>
-              </div>
-            </div>
-            <div class="credential-numbers" aria-label="Distribuição das horas de formação" role="group">
-              <div>
-                <strong>200<span>h</span></strong>
-                <span>Back-end · jan. de 2026</span>
-              </div>
-              <div>
-                <strong>240<span>h</span></strong>
-                <span>Residência · jun. de 2026</span>
-              </div>
+          <div>
+            <p class="lab-eyebrow">Formação complementar</p>
+            <h1 class="section-title" id="titulo-certificacoes">Cursos e <em>certificações.</em></h1>
+            <p class="profile-lead">Do SEO à programação, estes cursos complementam os projetos que desenvolvo em tecnologia, marketing e automação.</p>
+            <div class="profile-actions">
+              <a class="button primary more" href="#cursos">Ver cursos</a>
+              <a class="more" href="/formacao/">Formação</a>
             </div>
           </div>
-          <div class="credential-section-heading">
-            <div>
-              <p class="credential-kicker">APERFEIÇOAMENTO CONTÍNUO</p>
-              <h2>Cursos por área</h2>
+          <img class="cover-object" src="/assets/roseta.webp" width="1170" height="780" alt="" fetchpriority="high">
+        </div>
+      </section>
+      <section class="editorial-paper" id="cursos" aria-labelledby="titulo-cursos" tabindex="-1">
+        <div class="site-container">
+          <div class="course-head">
+            <h2 class="section-title" id="titulo-cursos">Cursos <em>por área.</em></h2>
+            <label class="course-search" hidden>
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+              <input type="search" id="busca-curso" placeholder="Buscar curso ou instituição" aria-label="Buscar curso ou instituição" autocomplete="off">
+            </label>
+          </div>
+          <div class="course-tools" hidden>
+            <div class="course-filters" role="group" aria-label="Filtrar cursos">
+              <button type="button" data-filter="todos" aria-pressed="true">Todos</button>
+              <button type="button" data-filter="marketing" aria-pressed="false">Marketing</button>
+              <button type="button" data-filter="tecnologia" aria-pressed="false">Tecnologia</button>
+              <button type="button" data-filter="negocios" aria-pressed="false">Negócios</button>
+              <button type="button" data-filter="validar" aria-pressed="false">Com validação</button>
             </div>
-            <p>Consulte a instituição, o período e a carga horária de cada curso. Quando há um link de validação, ele leva ao site da instituição.</p>
+            <p class="course-total" role="status" aria-atomic="true"></p>
+          </div>
+          <div class="course-empty" hidden>
+            <p>Tente outro termo ou pesquise em todas as áreas.</p>
+            <button type="button" class="button">Limpar busca e filtros</button>
           </div>
           <div class="credential-groups">
-            <article class="credential-group">
+            <article class="credential-group" data-area="marketing">
               <div class="credential-group-heading">
                 <p>Aquisição digital</p>
                 <h3>Marketing, SEO e performance</h3>
@@ -191,7 +184,7 @@
                     <p>Instituto Federal de Mato Grosso do Sul (IFMS)</p>
                     <p class="credential-subject">SEO, conteúdo, comunicação digital e design de posts.</p>
                   </div>
-                  <div class="credential-record-meta"><span>Out. de 2025</span><span>60 horas</span><a href="https://verifica.ifms.edu.br/cursoslivres/69057ee2-25a8-412c-b4b8-4e9e0aa81307" target="_blank" rel="noopener noreferrer" aria-label="Validar Marketing Digital">Validar</a></div>
+                  <div class="credential-record-meta"><span>Out. de 2025</span><span>60 horas</span><a href="https://verifica.ifms.edu.br/cursoslivres/69057ee2-25a8-412c-b4b8-4e9e0aa81307" target="_blank" rel="noopener noreferrer" aria-label="Validar Marketing Digital">Validar certificado</a></div>
                 </div>
                 <div class="credential-record">
                   <div>
@@ -202,7 +195,7 @@
                 </div>
               </div>
             </article>
-            <article class="credential-group">
+            <article class="credential-group" data-area="tecnologia">
               <div class="credential-group-heading">
                 <p>Desenvolvimento de software</p>
                 <h3>Programação e sistemas</h3>
@@ -214,7 +207,7 @@
                     <p>DevMedia</p>
                     <p class="credential-subject">Fundamentos de front-end e back-end.</p>
                   </div>
-                  <div class="credential-record-meta"><span>2026</span><span>7 horas</span><a href="https://www.devmedia.com.br/cert/?id=190518" target="_blank" rel="noopener noreferrer" aria-label="Validar Desenvolvimento de interfaces e servidores">Validar</a></div>
+                  <div class="credential-record-meta"><span>2026</span><span>7 horas</span><a href="https://www.devmedia.com.br/cert/?id=190518" target="_blank" rel="noopener noreferrer" aria-label="Validar Desenvolvimento de interfaces e servidores">Validar certificado</a></div>
                 </div>
                 <div class="credential-record">
                   <div>
@@ -242,7 +235,7 @@
                 </div>
               </div>
             </article>
-            <article class="credential-group">
+            <article class="credential-group" data-area="negocios">
               <div class="credential-group-heading">
                 <p>Gestão e estratégia</p>
                 <h3>Negócios e inteligência de marketing</h3>
@@ -281,7 +274,7 @@
             </article>
           </div>
           <details class="credential-additional">
-            <summary><span class="kicker">Histórico</span><span>Google Ads · Credenciais com validade encerrada</span></summary>
+            <summary><span class="kicker">Histórico</span><span>Google Ads · Credenciais vencidas</span></summary>
             <div class="credential-additional-grid">
               <div>
                 <p class="kicker">Skillshop · Pesquisa</p>
@@ -295,14 +288,39 @@
               </div>
             </div>
           </details>
-          <p class="business-link"><span class="kicker">Gestão e negócios</span> <a href="/experiencia/box-comunicacao/#experiencia-box-comunicacao">Conheça minha experiência em gestão de marketing e performance</a></p>
+          <p class="business-link"><span class="kicker">Gestão e negócios</span> <a href="/experiencia/box-comunicacao/#experiencia-box-comunicacao">Ver minha atuação na Box Comunicação</a></p>
         </div>
-      </section><nav class="read-next" aria-label="Conheça também">
-        <div class="site-container"><p class="kicker">Conheça também</p><div>
-            <a class="more" href="/formacao/">Formação</a>
-            <a class="more" href="/competencias/">Competências</a>
-            <a class="more" href="/experiencia/">Experiência</a>
-          </div></div>
+      </section>
+      <section id="horas" aria-labelledby="titulo-horas" tabindex="-1">
+        <div class="site-container credential-overview">
+          <div>
+            <p class="lab-eyebrow">Bolsa Futuro Digital</p>
+            <h2 class="section-title" id="titulo-horas">440 horas <em>de formação.</em></h2>
+            <p>Estudei JavaScript, Node.js, TypeScript, bancos de dados, Git e WebServices. Na residência tecnológica da Softex, apliquei esses conhecimentos em projetos de software.</p>
+          </div>
+          <div class="credential-numbers" aria-label="Carga horária por etapa" role="group">
+            <a href="/formacao/#backend-javascript">
+              <strong>200<span>h</span></strong>
+              <span class="more">Back-end</span>
+              <small>Jan. de 2026</small>
+            </a>
+            <a href="/formacao/#residencia-softex">
+              <strong>240<span>h</span></strong>
+              <span class="more">Residência</span>
+              <small>Jun. de 2026</small>
+            </a>
+          </div>
+        </div>
+      </section>
+      <nav class="read-next" aria-label="Conheça também">
+        <div class="site-container">
+          <p class="kicker">Conheça também</p>
+          <div class="next-links">
+            <a href="/formacao/"><span>Formação</span><small>Estudos e projetos</small></a>
+            <a href="/competencias/"><span>Competências</span><small>Técnicas e ferramentas</small></a>
+            <a href="/experiencia/"><span>Experiência</span><small>Trajetória profissional</small></a>
+          </div>
+        </div>
       </nav>
     </main>
     <footer>

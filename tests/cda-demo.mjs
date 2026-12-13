@@ -52,6 +52,35 @@ export async function checkDemo(browser, base, ignoreHTTPSErrors = false) {
     await see('Encerrado');
     await page.getByLabel('Ciclo de avaliação').selectOption('2');
     await see('Em andamento');
+    await page.getByRole('link', { name: 'Beatriz Rocha', exact: true }).click();
+    await see('8,5 × 60% + 9 × 40% = 8,7');
+    await see('Fora do cálculo da nota');
+    const reasons = page.locator('.grade-reason');
+    assert.equal(await reasons.count(), 2);
+    assert.match(await reasons.first().innerText(), /Beatriz automatizou/);
+    assert.match(await reasons.last().innerText(), /avisou a equipe/);
+    for (const width of [320, 390, 768, 1340]) {
+      await page.setViewportSize({ width, height: 900 });
+      await layouts();
+    }
+    await page.getByLabel('Ciclo de avaliação').selectOption('1');
+    await see('Justificativa não registrada neste ciclo.');
+    assert.equal(await page.getByText('Adicionar justificativas').count(), 0);
+    await page.getByLabel('Ciclo de avaliação').selectOption('2');
+    await see('8,5 × 60% + 9 × 40% = 8,7');
+    await visit('Visão da equipe');
+    await page.getByRole('link', { name: 'Felipe Ramos', exact: true }).click();
+    await see('5 × 60% + 6 × 40% = 5,4');
+    await page.getByText('Adicionar justificativas').click();
+    const delivery = page.locator('[name=justificativa_entrega]');
+    const behavior = page.locator('[name=justificativa_comportamento]');
+    await delivery.fill('Revisou parte dos cadastros. Ainda restam duplicidades.');
+    assert(await button('Salvar justificativas').isDisabled());
+    await behavior.fill('Comunicou os atrasos na reunião de acompanhamento.');
+    await button('Salvar justificativas').click();
+    await see('Comunicou os atrasos na reunião de acompanhamento.');
+    await see('5 × 60% + 6 × 40% = 5,4');
+    assert.equal(await page.getByText('Adicionar justificativas').count(), 0);
     await visit('Pendências');
     await page.getByLabel('Tipo de pendência').selectOption({ label: 'Meta sem medição' });
     await see('Igor Freitas');
@@ -70,7 +99,15 @@ export async function checkDemo(browser, base, ignoreHTTPSErrors = false) {
     await page.locator('input[name=entrega]').fill('9');
     await page.locator('input[name=comportamento]').fill('8');
     await see('Prévia da média · 8,6 / 10');
-    await button('Enviar avaliação do colaborador').click();
+    const sendReview = button('Enviar avaliação do colaborador');
+    assert(await sendReview.isDisabled());
+    const resultText = 'Revisou a jornada de boas-vindas no prazo combinado.';
+    const behaviorText = 'Ouviu a equipe de suporte e compartilhou os ajustes.';
+    await delivery.fill(resultText);
+    await behavior.fill('   ');
+    assert(await sendReview.isDisabled());
+    await behavior.fill(behaviorText);
+    await sendReview.click();
     await see('Avaliação registrada');
     assert.equal(await page.locator('textarea[name=texto]').inputValue(), draft);
     const message = 'Demonstração local de feedback sobre a apresentação dos resultados.';
@@ -84,11 +121,16 @@ export async function checkDemo(browser, base, ignoreHTTPSErrors = false) {
     assert.equal(await page.locator('main article').count(), 1);
     await visit('Avaliação');
     await see('Avaliação do gestor');
+    await see(resultText);
+    await see(behaviorText);
+    await see('9 × 60% + 8 × 40% = 8,6');
     await page.locator('input[name=entrega]').fill('8');
     await page.locator('input[name=comportamento]').fill('8');
     await button('Enviar autoavaliação').click();
     await see('Autoavaliação enviada');
     await see('Comparativo das médias');
+    const upwards = 'A revisão semanal ajudou. Traga mais exemplos de prioridades.';
+    await page.locator('textarea[name=comentario]').fill(upwards);
     await button('Suporte da liderança · nota 4').click();
     await button('Clareza das orientações · nota 5').click();
     await button('Enviar avaliação da liderança').click();
@@ -112,6 +154,8 @@ export async function checkDemo(browser, base, ignoreHTTPSErrors = false) {
     await page.getByRole('heading', { name: /Alto \/ Alto · 1/ }).waitFor();
     await button('Lista').click();
     await page.getByRole('link', { name: 'Clara Martins', exact: true }).first().click();
+    await see(resultText);
+    await see(behaviorText);
     await page.getByLabel('Aprendizagem (0 a 10)').fill('8');
     await page.getByLabel('Complexidade (0 a 10)').fill('9');
     await page.locator('textarea[name=evidencia]').fill('Apresentação dos indicadores.');
@@ -144,7 +188,58 @@ export async function checkDemo(browser, base, ignoreHTTPSErrors = false) {
     await visit('Mérito e progressão');
     await page.getByRole('button', { name: /Clara Martins/ }).click();
     assert.match(await page.locator('main article').filter({ hasText: 'Clara Martins' }).innerText(), /8,38/);
+    await see('Áreas de afinidade');
+    await see('Na mesma área');
+    await see('Na mesma equipe');
+    await see('No mesmo departamento');
+    await button('Editar perfil de carreira').click();
+    await page.locator('[name=naEquipe]').fill('Liderança de projeto de aquisição');
+    await button('Salvar perfil de carreira').click();
+    await see('Liderança de projeto de aquisição');
     await button('RH').click();
+    await visit('Pessoas e evolução');
+    await page.getByRole('button', { name: /Clara Martins/ }).click();
+    await see('Evolução e dificuldades');
+    await see(message);
+    await page.getByLabel('Origem do feedback').selectOption('Colaborador');
+    await see(upwards);
+    await see('Suporte · 4 / 5');
+    assert.equal(await page.getByText(message, { exact: true }).count(), 0);
+    await page.getByLabel('Indicador de evolução').selectOption('entrega');
+    await see('Entregas por ciclo');
+    for (const width of [320, 390, 768, 1340]) {
+      await page.setViewportSize({ width, height: 900 });
+      await layouts();
+    }
+    await button('Ver pessoas').click();
+    await button('Novo colaborador').click();
+    for (const [name, value] of Object.entries({
+      nome: 'Lia Almeida',
+      matricula: 'Z110',
+      cargo: 'Analista de testes',
+      area: 'Produto',
+      equipe: 'Experiência',
+      departamento: 'Tecnologia',
+    }))
+      await page.locator('input[name=' + name + ']').fill(value);
+    await page.locator('select[name=gestor]').selectOption('90');
+    await button('Cadastrar colaborador').click();
+    await see('Lia Almeida');
+    await button('Transferir').click();
+    await page.locator('input[name=area]').fill('Pesquisa');
+    await page.locator('textarea[name=motivo]').fill('Projeto novo de pesquisa.');
+    await button('Salvar transferência').click();
+    await see('Pesquisa');
+    await see('Projeto novo de pesquisa.');
+    await button('Inativar').click();
+    await page.locator('textarea[name=motivo]').fill('Encerramento de projeto.');
+    await page.locator('input[name=confirmar]').check();
+    await button('Confirmar inativação').click();
+    await button('Reativar').click();
+    await page.locator('textarea[name=motivo]').fill('Retorno ao projeto.');
+    await button('Reativar cadastro').click();
+    await see('Retorno ao projeto.');
+    await visit('Sucessão e regras');
     await page.locator('summary').filter({ hasText: 'Explorar a matriz' }).click();
     const cell = page.getByRole('button', { name: /Desempenho Alto, potencial Alto, 2/ });
     await cell.click();
@@ -203,11 +298,11 @@ export async function checkDemo(browser, base, ignoreHTTPSErrors = false) {
     await send('A300;Joana Marques;Design\nA300;Alberto Lopes;Operações');
     await button('Confirmar importação').click();
     await page.getByText(/matrícula repetida/).waitFor();
-    assert.equal(await page.locator('main article').count(), 8);
+    assert.equal(await page.locator('main article').count(), 9);
     await send('A300;Joana Marques;Design\nA301;Alberto Lopes;Operações');
     await button('Confirmar importação').click();
     await see('2 pessoas cadastradas.');
-    assert.equal(await page.locator('main article').count(), 10);
+    assert.equal(await page.locator('main article').count(), 11);
     const newUser = page.locator('article').filter({ hasText: 'Joana Marques' });
     await newUser.getByRole('button', { name: 'Editar' }).click();
     await page.locator('main article [name=cargo]').fill('Pesquisa');
@@ -220,7 +315,7 @@ export async function checkDemo(browser, base, ignoreHTTPSErrors = false) {
     await page.locator('input[name=data_fim]').fill('2027-04-01');
     await page.locator('select[name=incluir]').selectOption('todos');
     await button('Criar ciclo').click();
-    await see('10 participantes');
+    await see('11 participantes');
     await layouts();
     await button('Reiniciar demonstração').click();
     await see('6 de 8');
