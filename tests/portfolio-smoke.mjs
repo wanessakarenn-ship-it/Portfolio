@@ -205,6 +205,20 @@ check('Eight skills groups and Marketing OS live examples',()=>{
  assert.equal((html.match(/class="wk-skill-group"/g)||[]).length,8);
  for(const p of ['href="/studio-visual/"','Landing page institucional','Blog de tecnologia','Campanha de lançamento'])assert.ok(html.includes(p),p);
 });
+check('Skills, studio process and contact channels',()=>{
+ const groups=[...skills.matchAll(/<article class="wk-skill-group"[^>]*>([\s\S]*?)<\/article>/g)];
+ assert.equal(groups.length,8);
+ for(const [,group] of groups){
+   assert.equal((group.match(/<li>/g)||[]).length,4);
+   assert.ok(group.includes('<summary>') && group.includes('<h3>') && group.includes('href="/'));
+ }
+ const method=pages.get('/estudio/').split('class="obsidian-method"')[1].split('</section>')[0];
+ assert.equal((method.match(/<details>/g)||[]).length,4);
+ const contact=pages.get('/contato/');
+ assert.ok(contact.includes('href="mailto:creativedigitallabwanessakaren@gmail.com"'));
+ assert.ok(contact.includes('href="https://wa.me/5562993079183"'));
+ assert.ok(contact.includes('href="https://github.com/wanessakarenn-ship-it"'));
+});
 check('Static image assets exist',()=>{
  assert.ok(pages.size>0);
  for(const name of ['wk-office-reference.avif','retrato-profissional.webp'])assert.ok(existsSync(resolve(root,'assets',name)),name);
