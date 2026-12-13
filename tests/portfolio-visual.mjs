@@ -307,6 +307,9 @@ for (const width of [390,1440]) {
   await reader.locator('dialog[open]').waitFor();
   await reader.keyboard.press('ArrowLeft');
   if (await caption.innerText()!==first) fail('Gallery keyboard navigation');
+  await select('[data-zoom]').press('Enter');
+  if (!await select('.ed-viewport').evaluate(v => v.scrollWidth>v.clientWidth && v===document.activeElement)) fail('Magnification and pan');
+  await select('[data-zoom]').press('Enter');
   await reader.keyboard.press('Escape');
   if (!(await button.evaluate(b=>b===document.activeElement))) fail('Gallery focus');
  }

@@ -20,17 +20,32 @@
 
   function galleries(box) {
     let current;
+    const viewport = find('.ed-viewport',box);
+    const zoom = find('[data-zoom]',box);
+    function magnify(on) {
+      pressed(zoom,on);
+      text(zoom, on ? 'Ajustar' : 'Ampliar');
+      viewport.classList.toggle('ed-magnified',on);
+      viewport.tabIndex = on ? 0 : -1;
+      viewport.scrollTo(0,0);
+    }
+    zoom.onclick = () => {
+      const on = !viewport.classList.contains('ed-magnified');
+      magnify(on);
+      if (on) viewport.focus({ preventScroll:true });
+    };
+    box.addEventListener('close', () => magnify(false));
     for (const fig of all('.ed-gallery')) {
       const images = all('img', fig);
       let index = 0;
       const caption = find('[data-caption-text]', fig);
-      const viewport = find('.ed-viewport', box);
       const change = step => {
         index = (index + step + images.length) % images.length;
         const image = images[index];
         images.forEach(el => { el.hidden = el !== image; });
         text(caption, image.dataset.caption);
         if (box.open) {
+          magnify(false);
           const preview = image.cloneNode();
           preview.loading = 'eager';
           preview.alt = fig.getAttribute('aria-label') + ' · ' + image.dataset.caption;
@@ -50,12 +65,12 @@
     find('[data-prev]', box).onclick = () => current(-1);
     find('[data-next]', box).onclick = () => current(1);
     box.addEventListener('keydown', e => {
-      if (!['ArrowLeft','ArrowRight'].includes(e.key)) return;
+      if (e.target === viewport || !['ArrowLeft','ArrowRight'].includes(e.key)) return;
       e.preventDefault();
       current(e.key === 'ArrowLeft' ? -1 : 1);
     });
     let start;
-    box.addEventListener('touchstart', e => { start = e.touches.length === 1 ? e.touches[0] : null; }, { passive: true });
+    box.addEventListener('touchstart', e => { start = !viewport.classList.contains('ed-magnified') && e.touches.length === 1 ? e.touches[0] : null; }, { passive: true });
     box.addEventListener('touchend', e => {
       if (!start) return;
       const dx = e.changedTouches[0].clientX - start.clientX;

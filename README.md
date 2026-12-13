@@ -28,7 +28,7 @@ Os caminhos internos começam em `/`. Sirva a raiz com `python3 -m http.server 4
 
 ## Interações editoriais
 
-- Em Projetos, a imagem abre o respectivo estudo. As setas percorrem as capturas, e o botão de ampliar abre a galeria. A visualização ampliada aceita setas, gesto lateral e Escape.
+- Em Projetos, a imagem abre o respectivo estudo. As setas percorrem as capturas, e o botão de ampliar abre a galeria. A galeria aceita setas, gesto lateral e Escape. No modo ampliado, use as setas ou deslize a imagem para ler os detalhes. O botão Ajustar volta à visão geral.
 - Em Experiência, cada organização mantém seu endereço, período e atividades. A gravura acompanha o papel exercido sem representar instalações ou dados da empresa.
 - No Blog, a lista de salvos usa somente chaves locais com o prefixo `cdl:leitura:`. O navegador guarda apenas o identificador do texto. Busca e filtro se combinam. Os links de compartilhamento apontam para o artigo publicado, sem os parâmetros da visita.
 - O script `assets/editorial.js` ativa galeria, filtros, leitura e exercícios. As páginas, datas, textos, atalhos para os estudos e detalhes nativos continuam disponíveis sem JavaScript.

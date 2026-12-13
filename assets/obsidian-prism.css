@@ -1365,3 +1365,20 @@ html:has(.ed-lightbox[open], .ed-share[open]) { overflow: hidden; }
   .ed-find [data-filter="Salvos"] svg { display: none; }
   .ed-journal .ed-find .ed-tabs button { font-size: clamp(.752rem,3.47vw,.912rem); padding-inline: 2px; }
 }
+.ed-zoom { padding: 10px 22px; background: #ffffff1a; color: var(--ivory); min-height: 46px; border-radius: 30px; font: 550 .9375rem/1.3 var(--sans); }
+.ed-zoom:hover, .ed-zoom[aria-pressed=true] { color: var(--obsidian); background: var(--lavender); }
+.ed-viewport.ed-magnified {
+  margin: 12px 0; overflow: auto; overscroll-behavior: contain; max-height: max(96px,calc(90dvh - 174px));
+  scrollbar-color: var(--lavender) #2a2232; border-radius: 6px;
+}
+.ed-viewport.ed-magnified img { max-height: none; max-width: none; width: max(920px,155%); height: auto; margin: 0; }
+.ed-viewport:focus-visible { outline: 2px solid var(--lavender); outline-offset: 2px; }
+/* Reservar espaço antes da inicialização sem expor ações inativas. */
+@media (scripting: enabled) {
+  .ed-mast .ed-actions[hidden], .ed-post .ed-save[hidden], .ed-sidebar .ed-tools[hidden],
+  .ed-sidebar a[hidden], .ed-gallery .ed-tools[hidden], .ed-work .obsidian-platform-action[hidden],
+  .ed-find[hidden] { display: flex !important; visibility: hidden; }
+}
+@media (scripting: enabled) and (max-width: 540px) {
+  .ed-find[hidden] { display: grid !important; }
+}
