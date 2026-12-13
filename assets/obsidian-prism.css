@@ -99,8 +99,7 @@ main > section:not(#inicio) > .site-container { padding-block: var(--section); }
   content: ""; width: 13px; height: 13px; flex: none; background: currentColor;
   clip-path: polygon(50% 0,59% 29%,71% 41%,100% 50%,71% 59%,59% 71%,50% 100%,41% 71%,29% 59%,0 50%,29% 41%,41% 29%);
 }
-:where(.section-intro,.work-heading,.project-story,.project-tech,
-  .obsidian-lab-grid,.contact-panel) {
+:where(.section-intro,.work-heading,.project-story,.project-tech) {
   display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); gap: var(--gap); align-items: start;
 }
 .chapter-heading, .section-intro, .work-heading { margin-bottom: var(--band); }
@@ -136,13 +135,13 @@ header.sticky.menu-open, .chapter-index { background: var(--night); transition: 
 .nav-tools { gap: 12px; }
 .wk-header-contact { background: rgb(237 231 223 / 10%); border-radius: 32px; padding: 6px 20px; gap: 24px; }
 /* O recorte mantém a seta legível sem depender dos glifos da plataforma. */
-:is(.wk-header-contact, a[target="_blank"], .business-link a, .obsidian-lab-link,
+:is(.wk-header-contact, a[target="_blank"], .business-link a,
   .more, .back, .case-action, .wk-reference-actions a, .obsidian-project-shortcuts a, .position a)::after {
   content: ""; display: inline-block; flex: none; width: 1.18em; height: 1.18em; background: currentColor;
   clip-path: polygon(8% 46%,74% 46%,47% 19%,53% 13%,90% 50%,53% 87%,47% 81%,74% 54%,8% 54%);
   transform: rotate(var(--angle, 0deg)); transition: translate .22s;
 }
-:is(a[target="_blank"], .wk-header-contact, .case-action, .obsidian-lab-link) { --angle: -45deg; }
+:is(a[target="_blank"], .wk-header-contact, .case-action) { --angle: -45deg; }
 .wk-reference-actions a { --angle: 0deg; }
 .obsidian-project-shortcuts a:not(.other-work) { --angle: 90deg; }
 :is(.case-view:hover .case-action, .contact-link:hover, .wk-header-contact:hover)::after { translate: 2px -2px; }
@@ -167,11 +166,11 @@ header.sticky.menu-open, .chapter-index { background: var(--night); transition: 
   background: var(--lavender); color: var(--obsidian);
 }
 :is(.primary,.wk-reference-actions a,.contact-link):hover { background: var(--ivory); color: var(--obsidian); }
-:where(.wk-redesign-project__links a,.obsidian-lab-link,
+:where(.wk-redesign-project__links a,
   .credential-record a,.position a, footer a) {
   display: inline-flex; align-items: center; gap: 8px; min-height: 46px; font-size: .9375rem; font-weight: 500; color: var(--ink);
 }
-:where(.wk-redesign-project__links a,.obsidian-lab-link,.position a,.credential-record a,footer a):hover {
+:where(.wk-redesign-project__links a,.position a,.credential-record a,footer a):hover {
   color: var(--accent);
 }
 summary { min-height: 52px; display: flex; gap: 12px; align-items: center; padding: 12px 0; font-size: 1rem; line-height: 1.5; font-weight: 600; list-style: none; }
@@ -575,9 +574,6 @@ main { flex: 1; }
 }
 
 /* Perfil, formação e certificados */
-.obsidian-lab-grid > :first-child { grid-column: 1 / span 6; }
-.obsidian-method { grid-column: 8 / -1; }
-.contact-panel em { color: var(--lavender); font-style: italic; }
 
 .profile-cover {
   background: radial-gradient(ellipse 43% 70% at 78% 57%, #24192e 0%, #13101d 52%, transparent 92%),var(--night);
@@ -667,42 +663,6 @@ main { flex: 1; }
 .position .experience-columns > :is(div, section) { padding-top: 16px; }
 .position .experience-columns > :is(div, section):last-child:nth-child(odd) { grid-column: 1 / -1; }
 .position .terms { gap: 8px 14px; }
-/* Mapa de competências e catálogo de serviços */
-.wk-skill-groups { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: clamp(40px,4.3vw,64px) var(--gap); }
-.wk-skill-group { grid-column: span 2; }
-.wk-skill-group:nth-child(-n+2) { grid-column: span 3; }
-.wk-skill-group h2 { color: var(--ivory); font-size: clamp(1.625rem,2.22vw,2.25rem); text-wrap: pretty; margin: 0 0 20px; }
-.wk-skill-group ul { list-style: none; padding: 0; }
-.wk-skill-group li { display: flex; align-items: baseline; gap: 12px; font-size: 1rem; }
-.wk-skill-group li::before { content: ""; flex: 0 0 4px; height: 4px; background: var(--lavender); border-radius: 50%; transform: translateY(-.2em); }
-.wk-skill-group li + li { margin-top: 10px; }
-@media (min-width: 1024px) {
-  #competencias > .site-container {
-    display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(48px,5vw,84px) clamp(24px,3vw,52px);
-  }
-  #competencias .chapter-heading { margin: 0; }
-  #competencias h1 { font-size: clamp(2.4rem,3.85vw,4rem); }
-  #competencias h1 em { display: block; }
-  .wk-skill-groups { display: contents; }
-  .wk-skill-group, .wk-skill-group:nth-child(-n+2) { grid-column: auto; }
-}
-
-/* O espaço do estúdio */
-#creative-digital-lab {
-  background: linear-gradient(90deg, #100e17e6, #100e1763 52%, #100e17bb),
-    linear-gradient(0deg,#100e1766,#100e170f),url("./wk-office-reference.avif") center / cover no-repeat var(--obsidian);
-}
-.obsidian-lab > div { min-height: min(86svh,880px); display: grid; align-content: center; }
-.obsidian-lab-grid { align-items: center; }
-.obsidian-lab .section-title { max-width: 16ch; }
-.obsidian-lab h1 em { display: block; color: #e2cfed; }
-.obsidian-lab-grid > div:first-child p { margin-top: 20px; color: var(--ivory); max-width: 48ch; }
-.obsidian-lab-link { margin-top: 24px; }
-.obsidian-method { padding: clamp(24px,3vw,44px); background: #100e17cf; border-radius: 8px; }
-.obsidian-method h2 { color: var(--ivory); font-size: 1.875rem; }
-.obsidian-method > div + div { margin-top: 28px; }
-.obsidian-method p { margin-top: 6px; font-size: 1rem; }
-
 /* Índice acadêmico com links diretos. Todas as etapas ficam no documento. */
 .study-layout { display: grid; grid-template-columns: minmax(250px, 30%) minmax(0,1fr); gap: 6%; align-items: start; }
 @media(min-width: 851px) and (min-height: 640px) {
@@ -845,24 +805,6 @@ main { flex: 1; }
 .business-link { margin-top: 24px; display: flex; align-items: center; flex-wrap: wrap; gap: 0 var(--gap); }
 .business-link a { display: inline-flex; gap: 8px; align-items: center; min-height: 48px; font-size: .9375rem; }
 .business-link a:hover, footer a:hover { color: var(--accent); }
-#contato {
-  min-height: calc(100svh - var(--header) - 94px); display: grid; align-items: center; background: var(--night); isolation: isolate; position: relative; overflow: hidden;
-}
-#contato::before {
-  content: ""; position: absolute; z-index: -1; inset: 0; opacity: .6; mix-blend-mode: screen;
-  background: url("./prisma-optico.webp") 100% 56% / 88% auto no-repeat;
-  mask-image: linear-gradient(90deg,transparent 8%,black 30%);
-  transform: translateX(49%) rotate(13deg);
-}
-.contact-panel { display: block; }
-.contact-panel > div:first-child { max-width: 80%; }
-.contact-panel .section-title { font-size: clamp(2.25rem,5.8vw,5.8rem); }
-.contact-panel em { display: block; }
-.contact-panel h1 + p { margin-top: 26px; max-width: 55ch; }
-.contact-links { display: flex; flex-wrap: wrap; gap: 12px 28px; margin-top: 34px; }
-.contact-link { gap: 12px; border-radius: 44px; }
-.contact-link:not(:first-child) { padding-inline: 8px; }
-.contact-link:not(:first-child):hover { background: transparent; color: var(--lavender); }
 footer { background: var(--night); }
 .footer-mark { margin-left: -6px; }
 footer p { margin-right: auto; }
@@ -931,18 +873,14 @@ footer .site-container { display: flex; justify-content: space-between; flex-wra
   .chapter-index nav { grid-template-columns: repeat(2,1fr); }
   .section-title { font-size: clamp(2.25rem,5vw,3rem); }
   :is(.work-heading,.section-intro) > :first-child,
-  .project-story, .obsidian-lab-grid > :first-child { grid-column: 1/5; }
+  .project-story { grid-column: 1/5; }
   :is(.work-heading,.section-intro) > :last-child,
-  .project-tech, .obsidian-method { grid-column: 5/-1; }
+  .project-tech { grid-column: 5/-1; }
   .project-story h2 { font-size: 2.125rem; }
   .wk-redesign-project__links { gap: 4px 18px; }
   .obsidian-platform-action small { max-width: none; }
   .wk-project-grid { gap: 32px var(--gap); }
 
-  .contact-panel > div:first-child { max-width: 72%; }
-  .wk-skill-groups { grid-template-columns: 1fr 1fr; }
-  .wk-skill-group, .wk-skill-group:nth-child(-n+2) { grid-column: span 1; }
-  .wk-skill-group:last-child { grid-column: 1/-1; }
 
   .journal-title { grid-template-columns: 1fr; }
   .journal-title > p { justify-self: start; max-width: 64ch; }
@@ -951,13 +889,8 @@ footer .site-container { display: flex; justify-content: space-between; flex-wra
   .interior:has(#contato) { background: var(--night); }
 }
 @media (max-width: 799px) {
-  :is(.work-heading,.section-intro,.obsidian-lab-grid) > :is(:first-child,:last-child),
-  .contact-panel > div, .contact-panel > div:first-child { grid-column: 1/-1; }
-  .contact-panel > div:first-child { max-width: none; }
-  .contact-links { gap: 8px 18px; }
-  #contato::before { opacity: .11; }
+  :is(.work-heading,.section-intro) > :is(:first-child,:last-child) { grid-column: 1/-1; }
   .position details .experience-columns:not(details > div), .position .responsibilities > .experience-columns { grid-template-columns: 1fr; }
-  .obsidian-method { margin-top: 24px; }
 
   .wk-project-grid article:first-child,
   .position, .post-lead, .story.feature, .shelf { grid-template-columns: 1fr; }
@@ -985,7 +918,7 @@ footer .site-container { display: flex; justify-content: space-between; flex-wra
   .chapter-index nav { gap: 0 16px; padding-top: 8px; }
   .chapter-index .nav-link { font-size: .875rem; }
   .chapter-index .button { width: 100%; }
-  .section-title, .contact-panel .section-title { font-size: clamp(1.875rem,8.9vw,2.5rem); line-height: 1.06; }
+  .section-title { font-size: clamp(1.875rem,8.9vw,2.5rem); line-height: 1.06; }
   .project-story, .project-tech { grid-column: 1/-1; }
   .project-story h2 { font-size: clamp(1.75rem,8vw,2.125rem); }
   .wk-redesign-project__links { gap: 6px 22px; margin-top: 4px; }
@@ -1001,15 +934,7 @@ footer .site-container { display: flex; justify-content: space-between; flex-wra
   .project-spec dt { margin-bottom: 10px; }
   .obsidian-platform-action { align-items: flex-start; flex-direction: column; }
   .obsidian-platform-action :is(button,a) { min-width: 170px; }
-  .wk-project-grid, .wk-skill-groups, .contact-links { grid-template-columns: 1fr; }
-  #creative-digital-lab { background-image: linear-gradient(180deg,#100e17d9,#100e1785 50%,#100e17b0),url("./wk-office-reference.avif"); }
-  .obsidian-method { padding: 22px 18px; }
-  .contact-panel em { display: block; font-size: 1.13em; }
-  .contact-panel h1 { text-wrap: pretty; }
-  .contact-links { gap: 6px 18px; }
-  .contact-panel .section-title { font-size: clamp(2.1rem,9.6vw,3.125rem); }
-  .contact-link:first-child { width: 100%; }
-  .contact-link:not(:first-child) { padding-left: 0; }
+  .wk-project-grid { grid-template-columns: 1fr; }
 
   .wk-project-grid article:first-child, .position { padding: 24px 20px; }
   .choices { display: grid; grid-template-columns: 1fr 1fr; }
@@ -1022,8 +947,6 @@ footer .site-container { display: flex; justify-content: space-between; flex-wra
   footer .footer-mark { width: 58px; height: auto; }
   footer p { grid-area: 2/1/3/-1; font-size: .8125rem; }
   footer a { justify-content: end; }
-  .contact-panel .section-title { font-size: clamp(2.1rem,9.6vw,3.125rem); }
-  #contato { min-height: 72svh; }
   .reading > p:first-child { font-size: 1.12em; }
 }
 @media (max-width: 399px) {
@@ -1035,20 +958,8 @@ footer .site-container { display: flex; justify-content: space-between; flex-wra
 .experience-heading > .wk-experience-meta::first-letter { text-transform: uppercase; }
 .experience-heading time { white-space: normal; }
 .position .more { color: var(--amethyst); }
-.wk-skill-group .more { margin-top: 12px; color: #debf9f; font-size: .94rem; }
-.wk-skill-group .more:hover { color: var(--ivory); }
-.wk-skill-group h2 { letter-spacing: -.025em; }
-.wk-skill-group li { line-height: 1.5; }
-#competencias { background: radial-gradient(ellipse 70% 45% at 10% 0,#2a2335,transparent),var(--obsidian); }
 .position .more:hover { color: var(--obsidian); }
 #experiencia .choices { gap: 8px; }
-@media (min-width: 1024px) {
-  .wk-skill-group { display: flex; align-items: start; flex-direction: column; }
-  .wk-skill-group ul { flex: 1; }
-}
-@media (max-width: 1023px) {
-  .wk-skill-group:last-child { grid-column: auto; }
-}
 @media (max-width: 560px) {
   #experiencia .choices { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
   #experiencia .choices a { padding-inline: 6px; min-height: 46px; font-size: .9rem; text-align: center; }
@@ -1617,4 +1528,149 @@ main > .lab-hero > .site-container.section-intro {
 }
 @media (scripting: enabled) {
   .tool-controls[hidden], .journal-hero [data-show-saved][hidden] { display: flex !important; visibility: hidden; }
+}
+
+/* Competências · um exemplo de aplicação por área */
+#competencias .section-title, #contato .section-title { font-size: clamp(3.25rem,6.9vw,7.1rem); }
+#competencias .profile-lead, #contato .profile-lead { max-width: 43ch; }
+.skill-guide .section-title { font-size: clamp(2.5rem,4.15vw,4.4rem); }
+.wk-skill-groups:has([role=tablist]) { grid-template-columns: .9fr 1.34fr; gap: 6%; align-items: start; }
+.wk-skill-groups [role=tab] { min-height: 64px; padding-block: 15px; font-size: clamp(1rem,1.28vw,1.32rem); }
+.wk-skill-groups [role=tab][aria-selected=true] { background: var(--graphite); color: var(--ivory); }
+.wk-skill-groups [aria-selected=true] .ed-icon { color: #d8bfe8; }
+.wk-skill-group .service-copy {
+  --inset: clamp(24px,2.6vw,40px);
+  padding: 0 var(--inset) calc(var(--inset) - 8px); gap: 14px;
+}
+.skill-art {
+  margin: 0 calc(-1 * var(--inset)) calc(var(--inset) - 14px);
+  aspect-ratio: 4.25; border-radius: 20px 20px 0 0;
+  background-position: center; background-size: cover; background-repeat: no-repeat;
+}
+#software .skill-art { background-image: url("./gravura-camadas.svg"); }
+#dados .skill-art { background-image: url("./espectro.webp"); }
+#design .skill-art { background-image: url("./dobras.webp"); }
+#automacao .skill-art { background-image: url("./gravura-sinais.svg"); }
+#marketing .skill-art { background-image: url("./percurso.webp"); }
+#gestao .skill-art { background-image: url("./gravura-orbita.svg"); }
+#logistica .skill-art { background-image: url("./gravura-fachada.svg"); }
+#mobilidade .skill-art { background-image: url("./gravura-mobilidade.svg"); }
+.wk-skill-group h3 { letter-spacing: -.034em; }
+.wk-skill-group p { color: var(--amethyst); line-height: 1.55; }
+.wk-skill-group ul { list-style: none; padding: 0; margin-top: 6px; }
+.wk-skill-group li { display: flex; align-items: baseline; gap: 12px; font-size: 1rem; line-height: 1.5; }
+.wk-skill-group li::before { content: ""; flex: 0 0 5px; height: 5px; border-radius: 50%; background: #856995; transform: translateY(-.16em); }
+.wk-skill-group li + li { margin-top: 8px; }
+.wk-skill-group .more { align-self: start; }
+@media (max-width: 899px) {
+  .wk-skill-groups summary { min-height: 70px; }
+  .wk-skill-groups summary .ed-icon { flex: none; }
+  .wk-skill-group .service-copy { --inset: clamp(18px,5vw,32px); }
+  .skill-art { aspect-ratio: 3.6; }
+}
+
+/* Estúdio · espaço e método */
+#creative-digital-lab {
+  background: linear-gradient(90deg,#09090dfc 1%,#09090dd9 28%,#09090d69 51%,#09090d0a 76%),
+    linear-gradient(0deg,#09090d40,transparent 34%),url("./wk-office-reference.avif") center 60% / cover no-repeat var(--night);
+}
+.obsidian-lab .site-container { min-height: clamp(540px,48vw,760px); display: grid; align-items: center; }
+.obsidian-lab .section-title { font-size: clamp(3rem,5.53vw,5.85rem); }
+.obsidian-lab .section-title em { color: #dfc7ed; display: block; line-height: 1.03; }
+.obsidian-lab .profile-lead { max-width: min(45ch,46%); color: #ede7f2; }
+.method-layout { display: grid; grid-template-columns: .94fr 1.06fr; align-items: center; gap: 9%; }
+.method-photo {
+  width: 100%; height: auto; aspect-ratio: .91; object-fit: cover; object-position: 50% 35%;
+  border-radius: 18px; align-self: start;
+}
+.method-layout .section-title em { display: block; }
+.method-lead { margin: 24px 0; max-width: 50ch; }
+.obsidian-method summary {
+  gap: 16px; padding: 15px 0;
+  font: 500 clamp(1.7rem,2.36vw,2.4rem)/1.14 var(--display); letter-spacing: -.025em;
+}
+.obsidian-method summary::before { width: 32px; height: 32px; }
+.obsidian-method details[open] summary { color: var(--amethyst); font-style: italic; }
+.obsidian-method details > div { padding: 4px 0 20px 48px; max-width: 56ch; }
+.obsidian-method h3 { font: 580 1.05rem/1.45 var(--sans); text-align: left; letter-spacing: -.02em; text-wrap: pretty; }
+.obsidian-method details p { margin: 8px 0 12px; font-size: 1rem; }
+.obsidian-method .more { color: var(--amethyst); }
+.obsidian-method .more:hover { color: var(--ink); }
+@media (min-width: 900px) and (min-height: 710px) {
+  .method-photo { position: sticky; top: calc(var(--header) + 22px); max-height: calc(100svh - var(--header) - 52px); }
+}
+@media (max-width: 1023px) {
+  .obsidian-lab .profile-lead { max-width: min(46ch,58%); }
+  .method-layout { gap: 6%; }
+  .method-photo { aspect-ratio: .78; }
+}
+@media (max-width: 759px) {
+  #creative-digital-lab {
+    background: linear-gradient(180deg,#09090d 0%,#09090df5 36%,#09090dce 55%,transparent 82%),
+      url("./wk-office-reference.avif") 73% bottom / auto 62% no-repeat var(--night);
+  }
+  #creative-digital-lab.obsidian-lab .site-container {
+    --section: 42px; align-items: start;
+    min-height: 0; padding-bottom: clamp(210px,59vw,310px);
+  }
+  .obsidian-lab .section-title { font-size: clamp(2.15rem,9.9vw,4.3rem); }
+  .obsidian-lab .profile-lead { max-width: 46ch; }
+  .method-layout { grid-template-columns: 1fr; gap: 30px; }
+  .method-photo { aspect-ratio: 1.75; object-position: 50% 42%; }
+  .method-lead { margin: 18px 0 12px; }
+  .obsidian-method details > div { padding-left: 0; }
+  .obsidian-method summary { padding-block: 13px; }
+}
+
+/* Contato · o endereço permanece legível e acionável sem JavaScript */
+#contato .site-container { grid-template-columns: 1.1fr 1fr; gap: 3%; min-height: clamp(570px,48vw,750px); }
+#contato .cover-object { width: 98%; }
+.mail-line { display: flex; align-items: center; gap: 12px; }
+#studio-email {
+  display: block; padding-block: 11px; min-height: 46px; color: #e6cbf7;
+  font: 500 clamp(1rem,1.38vw,1.42rem)/1.42 var(--sans);
+  letter-spacing: -.025em; user-select: all;
+}
+#studio-email:hover { color: var(--ivory); }
+.copy-email {
+  width: 44px; height: 44px; display: grid; place-items: center; flex: none;
+  border-radius: 50%; background: #ffffff11; color: #eadcf5;
+}
+.copy-email > :last-child, .copy-email.copied > :first-child { display: none; }
+.copy-email.copied > :last-child { display: block; }
+.copy-email:hover, .copy-email.copied { background: #d5c0e0; color: var(--night); }
+.copy-message { font: 500 .84rem/1.45 var(--sans); min-height: 1.45em; color: #e7c9a9; margin-block: 3px 8px; }
+.contact-links { display: flex; align-items: center; flex-wrap: wrap; gap: 10px clamp(18px,2.1vw,36px); }
+.contact-link { gap: 9px; min-height: 48px; }
+.contact-link:first-child { background: #d5c0e0; }
+.contact-link:first-child:hover { background: var(--ivory); }
+.contact-link:not(:first-child) { padding-inline: 0 5px; }
+.contact-link:not(:first-child):hover { color: #d5bce4; background: transparent; }
+@media (max-width: 899px) {
+  #contato .site-container { grid-template-columns: 1.3fr 1fr; gap: 2%; }
+  .contact-links { gap: 6px 14px; }
+}
+@media (max-width: 759px) {
+  #contato .site-container { grid-template-columns: 1fr; gap: 28px; min-height: 0; }
+  #competencias .section-title, #contato .section-title { font-size: clamp(3.2rem,13.4vw,5.1rem); }
+  #contato .cover-object { width: min(91%,370px); }
+  #competencias .cover-object { width: min(100%,390px); }
+  .mail-line { gap: 8px; }
+  .contact-link { font-size: .88rem; gap: 5px; }
+  .contact-link:first-child { padding: 12px 16px; }
+}
+@media (max-width: 375px) {
+  .contact-links { column-gap: 10px; }
+  .contact-link:first-child { padding-inline: 12px; }
+  .contact-link { font-size: .825rem; }
+  #studio-email { font-size: .94rem; }
+  .obsidian-lab .profile-actions { gap: 2px 12px; }
+  .obsidian-lab .profile-actions .more { font-size: .825rem; }
+}
+@media print {
+  .method-photo, .copy-email, .copy-message { display: none; }
+  .wk-skill-groups [role=tablist] { display: none; }
+  .wk-skill-groups:has([role=tablist]) { display: block; }
+  .wk-skill-group[hidden] { display: block !important; }
+  .wk-skill-group, .obsidian-method details { break-inside: avoid; }
 }

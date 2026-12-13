@@ -8,7 +8,7 @@
   const items = [...guide.querySelectorAll('article')];
   const menu = document.createElement('div');
   menu.setAttribute('role', 'tablist');
-  menu.setAttribute('aria-label', 'Serviços');
+  menu.setAttribute('aria-label', guide.dataset.label || 'Serviços');
   menu.setAttribute('aria-orientation', 'vertical');
 
   const areas = items.map((item, index) => {

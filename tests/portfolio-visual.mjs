@@ -192,6 +192,23 @@ for(const width of widths){
      await page.locator('.course-empty button').click();
      await count(12);
    }
+   if(route==='/competencias/'){
+     const tabs=page.locator('.wk-skill-groups [role=tab]');
+     const details=page.locator('.wk-skill-groups details');
+     if(await tabs.count()!==(width>=900?8:0) || await details.count()!==(width>=900?0:8))
+       errors.push(width+'px: skills controls');
+     if(await tabs.count()===8){
+       for(let i=0;i<8;i++){
+         const current=tabs.nth(i);
+         const panel=page.locator('.wk-skill-groups [role=tabpanel]:visible');
+         if(await panel.count()!==1 || await panel.getAttribute('id')!==await current.getAttribute('aria-controls') ||
+            await current.getAttribute('aria-selected')!=='true' || await panel.locator('li').count()!==4)
+           errors.push(width+'px: skills panel '+i);
+         await current.press('ArrowDown');
+       }
+       if(await tabs.first().getAttribute('aria-selected')!=='true')errors.push('Skills tabs wrap');
+     }
+   }
    if(route==='/estudio/'&&!await page.locator('#creative-digital-lab').evaluate(e=>getComputedStyle(e).backgroundImage.includes('wk-office-reference.avif')))errors.push('Institutional photo missing');
    if(route==='/trabalhos/'){
      const intact=await page.locator('.search-notes').evaluate(notes=>{
@@ -216,6 +233,18 @@ for(const width of widths){
      if(!intact)errors.push(width+'px: broken or overlapping SEO, GEO or AIO label');
    }
    if(route==='/contato/'){
+     const email='creativedigitallabwanessakaren@gmail.com';
+     const link=page.locator('#studio-email');
+     if(!await link.isVisible() || await link.getAttribute('href')!=='mailto:'+email || await link.textContent()!==email)
+       errors.push(width+'px: contact address');
+     await page.evaluate(()=>{
+       Object.defineProperty(navigator,'clipboard',{configurable:true,value:{
+         writeText:async text=>{window.copiedAddress=text;}
+       }});
+     });
+     await page.getByRole('button',{name:'Copiar e-mail'}).press('Enter');
+     if(await page.evaluate(()=>window.copiedAddress)!==email || !await page.locator('.copy-message').textContent())
+       errors.push(width+'px: copy address');
      const profile=page.getByRole('link',{name:'LinkedIn',exact:true});
      if(!await profile.isVisible()||await profile.getAttribute('href')!=='https://www.linkedin.com/in/karen-pacheco-b70264272/')
        errors.push(width+'px: incorrect or hidden LinkedIn link');
