@@ -345,3 +345,17 @@ check('Complete editorial covers, stable bookmarks and local exercises',()=>{
 });
 for(const [status,name,error] of checks)console.log(status+' '+name+(error?': '+error:''));
 if(checks.some(x=>x[0]==='FAIL'))process.exitCode=1;
+{
+ const entry = read('cda/index.html');
+ assert.ok(read('assets/project-links.js').includes('cda: "' + origin + '/cda/"'));
+ assert.ok(!sitemap.includes('/cda/'));
+ assert.match(entry, /name="robots" content="noindex/);
+ assert.match(entry, /src="\/cda\/static\/js\/index\./);
+ assert.match(read('cda/.htaccess'), /RewriteBase \/cda\//);
+ assert.match(read('cda/modelos/modelo_importacao_cda.csv'), /matricula;nome;email;cargo;perfil;gestor_email/);
+ for(const [,file] of entry.matchAll(/(?:src|href)="(\/cda\/[^"]+)"/g)){
+   assert.ok(existsSync(resolve(root,'.'+file)),file);
+   if(file.endsWith('.js'))assert.doesNotMatch(read('.'+file),/AIza[\w-]{35}|postgres(?:ql)?:\/\/|BEGIN PRIVATE KEY|@gmail\.com/);
+ }
+ console.log('PASS CDA entry, assets, import template and login configuration');
+}

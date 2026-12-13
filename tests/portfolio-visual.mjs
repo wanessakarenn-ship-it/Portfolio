@@ -170,7 +170,10 @@ for(const width of widths){
    if(route==='/projetos/'){
      const action=page.locator('button[data-platform]:disabled, a[data-platform]');
      const studioLink=page.locator('a[data-platform="studio"]');
-     if(await page.locator('button[data-platform]:disabled').count()!==2||
+     const cdaLink=page.locator('a[data-platform="cda"]');
+     if(await cdaLink.count()!==1 || await cdaLink.getAttribute('href')!=='https://creativedigitallab.com.br/cda/' ||
+        await page.locator('[data-platform-status="cda"]').count())errors.push('CDA platform link');
+     if(await page.locator('button[data-platform]:disabled').count()!==1||
         await studioLink.count()!==1||await studioLink.getAttribute('href')!=='https://creativedigitallab.com.br/studio-visual/'||
         await page.locator('[data-platform-status="studio"]').count())errors.push('Studio Visual platform link');
      if(await action.count()!==3||await action.evaluateAll(list=>list.some(b=>b.offsetHeight<44||parseFloat(getComputedStyle(b).paddingInlineStart)<12)))errors.push('Platform buttons');
@@ -258,6 +261,7 @@ for (const width of [390,1440]) {
  await app.goto(new URL('/STUDIO%20VISUAL/?utm_source=portfolio#utm',base).href);
  await app.getByRole('heading',{name:'Gerador de UTMs'}).waitFor();
  if(app.url()!==new URL('/studio-visual/?utm_source=portfolio#utm',base).href)errors.push('Studio entry alias');
+ if(width<901)await app.getByRole('button',{name:'Abrir menu'}).click();
  await app.getByRole('button',{name:'Visão geral'}).click();
  await app.getByRole('heading',{name:'Seu estúdio digital.'}).waitFor();
  if(await app.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))errors.push('Studio Visual width '+width);
@@ -268,6 +272,7 @@ for (const width of [390,1440]) {
  await app.getByRole('link',{name:'Novo artigo'}).click();
  await app.getByRole('button',{name:'Novo artigo'}).waitFor();
  await app.getByRole('link',{name:'Voltar ao workspace'}).click();
+ if(width<901)await app.getByRole('button',{name:'Abrir menu'}).click();
  await app.getByRole('link',{name:'Voltar aos projetos'}).click();
  if(new URL(app.url()).pathname!=='/projetos/')errors.push('Studio return to projects');
  await app.close();
@@ -355,7 +360,7 @@ const configured = await browser.newPage({ignoreHTTPSErrors});
 await configured.route('**/assets/project-links.js*', async route => {
  const response = await route.fetch();
  const source = await response.text();
- await route.fulfill({response, body:source.replace('lead: ""', 'lead: "https://example.test/"').replace('cda: ""', 'cda: "http://example.test/"')});
+ await route.fulfill({response, body:source.replace('lead: ""', 'lead: "https://example.test/"').replace('cda: "https://creativedigitallab.com.br/cda/"', 'cda: "http://example.test/"')});
 });
 await configured.goto(new URL('/projetos/',base).href);
 const leadLink = configured.locator('a[data-platform="lead"]');

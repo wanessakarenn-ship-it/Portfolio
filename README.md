@@ -7,7 +7,7 @@ O portfólio usa documentos HTML independentes no domínio [creativedigitallab.c
 - A capa apresenta a assinatura, seis especialidades, atalhos para as duas demonstrações e uma leitura do blog.
 - `/projetos/` contém Lead Intelligence AI, Studio Visual e CDA. `/trabalhos/` reúne as contribuições profissionais.
 - `/demos/lead-intelligence/index.html` e `/demos/studio-visual/index.html` são demonstrações locais com dados de exemplo. Ambas retornam à galeria. As referências de desenvolvimento do Lead Intelligence foram retiradas da galeria e do estudo.
-- `/studio-visual/` abre a demonstração do aplicativo. O endereço `/STUDIO%20VISUAL/` encaminha para a mesma versão, mantendo os parâmetros de campanha. Em Projetos, somente o acesso ao Studio Visual foi ativado.
+- `/studio-visual/` abre os nove módulos do aplicativo em modo local. As páginas, os artigos, as versões, as preferências, as UTMs, os eventos e os contatos criados no Studio ficam no navegador. A publicação direta, a leitura dos envios do site e os relatórios de tráfego do servidor ficam desativados neste pacote estático. O endereço `/STUDIO%20VISUAL/` encaminha para a mesma versão, mantendo os parâmetros de campanha. Em Projetos, Studio Visual e CDA têm links de acesso.
 - `/sobre/`, `/competencias/`, `/servicos/`, `/estudio/` e `/contato/` têm endereços próprios.
 - `/experiencia/` abre a ficha do Grupo BC Energia. Os caminhos `softex/`, `box-comunicacao/`, `ifg/`, `ciag3/` e `soub-digital/` dentro dessa pasta apresentam a residência, o estágio e as demais experiências. Sincronize as opções de navegação ao acrescentar uma organização.
 - `/formacao/` e `/certificacoes/` separam o percurso acadêmico, os cursos e a validação das credenciais. O histórico identifica as credenciais vencidas. A página de competências liga oito áreas à formação, aos projetos e às experiências.
@@ -37,6 +37,8 @@ Os caminhos internos começam em `/`. Sirva a raiz com `python3 -m http.server 4
 ## Validação e publicação
 
 Execute `node tests/portfolio-smoke.mjs` e `node tests/projects-only.mjs` na raiz. O workflow WK Portfolio QA instala o Playwright, serve o site, executa `node tests/portfolio-visual.mjs` em Chromium e anexa as capturas. O teste também aceita `PORTFOLIO_QA_URL` e `PORTFOLIO_QA_OUTPUT`.
+
+O CDA é uma aplicação autenticada e fica fora do mapa de páginas indexáveis. Para atualizar, siga o documento de publicação em `docs/hostinger.md` no projeto privado do CDA e copie o build de `npm run build:portfolio` para `cda/`, incluindo a regra local de recarga das rotas. O servidor Python simples testa a entrada em `/cda/`. Os endereços internos abertos diretamente dependem de `cda/.htaccess`. Confira no domínio a entrada, a recarga de `/cda/admin`, o atalho em Projetos e o modelo de importação. As credenciais e os dados de usuários ficam fora deste repositório.
 
 A revisão visual vem antes da incorporação a `main`. Após aprovação, confira os endereços no domínio, os links de retorno, o menu e o blog. O ponto de recuperação anterior a esta mudança é a branch [backup/studio-53f91a7](https://github.com/wanessakarenn-ship-it/Portfolio/tree/backup/studio-53f91a7). Para desfazer a publicação, reverta o commit de integração em outra revisão, preservando as mudanças posteriores.
 
