@@ -29,8 +29,8 @@ function latestTrends(string $geo): array {
     curl_setopt_array($ch, [
         CURLOPT_FOLLOWLOCATION => false,
         CURLOPT_PROTOCOLS => CURLPROTO_HTTPS,
-        CURLOPT_CONNECTTIMEOUT => 5,
-        CURLOPT_TIMEOUT => 12,
+        CURLOPT_CONNECTTIMEOUT => 12,
+        CURLOPT_TIMEOUT => 18,
         CURLOPT_ENCODING => '',
         CURLOPT_USERAGENT => 'StudioVisual/1.0 (+https://creativedigitallab.com.br/studio-visual/)',
         CURLOPT_WRITEFUNCTION => static function ($handle, $chunk) use (&$buffer) {
