@@ -224,13 +224,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
+
+.external-arrow,.with-arrow::after{content:"";display:inline-block;flex:none;width:1em;height:1em;vertical-align:-.1em;background:currentColor;clip-path:polygon(8% 46%,74% 46%,47% 19%,53% 13%,90% 50%,53% 87%,47% 81%,74% 54%,8% 54%);transform:rotate(-45deg)}
 </style></head><body>
 <header class="case-header">
   <a class="case-header__brand" href="../../index.html#projetos" aria-label="Voltar aos projetos do Creative Digital Lab"><span class="case-header__monogram">W<span>K</span></span><span class="case-header__name"><strong>Studio Visual</strong><small>CREATIVE DIGITAL LAB</small></span></a>
   <nav class="case-header__nav" aria-label="Navegação do estudo">
     <a href="#visao-geral">Visão geral</a><a href="#exemplos">Exemplos</a><a href="#blocos">Componentes</a><a href="#experimentar">Editor demonstrativo</a>
   </nav>
-  <a class="case-header__return" href="../../index.html#projetos">Voltar ao portfólio <span aria-hidden="true">↗</span></a>
+  <a class="case-header__return" href="../../index.html#projetos">Voltar ao portfólio <span class="external-arrow" aria-hidden="true"></span></a>
 </header>
 <main>
 <section id="visao-geral" class="studio-hero" aria-labelledby="case-title">
@@ -238,7 +240,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     <h1 id="case-title">Design com liberdade.<br><em>Estrutura com propósito.</em></h1>
     <p class="studio-hero__lead">Studio Visual é um projeto de editor visual para construir experiências digitais com componentes reutilizáveis, estrutura organizada e controle sobre cada detalhe da interface.</p>
     <p class="studio-hero__support">Explore o frontend publicado, conheça os exemplos demonstrativos e experimente uma simulação independente de edição de páginas.</p>
-    <div class="studio-hero__actions"><a class="studio-button studio-button--primary" href="https://studio-visual-preview.vercel.app/" target="_blank" rel="noopener noreferrer">Abrir Studio Visual <span aria-hidden="true">↗</span></a><a class="studio-button studio-button--secondary" href="#experimentar">Experimentar nesta página <span aria-hidden="true">↓</span></a></div>
+    <div class="studio-hero__actions"><a class="studio-button studio-button--primary" href="https://studio-visual-preview.vercel.app/" target="_blank" rel="noopener noreferrer">Abrir Studio Visual <span class="external-arrow" aria-hidden="true"></span></a><a class="studio-button studio-button--secondary" href="#experimentar">Experimentar nesta página <span aria-hidden="true">↓</span></a></div>
     <p class="studio-hero__notice">Produto em evolução. Os exemplos utilizam dados fictícios e não publicam alterações.</p>
   </div>
   <div class="studio-hero__visual" aria-label="Representação conceitual da experiência de edição do Studio Visual" role="img">
@@ -258,15 +260,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <section id="exemplos" class="studio-examples" aria-labelledby="examples-title">
   <div class="studio-section-heading"><div><span class="studio-kicker">EXEMPLOS DEMONSTRATIVOS</span><h2 id="examples-title">Explore diferentes <em>possibilidades.</em></h2></div><p>O frontend publicado apresenta três projetos fictícios que ilustram aplicações do Studio Visual. Eles demonstram propostas de uso, não clientes ou resultados comerciais.</p></div>
   <div class="studio-examples__grid">
-    <article class="studio-example-card studio-example-card--site"><div class="studio-example-art" aria-hidden="true"><div class="studio-example-browser"><div>● ● ●</div><strong>Sua próxima<br>grande ideia.</strong><span></span><span></span><b></b></div></div><div class="studio-example-card__copy"><span>DESIGN STUDIO</span><h3>Landing page institucional</h3><p>Composição de páginas, apresentação de marca e seções organizadas para comunicar uma proposta de valor.</p><a href="https://studio-visual-preview.vercel.app/" target="_blank" rel="noopener noreferrer">Ver no frontend <span aria-hidden="true">↗</span></a></div></article>
-    <article class="studio-example-card studio-example-card--blog"><div class="studio-example-art" aria-hidden="true"><div class="studio-example-editorial"><small>NOTAS SOBRE TECNOLOGIA</small><strong>Ideias que<br>merecem espaço.</strong><div><i></i><i></i></div></div></div><div class="studio-example-card__copy"><span>CONTENT STUDIO</span><h3>Blog de tecnologia</h3><p>Uma proposta editorial para estruturar conteúdos, criar hierarquia de informação e explorar apresentações responsivas.</p><a href="https://studio-visual-preview.vercel.app/" target="_blank" rel="noopener noreferrer">Ver no frontend <span aria-hidden="true">↗</span></a></div></article>
-    <article class="studio-example-card studio-example-card--campaign"><div class="studio-example-art" aria-hidden="true"><div class="studio-example-campaign"><small>LANÇAMENTO · EXEMPLO</small><strong>O próximo passo<br>começa agora.</strong><div></div><b>Conhecer proposta ↗</b></div></div><div class="studio-example-card__copy"><span>LEADS &amp; CONVERSION</span><h3>Campanha de lançamento</h3><p>Exemplo de jornada de conversão, chamada para ação e apresentação de uma campanha digital fictícia.</p><a href="https://studio-visual-preview.vercel.app/" target="_blank" rel="noopener noreferrer">Ver no frontend <span aria-hidden="true">↗</span></a></div></article>
+    <article class="studio-example-card studio-example-card--site"><div class="studio-example-art" aria-hidden="true"><div class="studio-example-browser"><div>● ● ●</div><strong>Sua próxima<br>grande ideia.</strong><span></span><span></span><b></b></div></div><div class="studio-example-card__copy"><span>DESIGN STUDIO</span><h3>Landing page institucional</h3><p>Composição de páginas, apresentação de marca e seções organizadas para comunicar uma proposta de valor.</p><a href="https://studio-visual-preview.vercel.app/" target="_blank" rel="noopener noreferrer">Ver no frontend <span class="external-arrow" aria-hidden="true"></span></a></div></article>
+    <article class="studio-example-card studio-example-card--blog"><div class="studio-example-art" aria-hidden="true"><div class="studio-example-editorial"><small>NOTAS SOBRE TECNOLOGIA</small><strong>Ideias que<br>merecem espaço.</strong><div><i></i><i></i></div></div></div><div class="studio-example-card__copy"><span>CONTENT STUDIO</span><h3>Blog de tecnologia</h3><p>Uma proposta editorial para estruturar conteúdos, criar hierarquia de informação e explorar apresentações responsivas.</p><a href="https://studio-visual-preview.vercel.app/" target="_blank" rel="noopener noreferrer">Ver no frontend <span class="external-arrow" aria-hidden="true"></span></a></div></article>
+    <article class="studio-example-card studio-example-card--campaign"><div class="studio-example-art" aria-hidden="true"><div class="studio-example-campaign"><small>LANÇAMENTO · EXEMPLO</small><strong>O próximo passo<br>começa agora.</strong><div></div><b>Conhecer proposta <span class="external-arrow" aria-hidden="true"></span></b></div></div><div class="studio-example-card__copy"><span>LEADS &amp; CONVERSION</span><h3>Campanha de lançamento</h3><p>Exemplo de jornada de conversão, chamada para ação e apresentação de uma campanha digital fictícia.</p><a href="https://studio-visual-preview.vercel.app/" target="_blank" rel="noopener noreferrer">Ver no frontend <span class="external-arrow" aria-hidden="true"></span></a></div></article>
   </div>
   <p class="studio-examples__caption">As imagens acima são composições ilustrativas criadas para este estudo de caso. Não são capturas do aplicativo publicado.</p>
 </section>
 
 <section class="case-intro" aria-label="Arquitetura e fundamentos do Studio Visual">
-<div class="case-box"><span class="case-eyebrow">Produto autoral · Creative Digital Lab</span><h2>Um editor que separa criação, estrutura e renderização.</h2><p>O Studio Visual é um produto independente em desenvolvimento. Seu núcleo usa documentos validados, uma árvore de componentes, comandos de edição e um renderizador desacoplado para transformar escolhas visuais em páginas estruturadas.</p><div class="case-links"><a href="https://studio-visual-preview.vercel.app/studio-v2.html" target="_blank" rel="noopener noreferrer">Experimentar o editor publicado ↗</a><a href="#blocos">Conhecer componentes ↓</a></div></div>
+<div class="case-box"><span class="case-eyebrow">Produto autoral · Creative Digital Lab</span><h2>Um editor que separa criação, estrutura e renderização.</h2><p>O Studio Visual é um produto independente em desenvolvimento. Seu núcleo usa documentos validados, uma árvore de componentes, comandos de edição e um renderizador desacoplado para transformar escolhas visuais em páginas estruturadas.</p><div class="case-links"><a href="https://studio-visual-preview.vercel.app/studio-v2.html" target="_blank" rel="noopener noreferrer">Experimentar o editor publicado <span class="external-arrow" aria-hidden="true"></span></a><a href="#blocos">Conhecer componentes ↓</a></div></div>
 <div class="case-box"><span class="case-eyebrow">Como funciona a arquitetura</span><div class="case-flow"><div><strong>Studio Canvas</strong><small>Componentes, camadas e propriedades</small></div><div><strong>Documento JSON · Schema v2</strong><small>Estrutura validada, tokens e estilos responsivos</small></div><div><strong>Editor Core + Renderer</strong><small>Operações, histórico, prévia e exportação</small></div></div></div>
 </section>
 <section id="blocos" class="block-showcase" aria-labelledby="showcase-title"><span class="case-eyebrow">Studio Blocks · Catálogo do código real</span><h2 id="showcase-title">Explore a biblioteca de componentes</h2><p>Escolha um dos cinco blocos presentes em <code>packages/blocks</code>. A prévia abaixo reproduz suas composições e conteúdos iniciais, mas não executa o editor original.</p>
@@ -306,7 +308,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <div class="field"><label for="radius">Arredondamento</label><input id="radius" type="range" min="8" max="48" value="24"></div>
 <div class="field"><label for="spacing">Espaçamento</label><input id="spacing" type="range" min="12" max="52" value="24"></div>
 </div><div class="field"><label for="visible"><input type="checkbox" id="visible" checked> Exibir seção selecionada</label></div><div class="toolrow"><button class="action primary" id="export">Exportar JSON</button></div><p class="status" id="message" role="status">As alterações são locais, apenas para demonstração.</p></aside></div>
-<p class="foot">Esta experiência é um demonstrador de UX e parametrização. Não é a interface integral nem um ambiente de publicação. Não realiza operações de backend, deploy ou persistência.</p></section><footer class="studio-page-footer"><span><strong>Studio Visual</strong> · Creative Digital Lab</span><a href="../../index.html#projetos">Retornar aos projetos <span aria-hidden="true">↗</span></a></footer></main>
+<p class="foot">Esta experiência é um demonstrador de UX e parametrização. Não é a interface integral nem um ambiente de publicação. Não realiza operações de backend, deploy ou persistência.</p></section><footer class="studio-page-footer"><span><strong>Studio Visual</strong> · Creative Digital Lab</span><a href="../../index.html#projetos">Retornar aos projetos <span class="external-arrow" aria-hidden="true"></span></a></footer></main>
 <script>
 (function(){
 'use strict';
@@ -339,7 +341,8 @@ function display(){
  $('hero-layout').classList.toggle('centered',state.layout==='centered');
  $('hero-title').textContent=state.sections.hero.title;
  $('hero-description').textContent=state.sections.hero.description;
- $('hero-button').textContent=state.sections.hero.buttontext+(state.buttonicon==='arrow'?' ↗':state.buttonicon==='sparkle'?' ✦':'');
+ $('hero-button').textContent=state.sections.hero.buttontext+(state.buttonicon==='sparkle'?' ✦':'');
+ $('hero-button').classList.toggle('with-arrow',state.buttonicon==='arrow');
  ['espaco','palestrantes','quando','formulario'].forEach(id=>{$(id+'-title').textContent=state.sections[id].title;const description=$(id+'-description');if(description)description.textContent=state.sections[id].description;});$('formulario-button').textContent=state.sections.formulario.buttontext;
  $('espaco-description').textContent=state.sections.espaco.description;
  document.querySelectorAll('[data-preview]').forEach(e=>{
