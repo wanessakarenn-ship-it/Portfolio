@@ -201,7 +201,7 @@ check('Documented career and education content remains',()=>{
  for(const phrase of ['Grupo BC Energia','SOUB Digital','CiaG3','Técnico Integrado em Transporte Rodoviário','Residência Tecnológica','CDA · Ciclo de Desempenho e Avaliação'])assert.ok(html.includes(phrase),phrase);
 });
 check('Two main portfolio projects',()=>assert.equal((html.match(/class="wk-redesign-project"/g)||[]).length,2));
-check('Eight skills groups and Studio Visual live examples',()=>{
+check('Eight skills groups and Marketing OS live examples',()=>{
  assert.equal((html.match(/class="wk-skill-group"/g)||[]).length,8);
  for(const p of ['href="/studio-visual/"','Landing page institucional','Blog de tecnologia','Campanha de lançamento'])assert.ok(html.includes(p),p);
 });
@@ -246,7 +246,7 @@ check('Studio case has no repository CTA and opens published frontend',()=>{
  assert.ok(read('assets/project-links.js').includes('studio: "' + origin + '/studio-visual/"'));
  assert.ok(studio.includes('/studio-visual/studio-v2.html'));
 });
-check('Studio Visual entry points use the deployed local bundles',()=>{
+check('Marketing OS entry points use the deployed local bundles',()=>{
  for(const name of ['index','studio-v2','dashboard','legacy','showcase']){
   const doc=read('studio-visual/'+name+'.html');
   assert.ok(doc.includes('name="robots" content="noindex,nofollow"'),name);
@@ -346,7 +346,7 @@ check('Public projects do not include a Git project card',()=>{
  const titles=[...area.matchAll(/<h2(?:\s[^>]*)?>([\s\S]*?)<\/h2>/g)].map(x=>x[1].replace(/<[^>]*>/g,'').replace(/^\d+ \/ /,'').trim());
  assert.ok(!titles.some(x=>/^git(?:hub)?$/i.test(x)),'Git project still visible');
  assert.ok(titles.includes('Lead Intelligence AI'));
- assert.ok(titles.includes('Studio Visual'));
+ assert.ok(titles.includes('Marketing OS'));
  assert.equal((area.match(/class="wk-redesign-project"/g)||[]).length,2);
 });
 check('Git versioning remains a technical skill',()=>{
