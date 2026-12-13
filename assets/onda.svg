@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 960 720" fill="none">
+  <defs>
+    <linearGradient id="film" x2="0.88" y2="0.92"><stop offset="0%" stop-color="#08080f"/><stop offset="10%" stop-color="#508691"/><stop offset="19%" stop-color="#c4f2fa"/><stop offset="23%" stop-color="#ddb8fe"/><stop offset="31%" stop-color="#151b2e"/><stop offset="33%" stop-color="#1f3446"/><stop offset="54%" stop-color="#0e0c1b"/><stop offset="66%" stop-color="#508691"/><stop offset="68%" stop-color="#c4f2fa"/><stop offset="75%" stop-color="#151b2e"/><stop offset="81%" stop-color="#1f3446"/><stop offset="87%" stop-color="#508691"/><stop offset="94%" stop-color="#c4f2fa"/><stop offset="100%" stop-color="#ddb8fe"/></linearGradient>
+    <linearGradient id="edge" x2="0.8" y2="0.62"><stop offset="0%" stop-color="#151b2e"/><stop offset="12%" stop-color="#508691"/><stop offset="19%" stop-color="#fffde7"/><stop offset="32%" stop-color="#151b2e"/><stop offset="44%" stop-color="#1f3446"/><stop offset="49%" stop-color="#ddb8fe"/><stop offset="51%" stop-color="#ffffff"/><stop offset="56%" stop-color="#c4f2fa"/><stop offset="64%" stop-color="#1f3446"/><stop offset="83%" stop-color="#508691"/><stop offset="96%" stop-color="#ddb8fe"/><stop offset="100%" stop-color="#ffffff"/></linearGradient>
+    <radialGradient id="light"><stop stop-color="#508691" stop-opacity=".31"/><stop offset="1" stop-color="#1f3446" stop-opacity="0"/></radialGradient>
+    <g id="wave"><rect x="-15" y="-131" width="30" height="262" rx="15" fill="url(#film)" stroke="url(#edge)" stroke-width="2"/><path d="M-7 -119V119" stroke="url(#edge)" stroke-width="2"/></g>
+  </defs>
+  <ellipse cx="480" cy="360" rx="470" ry="355" fill="url(#light)"/>
+  <g transform="translate(480 360) rotate(-15)">
+    <use xlink:href="#wave" transform="translate(-342 0.0) rotate(26.0) scale(1 1.38)"/>
+    <use xlink:href="#wave" transform="translate(-323 19.4) rotate(25.3) scale(1 1.36)"/>
+    <use xlink:href="#wave" transform="translate(-304 37.7) rotate(23.3) scale(1 1.29)"/>
+    <use xlink:href="#wave" transform="translate(-285 54.1) rotate(20.1) scale(1 1.19)"/>
+    <use xlink:href="#wave" transform="translate(-266 67.6) rotate(15.8) scale(1 1.06)"/>
+    <use xlink:href="#wave" transform="translate(-247 77.6) rotate(10.6) scale(1 0.93)"/>
+    <use xlink:href="#wave" transform="translate(-228 83.5) rotate(4.9) scale(1 0.81)"/>
+    <use xlink:href="#wave" transform="translate(-209 84.9) rotate(-1.0) scale(1 0.71)"/>
+    <use xlink:href="#wave" transform="translate(-190 81.9) rotate(-6.9) scale(1 0.64)"/>
+    <use xlink:href="#wave" transform="translate(-171 74.6) rotate(-12.4) scale(1 0.62)"/>
+    <use xlink:href="#wave" transform="translate(-152 63.4) rotate(-17.3) scale(1 0.64)"/>
+    <use xlink:href="#wave" transform="translate(-133 48.8) rotate(-21.3) scale(1 0.71)"/>
+    <use xlink:href="#wave" transform="translate(-114 31.7) rotate(-24.1) scale(1 0.81)"/>
+    <use xlink:href="#wave" transform="translate(-95 12.8) rotate(-25.7) scale(1 0.94)"/>
+    <use xlink:href="#wave" transform="translate(-76 -6.7) rotate(-25.9) scale(1 1.07)"/>
+    <use xlink:href="#wave" transform="translate(-57 -25.8) rotate(-24.8) scale(1 1.19)"/>
+    <use xlink:href="#wave" transform="translate(-38 -43.6) rotate(-22.3) scale(1 1.29)"/>
+    <use xlink:href="#wave" transform="translate(-19 -59.1) rotate(-18.7) scale(1 1.36)"/>
+    <use xlink:href="#wave" transform="translate(0 -71.5) rotate(-14.1) scale(1 1.38)"/>
+    <use xlink:href="#wave" transform="translate(19 -80.1) rotate(-8.7) scale(1 1.35)"/>
+    <use xlink:href="#wave" transform="translate(38 -84.5) rotate(-2.9) scale(1 1.29)"/>
+    <use xlink:href="#wave" transform="translate(57 -84.4) rotate(3.1) scale(1 1.18)"/>
+    <use xlink:href="#wave" transform="translate(76 -79.9) rotate(8.9) scale(1 1.06)"/>
+    <use xlink:href="#wave" transform="translate(95 -71.2) rotate(14.2) scale(1 0.93)"/>
+    <use xlink:href="#wave" transform="translate(114 -58.8) rotate(18.8) scale(1 0.80)"/>
+    <use xlink:href="#wave" transform="translate(133 -43.2) rotate(22.4) scale(1 0.70)"/>
+    <use xlink:href="#wave" transform="translate(152 -25.4) rotate(24.8) scale(1 0.64)"/>
+    <use xlink:href="#wave" transform="translate(171 -6.2) rotate(25.9) scale(1 0.62)"/>
+    <use xlink:href="#wave" transform="translate(190 13.3) rotate(25.7) scale(1 0.65)"/>
+    <use xlink:href="#wave" transform="translate(209 32.1) rotate(24.1) scale(1 0.72)"/>
+    <use xlink:href="#wave" transform="translate(228 49.2) rotate(21.2) scale(1 0.82)"/>
+    <use xlink:href="#wave" transform="translate(247 63.7) rotate(17.2) scale(1 0.94)"/>
+    <use xlink:href="#wave" transform="translate(266 74.8) rotate(12.3) scale(1 1.08)"/>
+    <use xlink:href="#wave" transform="translate(285 82.1) rotate(6.8) scale(1 1.20)"/>
+    <use xlink:href="#wave" transform="translate(304 85.0) rotate(0.9) scale(1 1.30)"/>
+    <use xlink:href="#wave" transform="translate(323 83.4) rotate(-5.1) scale(1 1.36)"/>
+    <use xlink:href="#wave" transform="translate(342 77.4) rotate(-10.7) scale(1 1.38)"/>
+  </g>
+</svg>

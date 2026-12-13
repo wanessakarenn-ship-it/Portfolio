@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 960 720" fill="none">
+  <defs>
+    <linearGradient id="film" x2="0.88" y2="0.92"><stop offset="0%" stop-color="#08080f"/><stop offset="10%" stop-color="#8e83db"/><stop offset="19%" stop-color="#d7cafe"/><stop offset="23%" stop-color="#ffcd94"/><stop offset="31%" stop-color="#201d3b"/><stop offset="33%" stop-color="#3c3064"/><stop offset="54%" stop-color="#0e0c1b"/><stop offset="66%" stop-color="#8e83db"/><stop offset="68%" stop-color="#d7cafe"/><stop offset="75%" stop-color="#201d3b"/><stop offset="81%" stop-color="#3c3064"/><stop offset="87%" stop-color="#8e83db"/><stop offset="94%" stop-color="#d7cafe"/><stop offset="100%" stop-color="#ffcd94"/></linearGradient>
+    <linearGradient id="edge" x2="0.8" y2="0.62"><stop offset="0%" stop-color="#201d3b"/><stop offset="12%" stop-color="#8e83db"/><stop offset="19%" stop-color="#fffde7"/><stop offset="32%" stop-color="#201d3b"/><stop offset="44%" stop-color="#3c3064"/><stop offset="49%" stop-color="#ffcd94"/><stop offset="51%" stop-color="#ffffff"/><stop offset="56%" stop-color="#d7cafe"/><stop offset="64%" stop-color="#3c3064"/><stop offset="83%" stop-color="#8e83db"/><stop offset="96%" stop-color="#ffcd94"/><stop offset="100%" stop-color="#ffffff"/></linearGradient>
+    <radialGradient id="light"><stop stop-color="#8e83db" stop-opacity=".31"/><stop offset="1" stop-color="#3c3064" stop-opacity="0"/></radialGradient>
+    <g id="arc"><ellipse rx="245" ry="154" fill="url(#film)" fill-opacity=".08" stroke="url(#film)" stroke-width="12"/><ellipse rx="250" ry="159" stroke="url(#edge)" stroke-width="2"/><ellipse rx="239" ry="148" stroke="url(#edge)" stroke-width=".95"/></g>
+  </defs>
+  <ellipse cx="480" cy="360" rx="470" ry="355" fill="url(#light)"/>
+  <g transform="translate(480 360) rotate(-32)">
+    <use xlink:href="#arc" transform="translate(-104 0) rotate(-61.0)"/>
+    <use xlink:href="#arc" transform="translate(-96 0) rotate(-56.6)"/>
+    <use xlink:href="#arc" transform="translate(-88 0) rotate(-52.2)"/>
+    <use xlink:href="#arc" transform="translate(-80 0) rotate(-47.8)"/>
+    <use xlink:href="#arc" transform="translate(-72 0) rotate(-43.4)"/>
+    <use xlink:href="#arc" transform="translate(-64 0) rotate(-39.0)"/>
+    <use xlink:href="#arc" transform="translate(-56 0) rotate(-34.6)"/>
+    <use xlink:href="#arc" transform="translate(-48 0) rotate(-30.2)"/>
+    <use xlink:href="#arc" transform="translate(-40 0) rotate(-25.8)"/>
+    <use xlink:href="#arc" transform="translate(-32 0) rotate(-21.4)"/>
+    <use xlink:href="#arc" transform="translate(-24 0) rotate(-17.0)"/>
+    <use xlink:href="#arc" transform="translate(-16 0) rotate(-12.6)"/>
+    <use xlink:href="#arc" transform="translate(-8 0) rotate(-8.2)"/>
+    <use xlink:href="#arc" transform="translate(0 0) rotate(-3.8)"/>
+    <use xlink:href="#arc" transform="translate(8 0) rotate(0.6)"/>
+    <use xlink:href="#arc" transform="translate(16 0) rotate(5.0)"/>
+    <use xlink:href="#arc" transform="translate(24 0) rotate(9.4)"/>
+    <use xlink:href="#arc" transform="translate(32 0) rotate(13.8)"/>
+    <use xlink:href="#arc" transform="translate(40 0) rotate(18.2)"/>
+    <use xlink:href="#arc" transform="translate(48 0) rotate(22.6)"/>
+    <use xlink:href="#arc" transform="translate(56 0) rotate(27.0)"/>
+    <use xlink:href="#arc" transform="translate(64 0) rotate(31.4)"/>
+    <use xlink:href="#arc" transform="translate(72 0) rotate(35.8)"/>
+    <use xlink:href="#arc" transform="translate(80 0) rotate(40.2)"/>
+    <use xlink:href="#arc" transform="translate(88 0) rotate(44.6)"/>
+    <use xlink:href="#arc" transform="translate(96 0) rotate(49.0)"/>
+    <use xlink:href="#arc" transform="translate(104 0) rotate(53.4)"/>
+  </g>
+</svg>
