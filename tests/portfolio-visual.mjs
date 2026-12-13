@@ -261,6 +261,7 @@ for (const width of [390,1440]) {
  await app.goto(new URL('/STUDIO%20VISUAL/?utm_source=portfolio#utm',base).href);
  await app.getByRole('heading',{name:'Gerador de UTMs'}).waitFor();
  if(app.url()!==new URL('/studio-visual/?utm_source=portfolio#utm',base).href)errors.push('Studio entry alias');
+ if(width<901)await app.getByRole('button',{name:'Abrir menu'}).click();
  await app.getByRole('button',{name:'Visão geral'}).click();
  await app.getByRole('heading',{name:'Seu estúdio digital.'}).waitFor();
  if(await app.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))errors.push('Studio Visual width '+width);
@@ -271,6 +272,7 @@ for (const width of [390,1440]) {
  await app.getByRole('link',{name:'Novo artigo'}).click();
  await app.getByRole('button',{name:'Novo artigo'}).waitFor();
  await app.getByRole('link',{name:'Voltar ao workspace'}).click();
+ if(width<901)await app.getByRole('button',{name:'Abrir menu'}).click();
  await app.getByRole('link',{name:'Voltar aos projetos'}).click();
  if(new URL(app.url()).pathname!=='/projetos/')errors.push('Studio return to projects');
  await app.close();
