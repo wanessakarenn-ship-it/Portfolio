@@ -170,7 +170,10 @@ for(const width of widths){
    if(route==='/projetos/'){
      const action=page.locator('button[data-platform]:disabled, a[data-platform]');
      const studioLink=page.locator('a[data-platform="studio"]');
-     if(await page.locator('button[data-platform]:disabled').count()!==2||
+     const cdaLink=page.locator('a[data-platform="cda"]');
+     if(await cdaLink.count()!==1 || await cdaLink.getAttribute('href')!=='https://creativedigitallab.com.br/cda/' ||
+        await page.locator('[data-platform-status="cda"]').count())errors.push('CDA platform link');
+     if(await page.locator('button[data-platform]:disabled').count()!==1||
         await studioLink.count()!==1||await studioLink.getAttribute('href')!=='https://creativedigitallab.com.br/studio-visual/'||
         await page.locator('[data-platform-status="studio"]').count())errors.push('Studio Visual platform link');
      if(await action.count()!==3||await action.evaluateAll(list=>list.some(b=>b.offsetHeight<44||parseFloat(getComputedStyle(b).paddingInlineStart)<12)))errors.push('Platform buttons');
@@ -355,7 +358,7 @@ const configured = await browser.newPage({ignoreHTTPSErrors});
 await configured.route('**/assets/project-links.js*', async route => {
  const response = await route.fetch();
  const source = await response.text();
- await route.fulfill({response, body:source.replace('lead: ""', 'lead: "https://example.test/"').replace('cda: ""', 'cda: "http://example.test/"')});
+ await route.fulfill({response, body:source.replace('lead: ""', 'lead: "https://example.test/"').replace('cda: "https://creativedigitallab.com.br/cda/"', 'cda: "http://example.test/"')});
 });
 await configured.goto(new URL('/projetos/',base).href);
 const leadLink = configured.locator('a[data-platform="lead"]');
