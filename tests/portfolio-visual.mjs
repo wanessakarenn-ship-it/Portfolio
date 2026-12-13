@@ -64,7 +64,14 @@ for(const width of widths){
  if(!response.ok())errors.push(width+'px: home did not load');
  if(await page.locator('.wk-expertise-band__grid a').count()!==6)errors.push(width+'px: expected six specialties');
  if(await page.locator('.wk-redesign-project__visual,.obsidian-hero-media').count())errors.push(width+'px: obsolete visual panels remain');
+ if(await page.locator('a.selected-work').count()!==2)errors.push(width+'px: featured demonstrations missing');
  if(width===1440||width===390){
+   const actions=await page.locator('.wk-reference-actions a').evaluateAll(links=>links.map(a=>{
+     const r=a.getBoundingClientRect();
+     return {top:r.top,left:r.left,right:r.right,height:r.height};
+   }));
+   if(actions.length!==2||actions.some(a=>a.height<44)||actions[0].right>actions[1].left||Math.abs(actions[0].top-actions[1].top)>2)
+     errors.push(width+'px: action links overlap or wrap unexpectedly');
    await page.emulateMedia({reducedMotion:'reduce'});
    const motion=await page.evaluate(()=>[getComputedStyle(document.documentElement).scrollBehavior,
      getComputedStyle(document.querySelector('.wk-reference-actions a')).transitionDuration]);
@@ -133,7 +140,13 @@ for(const width of widths){
      if(await action.count()!==3||await action.evaluateAll(list=>list.some(b=>b.offsetHeight<44||parseFloat(getComputedStyle(b).paddingInlineStart)<12)))errors.push('Platform buttons');
      if(await page.locator('.wk-redesign-project').count()!==2)errors.push('Missing project');
    }
-   if(route.startsWith('/experiencia/')&&await page.locator('.position').count()!==1)errors.push('Missing experience at '+route);
+   if(route.startsWith('/experiencia/')){
+     if(await page.locator('.position').count()!==1)errors.push('Missing experience at '+route);
+     const choices=page.locator('.choices a');
+     const selected=page.locator('.choices [aria-current="page"]');
+     if(await choices.count()!==6||await selected.count()!==1||await selected.getAttribute('href')!==route)
+       errors.push('Inconsistent experience navigation at '+route);
+   }
    if(route==='/servicos/'){
      if(await page.locator('.service-register details').count()!==6)errors.push('Service count');
      for(const y of [0,240,550,1000]){
@@ -163,7 +176,7 @@ for(const width of widths){
      if(await item.evaluate(e=>e.open))errors.push(route+' disclosure did not close');
    }
  }
- if(detailsCount<18)errors.push('Incomplete details across pages: '+detailsCount);
+ if(detailsCount<20)errors.push('Incomplete details across pages: '+detailsCount);
  await page.goto(new URL('/?origem=teste#atuacao',base).href,{waitUntil:'commit'});
  await page.waitForURL('**/servicos/?origem=teste');
  await page.locator('#menu-toggle').click();

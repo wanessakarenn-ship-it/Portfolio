@@ -19,7 +19,7 @@ const checks=[];
 function check(name,fn){try{fn();checks.push(['PASS',name]);}catch(error){checks.push(['FAIL',name,error.message]);}}
 check('Independent HTML documents, metadata, navigation and sitemap',()=>{
  assert.equal(pages.size,routes.length);
- assert.ok(pages.size>=18);
+ assert.ok(pages.size>=20);
  assert.equal(new Set([...pages.values()].map(h=>h.match(/<title>(.*?)<\/title>/)[1])).size,pages.size);
  for(const url of routes){
   assert.equal(url.origin,origin);
@@ -111,9 +111,9 @@ check('Profile schema, project links and sitemap describe the same site',()=>{
  }
  assert.ok(read('robots.txt').includes(origin+'/sitemap.xml'));
 });
-check('One complete experience per company and dedicated education pages',()=>{
+check('One complete experience per organization and dedicated education pages',()=>{
  const jobs=[...pages.keys()].filter(path=>path.startsWith('/experiencia/'));
- assert.equal(jobs.length,4);
+ assert.equal(jobs.length,6);
  for(const key of jobs){
   const page=pages.get(key);
   assert.equal((page.match(/class="position"/g)||[]).length,1);
@@ -121,7 +121,40 @@ check('One complete experience per company and dedicated education pages',()=>{
   for(const job of jobs)assert.ok(page.includes('href="'+job+'"'));
  }
  assert.equal(pages.get('/formacao/').match(/class="wk-learning-card"/g).length,4);
- assert.equal(pages.get('/certificacoes/').match(/class="credential-record"/g).length,5);
+ assert.equal(pages.get('/certificacoes/').match(/class="credential-record"/g).length,12);
+});
+check('Home connects directly to both demos, the gallery and the skills page',()=>{
+ const main=home.split('<main')[1].split('</main>')[0];
+ const demos=[...main.matchAll(/class="selected-work" href="([^"]+)"/g)].map(m=>m[1]);
+ assert.deepEqual(demos,['/demos/lead-intelligence/index.html','/demos/studio-visual/index.html']);
+ for(const route of ['/competencias/','/projetos/','/blog/'])assert.ok(main.includes('href="'+route+'"'));
+});
+check('Experience periods and links to formative positions',()=>{
+ const dates={
+   '/experiencia/':['2026-05','2026-12'],
+   '/experiencia/softex/':['2026-04','2026-06'],
+   '/experiencia/box-comunicacao/':['2026-02','2026-05'],
+   '/experiencia/ifg/':['2024-10','2025-02'],
+   '/experiencia/ciag3/':['2023-04','2025-05'],
+   '/experiencia/soub-digital/':['2017-12','2021-12']
+ };
+ for(const [route,months] of Object.entries(dates)){
+   const main=pages.get(route).split('<main')[1].split('</main>')[0];
+   assert.deepEqual([...main.matchAll(/<time datetime="([^"]+)"/g)].map(m=>m[1]),months,route);
+   assert.ok(main.includes('href="'+route+'" aria-current="page"'),route);
+ }
+ const education=pages.get('/formacao/');
+ for(const [key,hours] of [['softex',240],['ifg',300]]){
+   assert.ok(education.includes('href="/experiencia/'+key+'/"'));
+   assert.ok(pages.get('/experiencia/'+key+'/').includes(hours+' horas'));
+ }
+ assert.ok(education.includes('Previsão de conclusão em 2029'));
+});
+check('Course providers and expired credentials are distinguished',()=>{
+ const [current,history]=pages.get('/certificacoes/').split('<details class="credential-additional">');
+ for(const provider of ['Conversion','Unibc','Staage','IFMS','DevMedia','Udemy','Alfahelix'])assert.ok(current.includes(provider),provider);
+ assert.ok(!current.includes('Skillshop'));
+ assert.ok(history.includes('Skillshop')&&history.includes('Validade encerrada em abril de 2025'));
 });
 check('All expected editorial sections remain',()=>{
  for(const id of ['inicio','projetos','sobre','perfil-detalhado','experiencia','competencias','atuacao','formacao','certificacoes','contato'])assert.ok(html.includes('id="'+id+'"'),id);
@@ -130,8 +163,8 @@ check('Documented career and education content remains',()=>{
  for(const phrase of ['Grupo BC Energia','SOUB Digital','CiaG3','Técnico Integrado em Transporte Rodoviário','Residência Tecnológica','CDA · Ciclo de Desempenho e Avaliação'])assert.ok(html.includes(phrase),phrase);
 });
 check('Two main portfolio projects',()=>assert.equal((html.match(/class="wk-redesign-project"/g)||[]).length,2));
-check('Five skills groups and Studio Visual live examples',()=>{
- assert.equal((html.match(/class="wk-skill-group"/g)||[]).length,5);
+check('Eight skills groups and Studio Visual live examples',()=>{
+ assert.equal((html.match(/class="wk-skill-group"/g)||[]).length,8);
  for(const p of ['studio-visual-preview.vercel.app','Landing page institucional','Blog de tecnologia','Campanha de lançamento'])assert.ok(html.includes(p),p);
 });
 check('Static image assets exist',()=>{
@@ -190,7 +223,7 @@ check('Editorial labels use names and whitespace, keeping the professional figur
  assert.ok(!/attr\(data-index\)|counter\(|text-decoration:\s*underline/.test(css));
  const features=studio.match(/<div class="studio-feature-strip"[\s\S]+?<\/div>\s*<\/div>/)?.[0];
  assert.ok(features&&!/<span>\d+<\/span>/.test(features));
- for(const text of ['+7','46,93%','9,79 / 10','440 horas','2026-11'])assert.ok(html.includes(text),text);
+ for(const text of ['+7','46,93%','9,79 / 10','440 horas','8,57 / 10'])assert.ok(html.includes(text),text);
 });
 check('Case links stay with their descriptions and actions with their project',()=>{
  for(const project of ['lead','studio','cda']){

@@ -10,7 +10,7 @@
     <link rel="icon" href="/assets/wk-editorial.svg" type="image/svg+xml">
     <link rel="preload" as="font" href="/assets/fonts/inter.woff2" type="font/woff2" crossorigin>
     <link rel="preload" as="font" href="/assets/fonts/cormorant-garamond-italic.woff2" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/obsidian-prism.css?v=paginas-1">
+    <link rel="stylesheet" href="/assets/obsidian-prism.css?v=atelier-1">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Formação acadêmica | Creative Digital Lab">
     <meta property="og:description" content="Residência tecnológica, especialização em backend JavaScript, graduação em andamento e formação técnica no IFG.">
@@ -130,7 +130,7 @@
             <a href="/certificacoes/">Certificações e cursos</a>
           </nav>
           <div class="wk-education-timeline">
-            <article class="wk-learning-card">
+            <article class="wk-learning-card" id="residencia-softex">
               <div class="study-heading">
                 <div class="wk-learning-card__top">
                   <span class="wk-learning-card__eyebrow">Imersão profissional</span>
@@ -140,16 +140,19 @@
                 <p>Softex · Programa Bolsa Futuro Digital</p>
               </div>
               <div class="study-copy">
-                <p>Etapa de residência tecnológica dedicada à aplicação prática de conhecimentos em desenvolvimento de software e à resolução de desafios tecnológicos. Apresentada como experiência formativa, sem pressupor vínculo empregatício.</p>
+                <p>Durante a residência, apliquei os conhecimentos da formação em back-end com JavaScript. A etapa prática envolveu análise de problemas, organização de projetos e desenvolvimento de soluções digitais.</p>
                 <div class="wk-learning-tags" aria-label="Áreas da residência" role="group">
                   <span>Desenvolvimento de software</span>
-                  <span>Prática tecnológica</span>
+                  <span>Engenharia de software</span>
                   <span>Resolução de problemas</span>
                 </div>
               </div>
-              <a class="more" href="/certificacoes/#horas">Ver carga horária do programa</a>
+              <div class="learning-links">
+                <a class="more" href="/experiencia/softex/">Ver experiência na Softex</a>
+                <a class="more" href="/certificacoes/#horas">Carga horária do programa</a>
+              </div>
             </article>
-            <article class="wk-learning-card">
+            <article class="wk-learning-card" id="backend-javascript">
               <div class="study-heading">
                 <div class="wk-learning-card__top">
                   <span class="wk-learning-card__eyebrow">Especialização técnica</span>
@@ -175,42 +178,47 @@
                   <div class="wk-learning-feature">
                     <h3>CDA · Ciclo de Desempenho e Avaliação</h3>
                     <p>Proposta acadêmica de plataforma web para gestão de desempenho, competências e desenvolvimento profissional. O escopo contempla ciclos de avaliação, metas, feedbacks, indicadores e matriz Nine Box para analisar desempenho e potencial.</p>
-                    <p class="wk-learning-feature__note">A apresentação descreve a concepção e o escopo do projeto, sem atestar a implementação ou a homologação de todos os módulos.</p>
+                    <p class="wk-learning-feature__note">Na concepção do sistema, trabalhei com programação, bancos de dados, APIs REST e UX/UI.</p>
+                    <a class="more" href="/projetos/#cda-title">Conhecer a proposta do CDA</a>
                   </div>
                 </details>
               </div>
             </article>
-            <article class="wk-learning-card">
+            <article class="wk-learning-card" id="graduacao-ads">
               <div class="study-heading">
                 <div class="wk-learning-card__top">
-                  <span class="wk-learning-card__eyebrow">Graduação</span>
-                  <span class="wk-learning-card__meta">Em andamento</span>
+                  <span class="wk-learning-card__eyebrow">Graduação tecnológica</span>
+                  <span class="wk-learning-card__meta">Desde fev. de 2025 · Em andamento</span>
                 </div>
                 <h2>Análise e Desenvolvimento de Sistemas</h2>
-                <p>UNIASSELVI</p>
+                <p>UNIASSELVI · Centro Universitário Leonardo da Vinci</p>
               </div>
               <div class="study-copy">
-                <p>Graduação com estudos em análise de sistemas, programação e desenvolvimento de software.</p>
+                <p>Desenvolvo projetos de software com foco em análise de sistemas, engenharia de requisitos, lógica de programação e modelagem de bancos de dados. Também estudo inteligência artificial, automação de processos e desenvolvimento web. Os projetos incluem pesquisa aplicada, inovação tecnológica e integração de soluções digitais.</p>
                 <div class="wk-degree-progress" aria-label="Progresso acadêmico informado em novembro de 2026" role="group">
                   <div class="wk-degree-progress__heading">
                     <strong role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="46.93" aria-label="Progresso da graduação">46,93%</strong>
                     <span>Progresso informado em nov. 2026</span>
                   </div>
-                  <p>Sem previsão de formatura confirmada.</p>
+                  <p>Previsão de conclusão em 2029.</p>
                 </div>
               </div>
             </article>
-            <article class="wk-learning-card">
+            <article class="wk-learning-card" id="formacao-ifg">
               <div class="study-heading">
                 <div class="wk-learning-card__top">
                   <span class="wk-learning-card__eyebrow">Formação técnica</span>
-                  <span class="wk-learning-card__meta">Concluída em mar. 2025</span>
+                  <span class="wk-learning-card__meta">Jan. de 2019 a mar. de 2025</span>
                 </div>
                 <h2>Técnico Integrado em Transporte Rodoviário</h2>
                 <p>Instituto Federal de Goiás (IFG) · Câmpus Goiânia</p>
               </div>
               <div class="study-copy">
-                <p>Formação técnica integrada, com estudos em logística, transporte rodoviário, planejamento operacional, engenharia de tráfego, estatística e gestão de processos.</p>
+                <p>Formação técnica integrada ao ensino médio, com estudos em logística, transporte rodoviário, planejamento operacional, engenharia de tráfego, estatística e gestão de processos.</p>
+                <div class="wk-learning-card__stat">
+                  <strong>8,57 / 10</strong>
+                  <span>Média geral do curso técnico</span>
+                </div>
                 <details class="academic-project">
                   <summary>Estágio curricular obrigatório · Laboratório de Mobilidade</summary>
                   <div class="wk-learning-feature">
@@ -220,7 +228,8 @@
                       <strong>300 horas</strong>
                       <span>Cumpridas · Relatório aprovado em 06/03/2025</span>
                     </div>
-                    <p class="wk-learning-feature__note">Atividade curricular realizada no IFG, distinta de vínculo profissional remunerado.</p>
+                    <p class="wk-learning-feature__note">Estágio curricular de outubro de 2024 a fevereiro de 2025 no Câmpus Goiânia.</p>
+                    <a class="more" href="/experiencia/ifg/">Ver experiência no IFG</a>
                   </div>
                 </details>
                 <div class="wk-learning-tags" aria-label="Competências aplicadas" role="group">
