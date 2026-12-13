@@ -154,6 +154,44 @@ for(const width of widths){
      const name=route.split('/').filter(Boolean).join('-');
      await page.screenshot({path:join(out,name+'-'+width+'.png'),fullPage:true,animations:'disabled'});
    }
+   if(!isCase) {
+     const targets = page.locator('.read-next .next-links a');
+     const usable = await targets.evaluateAll(links=>links.length===3 && links.every(link=>{
+       const box=link.getBoundingClientRect();
+       return box.height>=44 && box.left>=0 && box.right<=innerWidth+1 && link.scrollWidth<=link.clientWidth+1;
+     }));
+     if(!usable) errors.push(width+'px: next links on '+route);
+   }
+   if(route==='/formacao/') {
+     const study = page.locator('.study-nav a');
+     if(await study.count()!==4 || await page.locator('.study-nav [aria-current="location"]').count()!==1)
+       errors.push(width+'px: education index');
+     if(!await study.evaluateAll(links=>links.every(a=>document.getElementById(a.hash.slice(1))?.matches('.wk-learning-card'))))
+       errors.push(width+'px: education anchor');
+   }
+   if(route==='/certificacoes/') {
+     const input = page.locator('#busca-curso');
+     const count = async expected => {
+       const found = await page.locator('.credential-record:visible').count();
+       if(found!==expected) errors.push(width+'px: expected '+expected+' courses, found '+found);
+     };
+     await count(12);
+     await input.fill('programacao');
+     await count(1);
+     await input.fill('udemy');
+     await count(2);
+     await page.locator('[data-filter="marketing"]').click();
+     await count(1);
+     await input.fill('');
+     await count(4);
+     await page.locator('[data-filter="validar"]').click();
+     await count(2);
+     if(await page.locator('.credential-record:visible a').count()!==2) errors.push(width+'px: validation links');
+     await input.fill('sem-resultado');
+     await count(0);
+     await page.locator('.course-empty button').click();
+     await count(12);
+   }
    if(route==='/estudio/'&&!await page.locator('#creative-digital-lab').evaluate(e=>getComputedStyle(e).backgroundImage.includes('wk-office-reference.avif')))errors.push('Institutional photo missing');
    if(route==='/trabalhos/'){
      const intact=await page.locator('.search-notes').evaluate(notes=>{
