@@ -41,12 +41,15 @@ check('Independent HTML documents, metadata, navigation and sitemap',()=>{
  assert.equal((home.match(/<section\b/g)||[]).length,2);
 });
 check('All internal links, ids, controls, media and old hashes have destinations',()=>{
- const all=new Map([...pages,['/demos/lead-intelligence/index.html',lead],['/demos/studio-visual/index.html',studio]]);
+ const appPages = new Map(['', 'studio-v2.html', 'dashboard.html', 'legacy.html', 'showcase.html'].map(name =>
+    ['/studio-visual/'+name,read('studio-visual/'+(name||'index.html'))]));
+ const all=new Map([...pages,...appPages,['/demos/lead-intelligence/index.html',lead],['/demos/studio-visual/index.html',studio]]);
  function target(href,path){
    const url=new URL(href,origin+path);
    if(url.origin!==origin)return;
    const doc=all.get(url.pathname);
    assert.ok(doc,path+' → '+href);
+   if(url.pathname==='/studio-visual/' && url.hash==='#utm')return; // React module verified in Chromium
    if(url.hash)assert.ok(identifiers(doc).includes(url.hash.slice(1)),path+' → '+href);
  }
  for(const [path,doc] of all){
@@ -172,7 +175,7 @@ check('Documented career and education content remains',()=>{
 check('Two main portfolio projects',()=>assert.equal((html.match(/class="wk-redesign-project"/g)||[]).length,2));
 check('Eight skills groups and Studio Visual live examples',()=>{
  assert.equal((html.match(/class="wk-skill-group"/g)||[]).length,8);
- for(const p of ['studio-visual-preview.vercel.app','Landing page institucional','Blog de tecnologia','Campanha de lançamento'])assert.ok(html.includes(p),p);
+ for(const p of ['href="/studio-visual/"','Landing page institucional','Blog de tecnologia','Campanha de lançamento'])assert.ok(html.includes(p),p);
 });
 check('Static image assets exist',()=>{
  assert.ok(pages.size>0);
@@ -194,8 +197,25 @@ check('Accessibility foundations',()=>{
 check('Studio case has no repository CTA and opens published frontend',()=>{
  assert.ok(!html.includes('>Ver repositório'),'main project repository CTA still present');
  assert.ok(!studio.includes('>Ver repositório'),'case repository CTA still present');
- assert.ok(studio.includes('https://studio-visual-preview.vercel.app/'));
- assert.ok(studio.includes('https://studio-visual-preview.vercel.app/studio-v2.html'));
+ assert.ok(studio.includes('href="/studio-visual/"'));
+ assert.ok(studio.includes('href="/studio-visual/dashboard.html"'));
+ assert.ok(studio.includes('href="/studio-visual/#utm"'));
+ assert.ok(![gallery,studio].some(page=>page.includes('studio-visual-preview.vercel.app')));
+ assert.ok(read('assets/project-links.js').includes('studio: "' + origin + '/studio-visual/"'));
+ assert.ok(studio.includes('/studio-visual/studio-v2.html'));
+});
+check('Studio Visual entry points use the deployed local bundles',()=>{
+ for(const name of ['index','studio-v2','dashboard','legacy','showcase']){
+  const doc=read('studio-visual/'+name+'.html');
+  assert.ok(doc.includes('name="robots" content="noindex,nofollow"'),name);
+  const urls=[...doc.matchAll(/(?:src|href)="([^"]+\.(?:js|css))"/g)].map(match=>match[1]);
+  assert.ok(urls.some(url=>url.endsWith('.js'))&&urls.some(url=>url.endsWith('.css')),name);
+  for(const url of urls){
+   assert.ok(url.startsWith('/studio-visual/assets/'),url);
+   assert.ok(existsSync(resolve(root,'.'+url)),url);
+  }
+ }
+ assert.ok(read('STUDIO VISUAL/index.html').includes('href="/studio-visual/"'));
 });
 check('Studio case editorial sections, controls and examples remain',()=>{
  for(const value of ['visao-geral','exemplos','blocos','experimentar'])assert.ok(studio.includes('id="'+value+'"'),value);
@@ -259,7 +279,7 @@ check('Obsidian styles linked and inline styles externalized',()=>{
 });
 check('Studio preview remains accessible without project repository CTA',()=>{
  const studio=html.slice(html.indexOf('id="studio-card-title"'),html.indexOf('</article>',html.indexOf('id="studio-card-title"')));
- assert.ok(studio.includes('studio-visual-preview.vercel.app'));
+ assert.ok(studio.includes('href="/studio-visual/"'));
  assert.ok(!studio.includes('>Ver repositório'));
  assert.ok(studio.includes('wk-studio-examples'));
 });
