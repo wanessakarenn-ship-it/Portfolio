@@ -4,12 +4,12 @@ O portfólio usa documentos HTML independentes no domínio [creativedigitallab.c
 
 ## Navegação
 
-- A capa apresenta a assinatura, as especialidades e uma leitura do blog.
+- A capa apresenta a assinatura, seis especialidades, atalhos para as duas demonstrações e uma leitura do blog.
 - `/projetos/` contém Lead Intelligence AI, Studio Visual e CDA. `/trabalhos/` reúne as contribuições profissionais.
 - `/demos/lead-intelligence/index.html` e `/demos/studio-visual/index.html` são demonstrações locais com dados de exemplo. Ambas retornam à galeria. As referências de desenvolvimento do Lead Intelligence foram retiradas da galeria e do estudo.
 - `/sobre/`, `/competencias/`, `/servicos/`, `/estudio/` e `/contato/` têm endereços próprios.
-- `/experiencia/` abre a ficha do Grupo BC Energia. Os caminhos `box-comunicacao/`, `ciag3/` e `soub-digital/` dentro dessa pasta contêm os outros cargos.
-- `/formacao/` e `/certificacoes/` separam o percurso acadêmico, os cursos e a validação das credenciais.
+- `/experiencia/` abre a ficha do Grupo BC Energia. Os caminhos `softex/`, `box-comunicacao/`, `ifg/`, `ciag3/` e `soub-digital/` dentro dessa pasta apresentam a residência, o estágio e as demais experiências. Sincronize as opções de navegação ao acrescentar uma organização.
+- `/formacao/` e `/certificacoes/` separam o percurso acadêmico, os cursos e a validação das credenciais. O histórico identifica as credenciais vencidas. A página de competências liga oito áreas à formação, aos projetos e às experiências.
 - `/blog/` apresenta o índice e três artigos. Os endereços podem ser compartilhados individualmente.
 
 ## Manutenção
@@ -28,6 +28,6 @@ Os caminhos internos começam em `/`. Sirva a raiz com `python3 -m http.server 4
 
 Execute `node tests/portfolio-smoke.mjs` e `node tests/projects-only.mjs` na raiz. O workflow WK Portfolio QA instala o Playwright, serve o site, executa `node tests/portfolio-visual.mjs` em Chromium e anexa as capturas. O teste também aceita `PORTFOLIO_QA_URL` e `PORTFOLIO_QA_OUTPUT`.
 
-A revisão visual vem antes da incorporação a `main`. Após aprovação, confira os endereços no domínio, os links de retorno, o menu e o blog. O ponto de recuperação anterior a esta mudança é a branch [backup/estudio-f2a9d0b](https://github.com/wanessakarenn-ship-it/Portfolio/tree/backup/estudio-f2a9d0b). Para desfazer a publicação, reverta o commit de integração em outra revisão, preservando as mudanças posteriores.
+A revisão visual vem antes da incorporação a `main`. Após aprovação, confira os endereços no domínio, os links de retorno, o menu e o blog. O ponto de recuperação anterior a esta mudança é a branch [backup/paginas-d26fdac](https://github.com/wanessakarenn-ship-it/Portfolio/tree/backup/paginas-d26fdac). Para desfazer a publicação, reverta o commit de integração em outra revisão, preservando as mudanças posteriores.
 
-[LinkedIn](https://www.linkedin.com/in/wanessa-karen-b70264272) · [GitHub](https://github.com/wanessakarenn-ship-it) · [WhatsApp](https://wa.me/5562993079183)
+[LinkedIn](https://www.linkedin.com/in/karen-pacheco-b70264272/) · [GitHub](https://github.com/wanessakarenn-ship-it) · [WhatsApp](https://wa.me/5562993079183)

@@ -15,7 +15,23 @@ for(const width of widths){
  const page=await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1,ignoreHTTPSErrors});
  const faults=[];
  page.on('pageerror',e=>faults.push(e.message));
- page.on('requestfailed',r=>faults.push(r.url()+' '+r.failure().errorText));
+ // Only the legacy entry point immediately replaces the home document.
+ // Chromium may cancel its lazy images, already checked on the normal home.
+ const legacyEntry=new URL('/?origem=teste#atuacao',base);
+ const homeImages=new Set();
+ const redirectImages=new WeakSet();
+ const cancelledOnRedirect=[];
+ page.on('request',r=>{
+   if(r.resourceType()==='image' && homeImages.has(r.url()) &&
+      (r.headers().referer===legacyEntry.href.split('#')[0] || page.url()===legacyEntry.href)){
+     redirectImages.add(r);
+   }
+ });
+ page.on('requestfailed',r=>{
+   const reason=r.failure().errorText;
+   if(redirectImages.has(r)&&reason==='net::ERR_ABORTED')cancelledOnRedirect.push(r.url());
+   else faults.push(r.url()+' '+reason);
+ });
  page.on('response',r=>{if(r.status()>=400)faults.push(r.url()+' '+r.status());});
  await page.addInitScript(()=>{
   window.portfolioMetrics={lcp:0,cls:0};
@@ -25,6 +41,9 @@ for(const width of widths){
  const response=await page.goto(base,{waitUntil:'networkidle',timeout:45000});
  await page.evaluate(()=>document.fonts.ready);
  await page.evaluate(async()=>{await Promise.all([...document.images].map(img=>{img.loading='eager';return img.decode().catch(()=>{});}));});
+ for(const src of await page.locator('img').evaluateAll(images=>
+   images.filter(img=>img.complete&&img.naturalWidth>0).map(img=>img.currentSrc)
+ ))homeImages.add(src);
  const metrics=await page.evaluate(()=>({
   ...window.portfolioMetrics,
   fcp:performance.getEntriesByName('first-contentful-paint')[0]?.startTime
@@ -64,7 +83,14 @@ for(const width of widths){
  if(!response.ok())errors.push(width+'px: home did not load');
  if(await page.locator('.wk-expertise-band__grid a').count()!==6)errors.push(width+'px: expected six specialties');
  if(await page.locator('.wk-redesign-project__visual,.obsidian-hero-media').count())errors.push(width+'px: obsolete visual panels remain');
+ if(await page.locator('a.selected-work').count()!==2)errors.push(width+'px: featured demonstrations missing');
  if(width===1440||width===390){
+   const actions=await page.locator('.wk-reference-actions a').evaluateAll(links=>links.map(a=>{
+     const r=a.getBoundingClientRect();
+     return {top:r.top,left:r.left,right:r.right,height:r.height};
+   }));
+   if(actions.length!==2||actions.some(a=>a.height<44)||actions[0].right>actions[1].left||Math.abs(actions[0].top-actions[1].top)>2)
+     errors.push(width+'px: action links overlap or wrap unexpectedly');
    await page.emulateMedia({reducedMotion:'reduce'});
    const motion=await page.evaluate(()=>[getComputedStyle(document.documentElement).scrollBehavior,
      getComputedStyle(document.querySelector('.wk-reference-actions a')).transitionDuration]);
@@ -128,12 +154,23 @@ for(const width of widths){
      await page.screenshot({path:join(out,name+'-'+width+'.png'),fullPage:true,animations:'disabled'});
    }
    if(route==='/estudio/'&&!await page.locator('#creative-digital-lab').evaluate(e=>getComputedStyle(e).backgroundImage.includes('wk-office-reference.avif')))errors.push('Institutional photo missing');
+   if(route==='/contato/'){
+     const profile=page.getByRole('link',{name:'LinkedIn',exact:true});
+     if(!await profile.isVisible()||await profile.getAttribute('href')!=='https://www.linkedin.com/in/karen-pacheco-b70264272/')
+       errors.push(width+'px: incorrect or hidden LinkedIn link');
+   }
    if(route==='/projetos/'){
      const action=page.locator('button[data-platform]:disabled');
      if(await action.count()!==3||await action.evaluateAll(list=>list.some(b=>b.offsetHeight<44||parseFloat(getComputedStyle(b).paddingInlineStart)<12)))errors.push('Platform buttons');
      if(await page.locator('.wk-redesign-project').count()!==2)errors.push('Missing project');
    }
-   if(route.startsWith('/experiencia/')&&await page.locator('.position').count()!==1)errors.push('Missing experience at '+route);
+   if(route.startsWith('/experiencia/')){
+     if(await page.locator('.position').count()!==1)errors.push('Missing experience at '+route);
+     const choices=page.locator('.choices a');
+     const selected=page.locator('.choices [aria-current="page"]');
+     if(await choices.count()!==6||await selected.count()!==1||await selected.getAttribute('href')!==route)
+       errors.push('Inconsistent experience navigation at '+route);
+   }
    if(route==='/servicos/'){
      if(await page.locator('.service-register details').count()!==6)errors.push('Service count');
      for(const y of [0,240,550,1000]){
@@ -163,8 +200,8 @@ for(const width of widths){
      if(await item.evaluate(e=>e.open))errors.push(route+' disclosure did not close');
    }
  }
- if(detailsCount<18)errors.push('Incomplete details across pages: '+detailsCount);
- await page.goto(new URL('/?origem=teste#atuacao',base).href,{waitUntil:'commit'});
+ if(detailsCount<20)errors.push('Incomplete details across pages: '+detailsCount);
+ await page.goto(legacyEntry.href,{waitUntil:'commit'});
  await page.waitForURL('**/servicos/?origem=teste');
  await page.locator('#menu-toggle').click();
  await page.locator('#mobile-menu a[href="/blog/"]').click();
@@ -174,7 +211,7 @@ for(const width of widths){
  await page.locator('.post-lead .back').click();
  await page.waitForURL('**/blog/');
  errors.push(...faults.map(e=>width+'px '+e));
- console.log(JSON.stringify({width,pages:routes.length+cases.length,detailsCount,faults}));
+ console.log(JSON.stringify({width,pages:routes.length+cases.length,detailsCount,faults,cancelledOnRedirect}));
  await page.close();
 }
 // Studio Visual case study: verify responsive editorial layout and live demo controls.
