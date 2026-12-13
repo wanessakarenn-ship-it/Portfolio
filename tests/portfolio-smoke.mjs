@@ -150,6 +150,17 @@ check('One complete experience per organization and dedicated education pages',(
  assert.equal(pages.get('/formacao/').match(/class="wk-learning-card"/g).length,4);
  assert.equal(pages.get('/certificacoes/').match(/class="credential-record"/g).length,12);
 });
+check('Every portfolio page offers three distinct next destinations',()=>{
+ for (const [route, doc] of pages) {
+   const menus = [...doc.matchAll(/<nav class="read-next"[^>]*>([\s\S]*?)<\/nav>/g)];
+   assert.equal(menus.length,1,route);
+   const links = [...menus[0][1].matchAll(/<a href="([^"]+)"><span>[^<]+<\/span><small>[^<]+<\/small><\/a>/g)];
+   assert.equal(links.length,3,route);
+   const paths = new Set(links.map(link=>link[1]));
+   assert.equal(paths.size,3,route);
+   for (const href of paths) assert.ok(pages.has(href)&&href!==route,route+' → '+href);
+ }
+});
 check('Home connects directly to both demos, the gallery and the skills page',()=>{
  const main=home.split('<main')[1].split('</main>')[0];
  const demos=[...main.matchAll(/class="selected-work" href="([^"]+)"/g)].map(m=>m[1]);
