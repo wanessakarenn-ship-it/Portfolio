@@ -121,7 +121,7 @@ for(const width of widths){
  }
  // Enlarge all content without losing the original resting-state screenshots.
 
- let detailsCount=0;
+ let detailsCount=0, serviceTabs=0;
  for(const route of [...routes,...cases]){
    if(route!=='/'){
      const res=await page.goto(new URL(route,base).href,{waitUntil:'load'});
@@ -155,6 +155,28 @@ for(const width of widths){
      await page.screenshot({path:join(out,name+'-'+width+'.png'),fullPage:true,animations:'disabled'});
    }
    if(route==='/estudio/'&&!await page.locator('#creative-digital-lab').evaluate(e=>getComputedStyle(e).backgroundImage.includes('wk-office-reference.avif')))errors.push('Institutional photo missing');
+   if(route==='/trabalhos/'){
+     const intact=await page.locator('.search-notes').evaluate(notes=>{
+       const labels=[...notes.querySelectorAll('strong')];
+       if(labels.map(el=>el.textContent).join(' ')!=='SEO GEO AIO')return false;
+       const root=document.documentElement;
+       const original=root.style.fontSize;
+       try{
+         return ['100%','150%'].every(size=>{
+           root.style.fontSize=size;
+           return labels.every(el=>{
+             const range=document.createRange();
+             range.selectNodeContents(el);
+             const text=range.getBoundingClientRect();
+             const description=el.nextElementSibling.getBoundingClientRect();
+             return range.getClientRects().length===1 && text.right<=notes.getBoundingClientRect().right+1 &&
+               (text.right<=description.left+1 || text.bottom<=description.top+1);
+           });
+         });
+       }finally{root.style.fontSize=original;}
+     });
+     if(!intact)errors.push(width+'px: broken or overlapping SEO, GEO or AIO label');
+   }
    if(route==='/contato/'){
      const profile=page.getByRole('link',{name:'LinkedIn',exact:true});
      if(!await profile.isVisible()||await profile.getAttribute('href')!=='https://www.linkedin.com/in/karen-pacheco-b70264272/')
@@ -188,7 +210,23 @@ for(const width of widths){
        errors.push('Inconsistent experience navigation at '+route);
    }
    if(route==='/servicos/'){
-     if(await page.locator('.service-register details').count()!==6)errors.push('Service count');
+     const tab = page.locator('.service-register [role=tab]');
+     serviceTabs = await tab.count();
+     const native = page.locator('.service-register details');
+     if(serviceTabs + await native.count() !== 6 || (width >= 900 ? serviceTabs !== 6 : serviceTabs !== 0))
+       errors.push(width+'px: missing service controls');
+     if(serviceTabs){
+       await tab.first().focus();
+       for(let i=0;i<serviceTabs;i++){
+         const current = tab.nth(i);
+         const panel = page.locator('.service-register [role=tabpanel]:visible');
+         if(await panel.count()!==1 || await current.getAttribute('aria-selected')!=='true' ||
+            await current.getAttribute('aria-controls')!==await panel.getAttribute('id') ||
+            await panel.locator('.ed-actions a').count()!==2)errors.push(width+'px: service panel '+i);
+         await current.press('ArrowDown');
+       }
+       if(await tab.first().getAttribute('aria-selected')!=='true')errors.push('Service tabs wrap');
+     }
      for(const y of [0,240,550,1000]){
        await page.evaluate(top=>scrollTo({top,behavior:'instant'}),y);
        const spaced=await page.evaluate(()=>{
@@ -216,7 +254,7 @@ for(const width of widths){
      if(await item.evaluate(e=>e.open))errors.push(route+' disclosure did not close');
    }
  }
- if(detailsCount<20)errors.push('Incomplete details across pages: '+detailsCount);
+ if(detailsCount+serviceTabs<20)errors.push('Incomplete details or tabs: '+(detailsCount+serviceTabs));
  await page.goto(legacyEntry.href,{waitUntil:'commit'});
  await page.waitForURL('**/servicos/?origem=teste');
  await page.locator('#menu-toggle').click();
@@ -227,7 +265,7 @@ for(const width of widths){
  await page.locator('.post-lead .back').click();
  await page.waitForURL('**/blog/');
  errors.push(...faults.map(e=>width+'px '+e));
- console.log(JSON.stringify({width,pages:routes.length+cases.length,detailsCount,faults,cancelledOnRedirect}));
+ console.log(JSON.stringify({width,pages:routes.length+cases.length,detailsCount,serviceTabs,faults,cancelledOnRedirect}));
  await page.close();
 }
 // Studio Visual case study: verify responsive editorial layout and live demo controls.
@@ -320,9 +358,30 @@ for (const width of [390,1440]) {
   if (!(await button.evaluate(b=>b===document.activeElement))) fail('Gallery focus');
  }
  await visit('/experiencia/');
+ await visit('/servicos/#automacoes');
+ if (!await select('#automacoes .service-copy').isVisible()) fail('Direct service link');
+ if (!await select('#automacoes [data-practice]').getAttribute('href').then(t=>t.endsWith('/#pratica'))) fail('Integration shortcut');
  await visit('/blog/');
+ const tool=select('.tool-print[data-place=front]');
+ for(const slug of ['utms-de-campanha','do-formulario-ao-crm','quando-dividir-uma-pagina']){
+   if(await tool.getAttribute('href')!=='/blog/'+slug+'/#pratica') fail('Incorrect tool link');
+   await select('[data-step="1"]').click();
+ }
+ await tool.click();
+ await reader.waitForURL('**/blog/utms-de-campanha/#pratica');
+ if (!await select('#pratica').isVisible()) fail('UTM tool is hidden');
+ await visit('/blog/');
+ await select('[data-view="lista"]').click();
+ if(!await reader.locator('.ed-entries.ed-listing').count()) fail('List unavailable');
+ await select('[data-view="grade"]').click();
+ await select('[data-show-saved]').click();
+ if(!await select('[data-empty]').isVisible()) fail('Initial saved articles');
+ await select('[data-clear]').click();
  const search = select('input[type=search]');
  const visibleEntries = reader.locator('[data-entry]:visible');
+ await search.fill('pago trafego');
+ if (await visibleEntries.count()!==1 || await visibleEntries.first().getAttribute('data-topic')!=='Dados') fail('Multiword article search');
+ await select('[data-reset-search]').click();
  await search.fill('automacao');
  if (await visibleEntries.count()!==1) fail('Article search');
  await select('[data-filter="Design"]').click();

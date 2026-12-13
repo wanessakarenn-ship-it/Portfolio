@@ -100,14 +100,31 @@ check('The gallery opens the actual cases and the service questions expand witho
   assert.ok(existsSync(resolve(root,'.'+url)));
   assert.match(card,/<img alt="" width="\d+" height="\d+" loading="lazy"[^>]*>/);
  }
- assert.equal((html.match(/<summary><h2>.*?<span class="question">/g)||[]).length,6);
+ const services=pages.get('/servicos/');
+ const areas=[...services.matchAll(/<article id="([^"]+)">\s*<details>([\s\S]*?)<\/details>/g)];
+ assert.deepEqual(areas.map(m=>m[1]),['web','automacoes','campanhas','dados','produtos','ia']);
+ for(const [,id,detail] of areas){
+  assert.match(detail,/<summary>.*<span>[^<>]+<\/span><\/summary>/,id);
+  assert.match(detail,/<h3>[^<>]+\?<\/h3>/,id);
+  assert.match(detail,/class="service-example"/,id);
+  assert.ok(detail.includes('href="https://wa.me/') && detail.includes('class="more" href="/'),id);
+ }
+ assert.ok(services.includes('src="/assets/elos-de-vidro.webp"'));
  assert.ok(css.includes('url("./placas-opticas.webp")'));
 });
-check('Profile schema, project links and sitemap describe the same site',()=>{
+check('Brand home, internal profiles, project links and sitemap describe the same site',()=>{
  const graph=doc=>JSON.parse(doc.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)[1])['@graph'];
- assert.equal(graph(home).find(n=>n['@type']==='ProfilePage').url,origin+'/');
+ const homeData=graph(home);
+ const front=homeData.find(n=>n['@type']==='WebPage');
+ const brand=homeData.find(n=>n['@type']==='Brand');
+ assert.equal(front.url,origin+'/');
+ assert.equal(brand.name,'Creative Digital Lab');
+ assert.equal(front.mainEntity['@id'],brand['@id']);
+ assert.equal(front.isPartOf['@id'],homeData.find(n=>n['@type']==='WebSite')['@id']);
+ assert.ok(!homeData.some(n=>n['@type']==='Person'));
  const linkedin='https://www.linkedin.com/in/karen-pacheco-b70264272/';
  for(const [path,doc] of pages){
+  if(path==='/')continue;
   const person=graph(doc).find(n=>n['@type']==='Person');
   assert.deepEqual(person.sameAs.filter(url=>new URL(url).hostname==='www.linkedin.com'),[linkedin],path);
  }
@@ -232,8 +249,24 @@ check('Recovery uses official WK mark and six compact specialties',()=>{
  for(const phrase of ['Web e sistemas','Experiência e design','Engenharia de soluções','Inteligência aplicada','Processos e integrações','Negócios e performance'])assert.ok(hero.includes(phrase),phrase);
  assert.ok(!hero.includes('cdl-aurora'),'obsolete decorative SVG was not removed');
 });
+check('Institutional footers on the full site and personal bylines on blog posts',()=>{
+ for(const [path,doc] of pages){
+  const footers=doc.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/g)||[];
+  assert.equal(footers.length,1,path);
+  assert.ok(footers[0].includes('<p>© 2026 Creative Digital Lab.</p>'),path);
+  assert.doesNotMatch(footers[0],/wanessa|karen/i,path);
+  assert.ok(footers[0].includes('src="/assets/wk-editorial.svg"'),path);
+  if(/^\/blog\/.+\/$/.test(path))assert.match(doc,/<p class="byline">Wanessa Karen /,path);
+ }
+ for(const demo of [lead,studio]){
+  for(const footer of demo.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/g)||[]) assert.doesNotMatch(footer,/wanessa\s+karen/i);
+ }
+});
 check('First fold semantic and text requirements',()=>{
- assert.ok(html.includes('<p class="wk-reference-masthead__name">Wanessa Karen</p>'));
+ assert.ok(home.includes('<p class="signature">Marketing e tecnologia</p>'));
+ assert.doesNotMatch(home,/wanessa|karen|wk-reference-masthead__name/i);
+ assert.ok(home.includes('<title>Creative Digital Lab — Tecnologia e marketing</title>'));
+ assert.ok(home.includes('property="og:title" content="Creative Digital Lab — Tecnologia e marketing"'));
  assert.ok(!html.includes('wk-reference-divider'));
  assert.ok(html.includes('class="wk-header-name"') || html.includes('wk-header-name'));
  const title=html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();

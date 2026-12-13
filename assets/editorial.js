@@ -80,11 +80,46 @@
     }, { passive: true });
   }
 
+  // O carrossel só muda de ferramenta por iniciativa de quem está lendo.
+  function tools(deck) {
+    const prints = all('.tool-print', deck);
+    const stage = find('.tool-prints', deck);
+    const status = find('[data-announcement]', deck);
+    for (const link of prints) link.setAttribute('href',link.getAttribute('href')+'#pratica');
+    let index = 0;
+    function advance(step) {
+      index = (index + step + prints.length) % prints.length;
+      prints.forEach((item,i) => {
+        item.dataset.place = i === index ? 'front' : i === (index+1)%prints.length ? 'right' : 'left';
+        item.inert = i !== index;
+      });
+      text(status,prints[index].textContent.trim());
+    }
+    all('[data-step]',deck).forEach(b => b.onclick = () => advance(Number(b.dataset.step)));
+    deck.onkeydown = e => {
+      if (!['ArrowLeft','ArrowRight'].includes(e.key)) return;
+      e.preventDefault();
+      const focusPrint = stage.contains(document.activeElement);
+      advance(e.key === 'ArrowRight' ? 1 : -1);
+      if (focusPrint) prints[index].focus({preventScroll:true});
+    };
+    let start;
+    stage.addEventListener('touchstart',e => { start = e.touches[0]; },{passive:true});
+    stage.addEventListener('touchend',e => {
+      if (!start) return;
+      const dx = e.changedTouches[0].clientX - start.clientX;
+      const dy = e.changedTouches[0].clientY - start.clientY;
+      start = null;
+      if (Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.5) advance(dx<0 ? 1 : -1);
+    },{passive:true});
+  }
+
   function library() {
     const buttons = all('[data-save]');
     const search = find('.ed-search input');
     const filters = all('[data-filter]');
     const entries = all('[data-entry]');
+    const index = entries.map(item => normalize(find('.ed-blurb',item).textContent + ' ' + item.dataset.terms));
     const prefix = 'cdl:leitura:';
     const saved = new Set();
     let type = 'Todos';
@@ -110,20 +145,26 @@
         text(find('span',button), on ? 'Salvo' : 'Salvar');
       }
       if (!search) return;
-      const query = normalize(search.value);
+      const terms = normalize(search.value).split(/\s+/).filter(Boolean);
+      const filtered = terms.length > 0 || type !== 'Todos';
       text(find('[data-count]'), String(saved.size));
       filters.forEach(btn => pressed(btn, type === btn.dataset.filter));
       let count = 0;
-      for (const item of entries) {
+      entries.forEach((item,i) => {
         const included = type === 'Todos' || type === item.dataset.topic || (type === 'Salvos' && saved.has(item.dataset.entry));
-        item.hidden = !included || !normalize(find('.ed-blurb', item).textContent).includes(query);
+        item.hidden = !included || !terms.every(term => index[i].includes(term));
         if (!item.hidden) count++;
-      }
+      });
       find('[data-empty]').hidden = count !== 0;
+      text(find('[data-empty] h3'), type === 'Salvos' && !saved.size ?
+        'Você ainda não salvou artigos' : 'Nenhum artigo encontrado');
       text(find('[data-empty] p'), type === 'Salvos' && !saved.size ?
         'Use o botão Salvar na capa de um artigo para encontrá-lo aqui.' : 'Experimente outro termo ou retire o filtro de tema.');
       text(find('[data-results]'), count === 1 ? 'Um artigo encontrado.' : count + ' artigos encontrados.');
+      find('[data-results]').classList.toggle('ed-sr',!filtered || count === 0);
+      find('[data-reset-search]').hidden = !filtered || count === 0;
       find('.ed-entries').classList.toggle('ed-single', count === 1);
+      find('.ed-entries').hidden = !count;
     }
     buttons.forEach(btn => btn.addEventListener('click', () => {
       const key = btn.dataset.save;
@@ -144,7 +185,25 @@
     if (search) {
       search.addEventListener('input', render);
       filters.forEach(btn => btn.onclick = () => { type = btn.dataset.filter; render(); });
-      find('[data-clear]').onclick = () => {
+      const views = all('[data-view]');
+      const view = mode => {
+        find('.ed-entries').classList.toggle('ed-listing', mode === 'lista');
+        views.forEach(b => pressed(b, mode === b.dataset.view));
+      };
+      views.forEach(button => button.onclick = () => {
+        const mode = button.dataset.view;
+        view(mode);
+        try { localStorage.setItem('cdl:exibicao',mode); } catch { /* Preferência temporária. */ }
+      });
+      try { if (localStorage.getItem('cdl:exibicao') === 'lista') view('lista'); } catch { /* Usar a grade. */ }
+      find('[data-show-saved]').onclick = () => {
+        type = 'Salvos';
+        search.value = '';
+        render();
+        find('#leituras').scrollIntoView({block:'start'});
+        find('[data-filter="Salvos"]').focus({preventScroll:true});
+      };
+      find('[data-reset-search]').onclick = find('[data-clear]').onclick = () => {
         type = 'Todos'; search.value = ''; render(); filters[0].focus();
       };
     }
@@ -290,6 +349,7 @@
   }
   dialogs();
   if (find('.ed-lightbox')) galleries(find('.ed-lightbox'));
+  if (find('.tool-deck')) tools(find('.tool-deck'));
   if (find('[data-save]')) library();
   if (find('.ed-share')) reader(find('.ed-share'));
   if (find('[data-lab]')) exercise(find('[data-lab]'));
