@@ -1,7 +1,7 @@
 // Preencha apenas com os endereços HTTPS definitivos das plataformas.
 const projectUrls = {
   lead: "",
-  studio: "",
+  studio: "https://creativedigitallab.com.br/studio-visual/",
   cda: ""
 };
 

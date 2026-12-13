@@ -7,6 +7,7 @@ O portfólio usa documentos HTML independentes no domínio [creativedigitallab.c
 - A capa apresenta a assinatura, seis especialidades, atalhos para as duas demonstrações e uma leitura do blog.
 - `/projetos/` contém Lead Intelligence AI, Studio Visual e CDA. `/trabalhos/` reúne as contribuições profissionais.
 - `/demos/lead-intelligence/index.html` e `/demos/studio-visual/index.html` são demonstrações locais com dados de exemplo. Ambas retornam à galeria. As referências de desenvolvimento do Lead Intelligence foram retiradas da galeria e do estudo.
+- `/studio-visual/` abre a demonstração do aplicativo. O endereço `/STUDIO%20VISUAL/` encaminha para a mesma versão, mantendo os parâmetros de campanha. Em Projetos, somente o acesso ao Studio Visual foi ativado.
 - `/sobre/`, `/competencias/`, `/servicos/`, `/estudio/` e `/contato/` têm endereços próprios.
 - `/experiencia/` abre a ficha do Grupo BC Energia. Os caminhos `softex/`, `box-comunicacao/`, `ifg/`, `ciag3/` e `soub-digital/` dentro dessa pasta apresentam a residência, o estágio e as demais experiências. Sincronize as opções de navegação ao acrescentar uma organização.
 - `/formacao/` e `/certificacoes/` separam o percurso acadêmico, os cursos e a validação das credenciais. O histórico identifica as credenciais vencidas. A página de competências liga oito áreas à formação, aos projetos e às experiências.
@@ -22,7 +23,8 @@ Os caminhos internos começam em `/`. Sirva a raiz com `python3 -m http.server 4
 - `assets/project-links.js` controla os três acessos às plataformas. Apenas endereços HTTPS definitivos fornecidos pela proprietária devem ser ativados. As demonstrações funcionam independentemente dessa configuração.
 - O monograma WK, as fontes Inter, Cormorant Garamond e JetBrains Mono, o prisma, o vidro e os ambientes aprovados são locais. Nenhum retrato pessoal é referenciado. As ilustrações do blog são composições vetoriais originais.
 - Para publicar um artigo, copie a estrutura de uma pasta do blog para um novo endereço, altere metadados, texto, autoria, data e duração da leitura. Atualize o índice e seu JSON-LD, a próxima leitura e o mapa do site. Se for destaque, ajuste a chamada na capa e o teste de navegação.
-- O mapa do site contém somente páginas públicas indexáveis. As duas demonstrações preservam a diretiva `noindex`.
+- O mapa do site contém somente páginas públicas indexáveis. Os estudos de caso e o Studio Visual preservam a diretiva `noindex`.
+- Para atualizar o Studio Visual, compile a interface em modo de produção com `npm run build -- --base=/studio-visual/` e mantenha os links entre as telas relativos à pasta. Copie apenas os arquivos finais para `studio-visual/`. Preserve o retorno à galeria, o atalho `#utm` e o redirecionamento com espaço. A edição é local ao navegador. O servidor de desenvolvimento, os dados e as configurações de acesso ficam fora da publicação.
 
 ## Validação e publicação
 

@@ -160,7 +160,11 @@ for(const width of widths){
        errors.push(width+'px: incorrect or hidden LinkedIn link');
    }
    if(route==='/projetos/'){
-     const action=page.locator('button[data-platform]:disabled');
+     const action=page.locator('button[data-platform]:disabled, a[data-platform]');
+     const studioLink=page.locator('a[data-platform="studio"]');
+     if(await page.locator('button[data-platform]:disabled').count()!==2||
+        await studioLink.count()!==1||await studioLink.getAttribute('href')!=='https://creativedigitallab.com.br/studio-visual/'||
+        await page.locator('[data-platform-status="studio"]').count())errors.push('Studio Visual platform link');
      if(await action.count()!==3||await action.evaluateAll(list=>list.some(b=>b.offsetHeight<44||parseFloat(getComputedStyle(b).paddingInlineStart)<12)))errors.push('Platform buttons');
      if(await page.locator('.wk-redesign-project').count()!==2)errors.push('Missing project');
    }
@@ -239,18 +243,39 @@ for(const width of [390,768,1440]){
  console.log(JSON.stringify({caseStudy:true,viewport:width,...details,jsErrors:faults.length}));
  await page.close();
 }
+// Follow the installed product's links within the site, including the spelling with a space.
+for (const width of [390,1440]) {
+ const app=await browser.newPage({viewport:{width,height:900},ignoreHTTPSErrors});
+ app.on('pageerror',error=>errors.push('Studio Visual: '+error.message));
+ await app.goto(new URL('/STUDIO%20VISUAL/?utm_source=portfolio#utm',base).href);
+ await app.getByRole('heading',{name:'Gerador de UTMs'}).waitFor();
+ if(app.url()!==new URL('/studio-visual/?utm_source=portfolio#utm',base).href)errors.push('Studio entry alias');
+ await app.getByRole('button',{name:'Visão geral'}).click();
+ await app.getByRole('heading',{name:'Seu estúdio digital.'}).waitFor();
+ if(await app.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))errors.push('Studio Visual width '+width);
+ await app.screenshot({path:join(out,'workspace-'+width+'.png'),fullPage:true});
+ await app.getByRole('link',{name:'Criar página'}).click();
+ await app.getByRole('button',{name:'Página em branco'}).waitFor();
+ await app.locator('a.brand').click();
+ await app.getByRole('link',{name:'Novo artigo'}).click();
+ await app.getByRole('button',{name:'Novo artigo'}).waitFor();
+ await app.getByRole('link',{name:'Voltar ao workspace'}).click();
+ await app.getByRole('link',{name:'Voltar aos projetos'}).click();
+ if(new URL(app.url()).pathname!=='/projetos/')errors.push('Studio return to projects');
+ await app.close();
+}
 // Verify real transition from unavailable to configured without contacting a platform.
 const configured = await browser.newPage({ignoreHTTPSErrors});
-await configured.route('**/assets/project-links.js', async route => {
+await configured.route('**/assets/project-links.js*', async route => {
  const response = await route.fetch();
  const source = await response.text();
- await route.fulfill({response, body:source.replace('lead: ""', 'lead: "https://example.test/"').replace('studio: ""', 'studio: "http://example.test/"')});
+ await route.fulfill({response, body:source.replace('lead: ""', 'lead: "https://example.test/"').replace('cda: ""', 'cda: "http://example.test/"')});
 });
 await configured.goto(new URL('/projetos/',base).href);
 const leadLink = configured.locator('a[data-platform="lead"]');
 if(await leadLink.getAttribute('href')!=='https://example.test/' ||
    await configured.locator('[data-platform-status="lead"]').count() ||
-   !await configured.locator('button[data-platform="studio"]').isDisabled()){
+   !await configured.locator('button[data-platform="cda"]').isDisabled()){
  errors.push('Project access: expected HTTPS link and disabled HTTP alternative');
 }
 await browser.close();
