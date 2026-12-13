@@ -5,22 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#09090d">
     <title>Blog · Caderno de campo | Creative Digital Lab</title>
-    <meta name="description" content="Artigos de Wanessa Karen sobre desenvolvimento web, automação com CRM, design de interfaces e mensuração de campanhas.">
+    <meta name="description" content="Artigos de Wanessa Karen sobre automação, design e dados, com um checklist de integração, um teste de navegação e um gerador de UTMs.">
     <link rel="canonical" href="https://creativedigitallab.com.br/blog/">
     <link rel="icon" href="/assets/wk-editorial.svg" type="image/svg+xml">
     <link rel="preload" as="font" href="/assets/fonts/inter.woff2" type="font/woff2" crossorigin>
     <link rel="preload" as="font" href="/assets/fonts/cormorant-garamond-italic.woff2" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/obsidian-prism.css?v=atelier-1">
+    <link rel="stylesheet" href="/assets/obsidian-prism.css?v=editorial-1">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Blog · Caderno de campo | Creative Digital Lab">
-    <meta property="og:description" content="Artigos de Wanessa Karen sobre desenvolvimento web, automação com CRM, design de interfaces e mensuração de campanhas.">
+    <meta property="og:description" content="Artigos de Wanessa Karen sobre automação, design e dados, com um checklist de integração, um teste de navegação e um gerador de UTMs.">
     <meta property="og:url" content="https://creativedigitallab.com.br/blog/">
     <meta property="og:locale" content="pt_BR">
     <meta property="og:site_name" content="Creative Digital Lab">
-    <meta property="og:image" content="https://creativedigitallab.com.br/assets/obsidian-hero.jpg">
-    <meta property="og:image:width" content="1672">
-    <meta property="og:image:height" content="941">
-    <meta property="og:image:alt" content="Mesa de trabalho com prisma de vidro e reflexos na parede do estúdio.">
+    <meta property="og:image" content="https://creativedigitallab.com.br/assets/percurso.webp">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="853">
+    <meta property="og:image:alt" content="Esfera de metal dourado em um percurso sinuoso de vidro violeta.">
     <meta name="twitter:card" content="summary_large_image">
     <script type="application/ld+json">{
       "@context": "https://schema.org",
@@ -29,7 +29,7 @@
           "@type": "Blog",
           "url": "https://creativedigitallab.com.br/blog/",
           "name": "Blog · Caderno de campo",
-          "description": "Artigos de Wanessa Karen sobre desenvolvimento web, automação com CRM, design de interfaces e mensuração de campanhas.",
+          "description": "Artigos de Wanessa Karen sobre automação, design e dados, com um checklist de integração, um teste de navegação e um gerador de UTMs.",
           "inLanguage": "pt-BR",
           "author": {
             "@id": "https://creativedigitallab.com.br/#wanessa"
@@ -84,6 +84,7 @@
       ]
     }</script>
     <script defer src="/assets/navigation.js?v=paginas-1"></script>
+    <script defer src="/assets/editorial.js?v=1"></script>
   </head>
   <body class="obsidian-prism interior">
     <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
@@ -137,37 +138,61 @@
         <a class="nav-link fallback-link" href="/blog/" aria-current="page">Blog</a>
         <a class="nav-link fallback-link" href="/contato/">Contato</a></nav></noscript>
     <main id="conteudo" tabindex="-1">
-      <section class="journal" id="blog" aria-labelledby="blog-title">
+      <section id="blog" class="ed-journal" aria-labelledby="blog-title">
         <div class="site-container">
-          <div class="journal-title">
+          <header class="ed-head">
             <div><p class="lab-eyebrow">Blog · Creative Digital Lab</p>
-              <h1 class="section-title" id="blog-title">Caderno <em>de campo.</em></h1></div>
-            <p>Notas de Wanessa Karen sobre as decisões de design, desenvolvimento e marketing por trás de um produto digital.</p>
-          </div>
-          <a class="story feature" href="/blog/do-formulario-ao-crm/">
-            <div class="cover"><img class="art" src="/assets/orbita.svg" alt="" width="960" height="720" decoding="async"></div>
-            <div class="story-info"><p class="dateline"><span class="category">Automação</span> <span>2 min de leitura</span></p>
-              <h2>O formulário confirmou. O lead chegou ao CRM?</h2>
-              <p>Um roteiro para descobrir onde o cadastro parou, do clique em enviar até a fila da equipe comercial.</p>
-              <span class="more">Ler artigo</span>
+              <h1 class="section-title" id="blog-title">Caderno <em>de campo.</em></h1>
             </div>
-          </a>
-          <div class="shelf"><a class="story " href="/blog/quando-dividir-uma-pagina/">
-              <div class="cover"><img class="art" src="/assets/dobras.svg" alt="" width="960" height="720" decoding="async"></div>
-              <div class="story-info"><p class="dateline"><span class="category">Design</span> <span>2 min de leitura</span></p>
-                <h2>Quando vale dividir uma página em duas?</h2>
-                <p>Um teste de navegação para decidir o que fica na abertura, o que merece um endereço e o que pode ser expandido.</p>
-                <span class="more">Ler artigo</span>
-              </div>
-            </a>
-            <a class="story " href="/blog/utms-de-campanha/">
-              <div class="cover"><img class="art" src="/assets/onda.svg" alt="" width="960" height="720" decoding="async"></div>
-              <div class="story-info"><p class="dateline"><span class="category">Dados</span> <span>2 min de leitura</span></p>
-                <h2>UTMs que ainda fazem sentido no fim do mês</h2>
-                <p>Como escolher nomes de campanha que permitam comparar canais, formatos e versões sem reconstruir a história de cada anúncio.</p>
-                <span class="more">Ler artigo</span>
-              </div>
-            </a></div>
+            <p>Escrevo sobre as decisões que tomo ao criar páginas, integrar sistemas e analisar campanhas. Cada texto traz um exercício para você experimentar.</p>
+          </header>
+          <div class="ed-find" data-enhance hidden>
+            <div class="ed-tabs" role="group" aria-label="Filtrar artigos"><button type="button" data-filter="Todos" aria-pressed="true">Todos</button><button type="button" data-filter="Automação" aria-pressed="false">Automação</button><button type="button" data-filter="Design" aria-pressed="false">Design</button><button type="button" data-filter="Dados" aria-pressed="false">Dados</button>
+              <button type="button" data-filter="Salvos" aria-pressed="false"><svg class="ed-icon" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M6 4q0-1 1-1h10q1 0 1 1v17l-6-4-6 4Z"/></svg>Salvos <span data-count>0</span></button>
+            </div>
+            <label class="ed-search"><svg class="ed-icon" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M17 10a7 7 0 1 0-14 0 7 7 0 0 0 14 0Zm-2 5 6 6"/></svg><input type="search" placeholder="Buscar artigos" aria-label="Buscar artigos" maxlength="100" autocomplete="off"></label>
+          </div>
+          <p role="status" class="ed-sr" data-results></p>
+          <div class="ed-entries">
+            <article class="ed-entry ed-feature" data-topic="Automação" data-entry="do-formulario-ao-crm">
+              <a class="story feature" href="/blog/do-formulario-ao-crm/">
+                <div class="ed-photo"><img src="/assets/percurso.webp" width="1280" height="853" alt="" loading="eager" decoding="async"></div>
+                <div class="ed-blurb">
+                  <p class="dateline"><span class="category">Automação</span><span>2 min de leitura</span></p>
+                  <h2>O formulário confirmou. <em>O lead chegou ao CRM?</em></h2>
+                  <p>Siga um cadastro do site até a fila comercial. Use o checklist para descobrir em que ponto o envio parou.</p>
+                  <span class="ed-btn">Ler artigo<svg class="ed-icon" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+                </div>
+              </a>
+              <button type="button" data-enhance hidden data-save="do-formulario-ao-crm" data-title="O formulário confirmou. O lead chegou ao CRM?" class="ed-save" aria-pressed="false" aria-label="Salvar artigo — O formulário confirmou. O lead chegou ao CRM?"><svg class="ed-icon" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M6 4q0-1 1-1h10q1 0 1 1v17l-6-4-6 4Z"/></svg><span>Salvar</span></button>
+            </article>
+            <article class="ed-entry" data-topic="Design" data-entry="quando-dividir-uma-pagina">
+              <a class="story" href="/blog/quando-dividir-uma-pagina/">
+                <div class="ed-photo"><img src="/assets/dobras.webp" width="1280" height="853" alt="" loading="lazy" decoding="async"></div>
+                <div class="ed-blurb">
+                  <p class="dateline"><span class="category">Design</span><span>2 min de leitura</span></p>
+                  <h2>Quando vale dividir <em>uma página em duas?</em></h2>
+                  <p>Uma demonstração, uma ficha técnica e uma seção de texto pedem caminhos diferentes. Faça o teste com uma página sua.</p>
+                  <span class="ed-btn">Ler artigo<svg class="ed-icon" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+                </div>
+              </a>
+              <button type="button" data-enhance hidden data-save="quando-dividir-uma-pagina" data-title="Quando vale dividir uma página em duas?" class="ed-save" aria-pressed="false" aria-label="Salvar artigo — Quando vale dividir uma página em duas?"><svg class="ed-icon" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M6 4q0-1 1-1h10q1 0 1 1v17l-6-4-6 4Z"/></svg><span>Salvar</span></button>
+            </article>
+            <article class="ed-entry" data-topic="Dados" data-entry="utms-de-campanha">
+              <a class="story" href="/blog/utms-de-campanha/">
+                <div class="ed-photo"><img src="/assets/espectro.webp" width="1280" height="853" alt="" loading="lazy" decoding="async"></div>
+                <div class="ed-blurb">
+                  <p class="dateline"><span class="category">Dados</span><span>2 min de leitura</span></p>
+                  <h2>UTMs que ainda fazem sentido <em>no fim do mês</em></h2>
+                  <p>Compare duas peças da mesma campanha e monte um link que permita reconhecer a origem de cada visita.</p>
+                  <span class="ed-btn">Ler artigo<svg class="ed-icon" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span>
+                </div>
+              </a>
+              <button type="button" data-enhance hidden data-save="utms-de-campanha" data-title="UTMs que ainda fazem sentido no fim do mês" class="ed-save" aria-pressed="false" aria-label="Salvar artigo — UTMs que ainda fazem sentido no fim do mês"><svg class="ed-icon" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M6 4q0-1 1-1h10q1 0 1 1v17l-6-4-6 4Z"/></svg><span>Salvar</span></button>
+            </article>
+          </div>
+          <div data-empty class="ed-empty" hidden><h2>Nenhum artigo encontrado</h2><p></p><button class="ed-btn" type="button" data-clear>Ver todos os artigos<svg class="ed-icon" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M5 4v6h6M5 10A8 8 0 1 1 5 16"/></svg></button></div>
+          <p class="annotation ed-local" data-enhance hidden>Os artigos salvos ficam neste navegador.</p>
         </div>
       </section>
     </main>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="0 0 960 720">
+<defs>
+ <radialGradient id="f" cx="0.59" cy="0.42" r=".56">
+  <stop stop-color="#735361"/><stop offset=".48" stop-color="#35273e"/><stop offset="1" stop-color="#15111d"/>
+ </radialGradient>
+ <linearGradient id="a" x1=".07" y1=".12" x2=".86" y2=".88">
+  <stop stop-color="#edb680"/><stop offset=".28" stop-color="#fff1cc"/><stop offset=".48" stop-color="#f8c6ba"/><stop offset=".7" stop-color="#cab2ee"/><stop offset="1" stop-color="#7c60b2"/>
+ </linearGradient>
+ <linearGradient id="b" x2=".93" y2=".5"><stop stop-color="#604188"/><stop offset=".33" stop-color="#c8a9f1"/><stop offset=".58" stop-color="#fff0c3"/><stop offset=".74" stop-color="#e7a689"/><stop offset="1" stop-color="#755992"/></linearGradient>
+ <radialGradient id="sun" fx=".28" fy=".09" cx=".4" cy=".3" r=".73">
+  <stop stop-color="#fff7cf"/><stop offset=".45" stop-color="#e9af76"/><stop offset=".8" stop-color="#bd7b80"/><stop offset="1" stop-color="#47305b"/>
+ </radialGradient>
+ <linearGradient id="glass" x2=".78" y2=".93">
+  <stop stop-color="#e8bc8d"/><stop offset=".21" stop-color="#5d4061" stop-opacity=".64"/><stop offset=".48" stop-color="#201730" stop-opacity=".65"/><stop offset=".84" stop-color="#936fac" stop-opacity=".33"/><stop offset="1" stop-color="#b28ed7"/>
+ </linearGradient>
+</defs>
+<path fill="url(#f)" d="M0 0h960v720H0z"/>
+<g stroke="url(#a)" fill="none">
+<defs><g id="placa"><path d="M194 225L471 93Q486 86 500 93L790 230Q803 238 790 246L511 379Q494 388 479 379L194 242Q178 234 194 225Z" fill="url(#glass)" stroke-width="2.6"/><path d="M479 111.00l-247 119" opacity=".6"/><path d="M487 114.78l-247 119" opacity=".6"/><path d="M495 118.56l-247 119" opacity=".6"/><path d="M503 122.34l-247 119" opacity=".6"/><path d="M511 126.12l-247 119" opacity=".6"/><path d="M519 129.90l-247 119" opacity=".6"/><path d="M527 133.68l-247 119" opacity=".6"/><path d="M535 137.46l-247 119" opacity=".6"/><path d="M543 141.24l-247 119" opacity=".6"/><path d="M551 145.02l-247 119" opacity=".6"/><path d="M559 148.80l-247 119" opacity=".6"/><path d="M567 152.58l-247 119" opacity=".6"/><path d="M575 156.36l-247 119" opacity=".6"/><path d="M583 160.14l-247 119" opacity=".6"/><path d="M591 163.92l-247 119" opacity=".6"/><path d="M599 167.70l-247 119" opacity=".6"/><path d="M607 171.48l-247 119" opacity=".6"/><path d="M615 175.26l-247 119" opacity=".6"/><path d="M623 179.04l-247 119" opacity=".6"/><path d="M631 182.82l-247 119" opacity=".6"/><path d="M639 186.60l-247 119" opacity=".6"/><path d="M647 190.38l-247 119" opacity=".6"/><path d="M655 194.16l-247 119" opacity=".6"/><path d="M663 197.94l-247 119" opacity=".6"/><path d="M671 201.72l-247 119" opacity=".6"/><path d="M679 205.50l-247 119" opacity=".6"/><path d="M687 209.28l-247 119" opacity=".6"/><path d="M695 213.06l-247 119" opacity=".6"/><path d="M703 216.84l-247 119" opacity=".6"/><path d="M711 220.62l-247 119" opacity=".6"/><path d="M719 224.40l-247 119" opacity=".6"/><path d="M727 228.18l-247 119" opacity=".6"/><path d="M735 231.96l-247 119" opacity=".6"/></g></defs><use href="#placa" y="258"/><use href="#placa" y="172"/><use href="#placa" y="86"/><use href="#placa" y="0"/></g></svg>
