@@ -38,7 +38,10 @@ Os caminhos internos começam em `/`. Sirva a raiz com `python3 -m http.server 4
 
 Execute `node tests/portfolio-smoke.mjs` e `node tests/projects-only.mjs` na raiz. O workflow WK Portfolio QA instala o Playwright, serve o site, executa `node tests/portfolio-visual.mjs` em Chromium e anexa as capturas. O teste também aceita `PORTFOLIO_QA_URL` e `PORTFOLIO_QA_OUTPUT`.
 
-O CDA é uma aplicação autenticada e fica fora do mapa de páginas indexáveis. Para atualizar, siga o documento de publicação em `docs/hostinger.md` no projeto privado do CDA e copie o build de `npm run build:portfolio` para `cda/`, incluindo a regra local de recarga das rotas. O servidor Python simples testa a entrada em `/cda/`. Os endereços internos abertos diretamente dependem de `cda/.htaccess`. Confira no domínio a entrada, a recarga de `/cda/admin`, o atalho em Projetos e o modelo de importação. As credenciais e os dados de usuários ficam fora deste repositório.
+O endereço `/cda/` abre a demonstração sem cadastro. Os dados fictícios ficam na memória da página. As rotas da demonstração usam fragmentos, por exemplo `/cda/#/gestao/nine-box`. A tela pública não utiliza a API, o Firebase ou o armazenamento do navegador. O acesso privado em `/cda/login` e os caminhos reais do aplicativo carregam `cda/area.html` pela regra em `cda/.htaccess`. Mantenha os dois documentos separados e fora do mapa de páginas indexáveis.
+
+Para atualizar apenas a demonstração, use `npm run build:demo` no projeto privado do CDA e copie `dist-demo/index.html` e os novos arquivos estáticos para `cda/`, preservando os recursos privados. Para atualizar as duas versões, siga `docs/hostinger.md` e use `npm run build:portfolio`. O teste `tests/cda-demo.mjs` faz parte da validação visual. Antes de publicar, confirme o acesso imediato, a troca de perfil, o reinício, o isolamento dos dados e as rotas privadas.
+
 
 A revisão visual vem antes da incorporação a `main`. Após aprovação, confira os endereços no domínio, os links de retorno, o menu e o blog. O ponto de recuperação anterior a esta mudança é a branch [backup/studio-53f91a7](https://github.com/wanessakarenn-ship-it/Portfolio/tree/backup/studio-53f91a7). Para desfazer a publicação, reverta o commit de integração em outra revisão, preservando as mudanças posteriores.
 

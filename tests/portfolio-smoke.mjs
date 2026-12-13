@@ -323,15 +323,25 @@ for(const [status,name,error] of checks)console.log(status+' '+name+(error?': '+
 if(checks.some(x=>x[0]==='FAIL'))process.exitCode=1;
 {
  const entry = read('cda/index.html');
+ const secure = read('cda/area.html');
+ assert.match(entry, /connect-src 'none'/);
+ assert.match(entry, /form-action 'none'/);
+ assert.doesNotMatch(entry, /firebase|vercel|identitytoolkit/i);
+ assert.match(secure, /identitytoolkit/);
+ assert.ok(read('cda/.htaccess').includes('area.html [L]'));
+ assert.ok(gallery.includes('data-platform="cda" disabled>Abrir demonstração'));
+ for(const [,file] of entry.matchAll(/src="(\/cda\/[^"]+\.js)"/g)){
+   assert.doesNotMatch(read('.'+file), /@CDA:|firebase-config|identitytoolkit|\.vercel\.app|localStorage|sessionStorage|XMLHttpRequest|\/auth\/login|\/usuarios\/me/i);
+ }
  assert.ok(read('assets/project-links.js').includes('cda: "' + origin + '/cda/"'));
  assert.ok(!sitemap.includes('/cda/'));
  assert.match(entry, /name="robots" content="noindex/);
  assert.match(entry, /src="\/cda\/static\/js\/index\./);
  assert.match(read('cda/.htaccess'), /RewriteBase \/cda\//);
  assert.match(read('cda/modelos/modelo_importacao_cda.csv'), /matricula;nome;email;cargo;perfil;gestor_email/);
- for(const [,file] of entry.matchAll(/(?:src|href)="(\/cda\/[^"]+)"/g)){
+ for(const [,file] of (entry+secure).matchAll(/(?:src|href)="(\/cda\/[^"]+)"/g)){
    assert.ok(existsSync(resolve(root,'.'+file)),file);
    if(file.endsWith('.js'))assert.doesNotMatch(read('.'+file),/AIza[\w-]{35}|postgres(?:ql)?:\/\/|BEGIN PRIVATE KEY|@gmail\.com/);
  }
- console.log('PASS CDA entry, assets, import template and login configuration');
+ console.log('PASS CDA public demo, isolated assets, import template and private login');
 }
