@@ -2,7 +2,7 @@
 const projectUrls = {
   lead: "",
   studio: "https://creativedigitallab.com.br/studio-visual/",
-  cda: ""
+  cda: "https://creativedigitallab.com.br/cda/"
 };
 
 for (const button of document.querySelectorAll('button[data-platform]')) {
