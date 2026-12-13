@@ -309,7 +309,7 @@ for (const width of [390,1440]) {
  await app.getByRole('button',{name:'Página em branco'}).waitFor();
  await app.locator('a.brand').click();
  await app.getByRole('link',{name:'Novo artigo'}).click();
- await app.getByRole('button',{name:'Novo artigo'}).waitFor();
+ await app.getByRole('button',{name:'Novo artigo',exact:true}).waitFor();
  await app.getByRole('link',{name:'Voltar ao workspace'}).click();
  if(width<901)await app.getByRole('button',{name:'Abrir menu'}).click();
  await app.getByRole('link',{name:'Voltar aos projetos'}).click();
