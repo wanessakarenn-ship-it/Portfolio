@@ -141,6 +141,87 @@ export async function checkDemo(browser, base, ignoreHTTPSErrors = false) {
     await button('Conferir a matriz').click();
     await button('Enviar').click();
     await page.getByText(/6 de 8 posições registradas/).waitFor();
+    await visit('Mérito e progressão');
+    await page.getByRole('button', { name: /Clara Martins/ }).click();
+    assert.match(await page.locator('main article').filter({ hasText: 'Clara Martins' }).innerText(), /8,38/);
+    await button('RH').click();
+    await page.locator('summary').filter({ hasText: 'Explorar a matriz' }).click();
+    const cell = page.getByRole('button', { name: /Desempenho Alto, potencial Alto, 2/ });
+    await cell.click();
+    assert.equal(await page.locator('main article').count(), 2);
+    await cell.click();
+    await button('Configurar regras').click();
+    await page.getByLabel('Trilha a liberar').selectOption('2');
+    await see('3 de 8 atendem aos critérios atuais');
+    assert.equal(await button('Ativar regra do ciclo').isDisabled(), true);
+    await page.getByRole('checkbox').check();
+    await button('Ativar regra do ciclo').click();
+    await see('Trilha · Desenvolvimento de liderança');
+    await page.getByLabel('Filtrar mérito').selectOption('released');
+    assert.equal(await page.locator('main article').count(), 3);
+    await button('Colaborador').click();
+    await visit('Minha evolução');
+    await see('Mérito por ciclo');
+    await see('Trilha disponível · Desenvolvimento de liderança');
+    assert.doesNotMatch(await page.locator('main').innerText(), /potencial|sucessão|André Ribeiro/i);
+    await button('Admin').click();
+    await button('Encerrar ciclo').click();
+    await page.locator('[name=confirmacao]').fill('2º semestre de 2026');
+    await button('Confirmar encerramento').click();
+    await button('Colaborador').click();
+    await visit('Minha evolução');
+    await see('Conduzir uma entrega em parceria e apresentar os resultados à equipe.');
+    await button('Admin').click();
+    await visit('Perfis e permissões');
+    await button('Novo perfil').click();
+    await page.getByLabel('Nome do perfil').fill('Equipe de RH');
+    await button('Salvar perfil').click();
+    await see('Equipe de RH');
+    await button('Pessoas').click();
+    const access = page.locator('article').filter({ hasText: 'Clara Martins' });
+    await access.locator('select').selectOption({ label: 'Equipe de RH' });
+    await access.getByRole('button', { name: 'Aplicar' }).click();
+    await button('Perfis').click();
+    const profile = page.locator('article').filter({ hasText: 'Equipe de RH' });
+    assert(await profile.getByRole('button', { name: 'Arquivar' }).isDisabled());
+    await button('Pessoas').click();
+    await access.locator('select').selectOption('');
+    await access.getByRole('button', { name: 'Aplicar' }).click();
+    await button('Perfis').click();
+    await profile.getByRole('button', { name: 'Arquivar' }).click();
+    await button('Confirmar arquivamento').click();
+    await button('Histórico').click();
+    await see('Perfil arquivado · Equipe de RH');
+    await visit('Colaboradores');
+    const fileInput = page.getByLabel('Arquivo CSV');
+    const send = (lines) =>
+      fileInput.setInputFiles({
+        name: 'exemplo.csv',
+        mimeType: 'text/csv',
+        buffer: Buffer.from('matricula;nome;cargo\n' + lines),
+      });
+    await send('A300;Joana Marques;Design\nA300;Alberto Lopes;Operações');
+    await button('Confirmar importação').click();
+    await page.getByText(/matrícula repetida/).waitFor();
+    assert.equal(await page.locator('main article').count(), 8);
+    await send('A300;Joana Marques;Design\nA301;Alberto Lopes;Operações');
+    await button('Confirmar importação').click();
+    await see('2 pessoas cadastradas.');
+    assert.equal(await page.locator('main article').count(), 10);
+    const newUser = page.locator('article').filter({ hasText: 'Joana Marques' });
+    await newUser.getByRole('button', { name: 'Editar' }).click();
+    await page.locator('main article [name=cargo]').fill('Pesquisa');
+    await button('Salvar cadastro').click();
+    await see('A300 · Pesquisa');
+    await visit('Ciclos');
+    await button('Novo ciclo').click();
+    await page.locator('input[name=nome]').fill('Ciclo de integração');
+    await page.locator('input[name=data_inicio]').fill('2026-12-13');
+    await page.locator('input[name=data_fim]').fill('2027-04-01');
+    await page.locator('select[name=incluir]').selectOption('todos');
+    await button('Criar ciclo').click();
+    await see('10 participantes');
+    await layouts();
     await button('Reiniciar demonstração').click();
     await see('6 de 8');
     await button('Colaborador').click();
@@ -176,7 +257,7 @@ export async function checkDemo(browser, base, ignoreHTTPSErrors = false) {
     assert.deepEqual(errors, []);
     assert.deepEqual(unexpected, []);
     console.log(
-      'PASS CDA · profiles, cycle, grades, goals, feedback, PDI, Nine Box, CSV, local suggestions, mobile and isolation',
+      'PASS CDA · access history, merit, succession, training, employee import and edits, profiles, cycle, grades, goals, feedback, PDI, Nine Box, CSV, local suggestions, mobile and isolation',
     );
   } finally {
     await context.close();
