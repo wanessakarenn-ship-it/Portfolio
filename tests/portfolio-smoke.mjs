@@ -361,7 +361,10 @@ if(checks.some(x=>x[0]==='FAIL'))process.exitCode=1;
  assert.match(entry, /form-action 'none'/);
  assert.doesNotMatch(entry, /firebase|vercel|identitytoolkit/i);
  assert.match(secure, /identitytoolkit/);
- assert.ok(read('cda/.htaccess').includes('area.html [L]'));
+ const cdaRules=read('cda/.htaccess');
+ assert.ok(cdaRules.includes('area.html [L]'));
+ assert.match(cdaRules, /<Files "index[.]html">\s+Header set Cache-Control "public, max-age=60, s-maxage=300, stale-while-revalidate=30"/);
+ assert.match(cdaRules, /<FilesMatch "[^"]*area[^"]*">\s+Header set Cache-Control "no-store"/);
  assert.ok(gallery.includes('data-platform="cda" disabled>Abrir demonstração'));
  for(const [,file] of entry.matchAll(/src="(\/cda\/[^"]+\.js)"/g)){
    assert.doesNotMatch(read('.'+file), /@CDA:|firebase-config|identitytoolkit|\.vercel\.app|localStorage|sessionStorage|XMLHttpRequest|\/auth\/login|\/usuarios\/me/i);
