@@ -365,9 +365,9 @@ main { flex: 1; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (min-width: 760px) {
   .optic { pointer-events: auto; }
   .wk-reference-masthead :is(.signature,h1,.wk-reference-actions) { width: fit-content; }
-  .glint, .refraction { transition: scale .65s, rotate .75s, opacity .7s; }
+  .glint, .refraction { transition: transform .65s, rotate .75s, opacity .7s; }
   .refraction { transform-origin: 2% 54%; opacity: .78; }
-  .optic:hover .glint { scale: 1.15; }
+  .optic:hover .glint { transform: translate(-50%,-50%) rotate(-22deg) scale(1.15); }
   .optic:hover .refraction { rotate: 5deg; opacity: 1; }
 }
 
@@ -398,7 +398,7 @@ main { flex: 1; }
 }
 .work-screen:is(:focus-visible,:hover) img { transform: translateY(-2px) scale(1.023); }
 .home-work .ed-gallery figcaption { padding: clamp(16px,1.7vw,26px) 0 12px; color: var(--ink); }
-.home-work h3 { font: 500 clamp(1.35rem,2.35vw,2.5rem)/1.12 var(--sans); letter-spacing: -.055em; }
+.home-work h3 { min-height: 44px; display: flex; align-items: center; font: 500 clamp(1.35rem,2.35vw,2.5rem)/1.12 var(--sans); letter-spacing: -.055em; }
 .home-work .ed-gallery .ed-tools { gap: 3px; flex-wrap: nowrap; }
 .home-work .ed-circle { width: 44px; min-height: 44px; }
 .home-work .ed-circle:not([data-expand]):not(:hover) { background: transparent; color: var(--accent); }
