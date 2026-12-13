@@ -10,7 +10,7 @@
     <link rel="icon" href="/assets/wk-editorial.svg" type="image/svg+xml">
     <link rel="preload" as="font" href="/assets/fonts/inter.woff2" type="font/woff2" crossorigin>
     <link rel="preload" as="font" href="/assets/fonts/cormorant-garamond-italic.woff2" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/obsidian-prism.css?v=percurso-1">
+    <link rel="stylesheet" href="/assets/obsidian-prism.css?v=atelier-1">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Competências | Creative Digital Lab">
     <meta property="og:description" content="Conheça as competências de Wanessa Karen em software, dados, design, marketing, gestão e mobilidade urbana, com exemplos de projetos e experiências.">
@@ -66,6 +66,7 @@
       ]
     }</script>
     <script defer src="/assets/navigation.js?v=paginas-1"></script>
+    <script defer src="/assets/servicos.js?v=atelier-1"></script>
   </head>
   <body class="obsidian-prism interior">
     <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
@@ -119,94 +120,159 @@
         <a class="nav-link fallback-link" href="/blog/">Blog</a>
         <a class="nav-link fallback-link" href="/contato/">Contato</a></nav></noscript>
     <main id="conteudo" tabindex="-1">
-      <section id="competencias" aria-labelledby="titulo-competencias" tabindex="-1">
+      <section id="competencias" class="profile-cover" aria-labelledby="titulo-competencias" tabindex="-1">
         <div class="site-container">
-          <div class="chapter-heading">
-            <div>
-              <p class="lab-eyebrow">Competências</p>
-              <h1 class="section-title" id="titulo-competencias">Da ideia <em>à entrega.</em></h1>
+          <div>
+            <p class="lab-eyebrow">Competências</p>
+            <h1 class="section-title" id="titulo-competencias">Da ideia <em>à entrega.</em></h1>
+            <p class="profile-lead">Uso dados para entender o problema, design para dar forma à solução e código para fazer a ideia funcionar.</p>
+            <div class="profile-actions">
+              <a class="button primary more" href="#areas">Explorar áreas</a>
+              <a class="more" href="/projetos/">Ver projetos</a>
             </div>
           </div>
-          <div class="wk-skill-groups" aria-label="Competências organizadas por área" role="group">
-            <article class="wk-skill-group">
-              <h2>Engenharia de software</h2>
-              <ul>
-                <li>Análise de sistemas e engenharia de requisitos</li>
-                <li>Desenvolvimento back-end com Node.js, Express e TypeScript</li>
-                <li>JavaScript, React e desenvolvimento front-end</li>
-                <li>APIs REST, serviços web e fundamentos de Ruby on Rails</li>
-              </ul>
-              <a class="more" href="/formacao/#backend-javascript">Formação em back-end</a>
+          <img class="cover-object" src="/assets/giroscopio.webp" width="1200" height="800" alt="" fetchpriority="high">
+        </div>
+      </section>
+      <section class="editorial-paper skill-guide" aria-labelledby="areas">
+        <div class="site-container">
+          <h2 class="section-title" id="areas" tabindex="-1">Áreas <em>de atuação.</em></h2>
+          <div class="service-register wk-skill-groups" data-label="Áreas de competência">
+            <article class="wk-skill-group" id="software">
+              <details>
+                <summary><svg class="ed-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg><span>Engenharia de software</span></summary>
+                <div class="service-copy">
+                  <div class="skill-art" aria-hidden="true"></div>
+                  <h3>Sistemas para o dia a dia</h3>
+                  <p>No projeto acadêmico CDA, parti das necessidades de uma equipe para estruturar ciclos de avaliação, metas e feedbacks.</p>
+                  <ul>
+                    <li>Análise de sistemas e engenharia de requisitos</li>
+                    <li>Desenvolvimento back-end com Node.js, Express e TypeScript</li>
+                    <li>JavaScript, React e desenvolvimento front-end</li>
+                    <li>APIs REST, serviços web e fundamentos de Ruby on Rails</li>
+                  </ul>
+                  <a class="more" href="/formacao/#backend-javascript">Ver formação em back-end</a>
+                </div>
+              </details>
             </article>
-            <article class="wk-skill-group">
-              <h2>Dados e inteligência artificial</h2>
-              <ul>
-                <li>SQL, bancos de dados e modelagem</li>
-                <li>Python e estatística aplicada</li>
-                <li>Análise de dados e auditoria inteligente de leads</li>
-                <li>Rastreamento de funis e painéis de indicadores</li>
-              </ul>
-              <a class="more" href="/demos/lead-intelligence/index.html">Lead Intelligence AI</a>
+            <article class="wk-skill-group" id="dados">
+              <details>
+                <summary><svg class="ed-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 16v-4m5 4V7m5 9V9M6 8l5-5 5 2 5-3"/></svg><span>Dados e inteligência artificial</span></summary>
+                <div class="service-copy">
+                  <div class="skill-art" aria-hidden="true"></div>
+                  <h3>Qualidade dos leads</h3>
+                  <p>No Lead Intelligence AI, organizei a análise de cadastros para ajudar a equipe a identificar o que precisa de revisão.</p>
+                  <ul>
+                    <li>SQL, bancos de dados e modelagem</li>
+                    <li>Python e estatística aplicada</li>
+                    <li>Análise de dados e auditoria inteligente de leads</li>
+                    <li>Rastreamento de funis e painéis de indicadores</li>
+                  </ul>
+                  <a class="more" href="/demos/lead-intelligence/index.html">Lead Intelligence AI</a>
+                </div>
+              </details>
             </article>
-            <article class="wk-skill-group">
-              <h2>Design e produto digital</h2>
-              <ul>
-                <li>Design gráfico, web design e design de front-end</li>
-                <li>Arquitetura de interfaces e experiência do usuário (UX/UI)</li>
-                <li>Componentes reutilizáveis, responsividade e acessibilidade</li>
-                <li>Editores visuais e desenvolvimento de produtos digitais</li>
-              </ul>
-              <a class="more" href="/demos/studio-visual/index.html">Studio Visual</a>
+            <article class="wk-skill-group" id="design">
+              <details>
+                <summary><svg class="ed-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span>Design e produto digital</span></summary>
+                <div class="service-copy">
+                  <div class="skill-art" aria-hidden="true"></div>
+                  <h3>Interfaces que se adaptam</h3>
+                  <p>No Studio Visual, transformei partes de uma página em blocos que podem ser editados, reorganizados e reutilizados.</p>
+                  <ul>
+                    <li>Design gráfico, web design e design de front-end</li>
+                    <li>Arquitetura de interfaces e experiência do usuário (UX/UI)</li>
+                    <li>Componentes reutilizáveis, responsividade e acessibilidade</li>
+                    <li>Editores visuais e desenvolvimento de produtos digitais</li>
+                  </ul>
+                  <a class="more" href="/demos/studio-visual/index.html">Studio Visual</a>
+                </div>
+              </details>
             </article>
-            <article class="wk-skill-group">
-              <h2>Infraestrutura e automação</h2>
-              <ul>
-                <li>Git, GitHub e GitLab</li>
-                <li>Testes, versionamento e publicação de aplicações</li>
-                <li>Integração de sistemas, webhooks e APIs</li>
-                <li>Automação de processos com n8n e Salesforce</li>
-              </ul>
-              <a class="more" href="/experiencia/">Trabalho na BC Energia</a>
+            <article class="wk-skill-group" id="automacao">
+              <details>
+                <summary><svg class="ed-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5h5V4Zm11 11h-5v5h5v-5ZM9 6.5h5a3.5 3.5 0 0 1 3.5 3.5v5M15 17.5h-5A3.5 3.5 0 0 1 6.5 14V9"/></svg><span>Infraestrutura e automação</span></summary>
+                <div class="service-copy">
+                  <div class="skill-art" aria-hidden="true"></div>
+                  <h3>Do formulário ao CRM</h3>
+                  <p>Na BC Energia, conectei formulários ao Salesforce e trabalhei com automações para preservar os dados de origem dos leads.</p>
+                  <ul>
+                    <li>Git, GitHub e GitLab</li>
+                    <li>Testes, versionamento e publicação de aplicações</li>
+                    <li>Integração de sistemas, webhooks e APIs</li>
+                    <li>Automação de processos com n8n e Salesforce</li>
+                  </ul>
+                  <a class="more" href="/experiencia/">Trabalho na BC Energia</a>
+                </div>
+              </details>
             </article>
-            <article class="wk-skill-group">
-              <h2>Marketing e vendas</h2>
-              <ul>
-                <li>Google Ads, Meta Ads e LinkedIn Ads</li>
-                <li>Google Analytics 4 (GA4) e Google Tag Manager</li>
-                <li>SEO, GEO, análise de marketing online e mensuração</li>
-                <li>Estratégia de vendas, aquisição e conversão de leads</li>
-              </ul>
-              <a class="more" href="/experiencia/ciag3/">Campanhas na CiaG3</a>
+            <article class="wk-skill-group" id="marketing">
+              <details>
+                <summary><svg class="ed-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v5l5 1 11 4V4L8 8l-5 2ZM8 8v8m-3 0 1 5h4l-1-5m13-6v4"/></svg><span>Marketing e vendas</span></summary>
+                <div class="service-copy">
+                  <div class="skill-art" aria-hidden="true"></div>
+                  <h3>Campanhas e conversão</h3>
+                  <p>Na CiaG3, acompanhei os investimentos em mídia paga e os indicadores de conversão para orientar ajustes nas campanhas.</p>
+                  <ul>
+                    <li>Google Ads, Meta Ads e LinkedIn Ads</li>
+                    <li>Google Analytics 4 (GA4) e Google Tag Manager</li>
+                    <li>SEO, GEO, análise de marketing online e mensuração</li>
+                    <li>Estratégia de vendas, aquisição e conversão de leads</li>
+                  </ul>
+                  <a class="more" href="/experiencia/ciag3/">Campanhas na CiaG3</a>
+                </div>
+              </details>
             </article>
-            <article class="wk-skill-group">
-              <h2>Gestão e comunicação</h2>
-              <ul>
-                <li>Gestão de projetos, administração e resolução de problemas</li>
-                <li>Gestão de mídias online, agências de mídia e inteligência de marketing</li>
-                <li>Orçamento de campanhas e segurança de ativos digitais</li>
-                <li>Comunicação nas redes sociais, orientação para a atuação profissional e fundamentos da inteligência emocional</li>
-              </ul>
-              <a class="more" href="/experiencia/box-comunicacao/">Atuação na Box Comunicação</a>
+            <article class="wk-skill-group" id="gestao">
+              <details>
+                <summary><svg class="ed-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2m20 0v-2a5 5 0 0 0-4-5M8.5 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8ZM16 3a4 4 0 0 1 0 8"/></svg><span>Gestão e comunicação</span></summary>
+                <div class="service-copy">
+                  <div class="skill-art" aria-hidden="true"></div>
+                  <h3>Marketing e equipe comercial</h3>
+                  <p>Na Box Comunicação, alinhei a estratégia dos lançamentos imobiliários com o acompanhamento dos contatos pelo time de vendas.</p>
+                  <ul>
+                    <li>Gestão de projetos, administração e resolução de problemas</li>
+                    <li>Gestão de mídias online, agências de mídia e inteligência de marketing</li>
+                    <li>Orçamento de campanhas e segurança de ativos digitais</li>
+                    <li>Comunicação nas redes sociais, orientação para a atuação profissional e fundamentos da inteligência emocional</li>
+                  </ul>
+                  <a class="more" href="/experiencia/box-comunicacao/">Atuação na Box Comunicação</a>
+                </div>
+              </details>
             </article>
-            <article class="wk-skill-group">
-              <h2>Logística e transportes</h2>
-              <ul>
-                <li>Gestão da cadeia de suprimentos e logística reversa</li>
-                <li>Transporte de cargas e operações de transporte de passageiros</li>
-                <li>Tecnologia da informação em transportes</li>
-                <li>Equipamentos de transporte, segurança no trabalho e educação</li>
-              </ul>
-              <a class="more" href="/formacao/#formacao-ifg">Formação técnica no IFG</a>
+            <article class="wk-skill-group" id="logistica">
+              <details>
+                <summary><svg class="ed-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h12v12H9m-4 0H2V5Zm12 4h4l4 5v3h-2m-4 0h-2m-5 0a2 2 0 1 1-4 0 2 2 0 1 1 4 0Zm11 0a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z"/></svg><span>Logística e transportes</span></summary>
+                <div class="service-copy">
+                  <div class="skill-art" aria-hidden="true"></div>
+                  <h3>Planejamento de transporte</h3>
+                  <p>No curso técnico do IFG, estudei como rotas, equipamentos e condições de segurança afetam o transporte de pessoas e cargas.</p>
+                  <ul>
+                    <li>Gestão da cadeia de suprimentos e logística reversa</li>
+                    <li>Transporte de cargas e operações de transporte de passageiros</li>
+                    <li>Tecnologia da informação em transportes</li>
+                    <li>Equipamentos de transporte, segurança no trabalho e educação</li>
+                  </ul>
+                  <a class="more" href="/formacao/#formacao-ifg">Formação técnica no IFG</a>
+                </div>
+              </details>
             </article>
-            <article class="wk-skill-group">
-              <h2>Mobilidade urbana</h2>
-              <ul>
-                <li>Planejamento operacional e logística de transporte</li>
-                <li>Mapeamento de fluxos e análise de tráfego</li>
-                <li>Contagem volumétrica de veículos em cruzamentos</li>
-                <li>Dimensionamento de equipes para pesquisas de campo</li>
-              </ul>
-              <a class="more" href="/experiencia/ifg/">Laboratório de Mobilidade</a>
+            <article class="wk-skill-group" id="mobilidade">
+              <details>
+                <summary><svg class="ed-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2ZM9 3v16m6-14v16"/></svg><span>Mobilidade urbana</span></summary>
+                <div class="service-copy">
+                  <div class="skill-art" aria-hidden="true"></div>
+                  <h3>O movimento nas ruas</h3>
+                  <p>No Laboratório de Mobilidade do IFG, mapeei os movimentos em cruzamentos e analisei os dados das contagens de veículos.</p>
+                  <ul>
+                    <li>Planejamento operacional e logística de transporte</li>
+                    <li>Mapeamento de fluxos e análise de tráfego</li>
+                    <li>Contagem volumétrica de veículos em cruzamentos</li>
+                    <li>Dimensionamento de equipes para pesquisas de campo</li>
+                  </ul>
+                  <a class="more" href="/experiencia/ifg/">Laboratório de Mobilidade</a>
+                </div>
+              </details>
             </article>
           </div>
         </div>
