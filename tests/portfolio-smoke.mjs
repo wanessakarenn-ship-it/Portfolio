@@ -100,7 +100,16 @@ check('The gallery opens the actual cases and the service questions expand witho
   assert.ok(existsSync(resolve(root,'.'+url)));
   assert.match(card,/<img alt="" width="\d+" height="\d+" loading="lazy"[^>]*>/);
  }
- assert.equal((html.match(/<summary><h2>.*?<span class="question">/g)||[]).length,6);
+ const services=pages.get('/servicos/');
+ const areas=[...services.matchAll(/<article id="([^"]+)">\s*<details>([\s\S]*?)<\/details>/g)];
+ assert.deepEqual(areas.map(m=>m[1]),['web','automacoes','campanhas','dados','produtos','ia']);
+ for(const [,id,detail] of areas){
+  assert.match(detail,/<summary>.*<span>[^<>]+<\/span><\/summary>/,id);
+  assert.match(detail,/<h3>[^<>]+\?<\/h3>/,id);
+  assert.match(detail,/class="service-example"/,id);
+  assert.ok(detail.includes('href="https://wa.me/') && detail.includes('class="more" href="/'),id);
+ }
+ assert.ok(services.includes('src="/assets/elos-de-vidro.webp"'));
  assert.ok(css.includes('url("./placas-opticas.webp")'));
 });
 check('Brand home, internal profiles, project links and sitemap describe the same site',()=>{
