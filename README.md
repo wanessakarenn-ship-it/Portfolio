@@ -30,4 +30,4 @@ Execute `node tests/portfolio-smoke.mjs` e `node tests/projects-only.mjs` na rai
 
 A revisão visual vem antes da incorporação a `main`. Após aprovação, confira os endereços no domínio, os links de retorno, o menu e o blog. O ponto de recuperação anterior a esta mudança é a branch [backup/paginas-d26fdac](https://github.com/wanessakarenn-ship-it/Portfolio/tree/backup/paginas-d26fdac). Para desfazer a publicação, reverta o commit de integração em outra revisão, preservando as mudanças posteriores.
 
-[LinkedIn](https://www.linkedin.com/in/wanessa-karen-b70264272) · [GitHub](https://github.com/wanessakarenn-ship-it) · [WhatsApp](https://wa.me/5562993079183)
+[LinkedIn](https://www.linkedin.com/in/karen-pacheco-b70264272/) · [GitHub](https://github.com/wanessakarenn-ship-it) · [WhatsApp](https://wa.me/5562993079183)

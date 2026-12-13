@@ -103,6 +103,13 @@ check('The gallery opens the actual cases and the service questions expand witho
 check('Profile schema, project links and sitemap describe the same site',()=>{
  const graph=doc=>JSON.parse(doc.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)[1])['@graph'];
  assert.equal(graph(home).find(n=>n['@type']==='ProfilePage').url,origin+'/');
+ const linkedin='https://www.linkedin.com/in/karen-pacheco-b70264272/';
+ for(const [path,doc] of pages){
+  const person=graph(doc).find(n=>n['@type']==='Person');
+  assert.deepEqual(person.sameAs.filter(url=>new URL(url).hostname==='www.linkedin.com'),[linkedin],path);
+ }
+ assert.ok(pages.get('/contato/').includes('href="'+linkedin+'"'));
+ assert.ok(read('README.md').includes('[LinkedIn]('+linkedin+')'));
  const projects=graph(gallery).find(n=>n['@type']==='ItemList').itemListElement;
  assert.equal(projects.length,3);
  for(const project of projects) {
