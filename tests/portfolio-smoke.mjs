@@ -4,16 +4,82 @@ import {fileURLToPath} from 'node:url';
 import {resolve, dirname} from 'node:path';
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
-const html=readFileSync(resolve(root,'index.html'),'utf8');
+const origin='https://creativedigitallab.com.br';
+const read=path=>readFileSync(resolve(root,path),'utf8');
+const sitemap=read('sitemap.xml');
+const routes=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]));
+const pages=new Map(routes.map(url=>[url.pathname,read('.'+url.pathname+'index.html')]));
+const home=pages.get('/'),gallery=pages.get('/projetos/'),skills=pages.get('/competencias/');
+const lead=read('demos/lead-intelligence/index.html');
+const html=[...pages.values()].join('\n');
+const identifiers=doc=>[...doc.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
 const css=readFileSync(resolve(root,'assets/obsidian-prism.css'),'utf8');
 const studio=readFileSync(resolve(root,'demos/studio-visual/index.html'),'utf8');
 const checks=[];
 function check(name,fn){try{fn();checks.push(['PASS',name]);}catch(error){checks.push(['FAIL',name,error.message]);}}
-check('One primary heading',()=>assert.equal((html.match(/<h1\b/g)||[]).length,1));
-check('The home page loads a single local stylesheet including its cache key',()=>{
- const styles=[...html.matchAll(/<link [^>]*rel="stylesheet"[^>]*href="([^"]+)"/g)].map(m=>m[1].split('?')[0]);
- assert.deepEqual(styles,['assets/obsidian-prism.css']);
+check('Independent HTML documents, metadata, navigation and sitemap',()=>{
+ assert.equal(pages.size,routes.length);
+ assert.ok(pages.size>=18);
+ assert.equal(new Set([...pages.values()].map(h=>h.match(/<title>(.*?)<\/title>/)[1])).size,pages.size);
+ for(const url of routes){
+  assert.equal(url.origin,origin);
+  const path=url.pathname,doc=pages.get(path);
+  assert.equal((doc.match(/<h1\b/g)||[]).length,1,path);
+  assert.ok(doc.includes('<link rel="canonical" href="'+url.href+'">'),path);
+  assert.ok(doc.includes('property="og:url" content="'+url.href+'"'),path);
+  assert.ok(doc.includes('href="/blog/"')&&doc.includes('href="/contato/"')&&doc.includes('class="skip-link"'),path);
+  const styles=[...doc.matchAll(/<link [^>]*rel="stylesheet"[^>]*href="([^"]+)"/g)].map(m=>m[1]);
+  assert.equal(styles.length,1,path);
+  assert.match(styles[0],/^\/assets\/obsidian-prism\.css\?v=.+$/);
+  const graph=JSON.parse(doc.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)[1])['@graph'];
+  assert.equal(graph[0].url,url.href);
+  assert.ok(doc.includes('aria-expanded="false"')&&doc.includes('aria-controls="mobile-menu"'));
+ }
  assert.ok(!/cdnjs|fonts\.googleapis|cdn\.tailwindcss|@import/i.test(html+css));
+ for(const section of ['projetos','sobre','experiencia','formacao','certificacoes','contato','atuacao'])
+   assert.ok(!home.includes('id="'+section+'"'),section+' must load separately');
+ assert.equal((home.match(/<section\b/g)||[]).length,2);
+});
+check('All internal links, ids, controls, media and old hashes have destinations',()=>{
+ const all=new Map([...pages,['/demos/lead-intelligence/index.html',lead],['/demos/studio-visual/index.html',studio]]);
+ function target(href,path){
+   const url=new URL(href,origin+path);
+   if(url.origin!==origin)return;
+   const doc=all.get(url.pathname);
+   assert.ok(doc,path+' → '+href);
+   if(url.hash)assert.ok(identifiers(doc).includes(url.hash.slice(1)),path+' → '+href);
+ }
+ for(const [path,doc] of all){
+   const ids=identifiers(doc);
+   assert.equal(ids.length,new Set(ids).size,path);
+   for(const [,href] of doc.matchAll(/<a\s[^>]*?href="([^"]+)"/g))target(href,path);
+   for(const [,label] of doc.matchAll(/aria-(?:controls|describedby|labelledby)="([^"]+)"/g))
+    for(const id of label.split(/\s+/))assert.ok(ids.includes(id),path+' → '+id);
+   for(const [,file] of doc.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g))
+      assert.ok(existsSync(resolve(root,'.'+file.split('?')[0])),file);
+ }
+ const legacy=JSON.parse(read('assets/legacy.js').match(/const pages = (\{[\s\S]*?\});/)[1]);
+ for(const dest of Object.values(legacy))target(dest,'/');
+ assert.equal(legacy.atuacao,'/servicos/');
+ assert.equal(legacy.experiencia,'/experiencia/');
+ assert.equal(legacy.projetos,'/projetos/');
+});
+check('Blog index and standalone articles',()=>{
+ const entries=[...pages.keys()].filter(k=>/^\/blog\/.+\/$/.test(k));
+ assert.ok(entries.length>=3);
+ for(const key of entries){
+  const doc=pages.get(key);
+  assert.ok(pages.get('/blog/').split('<main')[1].includes('href="'+key+'"'));
+  assert.ok(doc.includes('BlogPosting')&&doc.includes('<time datetime=')&&doc.includes('class="reading"'));
+  assert.ok(doc.includes('href="/blog/"') && doc.includes('Próxima leitura'));
+ }
+});
+check('Lead Intelligence has no documentation panel or development links',()=>{
+ assert.doesNotMatch(lead,/class="sources"|Documentação e código|drive\.google|github\.com|A implantação desta página|preparado a partir de documentos/);
+ assert.doesNotMatch(html,/sprint-03-homologacao|Acompanhar testes|Documentação no Drive|Código e homologação/);
+ assert.match(lead,/Dados sintéticos/);
+ assert.equal((lead.match(/role="tab"/g)||[]).length,4);
+ for(const demo of [lead,studio])assert.ok(demo.includes('href="/projetos/"'));
 });
 check('Portrait stays archived and is never requested, including on mobile',()=>{
  const nav=readFileSync(resolve(root,'assets/navigation.js'),'utf8');
@@ -21,38 +87,41 @@ check('Portrait stays archived and is never requested, including on mobile',()=>
  // A portrait orientation media query names a viewport, not an image.
  const assetCSS=css.replace(/\(orientation:\s*portrait\)/gi,'');
  assert.ok(!/retrato|portrait|profissional\.webp/i.test(html+assetCSS+nav+projects));
- assert.deepEqual([...html.matchAll(/<img [^>]*src="([^"]+)"/g)].map(m=>m[1]),[
-   'assets/wk-editorial.svg','assets/estudo-leads.webp','assets/estudo-studio.webp','assets/wk-editorial.svg'
- ]);
+ for(const path of ['wk-editorial.svg','estudo-leads.webp','estudo-studio.webp'])assert.ok(html.includes('src="/assets/'+path+'"'));
  for(const [,asset] of css.matchAll(/url\(["']?\.\/([^"')]+)/g))assert.ok(existsSync(resolve(root,'assets',asset.split('?')[0])),asset);
 });
 check('The gallery opens the actual cases and the service questions expand without JS',()=>{
  const gallery=[...html.matchAll(/<a class="case-view" href="([^"]+)"[^>]*>([\s\S]+?)<\/a>/g)];
- assert.deepEqual(gallery.map(m=>m[1]),['demos/lead-intelligence/index.html','demos/studio-visual/index.html']);
+ assert.deepEqual(gallery.map(m=>m[1]),['/demos/lead-intelligence/index.html','/demos/studio-visual/index.html']);
  for (const [,url,card] of gallery){
-  assert.ok(existsSync(resolve(root,url)));
+  assert.ok(existsSync(resolve(root,'.'+url)));
   assert.match(card,/<img alt="" width="\d+" height="\d+" loading="lazy"[^>]*>/);
  }
- assert.equal((html.match(/<summary><h3>.*?<span class="question">/g)||[]).length,6);
+ assert.equal((html.match(/<summary><h2>.*?<span class="question">/g)||[]).length,6);
  assert.ok(css.includes('url("./placas-opticas.webp")'));
 });
 check('Profile schema, project links and sitemap describe the same site',()=>{
- const graph=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)[1])['@graph'];
- const url='https://creativedigitallab.com.br/';
- assert.equal(graph.find(n=>n['@type']==='ProfilePage').url,url);
- const projects=graph.find(n=>n['@type']==='ItemList').itemListElement;
+ const graph=doc=>JSON.parse(doc.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)[1])['@graph'];
+ assert.equal(graph(home).find(n=>n['@type']==='ProfilePage').url,origin+'/');
+ const projects=graph(gallery).find(n=>n['@type']==='ItemList').itemListElement;
  assert.equal(projects.length,3);
- for(const project of projects)assert.ok(html.includes('id="'+new URL(project.url).hash.slice(1)+'"'));
- assert.ok(readFileSync(resolve(root,'robots.txt'),'utf8').includes(url+'sitemap.xml'));
- assert.ok(readFileSync(resolve(root,'sitemap.xml'),'utf8').includes('<loc>'+url+'</loc>'));
+ for(const project of projects) {
+  assert.equal(new URL(project.url).pathname,'/projetos/');
+  assert.ok(identifiers(gallery).includes(new URL(project.url).hash.slice(1)));
+ }
+ assert.ok(read('robots.txt').includes(origin+'/sitemap.xml'));
 });
-check('No duplicate element ids',()=>{
- const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
- assert.equal(ids.length,new Set(ids).size);
-});
-check('Every in-page anchor has a destination',()=>{
- const ids=new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]));
- for(const [,anchor] of html.matchAll(/href="#([^"]+)"/g))assert.ok(ids.has(anchor),'Missing #'+anchor);
+check('One complete experience per company and dedicated education pages',()=>{
+ const jobs=[...pages.keys()].filter(path=>path.startsWith('/experiencia/'));
+ assert.equal(jobs.length,4);
+ for(const key of jobs){
+  const page=pages.get(key);
+  assert.equal((page.match(/class="position"/g)||[]).length,1);
+  assert.equal((page.match(/<details>/g)||[]).length,1);
+  for(const job of jobs)assert.ok(page.includes('href="'+job+'"'));
+ }
+ assert.equal(pages.get('/formacao/').match(/class="wk-learning-card"/g).length,4);
+ assert.equal(pages.get('/certificacoes/').match(/class="credential-record"/g).length,5);
 });
 check('All expected editorial sections remain',()=>{
  for(const id of ['inicio','projetos','sobre','perfil-detalhado','experiencia','competencias','atuacao','formacao','certificacoes','contato'])assert.ok(html.includes('id="'+id+'"'),id);
@@ -66,7 +135,7 @@ check('Five skills groups and Studio Visual live examples',()=>{
  for(const p of ['studio-visual-preview.vercel.app','Landing page institucional','Blog de tecnologia','Campanha de lançamento'])assert.ok(html.includes(p),p);
 });
 check('Static image assets exist',()=>{
- for(const [,asset] of html.matchAll(/(?:src|href)="assets\/([^"]+)"/g))assert.ok(existsSync(resolve(root,'assets',asset.split('?')[0])),asset);
+ assert.ok(pages.size>0);
  for(const name of ['wk-office-reference.avif','retrato-profissional.webp'])assert.ok(existsSync(resolve(root,'assets',name)),name);
 });
 check('CSS blocks balanced and breakpoints present',()=>{
@@ -98,7 +167,7 @@ check('Studio case editorial sections, controls and examples remain',()=>{
 check('Recovery uses official WK mark and six compact specialties',()=>{
  assert.ok(html.includes('class="wk-approved-mark"'));
  assert.ok(html.includes('class="wk-header-official-mark"'));
- const hero=html.slice(html.indexOf('id="inicio"'),html.indexOf('id="projetos"'));
+ const hero=home.split('<main')[1].split('</main>')[0];
  assert.equal((hero.match(/<svg viewBox="0 0 24 24"/g)||[]).length,6);
  for(const phrase of ['Web e sistemas','Experiência e design','Engenharia de soluções','Inteligência aplicada','Processos e integrações','Negócios e performance'])assert.ok(hero.includes(phrase),phrase);
  assert.ok(!hero.includes('cdl-aurora'),'obsolete decorative SVG was not removed');
@@ -110,9 +179,9 @@ check('First fold semantic and text requirements',()=>{
  const title=html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
  assert.equal(title,'Tecnologia, criatividade e inteligência em movimento.');
  assert.ok(html.includes('Desenvolvo experiências digitais, sistemas e soluções inteligentes que conectam estratégia, design e tecnologia.'));
- const hero=html.slice(html.indexOf('<section class="prism-hero'),html.indexOf('class="wk-expertise-band'));
- assert.ok(hero.includes('href="#projetos"'));
- assert.ok(hero.includes('href="#contato"'));
+ const hero=home.slice(home.indexOf('<section class="prism-hero'),home.indexOf('class="wk-expertise-band'));
+ assert.ok(hero.includes('href="/projetos/"'));
+ assert.ok(hero.includes('href="/contato/"'));
  assert.equal(hero.match(/<h1/g)?.length||0,1);
 });
 check('Editorial labels use names and whitespace, keeping the professional figures',()=>{
@@ -127,13 +196,13 @@ check('Case links stay with their descriptions and actions with their project',(
  for(const project of ['lead','studio','cda']){
   const card=html.split('aria-labelledby="'+(project==='cda'?'cda-title':project+'-card-title')+'"')[1]?.split('</article>')[0];
   assert.ok(card&&card.includes('data-platform="'+project+'"'));
-  if(project!=='cda')assert.ok(card.split('class="project-tech"')[0].includes('href="demos/'));
+  if(project!=='cda')assert.ok(card.split('class="project-tech"')[0].includes('href="/demos/'));
  }
 });
 check('Original prism photograph exists and is JPEG',()=>{
  const p=resolve(root,'assets/obsidian-hero.jpg');assert.ok(existsSync(p));
  const b=readFileSync(p);assert.equal(b[0],255);assert.equal(b[1],216);
- assert.ok(b.length>10000);assert.ok(html.includes('href="assets/obsidian-hero.jpg"'));assert.ok(css.includes('url("./obsidian-hero.jpg")'));
+ assert.ok(b.length>10000);assert.ok(html.includes('href="/assets/obsidian-hero.jpg"'));assert.ok(css.includes('url("./obsidian-hero.jpg")'));
 });
 check('Decorative prism complements the full-width environment',()=>{
  const webp=readFileSync(resolve(root,'assets/prisma-optico.webp'));
@@ -141,7 +210,7 @@ check('Decorative prism complements the full-width environment',()=>{
  assert.equal(webp.toString('ascii',8,12),'WEBP');
  assert.ok(html.includes('class="optic" aria-hidden="true"'));
  assert.ok(css.includes('url("./prisma-optico.webp")'));
- assert.ok(html.includes('href="assets/prisma-optico.webp"'));
+ assert.ok(html.includes('href="/assets/prisma-optico.webp"'));
 });
 check('Obsidian styles linked and inline styles externalized',()=>{
  assert.ok(!html.includes('cdn.tailwindcss.com'));
@@ -155,18 +224,15 @@ check('Studio preview remains accessible without project repository CTA',()=>{
  assert.ok(studio.includes('wk-studio-examples'));
 });
 check('Public projects do not include a Git project card',()=>{
- const start=html.indexOf('<section id="projetos"');
- const end=html.indexOf('<section id="sobre"',start);
- assert.ok(start>=0&&end>start,'project boundaries');
- const area=html.slice(start,end);
- const titles=[...area.matchAll(/<h3(?:\s[^>]*)?>([\s\S]*?)<\/h3>/g)].map(x=>x[1].replace(/<[^>]*>/g,'').replace(/^\d+ \/ /,'').trim());
+ const area=gallery.split('<main')[1].split('</main>')[0];
+ const titles=[...area.matchAll(/<h2(?:\s[^>]*)?>([\s\S]*?)<\/h2>/g)].map(x=>x[1].replace(/<[^>]*>/g,'').replace(/^\d+ \/ /,'').trim());
  assert.ok(!titles.some(x=>/^git(?:hub)?$/i.test(x)),'Git project still visible');
  assert.ok(titles.includes('Lead Intelligence AI'));
  assert.ok(titles.includes('Studio Visual'));
  assert.equal((area.match(/class="wk-redesign-project"/g)||[]).length,2);
 });
 check('Git versioning remains a technical skill',()=>{
- const skills=html.slice(html.indexOf('<section id="competencias"'),html.indexOf('<section id="atuacao"'));
+
  assert.ok(skills.includes('Git, GitHub e GitLab'));
 });
 check('Immersive hero and three configurable platform buttons',()=>{assert.ok(!html.includes('class="obsidian-hero-media"'));assert.ok(!html.includes('class="wk-redesign-project__visual '));assert.equal((html.match(/data-platform="[^"]+" disabled/g)||[]).length,3);assert.ok(existsSync(resolve(root,'assets/project-links.js')));});

@@ -1,5 +1,5 @@
 import {chromium} from 'playwright';
-import {mkdirSync} from 'node:fs';
+import {mkdirSync,readFileSync} from 'node:fs';
 import {join} from 'node:path';
 
 const widths=[320,390,768,1024,1280,1440,1920];
@@ -8,6 +8,8 @@ const out=process.env.PORTFOLIO_QA_OUTPUT || 'qa-screenshots';
 mkdirSync(out,{recursive:true});
 const browser=await chromium.launch({headless:true, executablePath:process.env.PORTFOLIO_CHROMIUM || undefined});
 const ignoreHTTPSErrors=process.env.PORTFOLIO_IGNORE_TLS==='1';
+const routes=[...readFileSync('sitemap.xml','utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname);
+const cases=['/demos/lead-intelligence/index.html','/demos/studio-visual/index.html'];
 let errors=[];
 for(const width of widths){
  const page=await browser.newPage({viewport:{width,height:900},deviceScaleFactor:1,ignoreHTTPSErrors});
@@ -25,10 +27,8 @@ for(const width of widths){
  await page.evaluate(async()=>{await Promise.all([...document.images].map(img=>{img.loading='eager';return img.decode().catch(()=>{});}));});
  const metrics=await page.evaluate(()=>({
   ...window.portfolioMetrics,
-  fcp:performance.getEntriesByName('first-contentful-paint')[0]?.startTime,
-  lab:getComputedStyle(document.querySelector('#creative-digital-lab')).backgroundImage
+  fcp:performance.getEntriesByName('first-contentful-paint')[0]?.startTime
  }));
- if(!metrics.lab.includes('wk-office-reference.avif'))errors.push(`${width}: institutional photo missing`);
  console.log(JSON.stringify({metrics:true,width,...metrics}));
  await page.screenshot({path:join(out,`portfolio-${width}.png`),fullPage:true,animations:'disabled'});
  await page.locator('#inicio').screenshot({path:join(out,`obsidian-hero-${width}.png`),animations:'disabled'});
@@ -58,47 +58,12 @@ for(const width of widths){
  if(fold.layout.split(' ').length!==1)errors.push(`${width}: invalid responsive hero columns`);
  if(!fold.opticalArt)errors.push(`${width}: optical art missing, cropped or unblended`);
  if(fold.heading!=='Tecnologia, criatividade e inteligência em movimento.')errors.push(`${width}: signature changed`);
- if(!fold.visibleMark||fold.brandAsset!=='assets/wk-editorial.svg')errors.push(`${width}: incorrect brand asset`);
+ if(!fold.visibleMark||fold.brandAsset!=='/assets/wk-editorial.svg')errors.push(`${width}: incorrect brand asset`);
  if(fold.heroHeight<360)errors.push(`${width}: hero too short`);
  console.log(JSON.stringify({firstFold:true,viewport:width,...fold}));
- const buttons=await page.locator('button[data-platform]:disabled').count();
- if(buttons!==3)errors.push(`${width}: expected three unconfigured platform buttons`);
- if(await page.locator('.wk-redesign-project__visual,.obsidian-hero-media').count())errors.push(`${width}: obsolete visual panels remain`);
- const result=await page.evaluate(()=>{
-  const root=document.documentElement;
-  const images=[...document.images];
-  return {
-   overflowing:root.scrollWidth>window.innerWidth+2,
-   contentWidth:root.scrollWidth,
-   h1:document.querySelectorAll('h1').length,
-   brokenImages:images.filter(i=>!i.complete || i.naturalWidth===0).map(i=>i.src),
-   projectCount:document.querySelectorAll('.wk-redesign-project').length,
-   professionalRecords:document.querySelectorAll('#experiencia > .site-container > .space-y-6 > article').length
-  };
- });
- if(!response?.ok())errors.push(`${width}: HTTP ${response?.status()}`);
- if(result.overflowing)errors.push(`${width}: horizontal overflow, content ${result.contentWidth}px`);
- if(result.h1!==1)errors.push(`${width}: wrong h1 count ${result.h1}`);
- if(result.brokenImages.length)errors.push(`${width}: missing images ${result.brokenImages.join(', ')}`);
- if(result.projectCount!==2)errors.push(`${width}: expected two projects`);
- if(result.professionalRecords<4)errors.push(`${width}: professional records missing`);
- const clutter=await page.evaluate(()=>{
-   const boxes=document.querySelectorAll('main article, main section, main nav, main details, main summary, main a, main .terms > *, main .search-notes > *, header nav, footer');
-   const rules=[...boxes].filter(e=>{
-     const style=getComputedStyle(e);
-     return ['Top','Bottom','Left','Right'].some(side=>parseFloat(style['border'+side+'Width'])>0)||
-       style.textDecorationLine.includes('underline');
-   });
-   const labels=[...document.querySelectorAll('.lab-eyebrow,.wk-learning-card__eyebrow,.service-register span,.lab-workflow span,.obsidian-method small')];
-   return {rules:rules.length,numbered:labels.filter(e=>/^\s*\d+\b/.test(e.textContent)).length};
- });
- if(clutter.rules||clutter.numbered)errors.push(width+'px: unexpected dividers or numbering '+JSON.stringify(clutter));
- const badActions=await page.locator('button[data-platform]').evaluateAll(buttons=>
-   buttons.filter(b=>b.offsetHeight<44 || parseFloat(getComputedStyle(b).paddingInlineStart)<12).length);
- if(badActions)errors.push(width+'px: review platform button size and inset');
- if(await page.evaluate(()=>performance.getEntriesByType('resource').some(r=>/retrato|portrait/i.test(r.name)))){
-   errors.push(width+'px: portrait requested');
- }
+ if(!response.ok())errors.push(width+'px: home did not load');
+ if(await page.locator('.wk-expertise-band__grid a').count()!==6)errors.push(width+'px: expected six specialties');
+ if(await page.locator('.wk-redesign-project__visual,.obsidian-hero-media').count())errors.push(width+'px: obsolete visual panels remain');
  if(width===1440||width===390){
    await page.emulateMedia({reducedMotion:'reduce'});
    const motion=await page.evaluate(()=>[getComputedStyle(document.documentElement).scrollBehavior,
@@ -128,33 +93,88 @@ for(const width of widths){
   if(!await menu.evaluate(el=>el===document.activeElement))errors.push(`${width}: mobile menu did not restore focus`);
  }
  // Enlarge all content without losing the original resting-state screenshots.
- const sectionsToTest = page.locator('.case-notes, .story-more, .service-register details, .academic-project');
- if(await sectionsToTest.count()!==11)errors.push(width+'px: missing disclosure');
- for(const item of await sectionsToTest.all()){
-   await item.locator('summary').press('Enter');
-   if(!await item.evaluate(el=>el.open))errors.push(width+'px: inaccessible detail');
- }
- if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))errors.push(width+'px: overflow after expansion');
- for(const item of await sectionsToTest.all()){
-   await item.locator('summary').press('Space');
-   if(await item.evaluate(el=>el.open))errors.push(width+'px: detail did not close');
- }
- await page.locator('#projetos').evaluate(section=>window.scrollTo({top:section.offsetTop,behavior:'instant'}));
- await page.waitForFunction(()=>document.querySelector('.nav-link[href="#projetos"][aria-current="location"]'));
- if(width===390||width===1440){
-   const sections = ['projetos','sobre','perfil-detalhado','experiencia','competencias','atuacao','creative-digital-lab','formacao','certificacoes','contato'];
-   await page.addStyleTag({content:'header.sticky { visibility: hidden }'});
-   for (const id of sections) {
-     await page.locator('#'+id).screenshot({path:join(out,`${id}-${width}.png`),animations:'disabled'});
+
+ let detailsCount=0;
+ for(const route of [...routes,...cases]){
+   if(route!=='/'){
+     const res=await page.goto(new URL(route,base).href,{waitUntil:'load'});
+     if(!res?.ok())errors.push(width+'px: '+route+' HTTP '+res?.status());
    }
-   await page.locator('style').last().evaluate(el=>el.remove());
-   const specialties=await page.locator('.wk-expertise-band__grid a').count();
-   if(specialties!==6)errors.push(`Recovery ${width}: expected six specialties, got ${specialties}`);
-   const source=await page.locator('.wk-approved-mark').getAttribute('src');
-   if(source!=='assets/wk-editorial.svg')errors.push(`Recovery ${width}: official brand missing`);
+   await page.evaluate(async()=>{
+     await document.fonts.ready;
+     await Promise.all([...document.images].map(i=>{i.loading='eager';return i.decode().catch(()=>{});}));
+   });
+   const result=await page.evaluate(()=>{
+     const all=s=>[...document.querySelectorAll(s)];
+     const rules=all('main article,main section,main nav,main details,main summary,main a,main .terms > *, main .search-notes > *,header nav,footer')
+       .filter(e=>{const style=getComputedStyle(e);return ['Top','Bottom','Left','Right'].some(side=>parseFloat(style['border'+side+'Width'])>0)||style.textDecorationLine.includes('underline');});
+     const labels=all('.lab-eyebrow,.wk-learning-card__eyebrow,.service-register span,.lab-workflow span,.obsidian-method small');
+     return {
+       overflow:document.documentElement.scrollWidth>innerWidth+1,
+       h1:all('h1').length,broken:all('img').filter(i=>!i.complete||!i.naturalWidth).map(i=>i.src),
+       portrait:performance.getEntriesByType('resource').some(r=>/retrato|portrait/i.test(r.name)),
+       rules:rules.length,numbered:labels.filter(e=>/^\s*\d+\b/.test(e.textContent)).length,
+       nav:all('.top-line .nav-link').some(e=>e.offsetHeight>60),
+       current:all('#mobile-menu [aria-current]').length
+     };
+   });
+   const isCase=cases.includes(route);
+   if(result.overflow||result.h1!==1||result.broken.length||result.portrait||result.nav||
+      (!isCase&&(result.current!==1||result.rules||result.numbered))){
+     errors.push(width+'px: '+route+' '+JSON.stringify(result));
+   }
+   if([390,1440].includes(width)&&route!=='/'){
+     const name=route.split('/').filter(Boolean).join('-');
+     await page.screenshot({path:join(out,name+'-'+width+'.png'),fullPage:true,animations:'disabled'});
+   }
+   if(route==='/estudio/'&&!await page.locator('#creative-digital-lab').evaluate(e=>getComputedStyle(e).backgroundImage.includes('wk-office-reference.avif')))errors.push('Institutional photo missing');
+   if(route==='/projetos/'){
+     const action=page.locator('button[data-platform]:disabled');
+     if(await action.count()!==3||await action.evaluateAll(list=>list.some(b=>b.offsetHeight<44||parseFloat(getComputedStyle(b).paddingInlineStart)<12)))errors.push('Platform buttons');
+     if(await page.locator('.wk-redesign-project').count()!==2)errors.push('Missing project');
+   }
+   if(route.startsWith('/experiencia/')&&await page.locator('.position').count()!==1)errors.push('Missing experience at '+route);
+   if(route==='/servicos/'){
+     if(await page.locator('.service-register details').count()!==6)errors.push('Service count');
+     for(const y of [0,240,550,1000]){
+       await page.evaluate(top=>scrollTo({top,behavior:'instant'}),y);
+       const spaced=await page.evaluate(()=>{
+         const rect=s=>document.querySelector(s).getBoundingClientRect();
+         const a=rect('#atuacao .section-intro'),b=rect('.service-register'),c=rect('.lab-workflow');
+         return b.top-a.bottom>=24&&c.top-b.bottom>=24;
+       });
+       if(!spaced)errors.push(width+'px: service introduction overlaps process at '+y);
+     }
+   }
+   if(route===cases[0]){
+     await page.locator('#tab-audit').click();
+     if(!await page.locator('#pane-audit').isVisible()||await page.locator('.sources').count())errors.push('Lead Intelligence case');
+   }
+   if(isCase)continue;
+   const disclosures=await page.locator('main details').all();
+   detailsCount+=disclosures.length;
+   for(const item of disclosures){
+     await item.locator('summary').first().press('Enter');
+     if(!await item.evaluate(e=>e.open))errors.push(route+' disclosure did not expand');
+   }
+   if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))errors.push(route+' overflow after expansion at '+width);
+   for(const item of disclosures){
+     await item.locator('summary').first().press('Space');
+     if(await item.evaluate(e=>e.open))errors.push(route+' disclosure did not close');
+   }
  }
- errors.push(...faults.map(e=>`${width}: JS ${e}`));
- console.log(JSON.stringify({width,...result,jsErrors:faults.length}));
+ if(detailsCount<18)errors.push('Incomplete details across pages: '+detailsCount);
+ await page.goto(new URL('/?origem=teste#atuacao',base).href,{waitUntil:'commit'});
+ await page.waitForURL('**/servicos/?origem=teste');
+ await page.locator('#menu-toggle').click();
+ await page.locator('#mobile-menu a[href="/blog/"]').click();
+ await page.waitForURL('**/blog/');
+ await page.locator('.story.feature').click();
+ await page.waitForURL('**/blog/do-formulario-ao-crm/');
+ await page.locator('.post-lead .back').click();
+ await page.waitForURL('**/blog/');
+ errors.push(...faults.map(e=>width+'px '+e));
+ console.log(JSON.stringify({width,pages:routes.length+cases.length,detailsCount,faults}));
  await page.close();
 }
 // Studio Visual case study: verify responsive editorial layout and live demo controls.
@@ -189,7 +209,7 @@ await configured.route('**/assets/project-links.js', async route => {
  const source = await response.text();
  await route.fulfill({response, body:source.replace('lead: ""', 'lead: "https://example.test/"').replace('studio: ""', 'studio: "http://example.test/"')});
 });
-await configured.goto(base);
+await configured.goto(new URL('/projetos/',base).href);
 const leadLink = configured.locator('a[data-platform="lead"]');
 if(await leadLink.getAttribute('href')!=='https://example.test/' ||
    await configured.locator('[data-platform-status="lead"]').count() ||
