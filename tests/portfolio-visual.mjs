@@ -1,4 +1,5 @@
 import {chromium} from 'playwright';
+import {checkNotebook} from './caderno.mjs';
 import {checkLeadDemo} from './lead-demo.mjs';
 import {checkDemo} from './cda-demo.mjs';
 import {mkdirSync,readFileSync} from 'node:fs';
@@ -357,7 +358,7 @@ for(const width of widths){
  await page.locator('#mobile-menu a[href="/blog/"]').click();
  await page.waitForURL('**/blog/');
  await page.locator('.story.feature').click();
- await page.waitForURL('**/blog/do-formulario-ao-crm/');
+ await page.waitForURL('**/blog/qualidade-dos-leads-e-atendimento/');
  await page.locator('.post-lead .back').click();
  await page.waitForURL('**/blog/');
  errors.push(...faults.map(e=>width+'px '+e));
@@ -479,11 +480,11 @@ for (const width of [390,1440]) {
  if (await visibleEntries.count()!==1 || await visibleEntries.first().getAttribute('data-topic')!=='Dados') fail('Multiword article search');
  await select('[data-reset-search]').click();
  await search.fill('automacao');
- if (await visibleEntries.count()!==1) fail('Article search');
+ if (await visibleEntries.count()!==5) fail('Article search');
  await select('[data-filter="Design"]').click();
  if (!await select('[data-empty]').isVisible()) fail('Empty state');
  await select('[data-clear]').click();
- await select('[data-save]').click();
+ await select('[data-save="do-formulario-ao-crm"]').click();
  await select('[data-filter="Salvos"]').click();
  if (await visibleEntries.count()!==1) fail('Saved list');
  await visit('/blog/do-formulario-ao-crm/');
@@ -509,6 +510,8 @@ for (const width of [390,1440]) {
  if (u.searchParams.getAll('utm_source').join()!=='linkedin' || u.hash!=='#fim' || u.searchParams.get('c')!=='1') fail('UTM parameters');
  await dest.fill('/incompleto');
  if (!await select('[data-lab] [data-copy]').isDisabled() || await select('[data-url]').inputValue()) fail('Incomplete URL');
+ await reader.emulateMedia({reducedMotion:'reduce'});
+ await checkNotebook(reader,base);
  await reader.close();
 }
 // Verify real transition from unavailable to configured without contacting a platform.

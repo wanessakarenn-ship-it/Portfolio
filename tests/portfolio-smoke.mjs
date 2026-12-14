@@ -88,7 +88,7 @@ check('All internal links, ids, controls, media and old hashes have destinations
 });
 check('Blog index and standalone articles',()=>{
  const entries=[...pages.keys()].filter(k=>/^\/blog\/.+\/$/.test(k));
- assert.ok(entries.length>=3);
+ assert.ok(entries.length>=15);
  for(const key of entries){
   const doc=pages.get(key);
   assert.ok(pages.get('/blog/').split('<main')[1].includes('href="'+key+'"'));
@@ -430,7 +430,9 @@ check('Complete editorial covers, stable bookmarks and local exercises',()=>{
    labs.add(doc.match(/data-lab="([^"]+)"/)[1]);
  }
  assert.equal(covers.size,articles.length);
- assert.deepEqual([...labs].sort(),['crm','navigation','utm']);
+ assert.equal(articles.filter(([,doc])=>doc.includes('data-caderno hidden')).length,12);
+ assert.doesNotMatch(read('assets/caderno.js'),/fetch\(|sendBeacon\(|XMLHttpRequest|innerHTML|localStorage/);
+ assert.deepEqual([...labs].sort(),['campanha', 'campos', 'contagem', 'crm', 'custos', 'distribuicao', 'duplicata', 'evidencias', 'feedback', 'navigation', 'perdas', 'promessa', 'retorno', 'tempo', 'utm']);
  assert.equal((gallery.match(/ data-caption="/g)||[]).length,6);
  assert.equal((html.match(/src="\/assets\/gravura-[^"]+\.svg"/g)||[]).length,6);
  assert.doesNotMatch(read('assets/editorial.js'),/fetch\(|sendBeacon\(|XMLHttpRequest|innerHTML/);

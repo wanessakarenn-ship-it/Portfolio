@@ -1690,3 +1690,45 @@ main > .lab-hero > .site-container.section-intro {
   .wk-skill-group[hidden] { display: block !important; }
   .wk-skill-group, .obsidian-method details { break-inside: avoid; }
 }
+
+/* Caderno de campo · artigos e simulações */
+:is(.ed-photo,.reading-art):has(> img.cristal) {
+  isolation: isolate;
+  background: radial-gradient(ellipse at 51% 42%,#47314d 0%,#261d2e 50%,#110f1b 95%);
+}
+:is(.ed-photo,.reading-art) img.cristal { mix-blend-mode: screen; }
+.ed-post .post-footer img.cristal { background-color: #000; }
+:is(.ed-photo,.reading-art,.post-footer) img.cristal {
+  object-fit: contain;
+  padding: clamp(12px,2vw,34px);
+  box-sizing: border-box;
+}
+[data-caderno] :is(.ed-fields,label,fieldset,input,select) { min-width: 0; max-width: 100%; }
+[data-caderno] fieldset { margin-top: 25px; width: 100%; }
+.lab-choices { display: grid; grid-template-columns: minmax(0,1fr); gap: 19px; margin: 22px 0 0; }
+.lab-choices label { font: 540 1rem/1.45 var(--sans); }
+.lab-choices select {
+  margin-top: 7px; cursor: pointer; border: 1px solid #d4cdd5; border-radius: 9px;
+  padding: 12px; color: var(--obsidian); background: #fff; min-height: 48px;
+  font: 420 1rem/1.45 var(--sans); width: 100%; display: block; text-overflow: ellipsis;
+}
+[data-caderno] .ed-answer p { white-space: pre-line; overflow-wrap: anywhere; }
+[data-caderno] [data-scenario] { margin-top: 14px; font-size: 1rem; }
+[data-caderno] .ed-btn:disabled { opacity: .58; cursor: default; }
+[data-caderno] :is(input,select):focus-visible { outline: 2px solid var(--amethyst); outline-offset: 3px; }
+[data-caderno] legend { color: var(--amethyst); }
+.ed-post .ed-ending .more { white-space: normal; max-width: 39ch; line-height: 1.5; }
+.ed-post .post-footer .more { white-space: normal; line-height: 1.35; }
+@media (max-width: 540px) {
+  .ed-post .ed-mast h1 { font-size: clamp(2rem,8.6vw,2.65rem); }
+  [data-caderno] .lab-numbers { grid-template-columns: minmax(0,1fr); }
+  .ed-post .ed-article .reading h2 { font-size: clamp(1.54rem,6.9vw,2.12rem); }
+  .ed-post .ed-lab { padding-inline: 16px; }
+  .lab-choices select { padding-inline: 7px; }
+}
+
+.ed-post .reading .ed-related { font-size: .95em; }
+.ed-related a { color: var(--amethyst); font-weight: 620; }
+.ed-related a::after { content: " →"; }
+.lab-choices [data-long] { display: block; font: 425 .93rem/1.5 var(--sans); padding-top: 8px; color: #514362; }
+@media(min-width: 600px) { .lab-choices [data-long] { display: none; } }

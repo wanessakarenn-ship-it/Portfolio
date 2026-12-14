@@ -352,6 +352,7 @@
   if (find('.tool-deck')) tools(find('.tool-deck'));
   if (find('[data-save]')) library();
   if (find('.ed-share')) reader(find('.ed-share'));
-  if (find('[data-lab]')) exercise(find('[data-lab]'));
+  const lab = find('[data-lab]:not([data-caderno])');
+  if (lab) exercise(lab);
   all('[data-enhance]').forEach(el => { el.hidden = false; });
 })();
