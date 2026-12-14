@@ -5,7 +5,7 @@ DirectoryIndex index.html
   # Only the public index uses the local demo. Every real route keeps the private app.
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule ^(login|404|unauthorized|admin|gestao|carreira|rh|metas|copilot|avaliacao|feedback)(/[^.]*)?/?$ area.html [L]
+  RewriteRule ^(login|404|unauthorized|admin|gestao|meu-painel|carreira|rh|metas|copilot|avaliacao|feedback)(/[^.]*)?/?$ area.html [L]
 </IfModule>
 <IfModule mod_headers.c>
   Header always set X-Frame-Options "DENY"
