@@ -12,7 +12,7 @@
     <link rel="preload" as="font" href="/assets/fonts/cormorant-garamond-italic.woff2" type="font/woff2" crossorigin>
     <link rel="preload" as="image" href="/assets/obsidian-hero.jpg">
     <link rel="preload" as="image" href="/assets/prisma-optico.webp" fetchpriority="high">
-    <link rel="stylesheet" href="/assets/obsidian-prism.css?v=percurso-1">
+    <link rel="stylesheet" href="/assets/obsidian-prism.css?v=home-luz-1">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Creative Digital Lab — Tecnologia e marketing">
     <meta property="og:description" content="Conheça os projetos de tecnologia, design e marketing digital do Creative Digital Lab. Explore as demonstrações e leia os artigos do blog.">
@@ -66,6 +66,7 @@
       ]
     }</script>
     <script defer src="/assets/navigation.js?v=paginas-1"></script>
+    <script defer src="/assets/editorial.js?v=1"></script>
     <script defer src="/assets/legacy.js?v=paginas-1"></script>
   </head>
   <body class="obsidian-prism home">
@@ -123,21 +124,86 @@
       <section class="prism-hero" id="inicio" aria-labelledby="hero-title" tabindex="-1">
         <div class="wk-reference-masthead site-container" aria-label="Creative Digital Lab" role="group">
           <div class="optic" aria-hidden="true">
-            <i class="incidence"></i><i class="dispersion"></i><i class="facet"></i>
+            <i class="beam"></i><i class="refraction"></i><i class="glint"></i>
           </div>
           <p class="signature">Marketing e tecnologia</p>
-          <h1 id="hero-title" class="wk-reference-masthead__motto"><span>Tecnologia,</span> <span class="gesture">criatividade</span> <span>e inteligência</span> <em>em movimento.</em></h1>
+          <h1 id="hero-title" class="wk-reference-masthead__motto"><span>Tecnologia,</span> <em>criatividade e inteligência</em> <span>em movimento.</span></h1>
           <p class="wk-reference-masthead__description">Desenvolvo experiências digitais, sistemas e soluções inteligentes que conectam estratégia, design e tecnologia.</p>
           <div class="wk-reference-actions">
             <a href="/projetos/">Conheça meus projetos</a>
             <a href="/contato/">Entre em contato</a>
           </div>
-          <a class="scroll-link" href="#especialidades" aria-label="Conhecer especialidades"><span class="next-label">Especialidades</span> <span class="next-arrow" aria-hidden="true">↓</span></a>
+          <a class="scroll-link" href="#destaques">Projetos em destaque<span aria-hidden="true"></span></a>
         </div>
       </section>
-      <nav class="wk-expertise-band site-container" aria-label="Áreas de especialidade" id="especialidades">
+      <section class="selection editorial-paper" id="destaques" aria-labelledby="selected-title" tabindex="-1">
+        <div class="site-container">
+          <div class="selection-heading">
+            <h2 class="section-title" id="selected-title">Projetos <em>em destaque.</em></h2>
+            <a class="more" href="/projetos/">Ver todos os projetos</a>
+          </div>
+          <div class="selection-grid">
+            <article class="home-work leads" aria-labelledby="titulo-leads">
+              <figure class="ed-gallery" aria-label="Telas de Lead Intelligence AI">
+                <a class="work-screen" href="/demos/lead-intelligence/index.html" aria-label="Explorar estudo de caso de Lead Intelligence AI">
+                  <img alt="Importação de leads" width="963" height="594" loading="lazy" decoding="async" src="/assets/estudo-leads.webp" data-caption="Importação de leads">
+                  <img alt="Revisão de evidências" width="1280" height="800" loading="lazy" decoding="async" src="/assets/tela-auditoria.webp" data-caption="Revisão de evidências" hidden>
+                  <img alt="Base de conhecimento" width="1280" height="800" loading="lazy" decoding="async" src="/assets/tela-conhecimento.webp" data-caption="Base de conhecimento" hidden>
+                </a>
+                <figcaption>
+                  <h3 id="titulo-leads">Lead Intelligence AI</h3>
+                  <span class="ed-sr" data-caption-text aria-live="polite">Importação de leads</span>
+                  <div class="ed-tools" hidden data-enhance>
+                    <button type="button" data-prev class="ed-circle" aria-label="Tela anterior de Lead Intelligence AI" title="Tela anterior de Lead Intelligence AI"><svg class="ed-icon" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button type="button" data-next class="ed-circle" aria-label="Próxima tela de Lead Intelligence AI" title="Próxima tela de Lead Intelligence AI"><svg class="ed-icon" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button><button type="button" data-expand class="ed-circle" aria-label="Ampliar tela de Lead Intelligence AI" title="Ampliar tela de Lead Intelligence AI"><svg class="ed-icon" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
+                  </div>
+                </figcaption>
+              </figure>
+              <div class="project-caption">
+                <p>Em um lote de exemplo, veja quais cadastros precisam de revisão e o motivo de cada alerta.</p>
+                <div class="work-links">
+                  <a class="selected-work" href="/demos/lead-intelligence/index.html">Simular auditoria</a>
+                  <a href="/projetos/#lead-card-title" class="more">Sobre o projeto</a>
+                </div>
+              </div>
+            </article>
+            <article class="home-work marketing" aria-labelledby="titulo-marketing">
+              <figure class="ed-gallery" aria-label="Telas do Marketing OS">
+                <a class="work-screen" href="/demos/studio-visual/index.html" aria-label="Explorar estudo de caso do Marketing OS">
+                  <img alt="Painel de campanhas" width="1280" height="800" loading="lazy" decoding="async" src="/assets/marketing-os-painel.webp" data-caption="Painel de campanhas">
+                  <img alt="Estúdio Visual" width="1280" height="800" loading="lazy" decoding="async" src="/assets/marketing-os-editor.webp" data-caption="Estúdio Visual" hidden>
+                </a>
+                <figcaption>
+                  <h3 id="titulo-marketing">Marketing OS</h3>
+                  <span class="ed-sr" data-caption-text aria-live="polite">Painel de campanhas</span>
+                  <div class="ed-tools" hidden data-enhance>
+                    <button type="button" data-prev class="ed-circle" aria-label="Tela anterior de Marketing OS" title="Tela anterior de Marketing OS"><svg class="ed-icon" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button type="button" data-next class="ed-circle" aria-label="Próxima tela de Marketing OS" title="Próxima tela de Marketing OS"><svg class="ed-icon" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button><button type="button" data-expand class="ed-circle" aria-label="Ampliar tela do Marketing OS" title="Ampliar tela do Marketing OS"><svg class="ed-icon" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
+                  </div>
+                </figcaption>
+              </figure>
+              <div class="project-caption">
+                <p>Organize palavras-chave, crie a página da campanha e acompanhe os resultados no painel.</p>
+                <div class="work-links">
+                  <a class="selected-work" href="/demos/studio-visual/index.html">Ver estudo de caso</a>
+                  <a href="/studio-visual/" class="more" target="_blank" rel="noopener noreferrer">Abrir plataforma</a>
+                </div>
+              </div>
+            </article>
+          </div>
+          <a href="/projetos/#projeto-cda" class="home-cda">
+            <span class="kicker">Projeto integrador</span>
+            <span>CDA <em>· Ciclo de Desempenho e Avaliação</em></span>
+            <span class="more">Conhecer o CDA</span>
+          </a>
+          <dialog class="ed-lightbox" aria-labelledby="ed-screen-title">
+            <div class="ed-bar"><strong id="ed-screen-title" aria-live="polite">Galeria</strong><button type="button" data-close class="ed-circle" aria-label="Fechar galeria" title="Fechar galeria"><svg class="ed-icon" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+            <div class="ed-viewport" role="region" aria-label="Tela ampliada" tabindex="-1"></div>
+            <div class="ed-tools"><button type="button" data-prev class="ed-circle" aria-label="Tela anterior" title="Tela anterior"><svg class="ed-icon" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button class="ed-zoom" type="button" data-zoom aria-pressed="false">Ampliar</button><button type="button" data-next class="ed-circle" aria-label="Próxima tela" title="Próxima tela"><svg class="ed-icon" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div>
+          </dialog>
+        </div>
+      </section>
+      <nav class="wk-expertise-band site-container" aria-labelledby="titulo-areas" id="especialidades">
         <div class="expertise-intro">
-          <p class="wk-expertise-band__title">Minhas especialidades</p>
+          <h2 class="section-title" id="titulo-areas">Minhas <em>especialidades.</em></h2>
           <a class="more" href="/competencias/">Ver competências</a>
         </div>
         <div class="wk-expertise-band__grid">
@@ -149,46 +215,31 @@
           <a href="/experiencia/"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1"></circle></svg><strong>Estratégia Digital</strong><small>Negócios e performance</small></a>
         </div>
       </nav>
-      <section class="selection editorial-paper" aria-labelledby="selected-title">
+      <aside class="home-edition editorial-paper" aria-labelledby="edicao-titulo">
         <div class="site-container">
           <div class="selection-heading">
-            <h2 class="section-title" id="selected-title">Projetos <em>em destaque.</em></h2>
-            <a class="more" href="/projetos/">Ver todos os projetos</a>
+            <h2 class="section-title" id="edicao-titulo">Do <em>blog.</em></h2>
+            <a class="more" href="/blog/">Todos os artigos</a>
           </div>
-          <div class="selection-grid">
-            <a class="selected-work" href="/demos/lead-intelligence/index.html">
-              <div class="project-cover intake">
-                <img alt="" width="963" height="594" loading="lazy" decoding="async" src="/assets/estudo-leads.webp">
-              </div>
-              <div class="project-caption">
-                <h3>Lead Intelligence AI</h3>
-                <p>Validação e auditoria de leads com inteligência artificial.</p>
-                <span class="more">Ver demonstração</span>
-              </div>
+          <div class="reading-grid">
+            <a class="front-story" href="/blog/do-formulario-ao-crm/">
+              <div class="reading-art"><img src="/assets/percurso.webp" alt="" width="1280" height="853" loading="lazy" decoding="async"></div>
+              <p class="kicker">Automação · 2 min</p>
+              <h3>O formulário confirmou. <em>O lead chegou ao CRM?</em></h3>
+              <span class="more">Ler artigo</span>
             </a>
-            <a class="selected-work" href="/demos/studio-visual/index.html">
-              <div class="project-cover studio">
-                <img alt="" width="1316" height="557" loading="lazy" decoding="async" src="/assets/estudo-studio.webp">
-              </div>
-              <div class="project-caption">
-                <h3>Marketing OS</h3>
-                <p>Pesquisa, criação de páginas e análise de campanhas.</p>
-                <span class="more">Conhecer a plataforma</span>
-              </div>
+            <a class="front-story" href="/blog/quando-dividir-uma-pagina/">
+              <div class="reading-art"><img src="/assets/dobras.webp" alt="" width="1280" height="853" loading="lazy" decoding="async"></div>
+              <p class="kicker">Design · 2 min</p>
+              <h3>Quando vale dividir <em>uma página em duas?</em></h3>
+              <span class="more">Ler artigo</span>
             </a>
-          </div>
-        </div>
-      </section>
-      <aside class="home-edition" aria-labelledby="article-title">
-        <div class="site-container">
-          <img class="art" src="/assets/orbita.svg" alt="" width="960" height="720" decoding="async" loading="lazy">
-          <div>
-            <p class="lab-eyebrow">Blog <span>Automação · 2 min de leitura</span></p>
-            <h2 id="article-title"><a href="/blog/do-formulario-ao-crm/">O formulário confirmou. <em>O lead chegou ao CRM?</em></a></h2>
-          </div>
-          <div class="reading-links">
-            <a class="more" href="/blog/do-formulario-ao-crm/">Ler artigo</a>
-            <a class="more" href="/blog/">Mais artigos</a>
+            <a class="front-story" href="/blog/utms-de-campanha/">
+              <div class="reading-art"><img src="/assets/espectro.webp" alt="" width="1280" height="853" loading="lazy" decoding="async"></div>
+              <p class="kicker">Dados · 2 min</p>
+              <h3>UTMs que ainda fazem sentido <em>no fim do mês</em></h3>
+              <span class="more">Ler artigo</span>
+            </a>
           </div>
         </div>
       </aside>

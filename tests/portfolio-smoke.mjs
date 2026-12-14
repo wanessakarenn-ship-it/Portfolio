@@ -167,6 +167,18 @@ check('Home connects directly to both demos, the gallery and the skills page',()
  assert.deepEqual(demos,['/demos/lead-intelligence/index.html','/demos/studio-visual/index.html']);
  for(const route of ['/competencias/','/projetos/','/blog/'])assert.ok(main.includes('href="'+route+'"'));
 });
+check('Home showcases the two current interfaces, CDA and three separate reads',()=>{
+ const content=home.split('<main')[1].split('</main>')[0];
+ assert.equal((content.match(/class="ed-gallery"/g)||[]).length,2);
+ assert.ok(content.includes('href="#destaques"')&&content.includes('href="/projetos/#projeto-cda"'));
+ assert.ok(content.indexOf('id="destaques"')<content.indexOf('id="especialidades"'));
+ for(const file of ['marketing-os-painel.webp','marketing-os-editor.webp'])
+   assert.ok(content.includes('src="/assets/'+file+'"'),file);
+ assert.ok(!content.includes('/assets/estudo-studio.webp'));
+ const reads=new Set([...content.matchAll(/class="front-story" href="([^"]+)"/g)].map(m=>m[1]));
+ assert.equal(reads.size,3);
+ for(const path of reads)assert.ok(path.startsWith('/blog/')&&pages.get(path)?.includes('BlogPosting'),path);
+});
 check('Experience periods and links to formative positions',()=>{
  const dates={
    '/experiencia/':['2026-05','2026-12'],

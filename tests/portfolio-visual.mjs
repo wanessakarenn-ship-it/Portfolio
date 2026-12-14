@@ -162,6 +162,28 @@ for(const width of widths){
      }));
      if(!usable) errors.push(width+'px: next links on '+route);
    }
+   if(route==='/' && [390,1440].includes(width)){
+     const box=page.locator('dialog.ed-lightbox');
+     for(const gallery of await page.locator('.home-work .ed-gallery').all()){
+       const shown=gallery.locator('img:not([hidden])');
+       const first=await shown.getAttribute('src');
+       await gallery.locator('[data-next]').click();
+       const next=await shown.getAttribute('src');
+       const expand=gallery.locator('[data-expand]');
+       await expand.click();
+       const preview=box.locator('.ed-viewport img');
+       if(first===next || !await box.isVisible() || await preview.getAttribute('src')!==next)
+         errors.push(width+'px: featured gallery did not open the selected image');
+       await page.keyboard.press('ArrowLeft');
+       if(await preview.getAttribute('src')!==first)errors.push(width+'px: gallery keyboard navigation');
+       await box.locator('[data-zoom]').click();
+       if(await box.locator('[data-zoom]').getAttribute('aria-pressed')!=='true')
+         errors.push(width+'px: gallery zoom');
+       await page.keyboard.press('Escape');
+       await box.waitFor({state:'hidden'});
+       if(!await expand.evaluate(el=>el===document.activeElement))errors.push(width+'px: gallery focus');
+     }
+   }
    if(route==='/formacao/') {
      const study = page.locator('.study-nav a');
      if(await study.count()!==4 || await page.locator('.study-nav [aria-current="location"]').count()!==1)
