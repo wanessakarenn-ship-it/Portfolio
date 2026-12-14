@@ -9,5 +9,12 @@
       "type": "streamable-http",
       "url": "https://creativedigitallab.com.br/mcp/"
     }
-  ]
+  ],
+  "endpoint": "https://creativedigitallab.com.br/mcp/",
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "protocolVersion": "2025-11-25"
 }

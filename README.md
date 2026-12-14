@@ -42,7 +42,9 @@ Mantenha o rodapé, as redes em `/contato/` e o JSON-LD de Organization em sincr
 
 Ao alterar páginas e artigos, mantenha `sitemap.xml`, `llms.txt` e a seleção de destaques em `index.md` atualizados. A negociação de Markdown para a capa e os cabeçalhos Link e Vary usam a configuração Apache/LiteSpeed na raiz. O servidor local simples entrega apenas os arquivos estáticos. Use PHP 8 para testar `/mcp/`.
 
-A ferramenta `consultar_catalogo` retorna exclusivamente o texto público de `llms.txt`, via WebMCP em navegadores compatíveis ou por MCP sobre HTTP. Não há escrita, sessão, argumentos ou acesso aos aplicativos. Confira a descoberta em `/.well-known/ai-catalog.json` e `/.well-known/mcp/server-card.json`. O endpoint aceita POST JSON-RPC, com GET 405 por não oferecer fluxo de eventos.
+O rodapé da página inicial oferece atalhos internacionais `/about/`, `/contact/`, `/terms/` e `/privacy/` com redirecionamento permanente para os endereços originais em português. Em servidores estáticos sem regras de reescrita há páginas de redirecionamento equivalentes. A organização informa somente o país na localização pública.
+
+O botão Índice em texto abre o catálogo mesmo sem JavaScript e oferece a ação declarativa WebMCP `abrir_indice`. A ferramenta `consultar_catalogo` retorna exclusivamente o texto público de `llms.txt`, via WebMCP em navegadores compatíveis ou por MCP sobre HTTP. Não há escrita, sessão, argumentos ou acesso aos aplicativos. Confira a descoberta em `/.well-known/ai-catalog.json` e `/.well-known/mcp/server-card.json`. O endpoint aceita POST JSON-RPC, com GET 405 por não oferecer fluxo de eventos.
 
 ## Interações editoriais
 
