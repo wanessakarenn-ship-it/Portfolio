@@ -13,7 +13,7 @@ O portfólio usa documentos HTML independentes no domínio [creativedigitallab.c
 - `/sobre/`, `/competencias/`, `/servicos/`, `/estudio/` e `/contato/` têm endereços próprios.
 - `/experiencia/` abre a ficha do Grupo BC Energia. Os caminhos `softex/`, `box-comunicacao/`, `ifg/`, `ciag3/` e `soub-digital/` dentro dessa pasta apresentam a residência, o estágio e as demais experiências. Sincronize as opções de navegação ao acrescentar uma organização.
 - `/formacao/` e `/certificacoes/` separam o percurso acadêmico, os cursos e a validação das credenciais. O histórico identifica as credenciais vencidas. A página de competências liga oito áreas à formação, aos projetos e às experiências.
-- `/blog/` apresenta o índice e três artigos. Os endereços podem ser compartilhados individualmente.
+- `/blog/` apresenta o índice e 15 artigos. Os endereços podem ser compartilhados individualmente.
 
 ## Manutenção
 
@@ -30,9 +30,19 @@ Os caminhos internos começam em `/`. Sirva a raiz com `python3 -m http.server 4
 
 ## Medição das páginas públicas
 
-O script local `/assets/gtm-public.js?v=1` inicializa o contêiner `GTM-5GL9ZX7W` no domínio de produção. Ao criar uma página pública, mantenha uma cópia do elemento no `head`. O redirecionamento de `/STUDIO%20VISUAL/` conta a visita no destino. Exclua sempre `studio-visual/pessoal/`, `lead-intelligence/entrar/` e a área autenticada do CDA.
+O script local `/assets/gtm-public.js?v=2` inicializa o contêiner `GTM-5GL9ZX7W` no domínio de produção. Ao criar uma página pública, mantenha uma cópia do elemento no `head`. O redirecionamento de `/STUDIO%20VISUAL/` conta a visita no destino. Exclua sempre `studio-visual/pessoal/`, `lead-intelligence/entrar/` e a área autenticada do CDA.
 
-O carregador define o consentimento inicial de armazenamento analítico e publicitário, dados de anúncios e personalização como negado. A medição pode enviar sinais sem cookies. O site não concede consentimento automaticamente. As demonstrações interativas abrem a medição num quadro isolado que recebe apenas o caminho público fixo, sem acesso ao documento do aplicativo, aos parâmetros, às planilhas ou às conversas. As telas internas das demonstrações não geram visualizações adicionais.
+O carregador define o consentimento inicial de armazenamento analítico e publicitário, dados de anúncios e personalização como negado. A medição pode enviar sinais sem cookies. O site não concede consentimento automaticamente. As demonstrações interativas abrem a medição num quadro isolado que recebe apenas o caminho público fixo e as quatro escolhas de consentimento, sem acesso ao documento do aplicativo, aos parâmetros, às planilhas ou às conversas. As telas internas das demonstrações não geram visualizações adicionais.
+
+O aviso oferece recusa, aceitação ou seleção individual. A escolha fica em `cdl.consent.v1` por até 180 dias no navegador. O carregador envia o padrão negado antes de carregar o contêiner e aplica a decisão válida via `consent update`. O rodapé e `/privacidade/` permitem rever a decisão. As demonstrações têm um botão próprio. Teste as combinações em `tests/consent.mjs`, que intercepta as solicitações e não registra visitas reais.
+
+## Identidade e catálogo público
+
+Mantenha o rodapé, as redes em `/contato/` e o JSON-LD de Organization em sincronia. Os destinos oficiais não usam parâmetros de campanha. O site informa que os valores dos serviços dependem do escopo. O atalho de e-mail usa o endereço público do estúdio.
+
+Ao alterar páginas e artigos, mantenha `sitemap.xml`, `llms.txt` e a seleção de destaques em `index.md` atualizados. A negociação de Markdown para a capa e os cabeçalhos Link e Vary usam a configuração Apache/LiteSpeed na raiz. O servidor local simples entrega apenas os arquivos estáticos. Use PHP 8 para testar `/mcp/`.
+
+A ferramenta `consultar_catalogo` retorna exclusivamente o texto público de `llms.txt`, via WebMCP em navegadores compatíveis ou por MCP sobre HTTP. Não há escrita, sessão, argumentos ou acesso aos aplicativos. Confira a descoberta em `/.well-known/ai-catalog.json` e `/.well-known/mcp/server-card.json`. O endpoint aceita POST JSON-RPC, com GET 405 por não oferecer fluxo de eventos.
 
 ## Interações editoriais
 
@@ -53,4 +63,4 @@ Para atualizar apenas a demonstração, use `npm run build:demo` no projeto priv
 
 A revisão visual vem antes da incorporação a `main`. Após aprovação, confira os endereços no domínio, os links de retorno, o menu e o blog. O ponto de recuperação anterior a esta mudança é a branch [backup/studio-53f91a7](https://github.com/wanessakarenn-ship-it/Portfolio/tree/backup/studio-53f91a7). Para desfazer a publicação, reverta o commit de integração em outra revisão, preservando as mudanças posteriores.
 
-[LinkedIn](https://www.linkedin.com/in/karen-pacheco-b70264272/) · [GitHub](https://github.com/wanessakarenn-ship-it) · [WhatsApp](https://wa.me/5562993079183)
+[Instagram](https://www.instagram.com/karenn.520/) · [Facebook](https://www.facebook.com/WanessaKarenn) · [LinkedIn](https://www.linkedin.com/in/karen-pacheco-b70264272/) · [GitHub](https://github.com/wanessakarenn-ship-it) · [WhatsApp](https://wa.me/5562993079183)

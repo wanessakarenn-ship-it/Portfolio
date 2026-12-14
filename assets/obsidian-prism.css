@@ -1732,3 +1732,43 @@ main > .lab-hero > .site-container.section-intro {
 .ed-related a::after { content: " →"; }
 .lab-choices [data-long] { display: block; font: 425 .93rem/1.5 var(--sans); padding-top: 8px; color: #514362; }
 @media(min-width: 600px) { .lab-choices [data-long] { display: none; } }
+
+/* Rodapé institucional e controles de privacidade */
+footer .studio-footer {
+  display:grid; grid-template-columns:auto 1fr; gap:2px 32px;
+  padding-block:clamp(26px,3vw,42px);
+}
+.studio-signature { display:flex; grid-row:1/3; align-items:center; gap:16px; }
+.studio-signature p { color:var(--muted); }
+.studio-footer nav { display:flex; flex-wrap:wrap; gap:0 clamp(15px,1.9vw,30px); justify-content:flex-end; }
+.studio-footer nav:last-child { font-size:.8125rem; color:var(--muted); }
+.studio-footer nav a,.studio-footer button:not([hidden]) {
+  display:inline-flex; align-items:center; gap:5px; min-height:44px; padding:4px 0;
+  color:inherit; background:none; border:0; font:inherit; cursor:pointer;
+}
+.studio-footer nav :is(button,a):hover { color:var(--champagne); }
+.studio-footer [href*="instagram.com"]::after,.studio-footer [href*="facebook.com"]::after {
+  content:"↗"; color:var(--lavender); font-size:1.05em;
+}
+.policy { padding-block:var(--section); display:grid; grid-template-columns:1fr 1.1fr; gap:var(--section); }
+.policy header { align-self:start; position:static; }
+.policy header p:last-child { font:var(--meta); margin-top:24px; }
+.policy .section-title { max-width:13ch; }
+.policy > div { max-width:66ch; color:var(--muted); overflow-wrap:anywhere; line-height:1.7; }
+.policy > div > * + * { margin-top:1em; }
+.policy h2 { font:500 clamp(1.8rem,2.5vw,2.5rem)/1.12 var(--display); color:var(--ivory); margin-top:1.5em; }
+.policy a { color:var(--ivory); font-weight:600; }
+.policy a:hover { color:var(--champagne); }
+.policy button[hidden],.studio-footer button[hidden] { display:none; }
+@media (max-width:970px) {
+  footer .studio-footer,.policy { grid-template-columns:1fr; }
+  .studio-footer nav { justify-content:flex-start; }
+  .studio-signature { grid-row:auto; margin-bottom:12px; }
+  .policy { gap:30px; }
+}
+@media (max-width:540px) {
+  .studio-footer nav { display:grid; grid-template-columns:1fr 1fr; column-gap:12px; }
+  .studio-footer nav a { justify-content:flex-start; }
+  .studio-footer button { text-align:left; }
+  .policy .section-title { font-size:clamp(2.5rem,11vw,3.5rem); }
+}

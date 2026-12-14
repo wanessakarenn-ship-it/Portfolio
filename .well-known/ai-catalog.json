@@ -1,0 +1,10 @@
+{
+  "specVersion": "1.0",
+  "entries": [
+    {
+      "identifier": "urn:air:creativedigitallab.com.br:mcp:catalogo",
+      "type": "application/mcp-server-card+json",
+      "url": "https://creativedigitallab.com.br/.well-known/mcp/server-card.json"
+    }
+  ]
+}

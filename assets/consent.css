@@ -1,0 +1,42 @@
+:host { all: initial; color-scheme: dark; --surface:#191621; --ink:#f5f0eb; --soft:#d6cedf; --tint:#d8c7eb; }
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+aside,dialog,.reopen,[role=status] {
+  position:fixed; z-index:2147483646; margin:0; color:var(--ink); background:var(--surface);
+  border:1px solid #c9b5dd3d; border-radius:20px; box-shadow:0 16px 64px #07060c61;
+  font:400 14px/1.5 Inter,system-ui,sans-serif; text-align:left;
+}
+aside,dialog {
+  padding:clamp(18px,2vw,26px); width:min(480px,calc(100% - 28px)); max-height:calc(100dvh - 36px);
+  overflow:auto; overscroll-behavior:contain;
+}
+aside,.reopen,[role=status] {
+  bottom:max(14px,env(safe-area-inset-bottom)); left:max(14px,env(safe-area-inset-left));
+}
+dialog { inset:0; margin:auto; width:min(535px,calc(100% - 28px)); }
+dialog::backdrop { background:#06050bc9; }
+.heading { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+h2 { margin:0; font:500 21px/1.2 Inter,system-ui,sans-serif; letter-spacing:-.035em; }
+p { color:var(--soft); margin:10px 0 16px; }
+a { color:var(--tint); text-underline-offset:3px; }
+button,a,input { touch-action:manipulation; }
+button { cursor:pointer; background:var(--tint); color:#18121e; font:600 13px/1.3 Inter,system-ui,sans-serif;
+  border:0; padding:10px 13px; min-height:44px; border-radius:14px; }
+button:hover { background:#f3e6ff; color:#201827; }
+.actions { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; }
+.close,.subtle,.save { background:#363042; color:var(--ink); }
+.close { font-size:22px; padding:0; min-width:44px; }
+.reopen,[role=status] { padding:9px 16px; font-size:13px; border-radius:18px; }
+[role=status] { pointer-events:none; max-width:calc(100% - 28px); bottom:max(66px,env(safe-area-inset-bottom)); }
+label { display:flex; gap:12px; padding:9px 0; cursor:pointer; color:var(--soft); }
+b { display:block; color:var(--ink); }
+input { flex:none; width:20px; height:20px; margin:2px 0; accent-color:var(--tint); }
+:focus-visible { outline:3px solid #efc79b; outline-offset:3px; }
+@media (max-width:490px) {
+  .actions { grid-template-columns:1fr 1fr; }
+  .subtle,.save { grid-column:1/-1; }
+  h2 { font-size:19px; }
+  aside,dialog { font-size:13px; }
+  button { padding:10px 6px; }
+}
+@media print { :host { display:none; } }

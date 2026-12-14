@@ -1,3 +1,4 @@
+import {checkConsent} from "./consent.mjs";
 import {chromium} from 'playwright';
 import {checkNotebook} from './caderno.mjs';
 import {checkLeadDemo} from './lead-demo.mjs';
@@ -530,6 +531,7 @@ if(await leadLink.getAttribute('href')!=='https://example.test/' ||
 }
 await checkLeadDemo(browser,base,ignoreHTTPSErrors);
 await checkDemo(browser,base,ignoreHTTPSErrors);
+await checkConsent(browser,base);
 await browser.close();
 if(errors.length){console.error('FAIL',errors.join('\n'));process.exitCode=1;}
 else console.log('PASS all 7 viewport checks');
