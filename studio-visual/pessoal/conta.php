@@ -233,6 +233,11 @@ try {
     }
     if($action==='check')result(['active'=>true,'remaining'=>min($_SESSION['last']+3600,$_SESSION['born']+43200)-time()]);
     $_SESSION['last']=time();
+    if(str_starts_with($action,'forms')){
+        define('MOS_ACCOUNT',true);
+        require dirname(__DIR__).'/formulario.php';
+        exit;
+    }
     if(str_starts_with($action,'social')){
         define('MOS_ACCOUNT',true);
         require __DIR__.'/redes.php';
