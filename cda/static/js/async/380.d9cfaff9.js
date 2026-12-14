@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkcda_frontend=self.webpackChunkcda_frontend||[]).push([["380"],{8095(n,e,c){c.d(e,{NineBoxConfigPage:()=>o});var a=c(4848),f=c(5787);function o(){return(0,a.jsx)(f.CiclosPage,{config:!0})}}}]);
