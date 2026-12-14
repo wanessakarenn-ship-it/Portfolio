@@ -89,7 +89,7 @@ check('Lead Intelligence opens an offline demo with separate access for the team
  assert.ok(rootPage.includes("connect-src 'none'"));
  assert.ok(rootPage.includes('href="/lead-intelligence/entrar/"'));
  assert.ok(lead.includes('href="/lead-intelligence/"'));
- const demo=rootPage+read('lead-intelligence/demo.js')+read('lead-intelligence/planilha.js');
+ const demo=rootPage+read('lead-intelligence/demo.js')+read('lead-intelligence/planilha.js')+read('lead-intelligence/conversas.js');
  assert.doesNotMatch(demo,/firebase|localStorage|sessionStorage|indexedDB|XMLHttpRequest|fetch[(]|sendBeacon|run[.]app|_next/i);
  assert.ok(read('lead-intelligence/demo.css').includes('.stats'));
 });
