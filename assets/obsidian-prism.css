@@ -244,50 +244,23 @@ main { flex: 1; }
   border-radius: 32px; font: 500 .95rem/1.4 var(--sans); letter-spacing: -.015em; color: var(--amethyst); background: #4b3d6010; }
 .choices a:hover { background: #4b3d6021; }
 .choices a[aria-current] { background: var(--obsidian); color: var(--ivory); }
-/* Abertura · a fotografia cobre o fundo. O prisma mantém a sua proporção. */
+/* Abertura · a planta, os livros e o prisma pertencem à mesma cena. */
 #inicio {
   display: grid; align-items: center; position: relative; isolation: isolate; overflow: clip;
   min-height: clamp(624px,83svh,920px);
   padding-block: calc(var(--header) + clamp(42px,5.6svh,86px)) clamp(68px,9svh,125px);
-  background:
-    linear-gradient(90deg,#07060afc,#09080df2 28%,#0c0a12ac 68%,#130e1e78),
-    linear-gradient(180deg,#09090d 0%,#12101b63 39%,#0c0b12df 84%,#09090d 100%),
-    url("./obsidian-hero.jpg") center 56% / cover no-repeat var(--night);
+  background: radial-gradient(ellipse 54% 84% at 74% 53%, #18131f, var(--night));
 }
-#inicio::before {
-  content: ""; position: absolute; inset: 0; z-index: -2;
-  background: radial-gradient(ellipse 45% 71% at 82% 52%,#59487838,transparent 90%);
+.studio-scene {
+  position: absolute; z-index: -1; pointer-events: none;
+  width: min(92vw, max(1070px, 146svh), 1590px); height: auto;
+  top: 50%; left: calc(50% + min(4vw, 62px)); transform: translate(-50%, -50%);
+  mask-image:
+    linear-gradient(90deg, transparent, #0003 19%, #0004 41%, #0006 48%, #0009 51%, #000 61% 92%, transparent),
+    linear-gradient(transparent, #000e 23%, #000 50% 79%, transparent);
+  mask-composite: intersect;
 }
 .wk-reference-masthead { position: relative; }
-.optic {
-  position: absolute; pointer-events: none; z-index: -1;
-  top: 47%; right: -3.6%; width: 49%; aspect-ratio: 1402 / 1122;
-  transform: translateY(-50%); mix-blend-mode: screen;
-  background: url("./prisma-optico.webp") center / contain no-repeat;
-}
-.optic > i { position: absolute; display: block; pointer-events: none; }
-.beam {
-  width: 78%; height: 43%; top: 56%; right: 78%;
-  background: conic-gradient(from 222deg at 91% 44%, transparent 0deg,
-    #b279ff1c 8deg,#b49afc66 13deg,#b5d8ffac 15deg,#fff9d5ec 16deg,
-    #ffd6ac80 17deg,#ae54482c 21deg,transparent 28deg);
-  mask-image: radial-gradient(ellipse 52% 68% at 91% 44%,black,transparent);
-  filter: blur(3px);
-}
-.refraction {
-  width: 92%; height: 102%; top: -27%; left: 88%;
-  background: conic-gradient(from 24deg at 2% 54%,transparent 0deg,#9868df32 12deg,
-    #c2a6ff6b 18deg,#9eb3ff26 24deg,#95dfff82 31deg,#e4d5fbd9 33deg,
-    #ffe3b9e0 34deg,#f4b98963 38deg,#fd896c31 43deg,transparent 49deg);
-  mask-image: radial-gradient(ellipse 52% 64% at 2% 54%,black 6%,transparent);
-  filter: blur(4px);
-}
-.glint {
-  width: 26%; aspect-ratio: 1; left: 89.7%; top: 27.6%; transform: translate(-50%,-50%) rotate(-22deg);
-  background: radial-gradient(ellipse 48% 1% at center,#fff,#ade3ff40 60%,transparent),
-    radial-gradient(ellipse 1.4% 34% at center,#fff,transparent),
-    radial-gradient(ellipse closest-side,#fff9ef 0%,#ffce9580 9%,#cda6ff21 38%,transparent);
-}
 .signature {
   display: flex; align-items: center; gap: 12px; margin-bottom: clamp(24px,2.2vw,36px);
   color: #e4c19e; font: 500 .78rem/1.5 var(--mono); letter-spacing: .11em; text-transform: uppercase;
@@ -323,6 +296,11 @@ main { flex: 1; }
   position: absolute; right: 0; bottom: 2px; min-height: 50px; display: flex; gap: 16px; align-items: center;
   color: #e1d8eb; font: var(--meta); letter-spacing: .09em; text-transform: uppercase;
 }
+/* A sombra acompanha o atalho quando o reflexo da mesa muda de posição. */
+.scroll-link::before {
+  content: ""; position: absolute; inset: -110% -60%; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse closest-side, #0a0911bd, #0a091199 40%, transparent 100%);
+}
 .scroll-link span { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #ede7df19; }
 .scroll-link span::after {
   content: ""; width: 20px; height: 20px; background: currentColor;
@@ -334,10 +312,19 @@ main { flex: 1; }
   .wk-reference-masthead__description { width: 53%; }
   .wk-reference-actions a { font-size: .89rem; min-height: 50px; }
   .wk-reference-actions a:first-child { gap: 12px; padding-inline: 18px; }
-  .optic { top: 42%; }
 }
 @media (max-width: 759px) {
-  #inicio { min-height: 0; padding-block: calc(var(--header) + 36px) 28px; background-position: center,center,60% 60%; }
+  #inicio {
+    --scene-height: min(89vw, 462px);
+    min-height: 0; padding-block: calc(var(--header) + 36px) calc(.95 * var(--scene-height));
+  }
+  .studio-scene {
+    width: calc(2 * var(--scene-height)); top: auto; bottom: 0; left: 50%;
+    transform: translateX(-71%);
+    mask-image:
+      linear-gradient(90deg, transparent 29%, #000 50% 93%, transparent),
+      linear-gradient(transparent 1%, #000 21% 79%, transparent);
+  }
   .wk-reference-masthead { display: flex; flex-direction: column; max-width: 530px; }
   .signature { margin-bottom: 20px; font-size: .69rem; letter-spacing: .08em; gap: 8px; }
   .signature::before { width: 13px; height: 13px; }
@@ -347,7 +334,6 @@ main { flex: 1; }
   .wk-reference-actions a { font-size: .855rem; min-height: 46px; letter-spacing: -.02em; }
   .wk-reference-actions a:first-child { padding: 10px 14px; gap: 10px; }
   .wk-reference-actions a:last-child { padding-inline: 0 5px; gap: 4px; }
-  .optic { order: 1; width: min(86%,365px); align-self: center; position: relative; top: auto; right: auto; transform: none; margin: 12px auto 0; }
   .scroll-link { display: none; }
 }
 @media (max-width: 409px) {
@@ -362,15 +348,6 @@ main { flex: 1; }
   .wk-reference-actions a:first-child::after { content: none; }
   .wk-reference-actions { gap: 6px 10px; }
 }
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (min-width: 760px) {
-  .optic { pointer-events: auto; }
-  .wk-reference-masthead :is(.signature,h1,.wk-reference-actions) { width: fit-content; }
-  .glint, .refraction { transition: transform .65s, rotate .75s, opacity .7s; }
-  .refraction { transform-origin: 2% 54%; opacity: .78; }
-  .optic:hover .glint { transform: translate(-50%,-50%) rotate(-22deg) scale(1.15); }
-  .optic:hover .refraction { rotate: 5deg; opacity: 1; }
-}
-
 /* As telas e os controles pertencem ao mesmo projeto. */
 .selection-heading { display: flex; align-items: center; justify-content: space-between; gap: 6px 20px; margin-bottom: var(--band); }
 .selection-heading .more { flex-shrink: 0; }
@@ -1010,7 +987,7 @@ footer .site-container { display: flex; justify-content: space-between; flex-wra
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 @media print {
-  header.sticky, .skip-link, .scroll-link, .study-nav, .layer-study, .cover-object, .course-tools, .course-search, .course-empty, .optic { display: none; }
+  header.sticky, .skip-link, .scroll-link, .study-nav, .layer-study, .cover-object, .course-tools, .course-search, .course-empty, .studio-scene { display: none; }
   main > section:not(#inicio) > .site-container { padding: 20pt 0; }
   .read-next, .choices, .post-footer { display: none; }
   .credential-groups[hidden], .credential-group[hidden] { display: grid !important; }

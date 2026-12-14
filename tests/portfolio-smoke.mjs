@@ -349,18 +349,25 @@ check('Case links stay with their descriptions and actions with their project',(
   if(project!=='cda')assert.ok(card.split('class="project-tech"')[0].includes('href="/demos/'));
  }
 });
-check('Original prism photograph exists and is JPEG',()=>{
- const p=resolve(root,'assets/obsidian-hero.jpg');assert.ok(existsSync(p));
- const b=readFileSync(p);assert.equal(b[0],255);assert.equal(b[1],216);
- assert.ok(b.length>10000);assert.ok(html.includes('href="/assets/obsidian-hero.jpg"'));assert.ok(css.includes('url("./obsidian-hero.jpg")'));
+check('Home preloads the studio WebP and keeps the original JPEG for sharing',()=>{
+ const original=readFileSync(resolve(root,'assets/obsidian-hero.jpg'));
+ assert.equal(original[0],255);assert.equal(original[1],216);
+ assert.ok(original.length>10000);
+ assert.ok(home.includes('property="og:image" content="'+origin+'/assets/obsidian-hero.jpg"'));
+ const backdrop=readFileSync(resolve(root,'assets/obsidian-hero-luz.webp'));
+ assert.equal(backdrop.toString('ascii',0,4),'RIFF');
+ assert.equal(backdrop.toString('ascii',8,12),'WEBP');
+ assert.ok(backdrop.length<original.length);
+ assert.ok(home.includes('rel="preload" as="image" href="/assets/obsidian-hero-luz.webp"'));
+ assert.ok(home.includes('class="studio-scene" src="/assets/obsidian-hero-luz.webp"'));
+ assert.ok(!home.includes('href="/assets/obsidian-hero.jpg"'));
 });
-check('Decorative prism complements the full-width environment',()=>{
- const webp=readFileSync(resolve(root,'assets/prisma-optico.webp'));
- assert.equal(webp.toString('ascii',0,4),'RIFF');
- assert.equal(webp.toString('ascii',8,12),'WEBP');
- assert.ok(html.includes('class="optic" aria-hidden="true"'));
- assert.ok(css.includes('url("./prisma-optico.webp")'));
- assert.ok(html.includes('href="/assets/prisma-optico.webp"'));
+check('The plant, books and prism share a single decorative photograph',()=>{
+ const start=home.indexOf('<section class="prism-hero');
+ const hero=home.slice(start,home.indexOf('</section>',start));
+ assert.equal((hero.match(/<img\b/g)||[]).length,1);
+ assert.ok(hero.includes('alt="" fetchpriority="high"'));
+ assert.doesNotMatch(home+css,/prisma-optico\.webp|class="optic"/);
 });
 check('Obsidian styles linked and inline styles externalized',()=>{
  assert.ok(!html.includes('cdn.tailwindcss.com'));
