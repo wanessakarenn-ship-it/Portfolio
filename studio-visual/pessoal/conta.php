@@ -1,0 +1,234 @@
+<?php
+declare(strict_types=1);
+
+// A personal test workspace. Publishing privileges and provider tokens live elsewhere.
+ini_set('display_errors', '0');
+header('Content-Type: application/json; charset=utf-8');
+header('Cache-Control: private, no-store, max-age=0');
+header('X-Content-Type-Options: nosniff');
+header('X-Robots-Tag: noindex, nofollow, noarchive');
+header('Referrer-Policy: no-referrer');
+header("Content-Security-Policy: default-src 'none'; frame-ancestors 'none'");
+const MIB = 1048576;
+const EMPTY_SPACE = ['revision'=>0, 'values'=>[], 'versions'=>[]];
+
+function result(array $data, int $status=200): void {
+    $json = json_encode($data, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+    if (session_status() === PHP_SESSION_ACTIVE) session_write_close();
+    http_response_code($status);
+    echo $json;
+    exit;
+}
+function fail(string $detail, int $status=400): void {
+    result(['error'=>$detail], $status);
+}
+function loadFile(string $name, array $default=[]): array {
+    if (!file_exists($name)) return $default;
+    $content = file_get_contents($name);
+    if ($content === false) throw new RuntimeException();
+    return json_decode($content, true, 16, JSON_THROW_ON_ERROR);
+}
+function persist(string $name, array $value, int $limit=0): void {
+    $text = json_encode($value, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    if ($limit && strlen($text)>$limit) fail('Limite de armazenamento atingido. Faça uma cópia e reduza o conteúdo.',413);
+    $temp = $name.'.'.bin2hex(random_bytes(12));
+    if (file_put_contents($temp, $text, LOCK_EX)!==strlen($text) || !rename($temp,$name)) {
+        @unlink($temp);
+        throw new RuntimeException();
+    }
+}
+function ticket(): string {
+    return bin2hex(random_bytes(32));
+}
+function getString(array $input, string $key, int $max=256): string {
+    $s=$input[$key]??'';
+    if (!is_string($s) || strlen($s)>$max) fail('Confira os campos preenchidos.');
+    return $s;
+}
+function newPassword(string $password): string {
+    if (!preg_match('/^.{12,128}$/usD', $password) || trim($password)==='') fail('Use entre 12 e 128 caracteres na senha.');
+    $input=hash('sha256', $password);
+    $algo=defined('PASSWORD_ARGON2ID') ? PASSWORD_ARGON2ID : PASSWORD_BCRYPT;
+    return password_hash($input, $algo, $algo===PASSWORD_BCRYPT ? ['cost'=>12] : ['memory_cost'=>19456,'time_cost'=>3,'threads'=>1]);
+}
+function sessionFor(array $user): void {
+    if(!session_regenerate_id(true)) throw new RuntimeException();
+    $_SESSION=['owner'=>$user['version'],'born'=>time(),'last'=>time(),'csrf'=>ticket()];
+}
+function snapshot(array $user, string $file): void {
+    $data=loadFile($file,EMPTY_SPACE);
+    result(['active'=>true,'email'=>$user['email'],'csrf'=>$_SESSION['csrf'],'values'=>(object)$data['values'],'versions'=>(object)$data['versions']]);
+}
+function blockAttempts(string $file, bool $add): void {
+    $key=hash('sha256',$_SERVER['REMOTE_ADDR']??'unknown');
+    $recent=[];
+    foreach(loadFile($file) as $ip=>$row) if($row['since']>time()-900) $recent[$ip]=$row;
+    $row=$recent[$key]??['count'=>0,'since'=>time()];
+    if($row['count']>=10) fail('Muitas tentativas. Tente novamente em 15 minutos.',429);
+    if($add){
+        $row['count']++;
+        $recent[$key]=$row;
+        persist($file,array_slice($recent,-2000,null,true));
+    }
+}
+function imagePath(string $dir,string $id): string {
+    if(!preg_match('/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/iD',$id)) fail('Imagem inválida.');
+    return $dir.'/img-'.$id.'.json';
+}
+
+try {
+    // The read-only readiness check never resumes a session or serves workspace data.
+    $ready=$_SERVER['REQUEST_METHOD']==='GET' && ($_GET['ready']??'')==='1';
+    if(!$ready && $_SERVER['REQUEST_METHOD']!=='POST') fail('Use o acesso pessoal do Marketing OS.',405);
+    $dev=PHP_SAPI==='cli-server' && in_array($_SERVER['REMOTE_ADDR']??'', ['127.0.0.1','::1'],true);
+    $origin='https://creativedigitallab.com.br';
+    if($dev && preg_match('/^(localhost|127\.0\.0\.1):[0-9]{1,5}$/D',$_SERVER['HTTP_HOST']??'')) $origin='http://'.$_SERVER['HTTP_HOST'];
+    if(!$dev && (($_SERVER['HTTP_HOST']??'')!=='creativedigitallab.com.br'||empty($_SERVER['HTTPS'])||$_SERVER['HTTPS']==='off')) fail('Acesse a versão HTTPS.',403);
+    if(!$ready){
+        if(($_SERVER['HTTP_ORIGIN']??'')!==$origin || ($_SERVER['HTTP_X_MOS_CLIENT']??'')!=='pessoal' ||
+           strtolower(trim(explode(';',$_SERVER['CONTENT_TYPE']??'')[0]))!=='application/json') fail('Origem inválida.',403);
+        if((int)($_SERVER['CONTENT_LENGTH']??0)>12*MIB) fail('Tamanho máximo por envio excedido.',413);
+        $body=file_get_contents('php://input',false,null,0,12*MIB+1);
+        if($body===false || strlen($body)>12*MIB) fail('Requisição muito grande.',413);
+        $in=json_decode($body,true,12);
+        unset($body);
+        if(!is_array($in)) fail('Formato inválido.');
+        $action=getString($in,'action',32);
+    }
+
+    // All state and session files must stay outside the HTTP document root.
+    umask(0077);
+    $web=realpath($_SERVER['DOCUMENT_ROOT']);
+    if(!$web || $web==='/' || dirname($web)==='/') throw new RuntimeException();
+    $dir=dirname($web).'/.mos-space-v1';
+    if(!is_dir($dir) && !@mkdir($dir,0700) && !is_dir($dir)) throw new RuntimeException();
+    if(is_link($dir) || realpath($dir)!==$dir || !is_writable($dir)) throw new RuntimeException();
+    $account=$dir.'/owner.json';
+    $file=$dir.'/space.json';
+    $lock=fopen($dir.'/write.lock','c');
+    if(!$lock || !flock($lock, LOCK_EX)) throw new RuntimeException();
+    $user=loadFile($account);
+    $verification=__DIR__.'/activation.php';
+    $invite=is_file($verification)?require $verification:'';
+    $enabled=is_string($invite) && preg_match('/^[a-f0-9]{64}$/D',$invite);
+    if($ready) result(['ready'=>true,'setup'=>!$user && (bool)$enabled]);
+    $cookie='MOS_PERSONAL_V1';
+    $cookiePath='/studio-visual/pessoal/';
+    if($action==='state' && (!$user || !isset($_COOKIE[$cookie]))) result(['active'=>false,'setup'=>!$user && (bool)$enabled]);
+    if(!$user && $action!=='activate') fail('Use o convite para criar seu acesso pessoal.',401);
+    ini_set('session.use_strict_mode','1');
+    ini_set('session.use_only_cookies','1');
+    ini_set('session.use_trans_sid','0');
+    ini_set('session.gc_maxlifetime','43200');
+    ini_set('session.gc_probability','1');
+    ini_set('session.gc_divisor','100');
+    session_save_path($dir);
+    session_name($cookie);
+    session_set_cookie_params(['lifetime'=>0, 'path'=>$cookiePath,'secure'=>!$dev,'httponly'=>true,'samesite'=>'Strict']);
+    session_cache_limiter('');
+    if(!session_start()) throw new RuntimeException();
+
+    if(in_array($action,['activate','login','reset'],true)){
+        $ratelimit=$dir.'/attempts.json';
+        blockAttempts($ratelimit,false);
+        $email=strtolower(trim(getString($in,'email',254)));
+        $pass=getString($in,'password',512);
+        $code=trim(getString($in,'code',140));
+        if($action==='activate'){
+            if($user) fail('O convite já foi utilizado. Entre com e-mail e senha.',409);
+            if(!$enabled || !$code || !hash_equals($invite,hash('sha256',$code))){
+                blockAttempts($ratelimit,true);
+                fail('Convite inválido ou indisponível.',401);
+            }
+            if(!filter_var($email,FILTER_VALIDATE_EMAIL)) fail('Confira o e-mail.');
+            $recovery=getString($in,'recovery',64);
+            if(!preg_match('/^[a-f0-9]{64}$/D',$recovery)) fail('Gere um novo código de recuperação.');
+            $user=['email'=>$email,'password'=>newPassword($pass),'version'=>ticket(),'recovery'=>$recovery];
+            persist($account,$user);
+        } elseif($action==='reset'){
+            if(!hash_equals($user['email'],$email) || !hash_equals($user['recovery'],hash('sha256',$code))){
+                blockAttempts($ratelimit,true);
+                fail('E-mail ou código de recuperação incorreto.',401);
+            }
+            $next=getString($in,'recovery',64);
+            if(!preg_match('/^[a-f0-9]{64}$/D',$next)||hash_equals($user['recovery'],$next)) fail('Gere um novo código de recuperação.');
+            $user['recovery']=$next;
+            $user['version']=ticket();
+            $user['password']=newPassword($pass);
+            persist($account,$user);
+        } elseif(!password_verify(hash('sha256',$pass),$user['password']) || !hash_equals($user['email'],$email)){
+            blockAttempts($ratelimit,true);
+            fail('E-mail ou senha incorretos.',401);
+        }
+        sessionFor($user);
+        snapshot($user,$file);
+    }
+
+    $active=$user && isset($_SESSION['owner']) && hash_equals($user['version'],$_SESSION['owner']) &&
+        $_SESSION['last']>time()-3600 && $_SESSION['born']>time()-43200;
+    if(!$active){
+        if($action==='state')result(['active'=>false,'setup'=>!$user && (bool)$enabled]);
+        fail('Sessão encerrada. Entre novamente.',401);
+    }
+    if($action==='state'){$_SESSION['last']=time();snapshot($user,$file);}
+    if(!hash_equals($_SESSION['csrf'],getString($in,'csrf',128))) fail('A sessão mudou. Atualize a página.',403);
+    if($action==='logout'){
+        $_SESSION=[];
+        session_destroy();
+        setcookie($cookie,'',['expires'=>time()-86400,'path'=>$cookiePath,'secure'=>!$dev,'httponly'=>true,'samesite'=>'Strict']);
+        result(['ok'=>true]);
+    }
+    if($action==='check')result(['active'=>true,'remaining'=>min($_SESSION['last']+3600,$_SESSION['born']+43200)-time()]);
+    $_SESSION['last']=time();
+    if($action==='save'){
+        $changes=$in['changes']??null;
+        if(!is_array($changes)||!count($changes)||count($changes)>2000) fail('Conjunto de alterações inválido.');
+        $state=loadFile($file,EMPTY_SPACE);
+        $versions=[];
+        foreach($changes as $change){
+            if(!is_array($change)) fail('Registro inválido.');
+            $key=getString($change,'key',300);
+            if(!preg_match('/^[a-zA-Z][a-zA-Z0-9_:.~-]*$/D',$key)||in_array($key,['constructor','prototype','__proto__'],true)) fail('Identificador inválido.');
+            if(!array_key_exists('value',$change)||(!is_string($change['value'])&&$change['value']!==null)) fail('Registro inválido.');
+            $value=$change['value'];
+            $version=$state['versions'][$key]??0;
+            if(($state['values'][$key]??null)!==$value){
+                if(($change['version']??-1)!==$version) fail('O conteúdo mudou em outra janela. Baixe uma cópia e recarregue a página.',409);
+                if($value===null)unset($state['values'][$key]);
+                else $state['values'][$key]=$value;
+                $version=++$state['revision'];
+                $state['versions'][$key]=$version;
+            }
+            $versions[$key]=$version;
+        }
+        persist($file,$state,12*MIB);
+        result(['versions'=>(object)$versions]);
+    }
+    if($action==='images'){
+        $ids=[];
+        foreach(glob($dir.'/img-*.json')?:[] as $name)$ids[]=substr(basename($name),4,-5);
+        result(['ids'=>$ids]);
+    }
+    if($action==='image'||$action==='addImage'){
+        $path=imagePath($dir,getString($in,'id',36));
+        if($action==='image'){
+            if(!is_file($path))fail('Imagem indisponível.',404);
+            result(loadFile($path));
+        }
+        $mime=getString($in,'mime',20);
+        $encoded=getString($in,'data',7*MIB);
+        $bytes=base64_decode($encoded,true);
+        $types=['image/png'=>IMAGETYPE_PNG,'image/jpeg'=>IMAGETYPE_JPEG,'image/webp'=>IMAGETYPE_WEBP,'image/gif'=>IMAGETYPE_GIF];
+        $size=$bytes ? @getimagesizefromstring($bytes):false;
+        if(!$size || strlen($bytes)>5*MIB || !isset($types[$mime]) || $size[2]!==$types[$mime] || $size[0]*$size[1]>24000000) fail('Formato ou dimensões de imagem inválidos.');
+        if(file_exists($path))fail('Imagem já cadastrada.',409);
+        $usage=0;
+        foreach(glob($dir.'/img-*.json')?:[] as $f)$usage+=filesize($f);
+        if($usage+strlen($encoded)>68*MIB)fail('Biblioteca de imagens cheia.',413);
+        persist($path,['name'=>getString($in,'name',800),'createdAt'=>getString($in,'createdAt',40),'mime'=>$mime,'data'=>$encoded]);
+        result(['ok'=>true]);
+    }
+    fail('Operação desconhecida.',404);
+} catch (Throwable $e) {
+    result(['error'=>'A área pessoal está indisponível. Tente novamente em instantes.'],503);
+}
