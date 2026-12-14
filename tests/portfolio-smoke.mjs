@@ -26,7 +26,7 @@ check('Google Tag Manager once per public page, outside sign-in and personal wor
  }
  for(const doc of published) {
   const head=doc.split('</head>')[0];
-  assert.ok(head.includes('<script defer src="/assets/gtm-public.js?v=1" data-gtm="GTM-5GL9ZX7W"></script>'));
+  assert.ok(head.includes('<script defer src="/assets/gtm-public.js?v=2" data-gtm="GTM-5GL9ZX7W"></script>'));
   assert.equal((doc.match(/GTM-5GL9ZX7W/g)||[]).length,1);
   assert.doesNotMatch(doc,/googletagmanager\.com\/(gtm\.js|gtag\/js)/);
  }
@@ -325,12 +325,33 @@ check('Recovery uses official WK mark and six compact specialties',()=>{
  for(const phrase of ['Web e sistemas','Experiência e design','Engenharia de soluções','Inteligência aplicada','Processos e integrações','Negócios e performance'])assert.ok(hero.includes(phrase),phrase);
  assert.ok(!hero.includes('cdl-aurora'),'obsolete decorative SVG was not removed');
 });
+// O nome continua ausente da assinatura. As únicas exceções são os destinos oficiais.
+const socialProfiles=['https://www.instagram.com/karenn.520/','https://www.facebook.com/WanessaKarenn'];
+const studioAddress='creativedigitallabwanessakaren@gmail.com';
+const withoutDestinations=markup=>[...socialProfiles,studioAddress,'mailto:'+studioAddress].reduce(
+ (doc,destination)=>doc.replaceAll('"'+destination+'"','""'),markup);
+check('Public identity and privacy choices are linked on every page',()=>{
+ for(const [path,doc] of pages){
+  const footer=doc.match(/<footer>[\s\S]*?<\/footer>/)[0];
+  const data=JSON.parse(doc.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)[1]);
+  const studio=data['@graph'].find(node=>node['@type']==='Organization');
+  assert.deepEqual(studio.sameAs,socialProfiles,path);
+  assert.equal(studio.email,studioAddress,path);
+  assert.ok(studio.logo && studio.url===origin+'/' && studio.contactPoint.telephone===studio.telephone,path);
+  for(const url of socialProfiles) {
+    assert.ok(footer.includes('href="'+url+'" target="_blank" rel="noopener noreferrer"'),path);
+    if(path==='/contato/') assert.ok(doc.split('</main>')[0].includes('href="'+url+'"'),path);
+  }
+  assert.doesNotMatch(doc,/fbclid=/);
+  assert.ok(footer.includes('href="/privacidade/"') && footer.includes('href="/termos/"') && footer.includes('data-cdl-cookies'),path);
+ }
+});
 check('Institutional footers on the full site and personal bylines on blog posts',()=>{
  for(const [path,doc] of pages){
   const footers=doc.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/g)||[];
   assert.equal(footers.length,1,path);
   assert.ok(footers[0].includes('<p>© 2026 Creative Digital Lab.</p>'),path);
-  assert.doesNotMatch(footers[0],/wanessa|karen/i,path);
+  assert.doesNotMatch(withoutDestinations(footers[0]),/wanessa|karen/i,path);
   assert.ok(footers[0].includes('src="/assets/wk-editorial.svg"'),path);
   if(/^\/blog\/.+\/$/.test(path))assert.match(doc,/<p class="byline">Wanessa Karen /,path);
  }
@@ -340,7 +361,7 @@ check('Institutional footers on the full site and personal bylines on blog posts
 });
 check('First fold semantic and text requirements',()=>{
  assert.ok(home.includes('<p class="signature">Marketing e tecnologia</p>'));
- assert.doesNotMatch(home,/wanessa|karen|wk-reference-masthead__name/i);
+ assert.doesNotMatch(withoutDestinations(home),/wanessa|karen|wk-reference-masthead__name/i);
  assert.ok(home.includes('<title>Creative Digital Lab — Tecnologia e marketing</title>'));
  assert.ok(home.includes('property="og:title" content="Creative Digital Lab — Tecnologia e marketing"'));
  assert.ok(!html.includes('wk-reference-divider'));
@@ -436,6 +457,26 @@ check('Complete editorial covers, stable bookmarks and local exercises',()=>{
  assert.equal((gallery.match(/ data-caption="/g)||[]).length,6);
  assert.equal((html.match(/src="\/assets\/gravura-[^"]+\.svg"/g)||[]).length,6);
  assert.doesNotMatch(read('assets/editorial.js'),/fetch\(|sendBeacon\(|XMLHttpRequest|innerHTML/);
+});
+check('Public catalogue only covers published pages, including all posts',()=>{
+ const catalog=read('llms.txt'), markdown=read('index.md');
+ assert.ok(catalog.startsWith('# Creative Digital Lab\n\n> '));
+ for(const path of pages.keys()) if(/^\/blog\/.+\/$/.test(path)) assert.ok(catalog.includes(origin+path+')'),path);
+ for(const [,href] of (catalog+'\n'+markdown).matchAll(/\]\((https:[^)]+)\)/g)){
+  const url=new URL(href);
+  if(url.origin!==origin || url.pathname==='/llms.txt')continue;
+  assert.ok(pages.has(url.pathname),href);
+  if(url.hash)assert.ok(identifiers(pages.get(url.pathname)).includes(url.hash.slice(1)),href);
+ }
+ const card=JSON.parse(read('.well-known/mcp/server-card.json'));
+ assert.equal(card.remotes[0].url,origin+'/mcp/');
+ assert.equal(JSON.parse(read('.well-known/ai-catalog.json')).entries[0].url,origin+'/.well-known/mcp/server-card.json');
+ for(const path of ['assets/webmcp.js','mcp/index.php']) {
+  const source=read(path);
+  assert.match(source,/consultar_catalogo/);
+  assert.match(source,/llms\.txt/);
+ }
+ assert.match(read('robots.txt'),/Content-Signal: search=yes, ai-input=yes, ai-train=no/);
 });
 for(const [status,name,error] of checks)console.log(status+' '+name+(error?': '+error:''));
 if(checks.some(x=>x[0]==='FAIL'))process.exitCode=1;

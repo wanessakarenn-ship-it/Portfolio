@@ -1,0 +1,13 @@
+{
+  "name": "br.com.creativedigitallab/catalogo",
+  "title": "Creative Digital Lab",
+  "description": "Consulta somente de leitura aos projetos, serviços, canais de contato e artigos públicos do estúdio.",
+  "websiteUrl": "https://creativedigitallab.com.br/",
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://creativedigitallab.com.br/mcp/"
+    }
+  ]
+}

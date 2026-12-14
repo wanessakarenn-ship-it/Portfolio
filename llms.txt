@@ -1,0 +1,48 @@
+# Creative Digital Lab
+
+> Creative Digital Lab é um estúdio de tecnologia, design e marketing digital. O portfólio reúne produtos digitais, estudos de caso e artigos práticos em português.
+
+## Estúdio e serviços
+
+- [Página inicial](https://creativedigitallab.com.br/): projetos em destaque, especialidades e leituras selecionadas.
+- [Sobre](https://creativedigitallab.com.br/sobre/): trajetória profissional e áreas de atuação.
+- [Estúdio](https://creativedigitallab.com.br/estudio/): processo de trabalho e experimentação.
+- [Serviços](https://creativedigitallab.com.br/servicos/): desenvolvimento web, UX, marketing, automação, análise de dados e IA. Orçamento sob consulta.
+- [Contato](https://creativedigitallab.com.br/contato/): propostas e parcerias pelo e-mail creativedigitallabwanessakaren@gmail.com ou WhatsApp +55 62 99307-9183.
+- [Instagram](https://www.instagram.com/karenn.520/)
+- [Facebook](https://www.facebook.com/WanessaKarenn)
+
+## Projetos
+
+- [Lead Intelligence AI](https://creativedigitallab.com.br/projetos/#lead-card-title): organização e auditoria de leads com apoio de inteligência artificial.
+- [Marketing OS](https://creativedigitallab.com.br/projetos/#studio-card-title): ambiente para criar páginas, organizar conteúdo e acompanhar a geração de leads.
+- [CDA](https://creativedigitallab.com.br/projetos/#projeto-cda): projeto de gestão de competências e avaliação de desempenho.
+- [Outros trabalhos](https://creativedigitallab.com.br/trabalhos/): sites, otimização para buscas, integrações e mensuração.
+
+## Blog
+
+- [Índice de artigos](https://creativedigitallab.com.br/blog/): biblioteca de leituras e exercícios.
+- [O formulário confirmou. O lead chegou ao CRM?](https://creativedigitallab.com.br/blog/do-formulario-ao-crm/): Siga um cadastro do site até a fila comercial. Use o checklist para descobrir em que ponto o envio parou.
+- [Quando vale dividir uma página em duas?](https://creativedigitallab.com.br/blog/quando-dividir-uma-pagina/): Uma demonstração, uma ficha técnica e uma seção de texto pedem caminhos diferentes. Faça o teste com uma página sua.
+- [UTMs que ainda fazem sentido no fim do mês](https://creativedigitallab.com.br/blog/utms-de-campanha/): Compare duas peças da mesma campanha e monte um link que permita reconhecer a origem de cada visita.
+- [O problema é o lead ou o vendedor?](https://creativedigitallab.com.br/blog/qualidade-dos-leads-e-atendimento/): Três pedidos terminaram como “sem interesse”. Abra o histórico de cada um e veja o que muda na próxima reunião de vendas.
+- [O lead chegou ao CRM. Quem vai atendê-lo?](https://creativedigitallab.com.br/blog/distribuicao-de-leads-no-crm/): Um cadastro pode chegar ao sistema e ficar sem responsável. Simule como distribuir os pedidos por região, horário e disponibilidade.
+- [O anúncio promete uma simulação. E a página?](https://creativedigitallab.com.br/blog/promessa-do-anuncio-e-landing-page/): Compare a promessa do anúncio com a primeira tela do celular. Descubra o que mudar quando uma simulação termina em pedido de ligação.
+- [O lead mais barato também gera a oportunidade mais barata?](https://creativedigitallab.com.br/blog/custo-por-lead-ou-por-oportunidade/): Duas campanhas recebem a mesma verba. Uma traz o dobro de contatos, mas a outra gera mais oportunidades. Confira a conta antes de decidir.
+- [Mesmo e-mail, dois pedidos. É uma duplicata?](https://creativedigitallab.com.br/blog/lead-duplicado-ou-novo-pedido/): Uma compradora pede orçamento para duas filiais. Veja como separar reenvios, pedidos novos e casos que precisam de conferência no CRM.
+- [Quais campos vale pedir no primeiro orçamento?](https://creativedigitallab.com.br/blog/campos-do-formulario-de-orcamento/): Revise um formulário de visita técnica e decida quais perguntas ajudam no primeiro retorno, quais podem esperar e quais estão sobrando.
+- [Por que o site mostra 12 envios e o CRM só 8 leads?](https://creativedigitallab.com.br/blog/envios-do-site-e-leads-no-crm/): Reconcilie eventos, pedidos e contatos novos com um exemplo de 12 envios. Descubra se há uma perda real ou uma diferença de contagem.
+- [“Me ligue em abril.” Como garantir esse retorno?](https://creativedigitallab.com.br/blog/agendar-retorno-comercial-no-crm/): Transforme um pedido de retorno em uma tarefa com responsável, data e contexto. Diferencie adiamento, recusa e uma conversa ainda em aberto.
+- [Como lançar a campanha nova sem repetir a oferta antiga?](https://creativedigitallab.com.br/blog/checklist-antes-de-publicar-landing-page/): A página exibe a turma nova, mas a confirmação ainda mostra a data antiga. Faça uma inscrição de teste do anúncio até a última mensagem.
+- [A IA marcou o lead como perdido. Onde está a evidência?](https://creativedigitallab.com.br/blog/ia-na-auditoria-de-leads/): O cliente pediu que a proposta fosse enviada ao financeiro. Isso basta para encerrar a venda? Revise o trecho usado pela IA e teste três interpretações.
+- [Vale automatizar essa tarefa ou simplificar o processo?](https://creativedigitallab.com.br/blog/quando-automatizar-uma-tarefa/): Uma tarefa ocupa dez horas por mês. Desconte as revisões, a manutenção e o esforço inicial antes de decidir se vale automatizar.
+- [Como desenhar um feedback que vire uma ação?](https://creativedigitallab.com.br/blog/feedback-com-plano-de-acao/): Transforme “melhore o atendimento” em um acordo que a equipe consiga executar, revisar e ajustar com base em cinco pedidos fictícios.
+
+## Optional
+
+- [Experiência](https://creativedigitallab.com.br/experiencia/): atuação profissional.
+- [Competências](https://creativedigitallab.com.br/competencias/): habilidades e ferramentas.
+- [Formação](https://creativedigitallab.com.br/formacao/): trajetória acadêmica.
+- [Certificações](https://creativedigitallab.com.br/certificacoes/): especializações e cursos.
+- [Privacidade](https://creativedigitallab.com.br/privacidade/): cookies e opções de consentimento.
+- [Termos de uso](https://creativedigitallab.com.br/termos/): portfólio e demonstrações.
