@@ -6,7 +6,7 @@ O portfólio usa documentos HTML independentes no domínio [creativedigitallab.c
 
 - A capa apresenta a assinatura, seis especialidades, atalhos para as duas demonstrações e uma leitura do blog.
 - `/projetos/` contém Lead Intelligence AI, Studio Visual e CDA. `/trabalhos/` reúne as contribuições profissionais.
-- `/lead-intelligence/` abre sem login a demonstração de CSV/XLSX, fila, evidência simulada, revisão e reprocessamento. Os dados ficam em memória até o recarregamento e a política de conteúdo bloqueia conexões externas. Use apenas dados fictícios.
+- `/lead-intelligence/` abre sem login a demonstração de CSV/XLSX, fila, evidência simulada, revisão e reprocessamento. Os dados ficam em memória até o recarregamento e a política bloqueia conexões de dados do aplicativo, com a medição da visita em documento separado. Use apenas dados fictícios.
 - `/lead-intelligence/entrar/` mantém o aplicativo da equipe com login Firebase e API de produção no Cloud Run. A exportação fica restrita ao HTML, cabeçalhos e `_next/static` do diretório de acesso. Para reverter, reverta o commit da entrega e confira a galeria. A demonstração não depende de alterações no banco de dados.
 - `/demos/lead-intelligence/index.html` e `/demos/studio-visual/index.html` são demonstrações locais com dados de exemplo. Ambas retornam à galeria. As referências de desenvolvimento do Lead Intelligence foram retiradas da galeria e do estudo.
 - `/studio-visual/` abre os nove módulos do aplicativo em modo local. As páginas, os artigos, as versões, as preferências, as UTMs, os eventos e os contatos criados no Studio ficam no navegador. A publicação direta, a leitura dos envios do site e os relatórios de tráfego do servidor ficam desativados neste pacote estático. O endereço `/STUDIO%20VISUAL/` encaminha para a mesma versão, mantendo os parâmetros de campanha. Em Projetos, Studio Visual e CDA têm links de acesso.
@@ -27,6 +27,12 @@ Os caminhos internos começam em `/`. Sirva a raiz com `python3 -m http.server 4
 - Para publicar um artigo, copie a estrutura de uma pasta do blog para um novo endereço, altere metadados, texto, autoria, data e duração da leitura. Atualize o índice e seu JSON-LD, a próxima leitura e o mapa do site. Se for destaque, ajuste a chamada na capa e o teste de navegação.
 - O mapa do site contém somente páginas públicas indexáveis. Os estudos de caso e o Studio Visual preservam a diretiva `noindex`.
 - Para atualizar o Studio Visual, compile a interface em modo de produção com `npm run build -- --base=/studio-visual/` e mantenha os links entre as telas relativos à pasta. Copie apenas os arquivos finais para `studio-visual/`. Preserve o retorno à galeria, o atalho `#utm` e o redirecionamento com espaço. A edição é local ao navegador. O servidor de desenvolvimento, os dados e as configurações de acesso ficam fora da publicação.
+
+## Medição das páginas públicas
+
+O script local `/assets/gtm-public.js?v=1` inicializa o contêiner `GTM-5GL9ZX7W` no domínio de produção. Ao criar uma página pública, mantenha uma cópia do elemento no `head`. O redirecionamento de `/STUDIO%20VISUAL/` conta a visita no destino. Exclua sempre `studio-visual/pessoal/`, `lead-intelligence/entrar/` e a área autenticada do CDA.
+
+O carregador define o consentimento inicial de armazenamento analítico e publicitário, dados de anúncios e personalização como negado. A medição pode enviar sinais sem cookies. O site não concede consentimento automaticamente. As demonstrações interativas abrem a medição num quadro isolado que recebe apenas o caminho público fixo, sem acesso ao documento do aplicativo, aos parâmetros, às planilhas ou às conversas. As telas internas das demonstrações não geram visualizações adicionais.
 
 ## Interações editoriais
 
