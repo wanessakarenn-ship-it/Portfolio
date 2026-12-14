@@ -63,6 +63,13 @@ check('All internal links, ids, controls, media and old hashes have destinations
  const appPages = new Map(['', 'studio-v2.html', 'dashboard.html', 'legacy.html', 'showcase.html'].map(name =>
     ['/studio-visual/'+name,read('studio-visual/'+(name||'index.html'))]));
  const all=new Map([...pages,...appPages,['/lead-intelligence/',read('lead-intelligence/index.html')],['/lead-intelligence/entrar/',read('lead-intelligence/entrar/index.html')],['/demos/lead-intelligence/index.html',lead],['/demos/studio-visual/index.html',studio]]);
+ for(const [alias,canonical] of Object.entries({about:'sobre',contact:'contato',terms:'termos',privacy:'privacidade'})) {
+   const redirect=read(alias+'/index.html');
+   assert.ok(redirect.includes('content="0;url=/'+canonical+'/"'));
+   assert.ok(read('.htaccess').includes('RewriteRule ^'+alias+'/?$ /'+canonical+'/ [R=301,L]'));
+   assert.ok(pages.has('/'+canonical+'/'));
+   all.set('/'+alias+'/',redirect);
+ }
  function target(href,path){
    const url=new URL(href,origin+path);
    if(url.origin!==origin)return;
@@ -343,7 +350,9 @@ check('Public identity and privacy choices are linked on every page',()=>{
     if(path==='/contato/') assert.ok(doc.split('</main>')[0].includes('href="'+url+'"'),path);
   }
   assert.doesNotMatch(doc,/fbclid=/);
-  assert.ok(footer.includes('href="/privacidade/"') && footer.includes('href="/termos/"') && footer.includes('data-cdl-cookies'),path);
+  const privacy=path==='/'?'privacy':'privacidade', terms=path==='/'?'terms':'termos';
+  assert.ok(footer.includes('href="/'+privacy+'/"') && footer.includes('href="/'+terms+'/"') && footer.includes('data-cdl-cookies'),path);
+  assert.equal(studio.address.addressCountry,'BR',path);
  }
 });
 check('Institutional footers on the full site and personal bylines on blog posts',()=>{
@@ -470,6 +479,9 @@ check('Public catalogue only covers published pages, including all posts',()=>{
  }
  const card=JSON.parse(read('.well-known/mcp/server-card.json'));
  assert.equal(card.remotes[0].url,origin+'/mcp/');
+ assert.deepEqual(card.capabilities,{tools:{listChanged:false}});
+ assert.equal(card.endpoint,card.remotes[0].url);
+ assert.ok(home.includes('action="/llms.txt" toolname="abrir_indice"'));
  assert.equal(JSON.parse(read('.well-known/ai-catalog.json')).entries[0].url,origin+'/.well-known/mcp/server-card.json');
  for(const path of ['assets/webmcp.js','mcp/index.php']) {
   const source=read(path);

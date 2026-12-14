@@ -8,6 +8,11 @@
 </IfModule>
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  # Atalhos internacionais para as páginas canônicas em português.
+  RewriteRule ^about/?$ /sobre/ [R=301,L]
+  RewriteRule ^contact/?$ /contato/ [R=301,L]
+  RewriteRule ^terms/?$ /termos/ [R=301,L]
+  RewriteRule ^privacy/?$ /privacidade/ [R=301,L]
   RewriteCond %{HTTP_ACCEPT} "(^|,)\s*text/markdown\s*(;|,|$)" [NC]
   RewriteCond %{HTTP_ACCEPT} "!text/markdown[^,]*;[[:space:]]*q=0(\.0*)?[[:space:]]*(,|;|$)" [NC]
   RewriteRule ^(index\.html)?$ index.md [L]
@@ -17,6 +22,6 @@
   <IfModule mod_setenvif.c>
     SetEnvIf Request_URI "^/(index\.(html|md))?$" cdl_home
     Header merge Vary "Accept" env=cdl_home
-    Header add Link "<https://creativedigitallab.com.br/index.md>; rel=\"alternate\"; type=\"text/markdown\", <https://creativedigitallab.com.br/llms.txt>; rel=\"describedby\"; type=\"text/plain\", <https://creativedigitallab.com.br/.well-known/ai-catalog.json>; rel=\"service-meta\"; type=\"application/json\", <https://creativedigitallab.com.br/.well-known/mcp/server-card.json>; rel=\"service-desc\"; type=\"application/mcp-server-card+json\"" env=cdl_home
+    Header add Link "<https://creativedigitallab.com.br/index.md>; rel=alternate, <https://creativedigitallab.com.br/llms.txt>; rel=describedby, <https://creativedigitallab.com.br/.well-known/ai-catalog.json>; rel=service-meta, <https://creativedigitallab.com.br/.well-known/mcp/server-card.json>; rel=service-desc" env=cdl_home
   </IfModule>
 </IfModule>
