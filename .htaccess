@@ -19,6 +19,13 @@
   RewriteRule ^mcp/server-card/?$ .well-known/mcp/server-card.json [L]
 </IfModule>
 <IfModule mod_headers.c>
+  # O servidor pode remover o charset fornecido por mod_mime no texto simples.
+  <Files "llms.txt">
+    Header set Content-Type "text/plain; charset=UTF-8"
+  </Files>
+  <Files "index.md">
+    Header set Content-Type "text/markdown; charset=UTF-8"
+  </Files>
   <IfModule mod_setenvif.c>
     SetEnvIf Request_URI "^/(index\.(html|md))?$" cdl_home
     Header merge Vary "Accept" env=cdl_home
