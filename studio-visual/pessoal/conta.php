@@ -76,6 +76,55 @@ function imagePath(string $dir,string $id): string {
     return $dir.'/img-'.$id.'.json';
 }
 
+// A request is only a contact record. It never creates a session, an owner or an invitation.
+function requestLogin(string $dir, array $in): void {
+    $email=strtolower(trim(getString($in,'email',254)));
+    $name=trim(getString($in,'name',360));
+    $interest=getString($in,'interest',20);
+    if(getString($in,'website',500)!=='' || !filter_var($email,FILTER_VALIDATE_EMAIL)
+        || !preg_match('/^[^\p{C}<>]{2,90}$/uD',$name) || !preg_match('/\p{L}/u',$name)
+        || !in_array($interest,['general','download','connect'],true)){
+        fail('Confira os dados do pedido.');
+    }
+    $rate=$dir.'/request-limits.json';
+    $key=hash('sha256',$_SERVER['REMOTE_ADDR']??'unknown');
+    $recent=[];
+    foreach(loadFile($rate) as $k=>$row) if($row['since']>time()-3600) $recent[$k]=$row;
+    $row=$recent[$key]??['count'=>0,'since'=>time()];
+    if($row['count']>=8) fail('Aguarde antes de tentar novamente.',429);
+    $row['count']++;
+    $recent[$key]=$row;
+    persist($rate,array_slice($recent,-2000,null,true));
+    $file=$dir.'/login-requests.json';
+    $list=loadFile($file);
+    foreach($list as $entry) {
+        if($entry['email']===$email && (!$entry['reviewed'] || $entry['created']>time()-86400))
+            result(['accepted'=>true],202);
+    }
+    if(count($list)>=2000)fail('Não foi possível registrar o pedido agora.',503);
+    array_unshift($list,['id'=>bin2hex(random_bytes(16)),'name'=>$name,'email'=>$email,'interest'=>$interest,
+        'created'=>time(),'reviewed'=>false]);
+    persist($file,$list,2*MIB);
+    result(['accepted'=>true],202);
+}
+
+function ownerRequests(string $dir,string $action,array $in): void {
+    $file=$dir.'/login-requests.json';
+    $list=loadFile($file);
+    if($action!=='loginRequests'){
+        $id=getString($in,'id',32);
+        $idx=array_search($id,array_column($list,'id'),true);
+        if($idx===false)fail('Solicitação indisponível. Atualize a lista.',404);
+        if($action==='removeLoginRequest')array_splice($list,$idx,1);
+        else {
+            if(!is_bool($in['reviewed']??null))fail('Etapa inválida.');
+            $list[$idx]['reviewed']=$in['reviewed'];
+        }
+        persist($file,$list,2*MIB);
+    }
+    result(['requests'=>$list]);
+}
+
 try {
     // The read-only readiness check never resumes a session or serves workspace data.
     $ready=$_SERVER['REQUEST_METHOD']==='GET' && ($_GET['ready']??'')==='1';
@@ -85,15 +134,18 @@ try {
     if($dev && preg_match('/^(localhost|127\.0\.0\.1):[0-9]{1,5}$/D',$_SERVER['HTTP_HOST']??'')) $origin='http://'.$_SERVER['HTTP_HOST'];
     if(!$dev && (($_SERVER['HTTP_HOST']??'')!=='creativedigitallab.com.br'||empty($_SERVER['HTTPS'])||$_SERVER['HTTPS']==='off')) fail('Acesse a versão HTTPS.',403);
     if(!$ready){
-        if(($_SERVER['HTTP_ORIGIN']??'')!==$origin || ($_SERVER['HTTP_X_MOS_CLIENT']??'')!=='pessoal' ||
+        $client=$_SERVER['HTTP_X_MOS_CLIENT']??'';
+        if(($_SERVER['HTTP_ORIGIN']??'')!==$origin || !in_array($client,['pessoal','demo'],true) ||
            strtolower(trim(explode(';',$_SERVER['CONTENT_TYPE']??'')[0]))!=='application/json') fail('Origem inválida.',403);
-        if((int)($_SERVER['CONTENT_LENGTH']??0)>12*MIB) fail('Tamanho máximo por envio excedido.',413);
-        $body=file_get_contents('php://input',false,null,0,12*MIB+1);
-        if($body===false || strlen($body)>12*MIB) fail('Requisição muito grande.',413);
+        $limit=$client==='demo'?4096:12*MIB;
+        if((int)($_SERVER['CONTENT_LENGTH']??0)>$limit) fail('Tamanho máximo por envio excedido.',413);
+        $body=file_get_contents('php://input',false,null,0,$limit+1);
+        if($body===false || strlen($body)>$limit) fail('Requisição muito grande.',413);
         $in=json_decode($body,true,12);
         unset($body);
         if(!is_array($in)) fail('Formato inválido.');
         $action=getString($in,'action',32);
+        if(($client==='demo')!==($action==='requestLogin'))fail('Operação indisponível.',403);
     }
 
     // All state and session files must stay outside the HTTP document root.
@@ -107,6 +159,7 @@ try {
     $file=$dir.'/space.json';
     $lock=fopen($dir.'/write.lock','c');
     if(!$lock || !flock($lock, LOCK_EX)) throw new RuntimeException();
+    if(!$ready && $action==='requestLogin') requestLogin($dir,$in);
     $user=loadFile($account);
     $verification=__DIR__.'/activation.php';
     $invite=is_file($verification)?require $verification:'';
@@ -180,6 +233,8 @@ try {
     }
     if($action==='check')result(['active'=>true,'remaining'=>min($_SESSION['last']+3600,$_SESSION['born']+43200)-time()]);
     $_SESSION['last']=time();
+    if(in_array($action,['loginRequests','reviewLoginRequest','removeLoginRequest'],true))
+        ownerRequests($dir,$action,$in);
     if($action==='save'){
         $changes=$in['changes']??null;
         if(!is_array($changes)||!count($changes)||count($changes)>2000) fail('Conjunto de alterações inválido.');
