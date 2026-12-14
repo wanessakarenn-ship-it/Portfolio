@@ -84,6 +84,17 @@ check('Lead Intelligence has no documentation panel or development links',()=>{
  assert.equal((lead.match(/role="tab"/g)||[]).length,4);
  for(const demo of [lead,studio])assert.ok(demo.includes('href="/projetos/"'));
 });
+check('Lead Intelligence opens the dedicated sign-in bundle',()=>{
+ const app=read('lead-intelligence/index.html');
+ assert.ok(read('assets/project-links.js').includes('lead: "'+origin+'/lead-intelligence/"'));
+ assert.ok(app.includes('noindex'));
+ const files=[...app.matchAll(/(?:src|href)="([^"]+)"/g)].map(x=>x[1]);
+ assert.ok(files.length>4);
+ for(const path of files){
+  assert.ok(path.startsWith('/lead-intelligence/_next/static/'),path);
+  assert.ok(existsSync(resolve(root,'.'+path)),path);
+ }
+});
 check('Portrait stays archived and is never requested, including on mobile',()=>{
  const nav=readFileSync(resolve(root,'assets/navigation.js'),'utf8');
  const projects=readFileSync(resolve(root,'assets/project-links.js'),'utf8');
