@@ -31,6 +31,14 @@ export async function checkDemo(browser, base, ignoreHTTPSErrors = false) {
     await see('8 participantes');
     await layouts();
     assert.equal(await button('Gestor').getAttribute('aria-pressed'), 'true');
+    await page.goto(target.href + '#/gestao/avaliar?cicloId=1&pessoa=1');
+    await see('Período indisponível para avaliação');
+    assert.equal(await page.locator('main textarea').count(), 0);
+    await page.goto(target.href + '#/gestao/relatorios?cicloId=9999');
+    await button('Voltar ao ciclo padrão').click();
+    await page.getByRole('heading', { name: 'Evolução por ciclo' }).waitFor();
+    await visit('Visão da equipe');
+    await see('8 participantes');
     await button('Guia da demonstração').click();
     await page.getByRole('dialog', { name: 'Explore um ciclo completo' }).waitFor();
     await page.keyboard.press('Escape');
@@ -82,6 +90,8 @@ export async function checkDemo(browser, base, ignoreHTTPSErrors = false) {
     await see('5 × 60% + 6 × 40% = 5,4');
     assert.equal(await page.getByText('Adicionar justificativas').count(), 0);
     await visit('Pendências');
+    await page.getByLabel('Tipo de pendência').selectOption({ label: 'Avaliação do gestor' });
+    assert.equal(await page.getByRole('link', { name: 'Registrar avaliação', exact: true }).count(), 2);
     await page.getByLabel('Tipo de pendência').selectOption({ label: 'Meta sem medição' });
     await see('Igor Freitas');
     assert.equal(await page.locator('main article').count(), 1);
@@ -166,6 +176,11 @@ export async function checkDemo(browser, base, ignoreHTTPSErrors = false) {
     await page.getByRole('heading', { name: 'Evolução por ciclo' }).waitFor();
     assert.equal(await page.locator('.rp-point').count(), 6);
     await page.getByLabel('Participante do relatório').selectOption({ label: 'Beatriz Rocha' });
+    for (const term of ['8,7', '8.7']) {
+      await page.getByLabel('Buscar no relatório').fill(term);
+      assert.match(await page.locator('.report-view tbody').innerText(), /Beatriz Rocha/);
+    }
+    await page.getByLabel('Buscar no relatório').fill('');
     assert.equal(await page.locator('.rp-point.current b').innerText(), '8,7');
     assert.equal(await page.locator('main tbody tr').count(), 1);
     await button('Mostrar Mérito no gráfico').click();
@@ -224,6 +239,9 @@ export async function checkDemo(browser, base, ignoreHTTPSErrors = false) {
     await page.getByRole('button', { name: /Clara Martins/ }).click();
     await see('Evolução e dificuldades');
     await see(message);
+    await page.getByLabel('Buscar mensagem ou pessoa').fill('Texto inexistente no histórico');
+    assert.equal(await page.locator('.org-message').count(), 0);
+    await button('Limpar filtros de feedback').click();
     await page.getByLabel('Origem do feedback').selectOption('Colaborador');
     await see(upwards);
     await see('Suporte · 4 / 5');
@@ -235,6 +253,11 @@ export async function checkDemo(browser, base, ignoreHTTPSErrors = false) {
       await layouts();
     }
     await button('Ver pessoas').click();
+    await page.getByLabel('Departamento', { exact: true }).selectOption({ label: 'Marketing' });
+    await page.getByLabel('Equipe', { exact: true }).selectOption({ label: 'Performance digital' });
+    assert.match(await page.locator('main').innerText(), /Beatriz Rocha/);
+    assert.doesNotMatch(await page.locator('main').innerText(), /André Ribeiro/);
+    await button('Limpar filtros').click();
     await button('Novo colaborador').click();
     for (const [name, value] of Object.entries({
       nome: 'Lia Almeida',
@@ -333,6 +356,10 @@ export async function checkDemo(browser, base, ignoreHTTPSErrors = false) {
     await see('A300 · Pesquisa');
     await visit('Ciclos');
     await button('Novo ciclo').click();
+    await page.locator('input[name=peso_entrega]').fill('55');
+    await see('Total de 115%');
+    assert(await button('Criar ciclo').isDisabled());
+    await page.locator('input[name=peso_entrega]').fill('40');
     await page.locator('input[name=nome]').fill('Ciclo de integração');
     await page.locator('input[name=data_inicio]').fill('2026-12-13');
     await page.locator('input[name=data_fim]').fill('2027-04-01');
