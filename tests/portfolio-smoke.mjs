@@ -17,6 +17,25 @@ const css=readFileSync(resolve(root,'assets/obsidian-prism.css'),'utf8');
 const studio=readFileSync(resolve(root,'demos/studio-visual/index.html'),'utf8');
 const checks=[];
 function check(name,fn){try{fn();checks.push(['PASS',name]);}catch(error){checks.push(['FAIL',name,error.message]);}}
+check('Google Tag Manager once per public page, outside sign-in and personal workspaces',()=>{
+ const published = [...pages.values(), lead, studio, read('cda/index.html'), read('lead-intelligence/index.html')];
+ const excluded = [read('STUDIO VISUAL/index.html'), read('cda/area.html'), read('lead-intelligence/entrar/index.html')];
+ for(const entry of ['index','dashboard','legacy','showcase','studio-v2']){
+  published.push(read('studio-visual/'+entry+'.html'));
+  excluded.push(read('studio-visual/pessoal/'+entry+'.html'));
+ }
+ for(const doc of published) {
+  const head=doc.split('</head>')[0];
+  assert.ok(head.includes('<script defer src="/assets/gtm-public.js?v=1" data-gtm="GTM-5GL9ZX7W"></script>'));
+  assert.equal((doc.match(/GTM-5GL9ZX7W/g)||[]).length,1);
+  assert.doesNotMatch(doc,/googletagmanager\.com\/(gtm\.js|gtag\/js)/);
+ }
+ for(const doc of excluded)assert.doesNotMatch(doc,/gtm-public|googletagmanager|GTM-5GL9ZX7W/);
+ const loader=read('assets/gtm-public.js');
+ assert.match(loader,/frame\.setAttribute\('sandbox','allow-scripts'\)/);
+ assert.doesNotMatch(loader,/allow-same-origin/);
+ assert.ok(read('assets/gtm-demo.html').includes('name="referrer" content="no-referrer"'));
+});
 check('Independent HTML documents, metadata, navigation and sitemap',()=>{
  assert.equal(pages.size,routes.length);
  assert.ok(pages.size>=20);

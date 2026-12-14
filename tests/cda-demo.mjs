@@ -15,7 +15,8 @@ export async function checkDemo(browser, base, ignoreHTTPSErrors = false) {
       url.origin !== target.origin ||
       request.method() !== 'GET' ||
       ['fetch', 'xhr', 'websocket', 'eventsource'].includes(request.resourceType()) ||
-      (!url.pathname.startsWith('/cda/') && url.pathname !== '/assets/fonts/inter.woff2')
+      (!url.pathname.startsWith('/cda/') && url.pathname !== '/assets/fonts/inter.woff2' &&
+        !(request.resourceType() === 'script' && url.pathname === '/assets/gtm-public.js'))
     )
       unexpected.push(request.resourceType() + ' ' + url.pathname);
   });
