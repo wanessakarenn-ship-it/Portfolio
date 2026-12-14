@@ -57,27 +57,30 @@ for(const width of widths){
   const hero=document.querySelector('#inicio');
   const top=document.querySelector('header.sticky');
   const mark=top.querySelector('.wk-approved-mark');
-  const optic=hero.querySelector('.optic');
-  const bounds=optic.getBoundingClientRect();
+  const scene=hero.querySelector('.studio-scene');
+  const bounds=scene.getBoundingClientRect();
+  const actions=hero.querySelector('.wk-reference-actions').getBoundingClientRect();
   const brand=mark.getBoundingClientRect();
   return {
    heroHeight:Math.round(hero?.getBoundingClientRect().height||0),
    headerHeight:Math.round(top?.getBoundingClientRect().height||0),
    layout:getComputedStyle(hero).gridTemplateColumns,
    photoLoaded:performance.getEntriesByName(new URL('/assets/obsidian-hero-luz.webp',document.baseURI).href,'resource').length===1,
-   photoSource:getComputedStyle(hero).backgroundImage,
+   photoSource:scene.currentSrc,
    brandAsset:mark.getAttribute('src'),
    visibleMark:brand.top>=0&&brand.width>0&&brand.height>0&&brand.bottom<=innerHeight,
-   opticalArt:getComputedStyle(optic).backgroundImage.includes('prisma-optico.webp')&&
-     getComputedStyle(optic).mixBlendMode==='screen'&&bounds.width>0&&bounds.height>0&&
-     bounds.left>=0&&bounds.right<=innerWidth+1,
+   // The leaves, book spines and glass occupy 49–94% of the image width.
+   framed:scene.complete&&scene.naturalWidth===1774&&scene.naturalHeight===887&&bounds.width>0&&
+     bounds.left+bounds.width*.49>=0&&bounds.left+bounds.width*.94<=innerWidth+1&&
+     bounds.top+bounds.height*.9<=hero.getBoundingClientRect().bottom+1&&
+     (innerWidth>=760||bounds.top+bounds.height*.1>=actions.bottom),
    heading:document.querySelector('#inicio h1')?.textContent?.trim(),
    firstFoldBg:getComputedStyle(hero,'::before').backgroundImage
   };
  });
  if(!fold.photoLoaded||!fold.photoSource.includes('obsidian-hero-luz.webp'))errors.push(`${width}: studio backdrop missing or loaded more than once`);
  if(fold.layout.split(' ').length!==1)errors.push(`${width}: invalid responsive hero columns`);
- if(!fold.opticalArt)errors.push(`${width}: optical art missing, cropped or unblended`);
+ if(!fold.framed)errors.push(`${width}: studio still life is missing, cropped or covers the mobile actions`);
  if(fold.heading!=='Tecnologia, criatividade e inteligência em movimento.')errors.push(`${width}: signature changed`);
  if(!fold.visibleMark||fold.brandAsset!=='/assets/wk-editorial.svg')errors.push(`${width}: incorrect brand asset`);
  if(fold.heroHeight<360)errors.push(`${width}: hero too short`);
