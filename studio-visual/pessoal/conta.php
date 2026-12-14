@@ -233,6 +233,11 @@ try {
     }
     if($action==='check')result(['active'=>true,'remaining'=>min($_SESSION['last']+3600,$_SESSION['born']+43200)-time()]);
     $_SESSION['last']=time();
+    if(str_starts_with($action,'social')){
+        define('MOS_ACCOUNT',true);
+        require __DIR__.'/redes.php';
+        exit;
+    }
     if(in_array($action,['loginRequests','reviewLoginRequest','removeLoginRequest'],true))
         ownerRequests($dir,$action,$in);
     if($action==='save'){
