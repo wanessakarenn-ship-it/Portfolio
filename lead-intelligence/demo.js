@@ -9,6 +9,7 @@ const paths={
   users:'M15 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M8.5 10a3.5 3.5 0 1 1 0-7 3.5 3.5 0 1 1 0 7M16 4a3.5 3.5 0 0 1 0 6.5M17 14a6 6 0 0 1 5 6',
   queue:'M8 5H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-3M9 3h6v4H9zM8 12h8M8 16h5',
   check:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M8 12l3 3 5-6',
+  chats:'M9 18H6l-4 3V6a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v2M10 10h10a2 2 0 0 1 2 2v9l-4-3h-8a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2Z',
   draft:'M21 11a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1.5-5A9 9 0 1 1 21 11M8 10h8M8 14h4',
   reset:'M3 10a9 9 0 1 1 2 8M3 4v6h6', left:'M20 12H4m6-6-6 6 6 6', right:'M4 12h16m-6-6 6 6-6 6',
   menu:'M3 5h18M3 12h18M3 19h18',x:'M6 6l12 12M18 6 6 18',
@@ -46,7 +47,7 @@ const example=[
 ];
 const sample=()=>new File(["\uFEFF"+[columns,...example].map(row=>row.map(v=>'"'+v.replaceAll('"','""')+'"').join(";")).join("\r\n")],"leads-exemplo.csv",{type:"text/csv;charset=utf-8"});
 const decisions=["Confirmado","Divergente","Inconclusivo","Não auditável"];
-const sections={overview:["grid","Visão geral"],imports:["upload","Importação"],all:["users","Leads"],audit:["queue","Fila de auditoria"],done:["check","Revisados"],drafts:["draft","Rascunhos"]};
+const sections={overview:["grid","Visão geral"],imports:["upload","Importação"],all:["users","Leads"],chats:["chats","Conversas"],audit:["queue","Fila de auditoria"],done:["check","Revisados"],drafts:["draft","Rascunhos"]};
 let data,batches,batch,selection,serial,active,query="",page=0,version=0,notification,readId=0,busy=false,importError="";
 const latest=l=>l.runs[0],closed=l=>!!latest(l)?.decision,pending=l=>l.stage!=="Ganho"&&!closed(l);
 const draft=l=>["Negociação","Pesquisa","Em conexão","Nutrição","Levantada de mão","Qualificado perdido"].includes(l.stage);
@@ -58,6 +59,8 @@ function assess(l) {
     explanation:!msg?"Sem mensagem autorizada para conferir o motivo.":!reason?"O registro não informa o motivo a conferir.":match?"O motivo registrado aparece na mensagem. Confira o trecho destacado.":"O motivo não aparece literalmente na mensagem. Isso, por si só, não comprova divergência.",
     decision:"",note:""};
 }
+const inbox=window.LeadInbox({main,esc,icon,face,dialog,toast,leads:()=>data,
+ viewLead:id=>{active="all";query="";page=0;openLead(data.find(v=>v.id===id));}});
 function reset(){
   data=[];serial=0;batch=null;selection=null;query="";page=0;version=0;readId++;busy=false;importError="";
   for(const [i,[person,company,status,reason,msg,source]] of seeds.entries()){
@@ -65,6 +68,7 @@ function reset(){
     if(i>=6&&i<10){const s=assess(l);s.decision=s.result;s.note="Revisão fictícia de exemplo.";l.runs=[s];}
     data.push(l);
   }
+  inbox.reset();
   batches=[{name:"Base de demonstração",count:data.length,duplicate:0,error:0}];
 }
 function toast(msg){
@@ -191,7 +195,7 @@ function detailPage(){
  ${pill(won?"Fora da fila":closed(l)?"Revisado":"Pendente",won?"":closed(l)?"ok":"wait")}</div>
  <div class="two detail"><div><section class="panel pad">
    <h2>Dados do lead</h2><dl>${[["ID",l.ref],["E-mail",l.email],["Telefone",l.phone],["Motivo registrado",l.reason]].map(([k,v])=>`<dt>${k}</dt><dd>${esc(v||"Não informado")}</dd>`).join("")}</dl>
-   <hr><h2>Histórico da conversa</h2>${l.msg?`<blockquote>${quote(l,a)}</blockquote><small>Mensagem fictícia · Apenas para esta simulação</small>`:`<p>O arquivo não contém uma mensagem fictícia. A análise fica limitada aos campos importados.</p>`}
+   <hr><div class="row"><h2>Histórico da conversa</h2>${btn("chatLead","Ver conversa","chats","link",l.id)}</div>${l.msg?`<blockquote>${quote(l,a)}</blockquote><small>Mensagem fictícia · Apenas para esta simulação</small>`:`<p>O arquivo não contém uma mensagem fictícia. A análise fica limitada aos campos importados.</p>`}
    </section>
    ${l.runs.length?`<section class="panel pad"><h2>Histórico da auditoria</h2>${l.runs.map((r,i)=>`<button class="history ${i===version?"selected":""}" data-act="version" data-id="${i}"><b>Análise ${l.runs.length-i}${i===0?" · atual":""}</b><span>${r.decision?esc(r.decision):i===0?"Revisão pendente":"Sem decisão"}</span>${icon("trail",14)}</button>`).join("")}</section>`:""}
  </div>
@@ -203,6 +207,7 @@ function openLead(l){if(!l)return;selection=l;version=0;render();}
 function render(){
  $("#toast").hidden=true;
  nav();
+ if(active==="chats"){inbox.show();return;}
  main.innerHTML=selection?detailPage():active==="overview"?start():active==="imports"?importPage():listPage();
  if($("#results"))listRows();
  main.focus({preventScroll:true});window.scrollTo(0,0);
@@ -215,7 +220,7 @@ function showMenu(on){
  else{$(".body").inert=false;}
 }
 function askReset(){
- dialog.innerHTML=`<h2 id="dialog-title">Restaurar os dados de exemplo?</h2><p>As importações e revisões feitas nesta aba serão apagadas. A plataforma da equipe não será alterada.</p><div class="row end">${btn("stay","Cancelar")}${btn("restore","Restaurar","","btn primary")}</div>`;
+ dialog.innerHTML=`<h2 id="dialog-title">Restaurar os dados de exemplo?</h2><p>As importações, revisões e conversas simuladas nesta aba serão apagadas. A plataforma da equipe não será alterada.</p><div class="row end">${btn("stay","Cancelar")}${btn("restore","Restaurar","","btn primary")}</div>`;
  dialog.showModal();
 }
 document.addEventListener("click",e=>{
@@ -227,6 +232,7 @@ document.addEventListener("click",e=>{
  if(Object.hasOwn(sections,act)){go(act);return;}
  switch(act){
    case "closeNav":$("#openNav").focus();break;
+   case "chatLead":inbox.select(Number(id));go("chats");break;
    case "sample":load(sample());break;
    case "download":{
      const f=sample(),url=URL.createObjectURL(f),a=document.createElement("a");
@@ -271,5 +277,5 @@ for(const event of ["dragover","dragleave","drop"]){
  });
 }
 matchMedia("(min-width:961px)").addEventListener("change",()=>showMenu(false));
-reset();go("overview");
+reset();go(location.hash==="#conversas"?"chats":"overview");
 })();
