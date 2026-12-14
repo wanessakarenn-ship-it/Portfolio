@@ -235,6 +235,47 @@ export async function checkDemo(browser, base, ignoreHTTPSErrors = false) {
     await button('Salvar perfil de carreira').click();
     await see('Liderança de projeto de aquisição');
     await button('RH').click();
+    await visit('Evolução da liderança');
+    await see('Feedbacks dos colaboradores');
+    const quotes = page.locator('.ld-feedback blockquote');
+    assert.equal(await quotes.count(), 0);
+    await button('Ver feedbacks').click();
+    await page.getByLabel('Buscar nos feedbacks').fill('REVISAO SEMANAL');
+    await see(upwards);
+    assert.equal(await quotes.count(), 1);
+    assert.doesNotMatch(await page.locator('.ld-feedback').innerText(), /Clara Martins|apresentação dos resultados/);
+    await page.emulateMedia({ media: 'print' });
+    assert.equal(await page.locator('.ld-feedback').isVisible(), false);
+    await page.emulateMedia({ media: 'screen' });
+    await page.getByLabel('Buscar nos feedbacks').fill('Busca sem nenhum resultado');
+    await button('Limpar busca').click();
+    await page.getByRole('button', { name: /^Mostrar mais [0-9]+$/ }).click();
+    await see(upwards);
+    for (const width of [320, 390, 768, 1340]) {
+      await page.setViewportSize({ width, height: 900 });
+      await layouts();
+    }
+    await page.getByLabel('Selecionar gestor').selectOption('91');
+    await button('Ver feedbacks').waitFor();
+    assert.equal(await quotes.count(), 0);
+    await button('Ver feedbacks').click();
+    await see('Conhecemos as prioridades da equipe.');
+    assert.equal(await page.getByText(upwards, { exact: true }).count(), 0);
+    await page.getByLabel('Ciclo de referência').selectOption('4');
+    await see('Não há comentários compartilhados com o RH neste ciclo.');
+    assert.equal(await page.locator('.ld-feedback').count(), 1);
+    assert.equal(await quotes.count(), 0);
+    assert.equal(await page.getByLabel('Buscar nos feedbacks').count(), 0);
+    await page.getByLabel('Selecionar gestor').selectOption('90');
+    await button('Ver feedbacks').click();
+    await quotes.first().waitFor();
+    for (const role of ['Gestor', 'Colaborador', 'Admin']) {
+      await button(role).click();
+      await page.locator('.ld-report').waitFor({ state: 'detached' });
+      assert.equal(await page.getByText(upwards, { exact: true }).count(), 0);
+      assert.equal(await page.getByRole('link', { name: 'Evolução da liderança' }).count(), 0);
+    }
+    await button('RH').click();
     await visit('Pessoas e evolução');
     await page.getByRole('button', { name: /Clara Martins/ }).click();
     await see('Evolução e dificuldades');
