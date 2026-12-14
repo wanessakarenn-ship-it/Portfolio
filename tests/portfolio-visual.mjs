@@ -1,4 +1,5 @@
 import {chromium} from 'playwright';
+import {checkLeadDemo} from './lead-demo.mjs';
 import {checkDemo} from './cda-demo.mjs';
 import {mkdirSync,readFileSync} from 'node:fs';
 import {join} from 'node:path';
@@ -521,6 +522,7 @@ if(await leadLink.getAttribute('href')!=='https://example.test/' ||
    !await configured.locator('button[data-platform="cda"]').isDisabled()){
  errors.push('Project access: expected HTTPS link and disabled HTTP alternative');
 }
+await checkLeadDemo(browser,base,ignoreHTTPSErrors);
 await checkDemo(browser,base,ignoreHTTPSErrors);
 await browser.close();
 if(errors.length){console.error('FAIL',errors.join('\n'));process.exitCode=1;}

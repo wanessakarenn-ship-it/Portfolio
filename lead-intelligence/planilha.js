@@ -1,0 +1,195 @@
+/* Entrada local da demonstração. Somente campos conhecidos, sem execução de fórmulas. */
+"use strict";
+window.PlanilhaDemo = (() => {
+  const norm = value => String(value ?? "").trim().normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+  const fail = msg => { throw new Error(msg); };
+  const defs = {
+    ref:["id","lead id","salesforce id","record id","contact id","id do lead"],
+    person:["nome","name","nome completo","full name","lead name","contact name"],
+    first:["first name","firstname","primeiro nome"], last:["last name","lastname","sobrenome"],
+    company:["empresa","company","account name"], email:["email","e mail","email address"], phone:["telefone","celular","mobile","mobile phone","phone","telephone"],
+    status:["status","status do lead","lead status","leadstatus","lead status name"], phase:["fase","phase","stage","stage name","funnel stage"],
+    reason:["motivo de perda","motivo da perda","motivo","loss reason","closed lost reason","motivo de desqualificacao","disqualification reason","reason description"],
+    msg:["mensagem ficticia","mensagem de exemplo","historico ficticio"],
+    source:["origem","lead source","leadsource","source","origem do lead","campanha","campaign","campaign name"]
+  };
+  const labels = {ref:"ID",person:"Nome",first:"Nome",last:"Sobrenome",company:"Empresa",email:"E-mail",phone:"Telefone",status:"Status",phase:"Fase",reason:"Motivo",msg:"Mensagem fictícia",source:"Origem"};
+  function mapped(row) {
+    const fields = {};
+    row.forEach((cell,col) => {
+      const title=norm(cell), key=Object.keys(defs).find(k=>defs[k].includes(title));
+      if(key && fields[key]===undefined) fields[key]=col;
+    });
+    return fields;
+  }
+  function header(matrix) {
+    let index=-1,fields={},score=0;
+    for (let i=0;i<Math.min(30,matrix.length);i++) {
+      const hit=mapped(matrix[i]), size=Object.keys(hit).length;
+      if (size>score) {score=size; index=i; fields=hit;}
+    }
+    return {index, fields,score};
+  }
+  function csv(s,delim,limit=1040) {
+    let escaped=false, v="", row=[], out=[];
+    const add=()=>{if(row.length>=100) fail("A demonstração aceita até 100 colunas.");row.push(v.trim());v="";};
+    for(let i=0;i<s.length;i++){
+      const ch=s[i];
+      if (ch==='"') {
+        if (escaped && s[i+1]==='"'){ v+='"'; i++; }
+        else if(escaped || !v)escaped=!escaped;
+        else v+=ch;
+      } else if(!escaped && ch===delim) add();
+      else if(!escaped && (ch==="\r"||ch==="\n")){
+        add(); out.push(row);row=[];
+        if(ch==="\r"&&s[i+1]==="\n") i++;
+        if(out.length>=limit){
+          if(limit===30)return out;
+          fail("Use até 1.000 linhas de dados na demonstração.");
+        }
+      } else v+=ch;
+    }
+    if(escaped) fail("Há um campo com aspas abertas no CSV.");
+    if(v || row.length){add();out.push(row);}
+    return out;
+  }
+  function parseCSV(bytes) {
+    let raw;
+    try {raw=new TextDecoder("utf-8",{fatal:true}).decode(bytes);}
+    catch {raw=new TextDecoder("windows-1252").decode(bytes);}
+    const options=[";",",","\t","|"].map(d=>{
+      try {return {d,n:header(csv(raw,d,30)).score};}catch{return {d,n:-1};}
+    });
+    const best=options.sort((a,b)=>b.n-a.n)[0];
+    return csv(raw,best.d);
+  }
+  // Leitura limitada ao XML da primeira aba de um XLSX local.
+  async function excel(buffer){
+    const problem="Não foi possível ler o Excel. Salve a primeira aba em XLSX ou CSV.";
+    const view=new DataView(buffer),u16=i=>view.getUint16(i,true),u32=i=>view.getUint32(i,true);
+    const decode=b=>new TextDecoder("utf-8",{fatal:true}).decode(b);
+    let e=buffer.byteLength-22;
+    for(;e>=Math.max(0,buffer.byteLength-65557)&&u32(e)!==0x06054b50;e--){}
+    if(e<0||u32(e)!==0x06054b50||u16(e+10)>650)fail(problem);
+    const entries=new Map();
+    let pos=u32(e+16),remain=8*1024*1024;
+    for(let n=0;n<u16(e+10);n++){
+      if (u32(pos)!==0x02014b50) fail(problem);
+      const name=decode(buffer.slice(pos+46,pos+46+u16(pos+28)));
+      entries.set(name,{method:u16(pos+10),compressed:u32(pos+20),length:u32(pos+24),offset:u32(pos+42)});
+      pos+=46+u16(pos+28)+u16(pos+30)+u16(pos+32);
+    }
+    async function xml(name){
+      if(!entries.has(name))fail(problem);
+      const {method,compressed,length,offset}=entries.get(name);
+      if (u32(offset)!==0x04034b50 || ![0,8].includes(method) || length>remain)fail(problem);
+      const at=offset+30+u16(offset+26)+u16(offset+28);
+      if(at+compressed>buffer.byteLength)fail(problem);
+      let stream=new Blob([buffer.slice(at,at+compressed)]).stream();
+      if(method===8){
+        if(typeof DecompressionStream!=="function")fail("Este navegador precisa da versão em CSV.");
+        stream=stream.pipeThrough(new DecompressionStream("deflate-raw"));
+      }
+      const reader=stream.getReader(),parts=[];
+      let n=0;
+      while(true){
+        const {done,value}=await reader.read();
+        if(done)break;
+        n+=value.byteLength;
+        if(n>length||n>remain){await reader.cancel();fail(problem);}
+        parts.push(value);
+      }
+      if(n!==length)fail(problem);
+      remain-=n;
+      const src=decode(await new Blob(parts).arrayBuffer());
+      if(/<!DOCTYPE|<!ENTITY/i.test(src))fail(problem);
+      const doc=new DOMParser().parseFromString(src,"application/xml");
+      if(doc.querySelector("parsererror"))fail(problem);
+      return doc;
+    }
+    const book=await xml("xl/workbook.xml");
+    const id=book.querySelector("sheet")?.getAttribute("r:id");
+    const rels=await xml("xl/_rels/workbook.xml.rels");
+    const rel=[...rels.querySelectorAll("Relationship")].find(el=>el.getAttribute("Id")===id);
+    const part=rel?.getAttribute("Target")?.replace(/^\/?xl\//,"");
+    if(!part||!/^worksheets\/[A-Za-z0-9_.-]+\.xml$/.test(part))fail(problem);
+    const shared=entries.has("xl/sharedStrings.xml")?[...(await xml("xl/sharedStrings.xml")).querySelectorAll("si")].map(si=>si.textContent):[];
+    const sheet=await xml("xl/"+part),result=[];
+    for(const row of sheet.querySelectorAll("sheetData > row")){
+      if(result.length>=1040)fail("Use até 1.000 linhas de dados na demonstração.");
+      const values=[];
+      for(const cell of row.querySelectorAll("c")){
+        const ref=cell.getAttribute("r")?.match(/^[A-Z]+/)?.[0]??"";
+        const col=ref?[...ref].reduce((a,v)=>a*26+v.charCodeAt(0)-64,0)-1:values.length;
+        if(col<0 || col>=100)fail("A demonstração aceita até 100 colunas.");
+        const type=cell.getAttribute("t"),v=cell.querySelector("v")?.textContent||"";
+        if(cell.querySelector("f"))fail("Substitua as fórmulas por valores antes de importar.");
+        values[col]=type==="s" ? shared[Number(v)]??"" : type==="inlineStr"?cell.querySelector("is")?.textContent??"":v;
+      }
+      result.push(values);
+    }
+    return result;
+  }
+  function category(status,phase){
+    const s=norm(status),p=norm(phase);
+    if (/desqualific|disqualific|disqualified/.test(s))return "Desqualificado";
+    if (/qualif/.test(s)&&/perdid|lost/.test(s+" "+p))return "Qualificado perdido";
+    for(const v of [s,p]){
+      if(/perdid|lost/.test(v))return "Perdido";
+      if(/ganh|\bwon\b/.test(v))return "Ganho";
+      if(/desqualific|disqualified/.test(v))return "Desqualificado";
+      if(/mql|levantad|levantou|hand raised/.test(v))return "Levantada de mão";
+      if(/negocia|proposta|contrato|proposal|contract/.test(v))return "Negociação";
+      if(/nutri|nurtur/.test(v))return "Nutrição";
+      if(/conexao|contat|connect/.test(v))return "Em conexão";
+      if(/pesquisa|novo|nova|new|research/.test(v))return "Pesquisa";
+    }
+    return "Revisão necessária";
+  }
+  function keys(r){
+    return ["ref","email","phone"].filter(k=>r[k]).map(k=>k+":"+r[k].toLowerCase());
+  }
+  function preview(matrix,leads,name){
+    const {fields,index,score}=header(matrix);
+    if(score<2 || !["ref","person","first","last","email","phone","company"].some(k=>k in fields))
+      fail("Cabeçalho não reconhecido. Inclua Nome ou ID e pelo menos mais uma coluna, como Status ou E-mail.");
+    const seen=new Set(leads.flatMap(keys)),batch=new Set();
+    const rows=[];
+    matrix.slice(index+1).forEach((line,n)=>{
+      if(!line.some(v=>String(v??"").trim()))return;
+      const r={};
+      for(const k of Object.keys(defs))r[k]=String(line[fields[k]]??"").trim();
+      const errors=[],warnings=[];
+      if(Object.entries(r).some(([key,val])=>val.length>(key==="msg"?2000:250)))errors.push("Campo muito longo");
+      r.person=r.person||[r.first,r.last].filter(Boolean).join(" ")||r.company||r.ref||r.email||r.phone;
+      if(!r.person)errors.push("Sem identificação");
+      if(r.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.email))errors.push("E-mail inválido");
+      if(r.phone){r.phone=r.phone.replace(/\D/g,"");if(!/^\d{7,15}$/.test(r.phone))errors.push("Telefone inválido");}
+      if(!r.phone&&!r.email)warnings.push("Sem telefone e e-mail");
+      r.stage=category(r.status,r.phase);
+      if(r.stage==="Revisão necessária")warnings.push("Status não reconhecido");
+      const ids=keys(r);
+      const duplicate=ids.some(k=>seen.has(k))?"Já está na base":ids.some(k=>batch.has(k))?"Repetido no arquivo":"";
+      const state=errors.length?"error":duplicate?"duplicate":"ok";
+      if(state==="ok") ids.forEach(k=>batch.add(k));
+      rows.push({r,no:n+index+2,state,detail:errors.join(", ")||duplicate||warnings.join(", ")||"Pronto"});
+    });
+    if(!rows.length)fail("O arquivo não tem registros abaixo do cabeçalho.");
+    if(rows.length>1000||leads.length+rows.filter(x=>x.state==="ok").length>1100)fail("Use até 1.000 linhas por arquivo e 1.100 leads por sessão.");
+    return {name,rows,fields:[...new Set(Object.keys(fields).map(k=>labels[k]))],
+      valid:rows.filter(x=>x.state==="ok").length,duplicate:rows.filter(x=>x.state==="duplicate").length,error:rows.filter(x=>x.state==="error").length};
+  }
+  async function read(file,leads) {
+    if(!file || !/\.(csv|xlsx)$/i.test(file.name))fail("Selecione um arquivo CSV ou XLSX.");
+    if(!file.size||file.size>2097152)fail("Escolha um arquivo preenchido de até 2 MB.");
+    const bytes=await file.arrayBuffer();
+    let matrix;
+    if(/\.csv$/i.test(file.name))matrix=parseCSV(bytes);
+    else {
+      try {matrix=await excel(bytes);}
+      catch(e){fail(e.message?.match(/^(Use |A demonstração|Substitua |Este navegador)/)?e.message:"Não foi possível abrir o Excel. Salve a primeira aba em XLSX ou CSV.");}
+    }
+    return preview(matrix,leads,file.name);
+  }
+  return {read,norm,category};
+})();

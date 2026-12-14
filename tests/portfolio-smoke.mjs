@@ -43,7 +43,7 @@ check('Independent HTML documents, metadata, navigation and sitemap',()=>{
 check('All internal links, ids, controls, media and old hashes have destinations',()=>{
  const appPages = new Map(['', 'studio-v2.html', 'dashboard.html', 'legacy.html', 'showcase.html'].map(name =>
     ['/studio-visual/'+name,read('studio-visual/'+(name||'index.html'))]));
- const all=new Map([...pages,...appPages,['/demos/lead-intelligence/index.html',lead],['/demos/studio-visual/index.html',studio]]);
+ const all=new Map([...pages,...appPages,['/lead-intelligence/',read('lead-intelligence/index.html')],['/lead-intelligence/entrar/',read('lead-intelligence/entrar/index.html')],['/demos/lead-intelligence/index.html',lead],['/demos/studio-visual/index.html',studio]]);
  function target(href,path){
    const url=new URL(href,origin+path);
    if(url.origin!==origin)return;
@@ -84,14 +84,23 @@ check('Lead Intelligence has no documentation panel or development links',()=>{
  assert.equal((lead.match(/role="tab"/g)||[]).length,4);
  for(const demo of [lead,studio])assert.ok(demo.includes('href="/projetos/"'));
 });
-check('Lead Intelligence opens the dedicated sign-in bundle',()=>{
- const app=read('lead-intelligence/index.html');
+check('Lead Intelligence opens an offline demo with separate access for the team',()=>{
+ const rootPage=read('lead-intelligence/index.html');
+ assert.ok(rootPage.includes("connect-src 'none'"));
+ assert.ok(rootPage.includes('href="/lead-intelligence/entrar/"'));
+ assert.ok(lead.includes('href="/lead-intelligence/"'));
+ const demo=rootPage+read('lead-intelligence/demo.js')+read('lead-intelligence/planilha.js');
+ assert.doesNotMatch(demo,/firebase|localStorage|sessionStorage|indexedDB|XMLHttpRequest|fetch[(]|sendBeacon|run[.]app|_next/i);
+ assert.ok(read('lead-intelligence/demo.css').includes('.stats'));
+});
+check('Lead Intelligence protects the dedicated sign-in bundle',()=>{
+ const app=read('lead-intelligence/entrar/index.html');
  assert.ok(read('assets/project-links.js').includes('lead: "'+origin+'/lead-intelligence/"'));
  assert.ok(app.includes('noindex'));
  const files=[...app.matchAll(/(?:src|href)="([^"]+)"/g)].map(x=>x[1]);
  assert.ok(files.length>4);
  for(const path of files){
-  assert.ok(path.startsWith('/lead-intelligence/_next/static/'),path);
+  assert.ok(path.startsWith('/lead-intelligence/entrar/_next/static/'),path);
   assert.ok(existsSync(resolve(root,'.'+path)),path);
  }
 });
