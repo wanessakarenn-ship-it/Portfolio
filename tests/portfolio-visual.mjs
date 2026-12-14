@@ -64,7 +64,7 @@ for(const width of widths){
    heroHeight:Math.round(hero?.getBoundingClientRect().height||0),
    headerHeight:Math.round(top?.getBoundingClientRect().height||0),
    layout:getComputedStyle(hero).gridTemplateColumns,
-   photoLoaded:getComputedStyle(hero).backgroundImage.includes('obsidian-hero.jpg'),
+   photoLoaded:performance.getEntriesByName(new URL('/assets/obsidian-hero-luz.webp',document.baseURI).href,'resource').length===1,
    photoSource:getComputedStyle(hero).backgroundImage,
    brandAsset:mark.getAttribute('src'),
    visibleMark:brand.top>=0&&brand.width>0&&brand.height>0&&brand.bottom<=innerHeight,
@@ -75,7 +75,7 @@ for(const width of widths){
    firstFoldBg:getComputedStyle(hero,'::before').backgroundImage
   };
  });
- if(!fold.photoLoaded||!fold.photoSource.includes('obsidian-hero.jpg'))errors.push(`${width}: original prism photo missing`);
+ if(!fold.photoLoaded||!fold.photoSource.includes('obsidian-hero-luz.webp'))errors.push(`${width}: studio backdrop missing or loaded more than once`);
  if(fold.layout.split(' ').length!==1)errors.push(`${width}: invalid responsive hero columns`);
  if(!fold.opticalArt)errors.push(`${width}: optical art missing, cropped or unblended`);
  if(fold.heading!=='Tecnologia, criatividade e inteligência em movimento.')errors.push(`${width}: signature changed`);
