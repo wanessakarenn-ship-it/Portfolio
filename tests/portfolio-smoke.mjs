@@ -1,5 +1,6 @@
 import {readFileSync, existsSync} from 'node:fs';
 import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {resolve, dirname} from 'node:path';
 
@@ -106,6 +107,16 @@ check('Prior experience links have permanent redirects and an HTML fallback',()=
    const fallback=read('.'+from+'index.html');
    assert.ok(fallback.includes('noindex,follow') && fallback.includes('content="0;url='+to+'"'));
  }
+});
+check('TDD article offers the five runnable examples shown in the exercise',()=>{
+ const article=pages.get('/blog/tdd-na-pratica/');
+ const file='assets/pedidos.test.mjs';
+ assert.ok(article.includes('href="/'+file+'" download="pedidos.test.mjs"'));
+ const report=execFileSync(process.execPath,['--test','--test-reporter=tap',file],
+   {cwd:root,encoding:'utf8',timeout:15000});
+ assert.match(report,/^# tests 5$/m);
+ assert.match(report,/^# pass 5$/m);
+ assert.match(report,/^# fail 0$/m);
 });
 check('Blog index and standalone articles',()=>{
  const entries=[...pages.keys()].filter(k=>/^\/blog\/.+\/$/.test(k));
