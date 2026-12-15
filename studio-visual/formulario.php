@@ -47,7 +47,17 @@ function mfKeys(array $v,array $keys):void{
     if(array_diff(array_keys($v),$keys))mfError();
 }
 function mfValidate(array $d):void{
-    mfKeys($d,['id','name','title','intro','button','success','notice','accent','dark','rounded','fields']);
+    mfKeys($d,['id','name','title','intro','button','success','notice','accent','dark','rounded','layout','density','heading','buttonStyle','typeface','fields']);
+    // Older forms omit these presentation options. Only named styles are public.
+    foreach ([
+        'layout' => ['natural','single','paired'],
+        'density' => ['normal','compact','relaxed'],
+        'heading' => ['start','center'],
+        'buttonStyle' => ['wide','left','center','right'],
+        'typeface' => ['sans','serif','mono'],
+    ] as $name => $values) {
+        if(array_key_exists($name,$d) && !in_array($d[$name],$values,true))mfError();
+    }
     mfUuid($d['id']??null);
     foreach(['name'=>[80,1],'title'=>[80,2],'intro'=>[300,0],'button'=>[48,1],'success'=>[360,3],'notice'=>[420,12]] as $k=>$n)
         mfText($d[$k]??null,$n[0],$n[1]);
