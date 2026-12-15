@@ -119,7 +119,7 @@ function mfOwner(string $dir,string $action,array $in):void{
             $d=$drafts[$id]??null;
             if(!$d||$d!==($in['definition']??null))mfError('Salve o formulário e confira a versão atual antes de publicar.',409);
             mfValidate($d);
-            $records[$id]=['definition'=>$d,'version'=>bin2hex(random_bytes(16)),'token'=>$last['token']??bin2hex(random_bytes(24))];
+            $records[$id]=['definition'=>$d,'version'=>bin2hex(random_bytes(16)),'token'=>$last['token']??mosSpaceToken($dir,24)];
             if(count($records)>60)mfError('Desative um link antes de publicar outro formulário.');
         }
         mfWrite($path,$records);
@@ -196,8 +196,10 @@ try{
     }
     $root=realpath($_SERVER['DOCUMENT_ROOT']);
     if(!$root||dirname($root)==='/')mfError('Indisponível.',404);
-    $dir=dirname($root).'/.mos-space-v1';
-    if(is_link($dir)||realpath($dir)!==$dir||!is_file($dir.'/form-public.json'))mfError('Formulário indisponível.',404);
+    define('MOS_SPACE_CONTEXT',true);
+    require_once __DIR__.'/pessoal/teste.php';
+    $dir=mosPublicSpace(dirname($root).'/.mos-space-v1',$identifier);
+    if(!$dir||!is_file($dir.'/form-public.json'))mfError('Formulário indisponível.',404);
     umask(0077);
     $lock=fopen($dir.'/write.lock','c');
     if(!$lock||!flock($lock,$method==='GET'?LOCK_SH:LOCK_EX))throw new RuntimeException();
