@@ -1818,3 +1818,34 @@ footer .studio-footer {
 @media print {
   .ed-article .reading pre, .ed-article .reading pre code { background:white; color:#151119; break-inside:avoid; }
 }
+
+/* Comparação e simulação da agenda no artigo de BDD. */
+.bdd-compare { border-spacing:0; table-layout:fixed; width:100%; font-size:.91em; line-height:1.55; text-align:left; }
+.bdd-compare caption { text-align:left; font-size:1.04em; font-weight:580; margin:12px 0; }
+.bdd-compare :is(td,th) { vertical-align:top; padding:clamp(12px,1.5vw,22px); overflow-wrap:anywhere; hyphens:auto; }
+.bdd-compare th { color:#fffafa; background:#30263f; }
+.bdd-compare td { background:#f9f6f1; }
+.bdd-compare tr:nth-child(even) td { background:#e5ddea; }
+.bdd-compare th:first-child { border-radius:14px 0 0; }
+.bdd-compare th:last-child { border-radius:0 14px 0 0; }
+.bdd-compare tr:last-child td:first-child { border-radius:0 0 0 14px; }
+.bdd-compare tr:last-child td:last-child { border-radius:0 0 14px; }
+.bdd-scenario { margin:1.35em 0; font-size:.97em; line-height:1.52; }
+.bdd-scenario b { color:var(--amethyst); font-weight:640; }
+.bdd-scenario p+p { margin-top:.6em; }
+.bdd-times { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr)); gap:10px 16px; margin-bottom:1em; }
+.bdd-times span { font:var(--meta); text-transform:uppercase; }
+.bdd-times strong { display:block; margin-top:.15em; letter-spacing:-.035em; text-transform:none; font:560 1.55rem/1.2 var(--sans); }
+.bdd-lab [data-verdict] { color:#14644a; }
+.bdd-lab [data-verdict][data-error] { color:#822739; }
+.bdd-lab [data-score] { font-size:.92em; font-weight:600; }
+.bdd-lab select { min-width:0; }
+.bdd-lab .lab-choices { grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr)); }
+.bdd-lab .lab-choices label { min-width:0; }
+@media(max-width:480px) {
+  .bdd-compare :is(td,th) { padding:12px 9px; }
+  .bdd-compare { font-size:.9em; }
+}
+@media print { .bdd-compare, .bdd-compare tr { break-inside:avoid; } .bdd-compare th {color:#16111e} .bdd-lab { display:none; } }
+
+.ed-mast .ed-photo.bdd-art { aspect-ratio:1.5; }

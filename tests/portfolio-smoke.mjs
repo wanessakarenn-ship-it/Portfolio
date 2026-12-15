@@ -74,6 +74,13 @@ check('All internal links, ids, controls, media and old hashes have destinations
  function target(href,path){
    const url=new URL(href,origin+path);
    if(url.origin!==origin)return;
+   if(url.pathname==='/assets/retornos-crm.zip'){
+     assert.equal(path,'/blog/bdd-e-tdd-na-pratica/');
+     const pack=readFileSync(resolve(root,'.'+url.pathname));
+     assert.equal(pack.subarray(0,2).toString(),'PK');
+     for(const item of ['agenda.test.mjs','features/agenda.feature','features/steps/agenda.mjs','package-lock.json']) assert.ok(pack.includes('retornos-crm/'+item),item);
+     return;
+   }
    if(url.pathname==='/assets/pedidos.test.mjs'){
      assert.ok(existsSync(resolve(root,'.'+url.pathname)));
      assert.equal(path,'/blog/tdd-na-pratica/');
@@ -120,7 +127,7 @@ check('TDD article offers the five runnable examples shown in the exercise',()=>
 });
 check('Blog index and standalone articles',()=>{
  const entries=[...pages.keys()].filter(k=>/^\/blog\/.+\/$/.test(k));
- assert.ok(entries.length>=16);
+ assert.ok(entries.length>=17);
  for(const key of entries){
   const doc=pages.get(key);
   assert.ok(pages.get('/blog/').split('<main')[1].includes('href="'+key+'"'));
@@ -490,7 +497,7 @@ check('Complete editorial covers, stable bookmarks and local exercises',()=>{
  assert.equal(covers.size,articles.length);
  assert.equal(articles.filter(([,doc])=>doc.includes('data-caderno hidden')).length,12);
  assert.doesNotMatch(read('assets/caderno.js'),/fetch\(|sendBeacon\(|XMLHttpRequest|innerHTML|localStorage/);
- assert.deepEqual([...labs].sort(),['campanha', 'campos', 'contagem', 'crm', 'custos', 'distribuicao', 'duplicata', 'evidencias', 'feedback', 'navigation', 'perdas', 'promessa', 'retorno', 'tdd', 'tempo', 'utm']);
+ assert.deepEqual([...labs].sort(),['bdd', 'campanha', 'campos', 'contagem', 'crm', 'custos', 'distribuicao', 'duplicata', 'evidencias', 'feedback', 'navigation', 'perdas', 'promessa', 'retorno', 'tdd', 'tempo', 'utm']);
  assert.equal((gallery.match(/ data-caption="/g)||[]).length,6);
  assert.equal((html.match(/src="\/assets\/gravura-[^"]+\.svg"/g)||[]).length,6);
  assert.doesNotMatch(read('assets/editorial.js'),/fetch\(|sendBeacon\(|XMLHttpRequest|innerHTML/);

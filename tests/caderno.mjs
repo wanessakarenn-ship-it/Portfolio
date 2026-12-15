@@ -4,10 +4,9 @@ import assert from 'node:assert/strict';
 export async function checkNotebook(page, base) {
   await page.goto(new URL('/blog/',base).href);
   const deck=page.locator('[data-entry]');
-  assert.equal(await deck.count(),16);
+  assert.equal(await deck.count(),17);
   await page.locator('[data-filter="Código"]').click();
-  assert.equal(await page.locator('[data-entry]:visible').count(),1);
-  assert.equal(await page.locator('[data-entry]:visible').getAttribute('data-entry'),'tdd-na-pratica');
+  assert.deepEqual(await page.locator('[data-entry]:visible').evaluateAll(rows=>rows.map(el=>el.dataset.entry)),['bdd-e-tdd-na-pratica','tdd-na-pratica']);
   await page.locator('[data-filter="Todos"]').click();
   const stories=await deck.evaluateAll(items => items.map(item=>({
     href:item.querySelector('.story').getAttribute('href'),
@@ -22,6 +21,32 @@ export async function checkNotebook(page, base) {
   for (const story of stories) {
     assert.equal(story.lab,story.href+'#pratica');
     await page.goto(new URL(story.lab,base).href,{waitUntil:'load'});
+    if (story.href==='/blog/bdd-e-tdd-na-pratica/') {
+      const lab=page.locator('[data-bdd]');
+      assert.ok(await lab.isVisible());
+      assert.equal(await page.locator('[data-address]').inputValue(),'https://creativedigitallab.com.br'+story.href);
+      const expected=['15h','09h','15h','Sem lembrete'];
+      const checks={
+        chegada:['10h','09h','15h','15h'],
+        hora:['15h','15h','15h','15h'],
+        revisao:expected
+      };
+      for (const [rule,results] of Object.entries(checks)) {
+        await lab.locator('[data-rule]').selectOption(rule);
+        for (let i=0;i<4;i++) {
+          await lab.locator('[data-event]').selectOption({index:i});
+          assert.equal(await lab.locator('[data-expected]').innerText(),expected[i]);
+          assert.equal(await lab.locator('[data-result]').innerText(),results[i]);
+          assert.equal(await lab.locator('[data-verdict]').innerText(),expected[i]===results[i]?'Passou.':'Falhou.');
+          assert.ok((await lab.locator('[data-score]').innerText()).includes((rule==='revisao'?4:2)+' de 4'));
+        }
+      }
+      await lab.locator('[data-reset]').click();
+      assert.equal(await lab.locator('[data-event]').inputValue(),'atraso');
+      assert.equal(await lab.locator('[data-rule]').inputValue(),'chegada');
+      assert.equal(await page.locator('a[download]').getAttribute('href'),'/assets/retornos-crm.zip');
+      continue;
+    }
     if (story.href==='/blog/tdd-na-pratica/') {
       const lab=page.locator('[data-tdd]');
       assert.ok(await lab.isVisible());

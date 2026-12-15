@@ -359,7 +359,7 @@ for(const width of widths){
  await page.locator('#mobile-menu a[href="/blog/"]').click();
  await page.waitForURL('**/blog/');
  await page.locator('.story.feature').click();
- await page.waitForURL('**/blog/tdd-na-pratica/');
+ await page.waitForURL('**/blog/bdd-e-tdd-na-pratica/');
  await page.locator('.post-lead .back').click();
  await page.waitForURL('**/blog/');
  errors.push(...faults.map(e=>width+'px '+e));

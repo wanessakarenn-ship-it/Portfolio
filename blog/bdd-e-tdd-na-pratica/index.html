@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <script defer src="/assets/gtm-public.js?v=2" data-gtm="GTM-5GL9ZX7W"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#09090d">
+    <title>BDD e TDD na prática com a agenda do CRM | Creative Digital Lab</title>
+    <meta name="description" content="A cliente remarcou para as 15h. Por que o CRM voltou a avisar às 10h? Compare BDD e TDD com cenários em Gherkin e testes em JavaScript.">
+    <link rel="canonical" href="https://creativedigitallab.com.br/blog/bdd-e-tdd-na-pratica/">
+    <link rel="icon" href="/assets/wk-editorial.svg" type="image/svg+xml">
+    <link rel="preload" as="font" href="/assets/fonts/inter.woff2" type="font/woff2" crossorigin>
+    <link rel="preload" as="font" href="/assets/fonts/cormorant-garamond-italic.woff2" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/obsidian-prism.css?v=agenda-1">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="BDD e TDD na prática com a agenda do CRM | Creative Digital Lab">
+    <meta property="og:description" content="A cliente remarcou para as 15h. Por que o CRM voltou a avisar às 10h? Compare BDD e TDD com cenários em Gherkin e testes em JavaScript.">
+    <meta property="og:url" content="https://creativedigitallab.com.br/blog/bdd-e-tdd-na-pratica/">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Creative Digital Lab">
+    <meta property="og:image" content="https://creativedigitallab.com.br/assets/relogio-de-cristal.webp">
+    <meta property="og:image:width" content="1536">
+    <meta property="og:image:height" content="1024">
+    <meta property="og:image:alt" content="Relógio de cristal lilás marcando três horas.">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BlogPosting",
+          "url": "https://creativedigitallab.com.br/blog/bdd-e-tdd-na-pratica/",
+          "name": "BDD e TDD na prática com a agenda do CRM",
+          "description": "A cliente remarcou para as 15h. Por que o CRM voltou a avisar às 10h? Compare BDD e TDD com cenários em Gherkin e testes em JavaScript.",
+          "inLanguage": "pt-BR",
+          "author": {
+            "@id": "https://creativedigitallab.com.br/#wanessa"
+          },
+          "isPartOf": {
+            "@id": "https://creativedigitallab.com.br/blog/#artigos"
+          },
+          "headline": "BDD e TDD na prática com a agenda do CRM",
+          "datePublished": "2026-12-15",
+          "image": "https://creativedigitallab.com.br/assets/relogio-de-cristal.webp",
+          "mainEntityOfPage": "https://creativedigitallab.com.br/blog/bdd-e-tdd-na-pratica/",
+          "articleSection": "Código",
+          "timeRequired": "PT6M"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://creativedigitallab.com.br/#wanessa",
+          "name": "Wanessa Karen",
+          "url": "https://creativedigitallab.com.br/",
+          "sameAs": [
+            "https://www.linkedin.com/in/karen-pacheco-b70264272/",
+            "https://github.com/wanessakarenn-ship-it"
+          ],
+          "knowsAbout": [
+            "Marketing digital",
+            "Engenharia de software",
+            "UX/UI",
+            "Automação",
+            "Inteligência artificial",
+            "Análise de dados"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://creativedigitallab.com.br/#website",
+          "name": "Creative Digital Lab",
+          "url": "https://creativedigitallab.com.br/",
+          "inLanguage": "pt-BR",
+          "publisher": {
+            "@id": "https://creativedigitallab.com.br/#estudio"
+          }
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://creativedigitallab.com.br/#estudio",
+          "name": "Creative Digital Lab",
+          "url": "https://creativedigitallab.com.br/",
+          "description": "Estúdio de tecnologia, design e marketing digital. Desenvolvimento web, automação, integração com CRM e análise de campanhas.",
+          "logo": "https://creativedigitallab.com.br/assets/wk-editorial.svg",
+          "email": "creativedigitallabwanessakaren@gmail.com",
+          "telephone": "+5562993079183",
+          "sameAs": [
+            "https://www.instagram.com/karenn.520/",
+            "https://www.facebook.com/WanessaKarenn"
+          ],
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "Atendimento comercial",
+            "email": "creativedigitallabwanessakaren@gmail.com",
+            "telephone": "+5562993079183",
+            "url": "https://creativedigitallab.com.br/contato/",
+            "availableLanguage": "pt-BR"
+          },
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "BR"
+          }
+        }
+      ]
+    }</script>
+    <script defer src="/assets/navigation.js?v=paginas-1"></script>
+    <script defer src="/assets/editorial.js?v=agenda-1"></script>
+    <script defer src="/assets/agenda-bdd.js?v=1"></script>
+  </head>
+  <body class="obsidian-prism interior">
+    <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+    <header class="sticky">
+      <div class="site-container top-line">
+        <a href="/" class="wordmark" aria-label="Creative Digital Lab — Início">
+          <span class="wk-header-official-mark"><img class="wk-approved-mark" src="/assets/wk-editorial.svg" width="96" height="64" alt="Monograma WK"></span>
+          <span class="wk-header-name">Creative Digital Lab</span>
+        </a>
+        <nav class="wk-primary-nav" aria-label="Navegação principal">
+          <a class="nav-link" href="/projetos/">Projetos</a>
+          <a class="nav-link" href="/sobre/">Sobre</a>
+          <a class="nav-link" href="/experiencia/">Experiência</a>
+          <a class="nav-link" href="/servicos/">Serviços</a>
+          <a class="nav-link" href="/formacao/">Formação</a>
+          <a class="nav-link" href="/blog/" aria-current="true">Blog</a>
+        </nav>
+        <div class="nav-tools">
+          <a class="nav-link wk-header-contact" href="/contato/">Contato</a>
+          <button id="menu-toggle" type="button" aria-label="Abrir menu" aria-controls="mobile-menu" aria-expanded="false" hidden><span aria-hidden="true"></span></button>
+        </div>
+      </div>
+      <div id="mobile-menu" hidden class="chapter-index">
+        <nav class="site-container" aria-label="Índice do site">
+          <a class="nav-link mobile-link" href="/">Início</a>
+          <a class="nav-link mobile-link" href="/projetos/">Projetos</a>
+          <a class="nav-link mobile-link" href="/trabalhos/">Outros trabalhos</a>
+          <a class="nav-link mobile-link" href="/sobre/">Sobre</a>
+          <a class="nav-link mobile-link" href="/experiencia/">Experiência</a>
+          <a class="nav-link mobile-link" href="/competencias/">Competências</a>
+          <a class="nav-link mobile-link" href="/servicos/">Serviços</a>
+          <a class="nav-link mobile-link" href="/estudio/">Estúdio</a>
+          <a class="nav-link mobile-link" href="/formacao/">Formação</a>
+          <a class="nav-link mobile-link" href="/certificacoes/">Certificações</a>
+          <a class="nav-link mobile-link" aria-current="true" href="/blog/">Blog</a>
+          <a class="nav-link mobile-link" href="/contato/">Contato</a>
+          <a href="https://wa.me/5562993079183" target="_blank" rel="noopener noreferrer" class="button primary">Falar no WhatsApp</a>
+        </nav>
+      </div>
+    </header>
+    <noscript><nav class="site-container sitemap" aria-label="Páginas do site"><a class="nav-link fallback-link" href="/">Início</a>
+        <a class="nav-link fallback-link" href="/projetos/">Projetos</a>
+        <a class="nav-link fallback-link" href="/trabalhos/">Outros trabalhos</a>
+        <a class="nav-link fallback-link" href="/sobre/">Sobre</a>
+        <a class="nav-link fallback-link" href="/experiencia/">Experiência</a>
+        <a class="nav-link fallback-link" href="/competencias/">Competências</a>
+        <a class="nav-link fallback-link" href="/servicos/">Serviços</a>
+        <a class="nav-link fallback-link" href="/estudio/">Estúdio</a>
+        <a class="nav-link fallback-link" href="/formacao/">Formação</a>
+        <a class="nav-link fallback-link" href="/certificacoes/">Certificações</a>
+        <a class="nav-link fallback-link" aria-current="true" href="/blog/">Blog</a>
+        <a class="nav-link fallback-link" href="/contato/">Contato</a></nav></noscript>
+    <main id="conteudo" tabindex="-1">
+      <article class="publication ed-post">
+        <header class="ed-mast">
+          <div class="site-container post-lead">
+            <div>
+              <a class="back" href="/blog/">Voltar ao blog</a>
+              <p class="dateline"><span class="category">Código</span><span>6 min de leitura</span></p>
+              <h1>BDD e TDD na prática <em>com a agenda do CRM</em></h1>
+              <p class="byline">Wanessa Karen <span aria-hidden="true">·</span> <time datetime="2026-12-15">15 de dezembro de 2026</time></p>
+              <div class="ed-actions" data-enhance hidden>
+                <a href="#pratica" class="ed-btn">Testar cenários<svg class="ed-icon" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+                <button type="button" data-enhance hidden data-save="bdd-e-tdd-na-pratica" data-title="BDD e TDD na prática com a agenda do CRM" class="ed-save" aria-pressed="false" aria-label="Salvar artigo — BDD e TDD na prática com a agenda do CRM"><svg class="ed-icon" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M6 4q0-1 1-1h10q1 0 1 1v17l-6-4-6 4Z"/></svg><span>Salvar</span></button>
+                <button type="button" class="ed-secondary" data-share><svg class="ed-icon" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M12 15V3m-5 5 5-5 5 5M5 11H3v10h18V11h-2"/></svg>Compartilhar</button>
+              </div>
+            </div>
+            <div class="ed-photo bdd-art"><img src="/assets/relogio-de-cristal.webp" alt="" width="1536" height="1024" loading="eager" decoding="async"></div>
+          </div>
+        </header>
+        <div class="editorial-paper article-body">
+          <div class="site-container ed-article">
+            <aside class="ed-sidebar">
+              <p class="kicker">Neste artigo</p>
+              <nav aria-label="Sumário do artigo"><a href="#inicio-do-texto">BDD e a regra de negócio</a><a href="#cenario">Dado, Quando, Então</a><a href="#diferencas">Diferenças entre BDD e TDD</a><a href="#codigo">TDD em JavaScript</a><a href="#pratica" data-enhance hidden>Testar cenários</a><a href="#arquivo">Baixar o exemplo</a><a href="#equipe">Antes de publicar</a></nav>
+              <div class="ed-tools" data-enhance hidden>
+                <button type="button" class="ed-circle" data-size aria-pressed="false" title="Aumentar texto" aria-label="Aumentar texto"><svg class="ed-icon" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M3 18 8 5h1l5 13M5 14h7M16 10h6M19 7v6"/></svg></button>
+                <button type="button" data-print class="ed-circle" aria-label="Imprimir artigo" title="Imprimir artigo"><svg class="ed-icon" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v7H6ZM17 11h1"/></svg></button><button type="button" data-share class="ed-circle" aria-label="Compartilhar artigo" title="Compartilhar artigo"><svg class="ed-icon" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M12 15V3m-5 5 5-5 5 5M5 11H3v10h18V11h-2"/></svg></button>
+              </div>
+            </aside>
+            <div class="reading">
+              <p>Ana pediu que ligassem às 10h. Antes de começar o expediente, remarcou para as 15h. Às 9h58, o CRM avisa o vendedor de que faltam dois minutos para a ligação. Ele telefona ou espera?</p>
+              <p>O vendedor espera. O difícil é explicar por que o sistema, que já tinha registrado as 15h, voltou a mostrar as 10h. Neste exemplo fictício, a integração reenviou a confirmação original depois da remarcação. Alguém tinha pedido que o sistema usasse “o último horário”. A equipe implementou exatamente isso.</p>
+              <figure class="ed-diagram"><figcaption>O que chegou ao CRM, na ordem de recebimento</figcaption><div><span>Agendamento<strong>10h · revisão 1</strong></span><span>Remarcação<strong>15h · revisão 2</strong></span><span>Reenvio<strong>10h · revisão 1</strong></span></div></figure>
+              <h2 id="inicio-do-texto" tabindex="-1">O que significa “último”?</h2>
+              <p>Para quem atende Ana, é o horário que ela confirmou por último. Para quem implementa a integração, pode ser o valor da última mensagem recebida. E alguém olhando só para o calendário poderia escolher o horário mais tarde do dia. As três interpretações dão 15h quando tudo chega em ordem e a cliente adia a ligação. Basta mudar um detalhe para elas se separarem.</p>
+              <p>É aí que uso <strong>BDD</strong>, do inglês <em>Behavior-Driven Development</em>, ou desenvolvimento orientado por comportamento. Reúno quem conhece o atendimento, quem desenvolve e quem testa para descobrir, com exemplos, o que precisa acontecer. Uma boa pergunta nessa conversa vale mais que uma página de requisitos genéricos.</p>
+              <blockquote>Se Ana antecipar a ligação das 15h para as 9h, qual horário deve aparecer?</blockquote>
+              <p>Agora a resposta é 9h. Já podemos descartar a ideia de escolher o horário mais tarde. Se a confirmação antiga chegar de novo, o combinado com Ana também continua valendo. A equipe consegue formular uma regra que atende aos dois exemplos.</p>
+              <p><strong>Para cada ligação, a agenda deve mostrar um único lembrete no horário da confirmação mais recente da cliente. Se ela cancelar, o lembrete deve desaparecer.</strong></p>
+              <h2 id="cenario" tabindex="-1">Como escrever o comportamento em Gherkin</h2>
+              <p>Depois da conversa, registro um exemplo curto para que o vendedor possa conferir se entendi o problema. Uso Gherkin, uma linguagem estruturada que aceita palavras-chave em português.</p>
+              <pre><code># language: pt
+Funcionalidade: Agenda de retornos comerciais
+
+  Cenário: Confirmação antiga chega depois da remarcação
+    Dado que Ana remarcou a ligação das 10h para as 15h
+    Quando o CRM recebe novamente a confirmação original das 10h
+    Então o vendedor vê um único lembrete para as 15h</code></pre>
+              <p>O <strong>Dado</strong> situa a ligação antes do evento. O <strong>Quando</strong> identifica o que pode dar errado. O <strong>Então</strong> descreve algo que a equipe consegue verificar na agenda. Se eu escrevesse apenas “o sistema atualiza o cadastro com sucesso”, uma agenda com dois lembretes poderia passar no teste.</p>
+              <p>No BDD, essa sequência de trabalho envolve descobrir exemplos, formular o entendimento e automatizar as verificações que vale a pena repetir. Gherkin é uma forma de registrar os exemplos. No arquivo para baixar, o Cucumber associa cada passo a uma função em JavaScript. É essa ligação que torna o cenário executável.</p>
+              <h2 id="diferencas" tabindex="-1">Qual é a diferença entre BDD e TDD?</h2>
+              <p>O <strong>TDD</strong>, ou <em>Test-Driven Development</em>, orienta o desenvolvimento por testes. Escrevo um teste antes de implementar o próximo comportamento, confirmo que ele falha pelo motivo esperado, faço a menor mudança que resolve o caso e refatoro com os testes passando.</p>
+              <table class="bdd-compare">
+                <caption>As duas práticas na mesma remarcação</caption>
+                <thead><tr><th scope="col">BDD</th><th scope="col">TDD</th></tr></thead>
+                <tbody>
+                  <tr><td>Que compromisso o vendedor precisa enxergar?</td><td>Que teste revela uma falha na escolha do horário?</td></tr>
+                  <tr><td>A equipe descreve como o reenvio afeta a agenda de Ana.</td><td>O teste entrega a revisão 1 depois da 2 e verifica qual delas fica.</td></tr>
+                  <tr><td>O exemplo dá à equipe um critério comum para aceitar a entrega.</td><td>O ciclo curto ajuda a corrigir a função e a melhorar seu desenho.</td></tr>
+                </tbody>
+              </table>
+              <p>As práticas se sobrepõem. Um cenário automatizado pode ser o primeiro teste a falhar, e um teste de unidade pode falar a linguagem do negócio. A velocidade depende do que o teste executa. Aqui, até os cenários em português rodam em memória. Se cada exemplo precisasse abrir um navegador e consultar um CRM remoto, o custo seria outro.</p>
+              <h2 id="codigo" tabindex="-1">Do cenário ao primeiro teste que falha</h2>
+              <p>Para implementar a regra, falta uma informação. Como saber qual confirmação é mais recente se as mensagens chegam fora de ordem? Neste exercício, uma única agenda de origem numera as alterações de cada ligação. O reenvio conserva a revisão original. A cada mudança de horário, a revisão aumenta.</p>
+              <p>Vamos supor que a função <code>aplicar</code> já aceite um agendamento e uma remarcação simples. Ela sempre devolve o evento que acabou de chegar. Antes de mudar essa função, escrevo um teste para a mensagem atrasada.</p>
+              <pre><code>const dez = { revisao: 1, hora: '10h' }
+const quinze = { revisao: 2, hora: '15h' }
+
+test('uma confirmação antiga não desfaz a remarcação', () =&gt; {
+  assert.deepEqual(aplicar(quinze, dez), quinze)
+})</code></pre>
+              <p><strong>Vermelho.</strong> A função devolve a revisão 1, das 10h. O teste esperava a revisão 2, das 15h. A falha reproduz o motivo da ligação indevida.</p>
+              <p><strong>Verde.</strong> Se ainda não existe uma confirmação, aceito a primeira. Depois disso, só uma revisão maior pode substituir a atual.</p>
+              <pre><code>function aplicar(atual, evento) {
+  if (!atual || evento.revisao &gt; atual.revisao) return evento
+  return atual
+}</code></pre>
+              <p><strong>Refatoração.</strong> Com os testes passando, posso dar um nome à decisão, como <code>deveSubstituir(atual, evento)</code>, se ela começar a crescer. Rodo os mesmos testes antes e depois. A troca da ordem de chegada pela revisão foi a correção. Extrair a condição sem alterar o resultado é a refatoração.</p>
+              <p>O cancelamento traz um detalhe que costuma escapar. Se a agenda apagar todo o histórico ao cancelar, a confirmação antiga pode parecer um agendamento novo. Por isso guardo a revisão do cancelamento com <code>hora: null</code>. A tela fica sem lembrete e a agenda ainda sabe reconhecer um evento antigo.</p>
+              <section id="pratica" class="ed-lab bdd-lab" data-bdd data-lab="bdd" tabindex="-1" aria-labelledby="ed-exercise" hidden>
+                <p class="lab-eyebrow">Laboratório · Agenda fictícia</p>
+                <h2 id="ed-exercise">A que horas o CRM vai lembrar o vendedor?</h2>
+                <p>Escolha um cenário e uma regra. Compare o que Ana combinou com o que o vendedor vê. Depois tente encontrar uma regra que passe nos quatro cenários.</p>
+                <div class="lab-choices">
+                  <label>Cenário<select data-event>
+                    <option value="atraso">Mensagem antiga</option><option value="cedo">Ligação antecipada</option><option value="copia">Envio repetido</option><option value="cancelar">Cancelamento</option>
+                  </select></label>
+                  <label>Regra do CRM<select data-rule>
+                    <option value="chegada">Última mensagem</option><option value="hora">Horário mais tarde</option><option value="revisao">Maior revisão</option>
+                  </select></label>
+                </div>
+                <div class="bdd-scenario"><p><b>Dado</b> <span data-given></span></p><p><b>Quando</b> <span data-when></span></p><p><b>Então</b> <span data-then></span></p></div>
+                <div class="ed-answer" role="status" aria-atomic="true">
+                  <div class="bdd-times"><span>Esperado<strong data-expected></strong></span><span>Na agenda<strong data-result></strong></span></div>
+                  <p><b data-verdict></b> <span data-reason></span></p>
+                  <p data-score></p>
+                </div>
+                <div class="ed-actions"><button type="button" data-reset class="ed-secondary">Recomeçar</button></div>
+              </section>
+              <h2 id="arquivo" tabindex="-1">Rode os dois exemplos no computador</h2>
+              <p>O pacote inclui a função, seis testes em JavaScript e quatro cenários em português. Descompacte o arquivo e abra a pasta <code>retornos-crm</code> no terminal. Use o Node.js 24. Para começar, basta executar o primeiro comando.</p>
+              <a class="ed-btn" href="/assets/retornos-crm.zip" download="retornos-crm.zip">Baixar cenários e testes (.zip)</a>
+              <pre><code>node --test agenda.test.mjs</code></pre>
+              <p>Para executar os cenários, instale as dependências do exemplo com acesso à internet e rode o Cucumber.</p>
+              <pre><code>npm ci --ignore-scripts
+npm run cenarios</code></pre>
+              <p>Na versão pronta, os seis testes e os quatro cenários passam. Experimente substituir o corpo de <code>aplicar</code> por <code>return evento</code>. Rode os dois comandos de teste novamente. A remarcação parece funcionar até chegar a mensagem antiga. O que acontece depois do cancelamento?</p>
+              <h2 id="equipe" tabindex="-1">O que ainda perguntar antes de colocar no ar</h2>
+              <p>O exemplo acompanha uma só ligação, com revisões confiáveis. Se duas mensagens trouxerem a mesma revisão e horários diferentes, qual delas a equipe pode considerar válida? Eu levaria essa dúvida para o atendimento e para quem mantém a integração antes de escolher uma resposta no código.</p>
+              <p>Também faria uma verificação no sistema integrado. Remarcaria uma ligação de teste, enviaria a mensagem antiga e conferiria a agenda e a fila de notificações. Um CRM pode mostrar as 15h na tela e ainda disparar o aviso das 10h. É nessa segunda verificação que voltamos à pergunta do vendedor.</p>
+              <p>Para praticar com a sua equipe, escolha uma regra que contenha palavras como “último”, “ativo” ou “duplicado”. Peça a duas pessoas que descrevam um caso em que esperariam resultados diferentes. A primeira divergência já dá assunto para um bom cenário.</p>
+              <p class="ed-related">Para continuar, leia a introdução ao <a href="https://cucumber.io/docs/bdd/" lang="en">BDD</a>, a referência de <a href="https://cucumber.io/docs/gherkin/reference/" lang="en">Gherkin</a> e o guia de <a href="https://cucumber.io/docs/bdd/example-mapping/" lang="en">mapeamento de exemplos</a> do Cucumber. Martin Fowler descreve o ciclo do <a href="https://martinfowler.com/bliki/TestDrivenDevelopment.html" lang="en">TDD</a>.</p>
+              <div class="ed-actions ed-ending"><a class="more" href="/blog/agendar-retorno-comercial-no-crm/">Veja como organizar retornos no CRM</a><button class="ed-secondary" type="button" data-share data-enhance hidden><svg class="ed-icon" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M12 15V3m-5 5 5-5 5 5M5 11H3v10h18V11h-2"/></svg>Compartilhar artigo</button></div>
+            </div>
+          </div>
+        </div>
+        <nav class="site-container post-footer" aria-label="Navegação entre artigos">
+          <img src="/assets/obsidian-hero-luz.webp" alt="" width="1774" height="887" loading="lazy" decoding="async">
+          <div><p class="kicker">Próxima leitura</p><a class="more" href="/blog/tdd-na-pratica/">TDD na prática com pedidos duplicados</a></div>
+          <a class="back" href="/blog/">Todos os artigos</a>
+        </nav>
+        <dialog class="editorial-paper ed-share" aria-labelledby="share-title">
+          <div class="ed-bar"><h2 id="share-title">Compartilhar artigo</h2><button type="button" data-close class="ed-circle" aria-label="Fechar" title="Fechar"><svg class="ed-icon" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+          <p>BDD e TDD na prática com a agenda do CRM</p>
+          <input aria-label="Endereço do artigo" readonly value="https://creativedigitallab.com.br/blog/bdd-e-tdd-na-pratica/" data-address>
+          <div class="ed-actions"><button type="button" class="ed-btn" data-copy><svg class="ed-icon" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M7 7h13v14H7zM4 16H3V3h12v1"/></svg>Copiar link</button><button type="button" class="ed-secondary" data-native hidden><svg class="ed-icon" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M12 15V3m-5 5 5-5 5 5M5 11H3v10h18V11h-2"/></svg>Outros apps</button></div>
+          <p role="status" data-feedback></p>
+        </dialog>
+      </article>
+      <nav class="read-next" aria-label="Explore o estúdio">
+        <div class="site-container">
+          <p class="kicker">Explore o estúdio</p>
+          <div class="next-links">
+            <a href="/servicos/"><span>Serviços</span><small>Como posso ajudar</small></a>
+            <a href="/projetos/"><span>Projetos</span><small>Produtos e demonstrações</small></a>
+            <a href="/contato/"><span>Contato</span><small>Vamos conversar</small></a>
+          </div>
+        </div>
+      </nav>
+    </main>
+    <footer>
+      <div class="site-container studio-footer">
+        <div class="studio-signature">
+          <img class="footer-mark" src="/assets/wk-editorial.svg" width="76" height="50" alt="">
+          <p>© 2026 Creative Digital Lab.</p>
+        </div>
+        <nav aria-label="Estúdio e redes sociais">
+          <a href="/sobre/">Sobre</a>
+          <a href="/blog/">Blog</a>
+          <a href="/contato/">Contato</a>
+          <a href="mailto:creativedigitallabwanessakaren@gmail.com">E-mail</a>
+          <a href="https://www.instagram.com/karenn.520/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://www.facebook.com/WanessaKarenn" target="_blank" rel="noopener noreferrer">Facebook</a>
+        </nav>
+        <nav aria-label="Privacidade e navegação">
+          <a href="/privacidade/" rel="privacy-policy">Privacidade</a>
+          <a href="/termos/" rel="terms-of-service">Termos de uso</a>
+          <button type="button" data-cdl-cookies hidden>Preferências de cookies</button>
+          <a href="/">Início <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
