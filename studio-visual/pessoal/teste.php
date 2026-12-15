@@ -37,26 +37,36 @@ function mosLookupTrial(string $root,string $email):array {
     return $account;
 }
 
+function mosCheckSignup(string $root,array $owner,string $email,array $in):void {
+    if(!filter_var($email,FILTER_VALIDATE_EMAIL) || preg_match('/[\r\n<>]/',$email) ||
+       getString($in,'website',400)!=='')fail('Confira o e-mail informado.');
+    if(is_link($root.'/trials')) throw new RuntimeException();
+    if(($owner['email']??'')===$email||file_exists(mosTrialIndex($root,$email)))
+        fail('Este e-mail já tem cadastro. Entre na sua conta ou recupere a senha.',409);
+}
+
 function mosRegister(string $root,array $owner,string $email,string $pass,array $in):array {
-    // The root lock covers the uniqueness check and publishing the index as one operation.
-    if(!filter_var($email,FILTER_VALIDATE_EMAIL) || getString($in,'website',400)!=='')fail('Confira o e-mail informado.');
+    // The root lock covers verification, uniqueness and publishing the index.
     $recovery=getString($in,'recovery',64);
     if(!preg_match('/^[a-f0-9]{64}$/D',$recovery)) fail('Gere um novo código de recuperação.');
+    blockAttempts($root.'/registration-attempts.json',true);
+    mosCheckSignup($root,$owner,$email,$in);
+    $verify=mosMailRequired($root);
+    $code=trim(getString($in,'code',140));
+    if($verify && !$code) fail('Confirme o e-mail antes de iniciar seu teste. Atualize a página para receber o código.',422);
     $base=$root.'/trials';
     if(!is_dir($base)&&!@mkdir($base,0700))throw new RuntimeException();
     if(is_link($base)||realpath($base)!==$base)throw new RuntimeException();
-    $rate=$base.'/registrations.json';
-    blockAttempts($rate,true);
     $index=mosTrialIndex($root,$email);
-    if(($owner['email']??'')===$email||file_exists($index))
-        fail('Este e-mail já tem cadastro. Entre na sua conta ou recupere a senha.',409);
     $encrypted=newPassword($pass);
+    if($verify) mosConsumeCode($root,$email,$code);
     $id=bin2hex(random_bytes(8));
     $dir=$base.'/'.$id;
     if(!mkdir($dir,0700))throw new RuntimeException();
     $start=time();
     $account=['email'=>$email,'password'=>$encrypted,'version'=>ticket(),'recovery'=>$recovery,
               'trialId'=>$id,'startedAt'=>$start,'expiresAt'=>$start+MOS_TRIAL_SECONDS];
+    if($verify) $account['emailVerifiedAt']=$start;
     persist($dir.'/trial.json',$account);
     persist($index,['id'=>$id]);
     return $account;

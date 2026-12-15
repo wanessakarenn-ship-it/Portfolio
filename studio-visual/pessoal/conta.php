@@ -11,6 +11,7 @@ header('Referrer-Policy: no-referrer');
 header("Content-Security-Policy: default-src 'none'; frame-ancestors 'none'");
 define('MOS_SPACE_CONTEXT',true);
 require_once __DIR__.'/teste.php';
+require_once __DIR__.'/confirmacao.php';
 const MIB = 1048576;
 const EMPTY_SPACE = ['revision'=>0, 'values'=>[], 'versions'=>[]];
 
@@ -177,13 +178,16 @@ try {
             header('X-MOS-Trial-Days: '.intdiv(MOS_TRIAL_SECONDS,86400));
         if(is_readable(__DIR__.'/acessos.php') && function_exists('mosTrialDeadline'))
             header('X-MOS-Trial-Admin: 1');
+        header('X-MOS-Trial-Email: '.(mosMailActive($home) ? 'active' : 'pending'));
         result(['ready'=>true,'setup'=>!$user && (bool)$enabled]);
     }
     $cookie='MOS_PERSONAL_V1';
     $cookiePath='/studio-visual/pessoal/';
     $setup=!$user && (bool)$enabled;
-    if($action==='state' && !isset($_COOKIE[$cookie]))result(['active'=>false,'setup'=>$setup]);
-    $auth=in_array($action,['activate','login','reset','register'],true);
+    $anonymous=['active'=>false,'setup'=>$setup];
+    if($action==='state' && mosMailRequired($home)) $anonymous['verifyEmail']=true;
+    if($action==='state' && !isset($_COOKIE[$cookie]))result($anonymous);
+    $auth=in_array($action,['activate','login','reset','register','trialCode'],true);
     if(!$auth && !isset($_COOKIE[$cookie])) fail('Entre na sua conta.',401);
     ini_set('session.use_strict_mode','1');
     ini_set('session.use_only_cookies','1');
@@ -203,9 +207,15 @@ try {
         $email=strtolower(trim(getString($in,'email',254)));
         $pass=getString($in,'password',512);
         $code=trim(getString($in,'code',140));
-        if($action==='register'){
+        if($action==='register' || $action==='trialCode'){
             if(isset($_SESSION['owner']) && ($_SESSION['last']??0)>time()-3600 && ($_SESSION['born']??0)>time()-43200)
                 fail('Saia da conta atual antes de iniciar um novo teste.',409);
+            if($action==='trialCode'){
+                blockAttempts($home.'/code-attempts.json',true);
+                mosCheckSignup($home,$user,$email,$in);
+                if(!mosMailActive($home)) fail('O envio de códigos está indisponível no momento. Tente de novo mais tarde.',503);
+                mosIssueCode($home,$email,$lock);
+            }
             $user=mosRegister($home,$user,$email,$pass,$in);
             sessionFor($user);
             snapshot($user,mosTrialDir($home,$user['trialId']).'/space.json');
@@ -266,7 +276,7 @@ try {
     $active=$user && isset($_SESSION['owner']) && hash_equals($user['version'],$_SESSION['owner']) &&
         $_SESSION['last']>time()-3600 && $_SESSION['born']>time()-43200;
     if(!$active){
-        if($action==='state')result(['active'=>false,'setup'=>$setup]);
+        if($action==='state')result($anonymous);
         fail('Sessão encerrada. Entre novamente.',401);
     }
     if(mosTrialExpired($user)){
@@ -288,6 +298,11 @@ try {
         $response=['active'=>true,'remaining'=>min($_SESSION['last']+3600,$_SESSION['born']+43200,mosTrialDeadline($user)??PHP_INT_MAX)-$now];
         if($trial)$response['trial']=mosTrialInfo($user,$now);
         result($response);
+    }
+    if(in_array($action,['trialSenderStatus','trialSenderTest','trialSenderEnable'],true)){
+        if($trial)fail('Acesso reservado à administração.',403);
+        $_SESSION['last']=time();
+        mosManageSender($home,$action,$in,$lock);
     }
     if(in_array($action,['trialList','trialAccess'],true)){
         if($trial)fail('Acesso reservado à administração.',403);
