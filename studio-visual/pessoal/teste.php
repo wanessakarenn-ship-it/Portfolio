@@ -1,0 +1,88 @@
+<?php
+declare(strict_types=1);
+
+// The account API, the form receiver and the image grant endpoint share these rules.
+if(!defined('MOS_SPACE_CONTEXT')){http_response_code(404);exit;}
+const MOS_TRIAL_SECONDS = 15 * 86400;
+
+function mosTrialDir(string $root,string $id):string {
+    if(!preg_match('/^[0-9a-f]{16}$/D',$id)) throw new RuntimeException();
+    $base=$root.'/trials';
+    $dir=$base.'/'.$id;
+    if(is_link($base)||is_link($dir)||realpath($dir)!==$dir||!is_dir($dir)) throw new RuntimeException();
+    return $dir;
+}
+
+function mosTrialAccount(string $dir):array {
+    $file=$dir.'/trial.json';
+    if(!is_file($file)||is_link($file)) throw new RuntimeException();
+    $account=json_decode(file_get_contents($file),true,8,JSON_THROW_ON_ERROR);
+    if(!is_int($account['startedAt']??null) || !is_int($account['expiresAt']??null)
+       || $account['expiresAt']!==$account['startedAt']+MOS_TRIAL_SECONDS
+       || ($account['trialId']??null)!==basename($dir)) throw new RuntimeException();
+    return $account;
+}
+
+function mosTrialIndex(string $root,string $email):string {
+    return $root.'/trials/email-'.hash('sha256',$email).'.json';
+}
+
+function mosLookupTrial(string $root,string $email):array {
+    $index=mosTrialIndex($root,$email);
+    if(!is_file($index))return [];
+    if(is_link($index)||is_link($root.'/trials'))throw new RuntimeException();
+    $dir=mosTrialDir($root,loadFile($index)['id']??'');
+    $account=mosTrialAccount($dir);
+    if(!hash_equals($account['email'],$email))throw new RuntimeException();
+    return $account;
+}
+
+function mosRegister(string $root,array $owner,string $email,string $pass,array $in):array {
+    // The root lock covers the uniqueness check and publishing the index as one operation.
+    if(!filter_var($email,FILTER_VALIDATE_EMAIL) || getString($in,'website',400)!=='')fail('Confira o e-mail informado.');
+    $recovery=getString($in,'recovery',64);
+    if(!preg_match('/^[a-f0-9]{64}$/D',$recovery)) fail('Gere um novo código de recuperação.');
+    $base=$root.'/trials';
+    if(!is_dir($base)&&!@mkdir($base,0700))throw new RuntimeException();
+    if(is_link($base)||realpath($base)!==$base)throw new RuntimeException();
+    $rate=$base.'/registrations.json';
+    blockAttempts($rate,true);
+    $index=mosTrialIndex($root,$email);
+    if(($owner['email']??'')===$email||file_exists($index))
+        fail('Este e-mail já tem cadastro. Entre na sua conta ou recupere a senha.',409);
+    $encrypted=newPassword($pass);
+    $id=bin2hex(random_bytes(8));
+    $dir=$base.'/'.$id;
+    if(!mkdir($dir,0700))throw new RuntimeException();
+    $start=time();
+    $account=['email'=>$email,'password'=>$encrypted,'version'=>ticket(),'recovery'=>$recovery,
+              'trialId'=>$id,'startedAt'=>$start,'expiresAt'=>$start+MOS_TRIAL_SECONDS];
+    persist($dir.'/trial.json',$account);
+    persist($index,['id'=>$id]);
+    return $account;
+}
+
+function mosTrialExpired(array $user):bool {
+    return isset($user['trialId']) && time()>=$user['expiresAt'];
+}
+function mosExpiryResponse(bool $status):void {
+    if($status)result(['active'=>false,'setup'=>false,'expired'=>true]);
+    result(['error'=>'Seu teste grátis de 15 dias terminou.','expired'=>true],403);
+}
+
+// Use a random routing prefix on trial links, never an email or a public account parameter.
+// The complete token must still match the specific publication or temporary grant.
+function mosSpaceToken(string $dir,int $bytes):string {
+    if(basename($dir)==='.mos-space-v1')return bin2hex(random_bytes($bytes));
+    $id=basename($dir);
+    if(!preg_match('/^[0-9a-f]{16}$/D',$id))throw new RuntimeException();
+    return $id.bin2hex(random_bytes($bytes-8));
+}
+function mosPublicSpace(string $root,string $token):?string {
+    if(is_link($root)||realpath($root)!==$root)return null;
+    $id=substr($token,0,16);
+    if(!preg_match('/^[0-9a-f]{16}$/D',$id))return null;
+    if(!is_dir($root.'/trials/'.$id))return $root;
+    $dir=mosTrialDir($root,$id);
+    return mosTrialExpired(mosTrialAccount($dir))?null:$dir;
+}

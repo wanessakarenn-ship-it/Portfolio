@@ -15,8 +15,10 @@ try{
     if(!is_string($key)||!preg_match('/^[a-f0-9]{64}$/D',$key))exit;
     $root=realpath($_SERVER['DOCUMENT_ROOT']);
     if(!$root||dirname($root)==='/')exit;
-    $dir=dirname($root).'/.mos-space-v1';
-    if(is_link($dir)||realpath($dir)!==$dir)exit;
+    define('MOS_SPACE_CONTEXT',true);
+    require_once __DIR__.'/teste.php';
+    $dir=mosPublicSpace(dirname($root).'/.mos-space-v1',$key);
+    if(!$dir)exit;
     $grant=$dir.'/grant-'.hash('sha256',$key).'.json';
     if(!is_file($grant))exit;
     $data=json_decode(file_get_contents($grant),true,4,JSON_THROW_ON_ERROR);

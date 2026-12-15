@@ -159,7 +159,7 @@ function jpegForPost(string $dir,string $id):string {
 // Meta must be able to fetch Instagram JPEGs without a logged-in session.
 // Grant temporary access to one approved JPEG only, never to the workspace.
 function instagramURL(string $dir,string $id):string {
-    $key=ticket();
+    $key=mosSpaceToken($dir,32);
     $file=$dir.'/grant-'.hash('sha256',$key).'.json';
     persist($file,['image'=>$id,'until'=>time()+900]);
     foreach(glob($dir.'/grant-*.json')?:[] as $path)if(filemtime($path)<time()-910)@unlink($path);

@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-// A personal test workspace. Publishing privileges and provider tokens live elsewhere.
+// Private workspaces. An invitation creates the owner, registration only creates a timed trial.
 ini_set('display_errors', '0');
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: private, no-store, max-age=0');
@@ -9,6 +9,8 @@ header('X-Content-Type-Options: nosniff');
 header('X-Robots-Tag: noindex, nofollow, noarchive');
 header('Referrer-Policy: no-referrer');
 header("Content-Security-Policy: default-src 'none'; frame-ancestors 'none'");
+define('MOS_SPACE_CONTEXT',true);
+require_once __DIR__.'/teste.php';
 const MIB = 1048576;
 const EMPTY_SPACE = ['revision'=>0, 'values'=>[], 'versions'=>[]];
 
@@ -54,10 +56,16 @@ function newPassword(string $password): string {
 function sessionFor(array $user): void {
     if(!session_regenerate_id(true)) throw new RuntimeException();
     $_SESSION=['owner'=>$user['version'],'born'=>time(),'last'=>time(),'csrf'=>ticket()];
+    if(isset($user['trialId'])) $_SESSION['trial']=$user['trialId'];
 }
 function snapshot(array $user, string $file): void {
     $data=loadFile($file,EMPTY_SPACE);
-    result(['active'=>true,'email'=>$user['email'],'csrf'=>$_SESSION['csrf'],'values'=>(object)$data['values'],'versions'=>(object)$data['versions']]);
+    $reply=['active'=>true,'email'=>$user['email'],'csrf'=>$_SESSION['csrf'],'values'=>(object)$data['values'],'versions'=>(object)$data['versions']];
+    if(isset($user['trialId'])){
+        if(mosTrialExpired($user))mosExpiryResponse(true);
+        $reply['trial']=['startedAt'=>$user['startedAt'],'expiresAt'=>$user['expiresAt'],'serverTime'=>time()];
+    }
+    result($reply);
 }
 function blockAttempts(string $file, bool $add): void {
     $key=hash('sha256',$_SERVER['REMOTE_ADDR']??'unknown');
@@ -156,7 +164,7 @@ try {
     if(!is_dir($dir) && !@mkdir($dir,0700) && !is_dir($dir)) throw new RuntimeException();
     if(is_link($dir) || realpath($dir)!==$dir || !is_writable($dir)) throw new RuntimeException();
     $account=$dir.'/owner.json';
-    $file=$dir.'/space.json';
+    $home=$dir;
     $lock=fopen($dir.'/write.lock','c');
     if(!$lock || !flock($lock, LOCK_EX)) throw new RuntimeException();
     if(!$ready && $action==='requestLogin') requestLogin($dir,$in);
@@ -164,11 +172,17 @@ try {
     $verification=__DIR__.'/activation.php';
     $invite=is_file($verification)?require $verification:'';
     $enabled=is_string($invite) && preg_match('/^[a-f0-9]{64}$/D',$invite);
-    if($ready) result(['ready'=>true,'setup'=>!$user && (bool)$enabled]);
+    if($ready){
+        if(!is_dir($home.'/trials')||(!is_link($home.'/trials')&&is_writable($home.'/trials')))
+            header('X-MOS-Trial-Days: '.intdiv(MOS_TRIAL_SECONDS,86400));
+        result(['ready'=>true,'setup'=>!$user && (bool)$enabled]);
+    }
     $cookie='MOS_PERSONAL_V1';
     $cookiePath='/studio-visual/pessoal/';
-    if($action==='state' && (!$user || !isset($_COOKIE[$cookie]))) result(['active'=>false,'setup'=>!$user && (bool)$enabled]);
-    if(!$user && $action!=='activate') fail('Use o convite para criar seu acesso pessoal.',401);
+    $setup=!$user && (bool)$enabled;
+    if($action==='state' && !isset($_COOKIE[$cookie]))result(['active'=>false,'setup'=>$setup]);
+    $auth=in_array($action,['activate','login','reset','register'],true);
+    if(!$auth && !isset($_COOKIE[$cookie])) fail('Entre na sua conta.',401);
     ini_set('session.use_strict_mode','1');
     ini_set('session.use_only_cookies','1');
     ini_set('session.use_trans_sid','0');
@@ -181,12 +195,28 @@ try {
     session_cache_limiter('');
     if(!session_start()) throw new RuntimeException();
 
-    if(in_array($action,['activate','login','reset'],true)){
+    if($auth){
         $ratelimit=$dir.'/attempts.json';
         blockAttempts($ratelimit,false);
         $email=strtolower(trim(getString($in,'email',254)));
         $pass=getString($in,'password',512);
         $code=trim(getString($in,'code',140));
+        if($action==='register'){
+            if(isset($_SESSION['owner']) && ($_SESSION['last']??0)>time()-3600 && ($_SESSION['born']??0)>time()-43200)
+                fail('Saia da conta atual antes de iniciar um novo teste.',409);
+            $user=mosRegister($home,$user,$email,$pass,$in);
+            sessionFor($user);
+            snapshot($user,mosTrialDir($home,$user['trialId']).'/space.json');
+        }
+        if($action!=='activate' && (!$user || !hash_equals($user['email'],$email))){
+            $user=mosLookupTrial($home,$email);
+            if(!$user){
+                blockAttempts($ratelimit,true);
+                fail($action==='reset'?'E-mail ou código de recuperação incorreto.':'E-mail ou senha incorretos.',401);
+            }
+            $dir=mosTrialDir($home,$user['trialId']);
+            $account=$dir.'/trial.json';
+        }
         if($action==='activate'){
             if($user) fail('O convite já foi utilizado. Entre com e-mail e senha.',409);
             if(!$enabled || !$code || !hash_equals($invite,hash('sha256',$code))){
@@ -203,6 +233,7 @@ try {
                 blockAttempts($ratelimit,true);
                 fail('E-mail ou código de recuperação incorreto.',401);
             }
+            if(mosTrialExpired($user))mosExpiryResponse(true);
             $next=getString($in,'recovery',64);
             if(!preg_match('/^[a-f0-9]{64}$/D',$next)||hash_equals($user['recovery'],$next)) fail('Gere um novo código de recuperação.');
             $user['recovery']=$next;
@@ -213,15 +244,34 @@ try {
             blockAttempts($ratelimit,true);
             fail('E-mail ou senha incorretos.',401);
         }
+        if(mosTrialExpired($user))mosExpiryResponse(true);
         sessionFor($user);
-        snapshot($user,$file);
+        snapshot($user,$dir.'/space.json');
     }
 
+    // Only the server session selects a private workspace, including for images, forms and OAuth.
+    $trial=isset($_SESSION['trial']);
+    if($trial){
+        $dir=mosTrialDir($home,$_SESSION['trial']);
+        $user=mosTrialAccount($dir);
+        $workspaceLock=fopen($dir.'/write.lock','c');
+        if(!$workspaceLock||!flock($workspaceLock,LOCK_EX))throw new RuntimeException();
+        flock($lock,LOCK_UN);
+        fclose($lock);
+        $lock=$workspaceLock;
+    }
+    $file=$dir.'/space.json';
     $active=$user && isset($_SESSION['owner']) && hash_equals($user['version'],$_SESSION['owner']) &&
         $_SESSION['last']>time()-3600 && $_SESSION['born']>time()-43200;
     if(!$active){
-        if($action==='state')result(['active'=>false,'setup'=>!$user && (bool)$enabled]);
+        if($action==='state')result(['active'=>false,'setup'=>$setup]);
         fail('Sessão encerrada. Entre novamente.',401);
+    }
+    if(mosTrialExpired($user)){
+        $_SESSION=[];
+        session_destroy();
+        setcookie($cookie,'',['expires'=>time()-86400,'path'=>$cookiePath,'secure'=>!$dev,'httponly'=>true,'samesite'=>'Strict']);
+        mosExpiryResponse($action==='state');
     }
     if($action==='state'){$_SESSION['last']=time();snapshot($user,$file);}
     if(!hash_equals($_SESSION['csrf'],getString($in,'csrf',128))) fail('A sessão mudou. Atualize a página.',403);
@@ -231,7 +281,7 @@ try {
         setcookie($cookie,'',['expires'=>time()-86400,'path'=>$cookiePath,'secure'=>!$dev,'httponly'=>true,'samesite'=>'Strict']);
         result(['ok'=>true]);
     }
-    if($action==='check')result(['active'=>true,'remaining'=>min($_SESSION['last']+3600,$_SESSION['born']+43200)-time()]);
+    if($action==='check')result(['active'=>true,'remaining'=>min($_SESSION['last']+3600,$_SESSION['born']+43200,$user['expiresAt']??PHP_INT_MAX)-time()]);
     $_SESSION['last']=time();
     if(str_starts_with($action,'forms')){
         define('MOS_ACCOUNT',true);
@@ -243,8 +293,10 @@ try {
         require __DIR__.'/redes.php';
         exit;
     }
-    if(in_array($action,['loginRequests','reviewLoginRequest','removeLoginRequest'],true))
+    if(in_array($action,['loginRequests','reviewLoginRequest','removeLoginRequest'],true)){
+        if($trial)fail('Acesso reservado à administração.',403);
         ownerRequests($dir,$action,$in);
+    }
     if($action==='save'){
         $changes=$in['changes']??null;
         if(!is_array($changes)||!count($changes)||count($changes)>2000) fail('Conjunto de alterações inválido.');
