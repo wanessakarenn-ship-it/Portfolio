@@ -6,15 +6,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#09090d">
     <title>Blog · Caderno de campo | Creative Digital Lab</title>
-    <meta name="description" content="Artigos de Wanessa Karen sobre marketing, design e automação. Simule o atendimento de leads, compare campanhas e teste o caminho do formulário ao CRM.">
+    <meta name="description" content="Artigos de Wanessa Karen sobre código, marketing, design, dados e automação. Experimente testes em JavaScript, compare campanhas e acompanhe pedidos até o CRM.">
     <link rel="canonical" href="https://creativedigitallab.com.br/blog/">
     <link rel="icon" href="/assets/wk-editorial.svg" type="image/svg+xml">
     <link rel="preload" as="font" href="/assets/fonts/inter.woff2" type="font/woff2" crossorigin>
     <link rel="preload" as="font" href="/assets/fonts/cormorant-garamond-italic.woff2" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/obsidian-prism.css?v=redes-1">
+    <link rel="stylesheet" href="/assets/obsidian-prism.css?v=trajetoria-1">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Blog · Caderno de campo | Creative Digital Lab">
-    <meta property="og:description" content="Artigos de Wanessa Karen sobre marketing, design e automação. Simule o atendimento de leads, compare campanhas e teste o caminho do formulário ao CRM.">
+    <meta property="og:description" content="Artigos de Wanessa Karen sobre código, marketing, design, dados e automação. Experimente testes em JavaScript, compare campanhas e acompanhe pedidos até o CRM.">
     <meta property="og:url" content="https://creativedigitallab.com.br/blog/">
     <meta property="og:locale" content="pt_BR">
     <meta property="og:site_name" content="Creative Digital Lab">
@@ -30,7 +30,7 @@
           "@type": "Blog",
           "url": "https://creativedigitallab.com.br/blog/",
           "name": "Blog · Caderno de campo",
-          "description": "Artigos de Wanessa Karen sobre marketing, design e automação. Simule o atendimento de leads, compare campanhas e teste o caminho do formulário ao CRM.",
+          "description": "Artigos de Wanessa Karen sobre código, marketing, design, dados e automação. Experimente testes em JavaScript, compare campanhas e acompanhe pedidos até o CRM.",
           "inLanguage": "pt-BR",
           "author": {
             "@id": "https://creativedigitallab.com.br/#wanessa"
@@ -40,6 +40,12 @@
           },
           "@id": "https://creativedigitallab.com.br/blog/#artigos",
           "blogPost": [
+            {
+              "@type": "BlogPosting",
+              "headline": "TDD na prática com pedidos duplicados",
+              "url": "https://creativedigitallab.com.br/blog/tdd-na-pratica/",
+              "datePublished": "2026-12-15"
+            },
             {
               "@type": "BlogPosting",
               "headline": "O problema é o lead ou o vendedor?",
@@ -245,7 +251,7 @@
           <div>
             <p class="lab-eyebrow">Blog</p>
             <h1 class="section-title" id="blog-title">Caderno <em>de campo.</em></h1>
-            <p>Do clique no anúncio ao retorno de vendas, acompanhe o caminho de um pedido. Cada artigo traz uma ferramenta para testar uma decisão do seu dia a dia.</p>
+            <p>Do código do formulário à conversa com vendas, explore como um pedido chega à sua equipe. Cada artigo traz um exercício para testar uma decisão na prática.</p>
             <div class="ed-actions">
               <a class="ed-btn more hero-jump" href="#leituras">Explorar artigos</a>
               <button class="ed-secondary" type="button" data-enhance hidden data-show-saved><svg class="ed-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4q0-1 1-1h10q1 0 1 1v17l-6-4-6 4Z"/></svg>Meus salvos</button>
@@ -285,7 +291,7 @@
             </div>
           </div>
           <div class="ed-find" data-enhance hidden>
-            <div class="ed-tabs" role="group" aria-label="Filtrar artigos"><button type="button" data-filter="Todos" aria-pressed="true">Todos</button><button type="button" data-filter="Automação" aria-pressed="false">Automação</button><button type="button" data-filter="Design" aria-pressed="false">Design</button><button type="button" data-filter="Dados" aria-pressed="false">Dados</button>
+            <div class="ed-tabs" role="group" aria-label="Filtrar artigos"><button type="button" data-filter="Todos" aria-pressed="true">Todos</button><button type="button" data-filter="Automação" aria-pressed="false">Automação</button><button type="button" data-filter="Design" aria-pressed="false">Design</button><button type="button" data-filter="Código" aria-pressed="false">Código</button><button type="button" data-filter="Dados" aria-pressed="false">Dados</button>
               <button type="button" data-filter="Salvos" aria-pressed="false"><svg class="ed-icon" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M6 4q0-1 1-1h10q1 0 1 1v17l-6-4-6 4Z"/></svg>Salvos <span data-count>0</span></button>
             </div>
             <label class="ed-search"><svg class="ed-icon" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M17 10a7 7 0 1 0-14 0 7 7 0 0 0 14 0Zm-2 5 6 6"/></svg><input type="search" placeholder="Buscar por assunto" aria-label="Buscar artigos" maxlength="100" autocomplete="off"></label>
@@ -295,8 +301,23 @@
             <button type="button" class="ed-secondary" data-reset-search hidden>Limpar filtros <svg class="ed-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
           </div>
           <div class="ed-entries">
+            <article class="ed-entry" data-entry="tdd-na-pratica" data-topic="Código" data-terms="TDD test driven development desenvolvimento orientado por testes javascript node.js refatoração reenvio duplicidade software red green refactor">
+              <a class="story feature" href="/blog/tdd-na-pratica/" aria-labelledby="story-tdd">
+                <div class="ed-photo tdd-art"><span class="test-run" aria-hidden="true"><b>pedidos.test.mjs</b><i>Reenvio de P41</i><i>Novo pedido P42</i></span><img src="/assets/obsidian-hero-luz.webp" alt="" width="1774" height="887" loading="lazy" decoding="async"></div>
+                <div class="ed-blurb">
+                  <p class="dateline"><span class="category">Código</span><span>5 min de leitura</span></p>
+                  <h3 id="story-tdd">TDD na prática <em>com pedidos duplicados</em></h3>
+                  <p>Quando o mesmo formulário chega duas vezes, quantos pedidos contar? Aprenda TDD em JavaScript e experimente três regras com cinco testes.</p>
+                </div>
+              </a>
+              <button type="button" data-enhance hidden data-save="tdd-na-pratica" data-title="TDD na prática com pedidos duplicados" class="ed-save" aria-pressed="false" aria-label="Salvar artigo — TDD na prática com pedidos duplicados"><svg class="ed-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4q0-1 1-1h10q1 0 1 1v17l-6-4-6 4Z"/></svg><span>Salvar</span></button>
+              <div class="ed-actions">
+                <a href="/blog/tdd-na-pratica/" class="ed-btn more" aria-label="Ler artigo — TDD na prática com pedidos duplicados">Ler artigo</a>
+                <a href="/blog/tdd-na-pratica/#pratica" class="ed-secondary" data-enhance hidden>Rodar testes<svg class="ed-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+              </div>
+            </article>
             <article class="ed-entry" data-entry="qualidade-dos-leads-e-atendimento" data-topic="Dados" data-terms="como avaliar a qualidade dos leads crm vendas comercial vendedor atendimento perdas motivos Diagnóstico de perdas">
-              <a class="story feature" href="/blog/qualidade-dos-leads-e-atendimento/" aria-labelledby="story-3">
+              <a class="story" href="/blog/qualidade-dos-leads-e-atendimento/" aria-labelledby="story-3">
                 <div class="ed-photo"><img src="/assets/giroscopio.webp" alt="" width="1200" height="800" class="cristal" loading="lazy" decoding="async"></div>
                 <div class="ed-blurb">
                   <p class="dateline"><span class="category">Dados</span><span>3 min de leitura</span></p>

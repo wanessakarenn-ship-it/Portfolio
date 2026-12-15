@@ -8,6 +8,12 @@
 </IfModule>
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  # Links anteriores da trajetória também atendem a favoritos com index.html.
+  RewriteRule ^experiencia/softex(?:/index\.html|/)?$ /experiencia/desenvolvimento-de-software/ [R=301,L]
+  RewriteRule ^experiencia/box-comunicacao(?:/index\.html|/)?$ /experiencia/marketing-imobiliario/ [R=301,L]
+  RewriteRule ^experiencia/ifg(?:/index\.html|/)?$ /experiencia/mobilidade-urbana/ [R=301,L]
+  RewriteRule ^experiencia/ciag3(?:/index\.html|/)?$ /experiencia/midia-paga/ [R=301,L]
+  RewriteRule ^experiencia/soub-digital(?:/index\.html|/)?$ /experiencia/gestao-de-marketing/ [R=301,L]
   # Atalhos internacionais para as páginas canônicas em português.
   RewriteRule ^about/?$ /sobre/ [R=301,L]
   RewriteRule ^contact/?$ /contato/ [R=301,L]

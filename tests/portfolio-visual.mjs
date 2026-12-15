@@ -359,7 +359,7 @@ for(const width of widths){
  await page.locator('#mobile-menu a[href="/blog/"]').click();
  await page.waitForURL('**/blog/');
  await page.locator('.story.feature').click();
- await page.waitForURL('**/blog/qualidade-dos-leads-e-atendimento/');
+ await page.waitForURL('**/blog/tdd-na-pratica/');
  await page.locator('.post-lead .back').click();
  await page.waitForURL('**/blog/');
  errors.push(...faults.map(e=>width+'px '+e));
@@ -456,6 +456,8 @@ for (const width of [390,1440]) {
   if (!(await button.evaluate(b=>b===document.activeElement))) fail('Gallery focus');
  }
  await visit('/experiencia/');
+ await reader.goto(new URL('/experiencia/?origem=teste#bc-area-3',base).href);
+ if (!reader.url().endsWith('/experiencia/?origem=teste#growth-5') || !await select('details[open] #growth-5').isVisible()) fail('Experience deep link');
  await visit('/servicos/#automacoes');
  if (!await select('#automacoes .service-copy').isVisible()) fail('Direct service link');
  if (!await select('#automacoes [data-practice]').getAttribute('href').then(t=>t.endsWith('/#pratica'))) fail('Integration shortcut');

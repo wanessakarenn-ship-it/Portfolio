@@ -4,7 +4,11 @@ import assert from 'node:assert/strict';
 export async function checkNotebook(page, base) {
   await page.goto(new URL('/blog/',base).href);
   const deck=page.locator('[data-entry]');
-  assert.equal(await deck.count(),15);
+  assert.equal(await deck.count(),16);
+  await page.locator('[data-filter="Código"]').click();
+  assert.equal(await page.locator('[data-entry]:visible').count(),1);
+  assert.equal(await page.locator('[data-entry]:visible').getAttribute('data-entry'),'tdd-na-pratica');
+  await page.locator('[data-filter="Todos"]').click();
   const stories=await deck.evaluateAll(items => items.map(item=>({
     href:item.querySelector('.story').getAttribute('href'),
     lab:item.querySelector('a[href$="#pratica"]').getAttribute('href')
@@ -18,6 +22,21 @@ export async function checkNotebook(page, base) {
   for (const story of stories) {
     assert.equal(story.lab,story.href+'#pratica');
     await page.goto(new URL(story.lab,base).href,{waitUntil:'load'});
+    if (story.href==='/blog/tdd-na-pratica/') {
+      const lab=page.locator('[data-tdd]');
+      assert.ok(await lab.isVisible());
+      assert.equal(await page.locator('[data-address]').inputValue(),'https://creativedigitallab.com.br'+story.href);
+      for (const [rule,errors] of [['envio',[2,4]],['email',[3,4]],['id',[]]]) {
+        await lab.locator('select').selectOption(rule);
+        assert.equal(await lab.locator('[data-cases] li').count(),5);
+        assert.deepEqual(await lab.locator('li').evaluateAll(rows=>rows.flatMap((item,i)=>item.querySelector('[data-error]')?[i]:[])),errors);
+        assert.equal(await lab.locator('strong').innerText(),(5-errors.length)+' de 5 testes passaram');
+      }
+      await lab.locator('[data-reset]').click();
+      assert.equal(await lab.locator('select').inputValue(),'envio');
+      assert.equal(await page.locator('a[download]').getAttribute('href'),'/assets/pedidos.test.mjs');
+      continue;
+    }
     if (!await article.count()) continue;
     const id=await article.getAttribute('data-lab');
     assert.ok(await article.isVisible(),id);
