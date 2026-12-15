@@ -228,6 +228,8 @@ try{
     $id=mfId();
     $row=$answer+['id'=>$id,'stage'=>'Novo','created'=>gmdate('Y-m-d\TH:i:s\Z'),'test'=>false,
         'source'=>mfText($in['source']??'',110)?:'Formulário','campaign'=>mfText($in['campaign']??'',110),
+        'medium'=>mfText($in['medium']??'',110),'term'=>mfText($in['term']??'',110),
+        'content'=>mfText($in['content']??'',110),
         'page'=>$form['title'],'formId'=>$form['id'],'formName'=>$form['name'],'consentText'=>$form['notice']];
     if(count($rows)>=3000)mfError('O formulário atingiu o limite de respostas. Entre em contato com o responsável.',409);
     $bucket['count']++;
