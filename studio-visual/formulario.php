@@ -203,6 +203,8 @@ try{
     umask(0077);
     $lock=fopen($dir.'/write.lock','c');
     if(!$lock||!flock($lock,$method==='GET'?LOCK_SH:LOCK_EX))throw new RuntimeException();
+    // A revocation can occur while this request waits for the workspace lock.
+    if(basename($dir)!=='.mos-space-v1' && mosTrialExpired(mosTrialAccount($dir)))mfError('Formulário indisponível.',404);
     $release=null;
     foreach(mfRead($dir.'/form-public.json') as $r)if(hash_equals($r['token'],$identifier)){$release=$r;break;}
     if(!$release)mfError('Formulário indisponível.',404);

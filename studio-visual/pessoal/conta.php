@@ -63,7 +63,7 @@ function snapshot(array $user, string $file): void {
     $reply=['active'=>true,'email'=>$user['email'],'csrf'=>$_SESSION['csrf'],'values'=>(object)$data['values'],'versions'=>(object)$data['versions']];
     if(isset($user['trialId'])){
         if(mosTrialExpired($user))mosExpiryResponse(true);
-        $reply['trial']=['startedAt'=>$user['startedAt'],'expiresAt'=>$user['expiresAt'],'serverTime'=>time()];
+        $reply['trial']=mosTrialInfo($user,time());
     }
     result($reply);
 }
@@ -175,6 +175,8 @@ try {
     if($ready){
         if(!is_dir($home.'/trials')||(!is_link($home.'/trials')&&is_writable($home.'/trials')))
             header('X-MOS-Trial-Days: '.intdiv(MOS_TRIAL_SECONDS,86400));
+        if(is_readable(__DIR__.'/acessos.php') && function_exists('mosTrialDeadline'))
+            header('X-MOS-Trial-Admin: 1');
         result(['ready'=>true,'setup'=>!$user && (bool)$enabled]);
     }
     $cookie='MOS_PERSONAL_V1';
@@ -281,7 +283,19 @@ try {
         setcookie($cookie,'',['expires'=>time()-86400,'path'=>$cookiePath,'secure'=>!$dev,'httponly'=>true,'samesite'=>'Strict']);
         result(['ok'=>true]);
     }
-    if($action==='check')result(['active'=>true,'remaining'=>min($_SESSION['last']+3600,$_SESSION['born']+43200,$user['expiresAt']??PHP_INT_MAX)-time()]);
+    if($action==='check'){
+        $now=time();
+        $response=['active'=>true,'remaining'=>min($_SESSION['last']+3600,$_SESSION['born']+43200,mosTrialDeadline($user)??PHP_INT_MAX)-$now];
+        if($trial)$response['trial']=mosTrialInfo($user,$now);
+        result($response);
+    }
+    if(in_array($action,['trialList','trialAccess'],true)){
+        if($trial)fail('Acesso reservado à administração.',403);
+        if($action==='trialAccess')$_SESSION['last']=time();
+        define('MOS_OWNER_CONTEXT',true);
+        require __DIR__.'/acessos.php';
+        exit;
+    }
     $_SESSION['last']=time();
     if(str_starts_with($action,'forms')){
         define('MOS_ACCOUNT',true);

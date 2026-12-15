@@ -62,8 +62,22 @@ function mosRegister(string $root,array $owner,string $email,string $pass,array 
     return $account;
 }
 
+// A grant changes the deadline, never the identity or privileges of the workspace.
+function mosTrialDeadline(array $user):?int {
+    if(!isset($user['trialId']))return null;
+    $grant=$user['access']??[];
+    if(($grant['mode']??'')==='permanent')return null;
+    if(($grant['mode']??'')==='until' && is_int($grant['until']??null))
+        return max($user['expiresAt'],$grant['until']);
+    return $user['expiresAt'];
+}
+function mosTrialInfo(array $user,int $now):array {
+    return ['startedAt'=>$user['startedAt'],'originalExpiresAt'=>$user['expiresAt'],
+            'expiresAt'=>mosTrialDeadline($user),'serverTime'=>$now,'mode'=>$user['access']['mode']??'trial'];
+}
 function mosTrialExpired(array $user):bool {
-    return isset($user['trialId']) && time()>=$user['expiresAt'];
+    $deadline=mosTrialDeadline($user);
+    return $deadline!==null && time()>=$deadline;
 }
 function mosExpiryResponse(bool $status):void {
     if($status)result(['active'=>false,'setup'=>false,'expired'=>true]);
