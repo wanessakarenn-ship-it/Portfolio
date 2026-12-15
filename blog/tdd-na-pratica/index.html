@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <script defer src="/assets/gtm-public.js?v=2" data-gtm="GTM-5GL9ZX7W"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#09090d">
+    <title>TDD na prática com pedidos duplicados | Creative Digital Lab</title>
+    <meta name="description" content="Quando o mesmo formulário chega duas vezes, quantos pedidos contar? Aprenda TDD em JavaScript e experimente três regras com cinco testes.">
+    <link rel="canonical" href="https://creativedigitallab.com.br/blog/tdd-na-pratica/">
+    <link rel="icon" href="/assets/wk-editorial.svg" type="image/svg+xml">
+    <link rel="preload" as="font" href="/assets/fonts/inter.woff2" type="font/woff2" crossorigin>
+    <link rel="preload" as="font" href="/assets/fonts/cormorant-garamond-italic.woff2" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/obsidian-prism.css?v=trajetoria-1">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="TDD na prática com pedidos duplicados | Creative Digital Lab">
+    <meta property="og:description" content="Quando o mesmo formulário chega duas vezes, quantos pedidos contar? Aprenda TDD em JavaScript e experimente três regras com cinco testes.">
+    <meta property="og:url" content="https://creativedigitallab.com.br/blog/tdd-na-pratica/">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Creative Digital Lab">
+    <meta property="og:image" content="https://creativedigitallab.com.br/assets/obsidian-hero-luz.webp">
+    <meta property="og:image:width" content="1774">
+    <meta property="og:image:height" content="887">
+    <meta property="og:image:alt" content="Prisma de vidro ao lado de uma planta e livros na mesa do estúdio.">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BlogPosting",
+          "url": "https://creativedigitallab.com.br/blog/tdd-na-pratica/",
+          "name": "TDD na prática com pedidos duplicados",
+          "description": "Quando o mesmo formulário chega duas vezes, quantos pedidos contar? Aprenda TDD em JavaScript e experimente três regras com cinco testes.",
+          "inLanguage": "pt-BR",
+          "author": {
+            "@id": "https://creativedigitallab.com.br/#wanessa"
+          },
+          "isPartOf": {
+            "@id": "https://creativedigitallab.com.br/blog/#artigos"
+          },
+          "headline": "TDD na prática com pedidos duplicados",
+          "datePublished": "2026-12-15",
+          "image": "https://creativedigitallab.com.br/assets/obsidian-hero-luz.webp",
+          "mainEntityOfPage": "https://creativedigitallab.com.br/blog/tdd-na-pratica/",
+          "articleSection": "Código",
+          "timeRequired": "PT5M"
+        },
+        {
+          "@type": "Person",
+          "@id": "https://creativedigitallab.com.br/#wanessa",
+          "name": "Wanessa Karen",
+          "url": "https://creativedigitallab.com.br/",
+          "sameAs": [
+            "https://www.linkedin.com/in/karen-pacheco-b70264272/",
+            "https://github.com/wanessakarenn-ship-it"
+          ],
+          "knowsAbout": [
+            "Marketing digital",
+            "Engenharia de software",
+            "UX/UI",
+            "Automação",
+            "Inteligência artificial",
+            "Análise de dados"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://creativedigitallab.com.br/#website",
+          "name": "Creative Digital Lab",
+          "url": "https://creativedigitallab.com.br/",
+          "inLanguage": "pt-BR",
+          "publisher": {
+            "@id": "https://creativedigitallab.com.br/#estudio"
+          }
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://creativedigitallab.com.br/#estudio",
+          "name": "Creative Digital Lab",
+          "url": "https://creativedigitallab.com.br/",
+          "description": "Estúdio de tecnologia, design e marketing digital. Desenvolvimento web, automação, integração com CRM e análise de campanhas.",
+          "logo": "https://creativedigitallab.com.br/assets/wk-editorial.svg",
+          "email": "creativedigitallabwanessakaren@gmail.com",
+          "telephone": "+5562993079183",
+          "sameAs": [
+            "https://www.instagram.com/karenn.520/",
+            "https://www.facebook.com/WanessaKarenn"
+          ],
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "Atendimento comercial",
+            "email": "creativedigitallabwanessakaren@gmail.com",
+            "telephone": "+5562993079183",
+            "url": "https://creativedigitallab.com.br/contato/",
+            "availableLanguage": "pt-BR"
+          },
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "BR"
+          }
+        }
+      ]
+    }</script>
+    <script defer src="/assets/navigation.js?v=paginas-1"></script>
+    <script defer src="/assets/editorial.js?v=tdd-1"></script>
+    <script defer src="/assets/tdd.js?v=1"></script>
+  </head>
+  <body class="obsidian-prism interior">
+    <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+    <header class="sticky">
+      <div class="site-container top-line">
+        <a href="/" class="wordmark" aria-label="Creative Digital Lab — Início">
+          <span class="wk-header-official-mark"><img class="wk-approved-mark" src="/assets/wk-editorial.svg" width="96" height="64" alt="Monograma WK"></span>
+          <span class="wk-header-name">Creative Digital Lab</span>
+        </a>
+        <nav class="wk-primary-nav" aria-label="Navegação principal">
+          <a class="nav-link" href="/projetos/">Projetos</a>
+          <a class="nav-link" href="/sobre/">Sobre</a>
+          <a class="nav-link" href="/experiencia/">Experiência</a>
+          <a class="nav-link" href="/servicos/">Serviços</a>
+          <a class="nav-link" href="/formacao/">Formação</a>
+          <a class="nav-link" href="/blog/" aria-current="true">Blog</a>
+        </nav>
+        <div class="nav-tools">
+          <a class="nav-link wk-header-contact" href="/contato/">Contato</a>
+          <button id="menu-toggle" type="button" aria-label="Abrir menu" aria-controls="mobile-menu" aria-expanded="false" hidden><span aria-hidden="true"></span></button>
+        </div>
+      </div>
+      <div id="mobile-menu" hidden class="chapter-index">
+        <nav class="site-container" aria-label="Índice do site">
+          <a class="nav-link mobile-link" href="/">Início</a>
+          <a class="nav-link mobile-link" href="/projetos/">Projetos</a>
+          <a class="nav-link mobile-link" href="/trabalhos/">Outros trabalhos</a>
+          <a class="nav-link mobile-link" href="/sobre/">Sobre</a>
+          <a class="nav-link mobile-link" href="/experiencia/">Experiência</a>
+          <a class="nav-link mobile-link" href="/competencias/">Competências</a>
+          <a class="nav-link mobile-link" href="/servicos/">Serviços</a>
+          <a class="nav-link mobile-link" href="/estudio/">Estúdio</a>
+          <a class="nav-link mobile-link" href="/formacao/">Formação</a>
+          <a class="nav-link mobile-link" href="/certificacoes/">Certificações</a>
+          <a class="nav-link mobile-link" aria-current="true" href="/blog/">Blog</a>
+          <a class="nav-link mobile-link" href="/contato/">Contato</a>
+          <a href="https://wa.me/5562993079183" target="_blank" rel="noopener noreferrer" class="button primary">Falar no WhatsApp</a>
+        </nav>
+      </div>
+    </header>
+    <noscript><nav class="site-container sitemap" aria-label="Páginas do site"><a class="nav-link fallback-link" href="/">Início</a>
+        <a class="nav-link fallback-link" href="/projetos/">Projetos</a>
+        <a class="nav-link fallback-link" href="/trabalhos/">Outros trabalhos</a>
+        <a class="nav-link fallback-link" href="/sobre/">Sobre</a>
+        <a class="nav-link fallback-link" href="/experiencia/">Experiência</a>
+        <a class="nav-link fallback-link" href="/competencias/">Competências</a>
+        <a class="nav-link fallback-link" href="/servicos/">Serviços</a>
+        <a class="nav-link fallback-link" href="/estudio/">Estúdio</a>
+        <a class="nav-link fallback-link" href="/formacao/">Formação</a>
+        <a class="nav-link fallback-link" href="/certificacoes/">Certificações</a>
+        <a class="nav-link fallback-link" aria-current="true" href="/blog/">Blog</a>
+        <a class="nav-link fallback-link" href="/contato/">Contato</a></nav></noscript>
+    <main id="conteudo" tabindex="-1">
+      <article class="publication ed-post">
+        <header class="ed-mast">
+          <div class="site-container post-lead">
+            <div>
+              <a class="back" href="/blog/">Voltar ao blog</a>
+              <p class="dateline"><span class="category">Código</span><span>5 min de leitura</span></p>
+              <h1>TDD na prática <em>com pedidos duplicados</em></h1>
+              <p class="byline">Wanessa Karen <span aria-hidden="true">·</span> <time datetime="2026-12-15">15 de dezembro de 2026</time></p>
+              <div class="ed-actions" data-enhance hidden>
+                <a href="#pratica" class="ed-btn">Rodar testes<svg class="ed-icon" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+                <button type="button" data-enhance hidden data-save="tdd-na-pratica" data-title="TDD na prática com pedidos duplicados" class="ed-save" aria-pressed="false" aria-label="Salvar artigo — TDD na prática com pedidos duplicados"><svg class="ed-icon" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M6 4q0-1 1-1h10q1 0 1 1v17l-6-4-6 4Z"/></svg><span>Salvar</span></button>
+                <button type="button" class="ed-secondary" data-share><svg class="ed-icon" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M12 15V3m-5 5 5-5 5 5M5 11H3v10h18V11h-2"/></svg>Compartilhar</button>
+              </div>
+            </div>
+            <div class="ed-photo tdd-art"><span class="test-run" aria-hidden="true"><b>pedidos.test.mjs</b><i>Reenvio de P41</i><i>Novo pedido P42</i></span><img src="/assets/obsidian-hero-luz.webp" alt="" width="1774" height="887" loading="eager" decoding="async"></div>
+          </div>
+        </header>
+        <div class="editorial-paper article-body">
+          <div class="site-container ed-article">
+            <aside class="ed-sidebar">
+              <p class="kicker">Neste artigo</p>
+              <nav aria-label="Sumário do artigo"><a href="#inicio-do-texto">A regra de negócio</a><a href="#vermelho">O teste que falha</a><a href="#verde">A correção</a><a href="#refatorar">A refatoração</a><a href="#pratica" data-enhance hidden>Rodar testes</a><a href="#arquivo">Baixar o exemplo</a><a href="#integracao">O teste de integração</a></nav>
+              <div class="ed-tools" data-enhance hidden>
+                <button type="button" class="ed-circle" data-size aria-pressed="false" title="Aumentar texto" aria-label="Aumentar texto"><svg class="ed-icon" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M3 18 8 5h1l5 13M5 14h7M16 10h6M19 7v6"/></svg></button>
+                <button type="button" data-print class="ed-circle" aria-label="Imprimir artigo" title="Imprimir artigo"><svg class="ed-icon" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v7H6ZM17 11h1"/></svg></button><button type="button" data-share class="ed-circle" aria-label="Compartilhar artigo" title="Compartilhar artigo"><svg class="ed-icon" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M12 15V3m-5 5 5-5 5 5M5 11H3v10h18V11h-2"/></svg></button>
+              </div>
+            </aside>
+            <div class="reading">
+              <p>Ana pede um orçamento para a matriz. A página demora a responder e a integração envia o formulário outra vez. Mais tarde, ela pede um orçamento para a filial com o mesmo e-mail. No fim do dia há três envios. Quantos pedidos a equipe comercial precisa atender?</p>
+              <p>Se você respondeu dois, já tem o resultado esperado de um teste. A parte interessante é descobrir quais informações o código precisa receber para chegar à mesma resposta.</p>
+              <h2 id="inicio-do-texto" tabindex="-1">A primeira decisão vem antes do código</h2>
+              <p>Quando alguém pede para “tirar as duplicatas”, eu começo perguntando o que cada linha do relatório representa. Marketing pode querer contar pessoas. A equipe de integração precisa enxergar as tentativas de entrega. Vendas quer saber quantos orçamentos preparar. Nesse exemplo, os três totais estão certos para perguntas diferentes.</p>
+              <figure class="ed-diagram"><figcaption>O mesmo histórico, visto por três equipes</figcaption><div><span>Contato<strong>Uma pessoa</strong></span><span>Integração<strong>Três envios</strong></span><span>Comercial<strong>Dois pedidos</strong></span></div></figure>
+              <p>Vou escrever uma função em JavaScript para a última pergunta. Ela recebe pedidos confirmados de um único formulário. Cada pedido ganha um identificador na origem, antes da primeira tentativa de envio. Se a integração tentar de novo, ela conserva esse ID. O pedido da matriz recebeu o ID <code>P41</code> e o da filial, <code>P42</code>.</p>
+              <p>É aqui que entra o <strong>TDD</strong>, sigla para <em>Test-Driven Development</em>, ou desenvolvimento orientado por testes. Escolho um comportamento pequeno, escrevo um teste que falha pelo motivo esperado e faço a mudança mais simples para que ele passe. Com os testes passando, posso reorganizar o código e verificar se o comportamento se manteve. Esse ciclo é conhecido como <em>Red, Green, Refactor</em>.</p>
+              <h2 id="vermelho" tabindex="-1">Vermelho. Faça a repetição aparecer</h2>
+              <p>Imagine que já passamos pelos dois primeiros casos. Uma lista vazia deve retornar zero e uma lista com um pedido deve retornar um. A função que atende a ambos ainda é bem simples.</p>
+              <pre><code>function contar(pedidos) {
+  return pedidos.length
+}</code></pre>
+              <p>Antes de mexer na função, escrevo o próximo teste. No arquivo <code>pedidos.test.mjs</code>, uso o executor de testes do Node.js e uma comparação entre o valor obtido e o esperado.</p>
+              <pre><code>import test from 'node:test'
+import assert from 'node:assert/strict'
+
+const matriz = { id: 'P41', email: 'ana@example.org' }
+
+test('reenviar P41 mantém um pedido', () =&gt; {
+  assert.equal(contar([matriz, { ...matriz }]), 1)
+})</code></pre>
+              <p>Ao rodar <code>node --test pedidos.test.mjs</code>, recebo 2 onde esperava 1. Essa é a falha que eu queria ver. Se o teste parasse por um erro de importação, eu ainda não saberia se ele consegue detectar a contagem duplicada.</p>
+              <p>Repare na cópia <code>{ ...matriz }</code>. As duas entregas carregam os mesmos dados em objetos separados, como acontece ao ler duas mensagens. Se eu usasse duas vezes a mesma referência em memória, poderia aprovar por engano uma solução que só reconhece objetos idênticos.</p>
+              <h2 id="verde" tabindex="-1">Verde. Qual dado identifica o pedido?</h2>
+              <p>Contar e-mails distintos parece resolver. A expressão <code>new Set(pedidos.map(p =&gt; p.email)).size</code> devolve 1 para o reenvio e passa nos três testes. Antes de aceitar a solução, quero ver o que ela faz quando Ana precisa de outro orçamento.</p>
+              <pre><code>const filial = { ...matriz, id: 'P42' }
+
+test('um e-mail pode ter dois pedidos', () =&gt; {
+  assert.equal(contar([matriz, filial]), 2)
+})</code></pre>
+              <p>Voltamos ao vermelho. O e-mail da compradora reuniu dois pedidos em um só. Agora troco apenas o campo que alimenta o conjunto. Um <code>Set</code> guarda uma ocorrência de cada valor. Com os IDs P41 e P42, a função volta a contar dois pedidos.</p>
+              <pre><code>function contar(pedidos) {
+  return new Set(pedidos.map(p =&gt; p.id)).size
+}</code></pre>
+              <h2 id="refatorar" tabindex="-1">Refatorar sem mudar a resposta</h2>
+              <p>Trocar e-mail por ID corrigiu um comportamento. A refatoração vem depois. Quero que outra pessoa consiga localizar rapidamente a escolha da chave de contagem. Dou um nome à lista de identificadores e executo os mesmos testes.</p>
+              <pre><code>function contar(pedidos) {
+  const ids = pedidos.map(pedido =&gt; pedido.id)
+  return new Set(ids).size
+}</code></pre>
+              <p>Acrescento uma última verificação. Se a tentativa extra de P41 chegar depois de P42, ainda espero dois pedidos. Esse teste já passa com a solução atual. Ele ajuda a detectar uma regressão se, no futuro, alguém resolver comparar cada envio apenas com o anterior.</p>
+              <section id="pratica" class="ed-lab tdd-lab" aria-labelledby="ed-exercise" tabindex="-1" data-lab="tdd" data-tdd hidden>
+                <p class="lab-eyebrow">Laboratório · Dados fictícios</p>
+                <h2 id="ed-exercise">Qual regra passa nos cinco testes?</h2>
+                <p>Os pedidos de Ana têm o mesmo e-mail. Mude a regra para executar os testes de novo e veja qual caso muda de resultado.</p>
+                <div class="lab-choices"><label>Como contar<select>
+                  <option value="envio">Cada envio</option>
+                  <option value="email">Cada e-mail diferente</option>
+                  <option value="id">Cada ID de pedido diferente</option>
+                </select></label></div>
+                <div class="ed-answer" role="status" aria-atomic="true">
+                  <strong></strong>
+                  <ul data-cases></ul>
+                  <p data-note></p>
+                </div>
+                <div class="ed-actions"><button type="button" class="ed-secondary" data-reset>Recomeçar</button></div>
+              </section>
+              <h2 id="arquivo" tabindex="-1">Rode o exemplo no seu computador</h2>
+              <p>Baixe o arquivo completo. Em um terminal, abra a pasta onde o salvou e execute o comando abaixo com Node.js 22 ou mais recente. O exemplo usa apenas os módulos que já vêm com o Node.js.</p>
+              <a class="ed-btn" href="/assets/pedidos.test.mjs" download="pedidos.test.mjs">Baixar os cinco testes (.mjs)</a>
+              <pre><code>node --test pedidos.test.mjs</code></pre>
+              <p>Os cinco testes devem passar. Agora substitua <code>pedido.id</code> por <code>pedido.email</code>, salve e rode de novo. Quais dois testes você espera que falhem? Confira a saída e restaure a versão por ID.</p>
+              <h2 id="integracao" tabindex="-1">E se o CRM receber duas requisições ao mesmo tempo?</h2>
+              <p>A função conta uma lista que já existe. Ainda falta testar o momento em que o sistema grava um pedido. Duas requisições podem consultar o banco antes que qualquer uma delas termine de gravar. Ambas podem concluir que P41 está livre.</p>
+              <p>Para verificar esse risco, eu faria um teste de integração em ambiente isolado. Enviaria P41 duas vezes em paralelo e conferiria no banco quantos pedidos foram gravados e quantas tarefas comerciais foram criadas. Vale testar a garantia de unicidade na gravação e a criação da tarefa separadamente. Uma única linha no banco ainda pode gerar duas notificações.</p>
+              <p>Se a referência estiver ausente ou se P41 voltar com dados diferentes, a equipe precisa decidir como tratar o conflito. Agrupar todos os campos vazios silenciosamente esconderia pedidos. Uma opção é separar esses registros para revisão antes da contagem.</p>
+              <p>Para praticar outro ciclo, imagine que dois formulários independentes usam a referência P41. Escreva primeiro o teste que espera dois pedidos. Veja a versão atual falhar. Que informação você acrescentaria à chave para distinguir as origens e continuar reconhecendo o reenvio de cada uma?</p>
+              <p class="ed-related">Para aprofundar, consulte <a href="https://martinfowler.com/bliki/TestDrivenDevelopment.html" lang="en">Test Driven Development</a>, de Martin Fowler, e a documentação de <a href="https://nodejs.org/api/test.html">node:test</a> e <a href="https://nodejs.org/api/assert.html">node:assert</a>.</p>
+              <div class="ed-actions ed-ending"><a class="more" href="/blog/do-formulario-ao-crm/">Acompanhe um cadastro até o CRM</a><button class="ed-secondary" type="button" data-share data-enhance hidden><svg class="ed-icon" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M12 15V3m-5 5 5-5 5 5M5 11H3v10h18V11h-2"/></svg>Compartilhar artigo</button></div>
+            </div>
+          </div>
+        </div>
+        <nav class="site-container post-footer" aria-label="Navegação entre artigos">
+          <img src="/assets/elos-de-vidro.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
+          <div><p class="kicker">Próxima leitura</p><a class="more" href="/blog/lead-duplicado-ou-novo-pedido/">Mesmo e-mail, dois pedidos. É uma duplicata?</a></div>
+          <a class="back" href="/blog/">Todos os artigos</a>
+        </nav>
+        <dialog class="editorial-paper ed-share" aria-labelledby="share-title">
+          <div class="ed-bar"><h2 id="share-title">Compartilhar artigo</h2><button type="button" data-close class="ed-circle" aria-label="Fechar" title="Fechar"><svg class="ed-icon" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+          <p>TDD na prática com pedidos duplicados</p>
+          <input aria-label="Endereço do artigo" readonly value="https://creativedigitallab.com.br/blog/tdd-na-pratica/" data-address>
+          <div class="ed-actions"><button type="button" class="ed-btn" data-copy><svg class="ed-icon" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M7 7h13v14H7zM4 16H3V3h12v1"/></svg>Copiar link</button><button type="button" class="ed-secondary" data-native hidden><svg class="ed-icon" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M12 15V3m-5 5 5-5 5 5M5 11H3v10h18V11h-2"/></svg>Outros apps</button></div>
+          <p role="status" data-feedback></p>
+        </dialog>
+      </article>
+      <nav class="read-next" aria-label="Explore o estúdio">
+        <div class="site-container">
+          <p class="kicker">Explore o estúdio</p>
+          <div class="next-links">
+            <a href="/servicos/"><span>Serviços</span><small>Como posso ajudar</small></a>
+            <a href="/projetos/"><span>Projetos</span><small>Produtos e demonstrações</small></a>
+            <a href="/contato/"><span>Contato</span><small>Vamos conversar</small></a>
+          </div>
+        </div>
+      </nav>
+    </main>
+    <footer>
+      <div class="site-container studio-footer">
+        <div class="studio-signature">
+          <img class="footer-mark" src="/assets/wk-editorial.svg" width="76" height="50" alt="">
+          <p>© 2026 Creative Digital Lab.</p>
+        </div>
+        <nav aria-label="Estúdio e redes sociais">
+          <a href="/sobre/">Sobre</a>
+          <a href="/blog/">Blog</a>
+          <a href="/contato/">Contato</a>
+          <a href="mailto:creativedigitallabwanessakaren@gmail.com">E-mail</a>
+          <a href="https://www.instagram.com/karenn.520/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://www.facebook.com/WanessaKarenn" target="_blank" rel="noopener noreferrer">Facebook</a>
+        </nav>
+        <nav aria-label="Privacidade e navegação">
+          <a href="/privacidade/" rel="privacy-policy">Privacidade</a>
+          <a href="/termos/" rel="terms-of-service">Termos de uso</a>
+          <button type="button" data-cdl-cookies hidden>Preferências de cookies</button>
+          <a href="/">Início <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

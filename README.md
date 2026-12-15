@@ -11,9 +11,9 @@ O portfólio usa documentos HTML independentes no domínio [creativedigitallab.c
 - `/demos/lead-intelligence/index.html` e `/demos/studio-visual/index.html` são demonstrações locais com dados de exemplo. Ambas retornam à galeria. As referências de desenvolvimento do Lead Intelligence foram retiradas da galeria e do estudo.
 - `/studio-visual/` abre os nove módulos do aplicativo em modo local. As páginas, os artigos, as versões, as preferências, as UTMs, os eventos e os contatos criados no Studio ficam no navegador. A publicação direta, a leitura dos envios do site e os relatórios de tráfego do servidor ficam desativados neste pacote estático. O endereço `/STUDIO%20VISUAL/` encaminha para a mesma versão, mantendo os parâmetros de campanha. Em Projetos, Studio Visual e CDA têm links de acesso.
 - `/sobre/`, `/competencias/`, `/servicos/`, `/estudio/` e `/contato/` têm endereços próprios.
-- `/experiencia/` abre a ficha do Grupo BC Energia. Os caminhos `softex/`, `box-comunicacao/`, `ifg/`, `ciag3/` e `soub-digital/` dentro dessa pasta apresentam a residência, o estágio e as demais experiências. Sincronize as opções de navegação ao acrescentar uma organização.
+- `/experiencia/` apresenta seis relatos por área. As rotas e o texto identificam as funções e as atividades. Os cinco caminhos antigos redirecionam em `.htaccess` e têm uma alternativa HTML fora do sitemap.
 - `/formacao/` e `/certificacoes/` separam o percurso acadêmico, os cursos e a validação das credenciais. O histórico identifica as credenciais vencidas. A página de competências liga oito áreas à formação, aos projetos e às experiências.
-- `/blog/` apresenta o índice e 15 artigos. Os endereços podem ser compartilhados individualmente.
+- `/blog/` apresenta o índice e 16 artigos. Os endereços podem ser compartilhados individualmente.
 
 ## Manutenção
 
@@ -49,7 +49,8 @@ O botão Índice em texto abre o catálogo mesmo sem JavaScript e oferece a aç�
 ## Interações editoriais
 
 - Em Projetos, a imagem abre o respectivo estudo. As setas percorrem as capturas, e o botão de ampliar abre a galeria. A galeria aceita setas, gesto lateral e Escape. No modo ampliado, use as setas ou deslize a imagem para ler os detalhes. O botão Ajustar volta à visão geral.
-- Em Experiência, cada organização mantém seu endereço, período e atividades. A gravura acompanha o papel exercido sem representar instalações ou dados da empresa.
+- Em Experiência, preserve a navegação por área, sem nomes de empregadores em títulos, links ou metadados.
+- Em `/blog/tdd-na-pratica/`, o leitor compara três regras de contagem com o mesmo conjunto de exemplos. Execute `node --test assets/pedidos.test.mjs` para validar o arquivo oferecido para download.
 - No Blog, a lista de salvos usa somente chaves locais com o prefixo `cdl:leitura:`. O navegador guarda apenas o identificador do texto. Busca e filtro se combinam. Os links de compartilhamento apontam para o artigo publicado, sem os parâmetros da visita.
 - O script `assets/editorial.js` ativa galeria, filtros, leitura e exercícios. As páginas, datas, textos, atalhos para os estudos e detalhes nativos continuam disponíveis sem JavaScript.
 - Mantenha o identificador de `data-save` igual ao de `data-entry` no índice. Associe cada exercício ao tratamento de `data-lab` e confira a prévia de compartilhamento. Exercícios não enviam dados. A cópia manual fica disponível se a área de transferência estiver bloqueada.

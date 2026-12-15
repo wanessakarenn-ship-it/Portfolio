@@ -1,5 +1,6 @@
 import {readFileSync, existsSync} from 'node:fs';
 import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {resolve, dirname} from 'node:path';
 
@@ -73,6 +74,11 @@ check('All internal links, ids, controls, media and old hashes have destinations
  function target(href,path){
    const url=new URL(href,origin+path);
    if(url.origin!==origin)return;
+   if(url.pathname==='/assets/pedidos.test.mjs'){
+     assert.ok(existsSync(resolve(root,'.'+url.pathname)));
+     assert.equal(path,'/blog/tdd-na-pratica/');
+     return;
+   }
    const doc=all.get(url.pathname);
    assert.ok(doc,path+' → '+href);
    if(url.pathname==='/studio-visual/' && url.hash==='#utm')return; // React module verified in Chromium
@@ -93,9 +99,28 @@ check('All internal links, ids, controls, media and old hashes have destinations
  assert.equal(legacy.experiencia,'/experiencia/');
  assert.equal(legacy.projetos,'/projetos/');
 });
+check('Prior experience links have permanent redirects and an HTML fallback',()=>{
+ const redirects={"/experiencia/softex/": "/experiencia/desenvolvimento-de-software/", "/experiencia/box-comunicacao/": "/experiencia/marketing-imobiliario/", "/experiencia/ifg/": "/experiencia/mobilidade-urbana/", "/experiencia/ciag3/": "/experiencia/midia-paga/", "/experiencia/soub-digital/": "/experiencia/gestao-de-marketing/"};
+ for(const [from,to] of Object.entries(redirects)){
+   assert.ok(!pages.has(from) && pages.has(to));
+   assert.ok(read('.htaccess').includes('RewriteRule ^'+from.slice(1,-1)+'(?:/index') && read('.htaccess').includes(' '+to+' [R=301,L]'));
+   const fallback=read('.'+from+'index.html');
+   assert.ok(fallback.includes('noindex,follow') && fallback.includes('content="0;url='+to+'"'));
+ }
+});
+check('TDD article offers the five runnable examples shown in the exercise',()=>{
+ const article=pages.get('/blog/tdd-na-pratica/');
+ const file='assets/pedidos.test.mjs';
+ assert.ok(article.includes('href="/'+file+'" download="pedidos.test.mjs"'));
+ const report=execFileSync(process.execPath,['--test','--test-reporter=tap',file],
+   {cwd:root,encoding:'utf8',timeout:15000});
+ assert.match(report,/^# tests 5$/m);
+ assert.match(report,/^# pass 5$/m);
+ assert.match(report,/^# fail 0$/m);
+});
 check('Blog index and standalone articles',()=>{
  const entries=[...pages.keys()].filter(k=>/^\/blog\/.+\/$/.test(k));
- assert.ok(entries.length>=15);
+ assert.ok(entries.length>=16);
  for(const key of entries){
   const doc=pages.get(key);
   assert.ok(pages.get('/blog/').split('<main')[1].includes('href="'+key+'"'));
@@ -184,11 +209,14 @@ check('Brand home, internal profiles, project links and sitemap describe the sam
  }
  assert.ok(read('robots.txt').includes(origin+'/sitemap.xml'));
 });
-check('One complete experience per organization and dedicated education pages',()=>{
+check('One complete experience per area and dedicated education pages',()=>{
  const jobs=[...pages.keys()].filter(path=>path.startsWith('/experiencia/'));
  assert.equal(jobs.length,6);
  for(const key of jobs){
   const page=pages.get(key);
+  assert.doesNotMatch(page,/BC Energia|SOUB Digital|CiaG3|Box Comunica|Softex|IFG|Instituto Federal de Goiás|box-comunicacao|soub-digital/i,key);
+  assert.ok(page.includes('class="role-focus"') && page.includes('Atividades, ferramentas e decisões'));
+  assert.ok((page.match(/<h4 /g)||[]).length>=4);
   assert.equal((page.match(/class="position"/g)||[]).length,1);
   assert.equal((page.match(/<details>/g)||[]).length,1);
   for(const job of jobs)assert.ok(page.includes('href="'+job+'"'));
@@ -228,11 +256,11 @@ check('Home showcases the two current interfaces, CDA and three separate reads',
 check('Experience periods and links to formative positions',()=>{
  const dates={
    '/experiencia/':['2026-05','2026-12'],
-   '/experiencia/softex/':['2026-04','2026-06'],
-   '/experiencia/box-comunicacao/':['2026-02','2026-05'],
-   '/experiencia/ifg/':['2024-10','2025-02'],
-   '/experiencia/ciag3/':['2023-04','2025-05'],
-   '/experiencia/soub-digital/':['2017-12','2021-12']
+   '/experiencia/desenvolvimento-de-software/':['2026-04','2026-06'],
+   '/experiencia/marketing-imobiliario/':['2026-02','2026-05'],
+   '/experiencia/mobilidade-urbana/':['2024-10','2025-02'],
+   '/experiencia/midia-paga/':['2023-04','2025-05'],
+   '/experiencia/gestao-de-marketing/':['2017-12','2021-12']
  };
  for(const [route,months] of Object.entries(dates)){
    const main=pages.get(route).split('<main')[1].split('</main>')[0];
@@ -240,7 +268,7 @@ check('Experience periods and links to formative positions',()=>{
    assert.ok(main.includes('href="'+route+'" aria-current="page"'),route);
  }
  const education=pages.get('/formacao/');
- for(const [key,hours] of [['softex',240],['ifg',300]]){
+ for(const [key,hours] of [['desenvolvimento-de-software',240],['mobilidade-urbana',300]]){
    assert.ok(education.includes('href="/experiencia/'+key+'/"'));
    assert.ok(pages.get('/experiencia/'+key+'/').includes(hours+' horas'));
  }
@@ -256,7 +284,7 @@ check('All expected editorial sections remain',()=>{
  for(const id of ['inicio','projetos','sobre','perfil-detalhado','experiencia','competencias','atuacao','formacao','certificacoes','contato'])assert.ok(html.includes('id="'+id+'"'),id);
 });
 check('Documented career and education content remains',()=>{
- for(const phrase of ['Grupo BC Energia','SOUB Digital','CiaG3','Técnico Integrado em Transporte Rodoviário','Residência Tecnológica','CDA · Ciclo de Desempenho e Avaliação'])assert.ok(html.includes(phrase),phrase);
+ for(const phrase of ['Analista de Growth','Residente em Desenvolvimento de Software','Gestora de Marketing e Performance','Estagiária em Logística e Mobilidade Urbana','Gestora de Tráfego Pago','Gerente de Marketing Digital','Técnico Integrado em Transporte Rodoviário','Residência Tecnológica','CDA · Ciclo de Desempenho e Avaliação'])assert.ok(html.includes(phrase),phrase);
 });
 check('Two main portfolio projects',()=>assert.equal((html.match(/class="wk-redesign-project"/g)||[]).length,2));
 check('Eight skills groups and Marketing OS live examples',()=>{
@@ -462,7 +490,7 @@ check('Complete editorial covers, stable bookmarks and local exercises',()=>{
  assert.equal(covers.size,articles.length);
  assert.equal(articles.filter(([,doc])=>doc.includes('data-caderno hidden')).length,12);
  assert.doesNotMatch(read('assets/caderno.js'),/fetch\(|sendBeacon\(|XMLHttpRequest|innerHTML|localStorage/);
- assert.deepEqual([...labs].sort(),['campanha', 'campos', 'contagem', 'crm', 'custos', 'distribuicao', 'duplicata', 'evidencias', 'feedback', 'navigation', 'perdas', 'promessa', 'retorno', 'tempo', 'utm']);
+ assert.deepEqual([...labs].sort(),['campanha', 'campos', 'contagem', 'crm', 'custos', 'distribuicao', 'duplicata', 'evidencias', 'feedback', 'navigation', 'perdas', 'promessa', 'retorno', 'tdd', 'tempo', 'utm']);
  assert.equal((gallery.match(/ data-caption="/g)||[]).length,6);
  assert.equal((html.match(/src="\/assets\/gravura-[^"]+\.svg"/g)||[]).length,6);
  assert.doesNotMatch(read('assets/editorial.js'),/fetch\(|sendBeacon\(|XMLHttpRequest|innerHTML/);
