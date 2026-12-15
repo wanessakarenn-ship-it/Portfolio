@@ -22,6 +22,7 @@
 ## Blog
 
 - [Índice de artigos](https://creativedigitallab.com.br/blog/): biblioteca de leituras e exercícios.
+- [BDD e TDD na prática com a agenda do CRM](https://creativedigitallab.com.br/blog/bdd-e-tdd-na-pratica/): A cliente remarcou para as 15h. Por que o CRM voltou a avisar às 10h? Compare BDD e TDD com cenários em Gherkin e testes em JavaScript.
 - [TDD na prática com pedidos duplicados](https://creativedigitallab.com.br/blog/tdd-na-pratica/): Quando o mesmo formulário chega duas vezes, quantos pedidos contar? Aprenda TDD em JavaScript e experimente três regras com cinco testes.
 - [O formulário confirmou. O lead chegou ao CRM?](https://creativedigitallab.com.br/blog/do-formulario-ao-crm/): Siga um cadastro do site até a fila comercial. Use o checklist para descobrir em que ponto o envio parou.
 - [Quando vale dividir uma página em duas?](https://creativedigitallab.com.br/blog/quando-dividir-uma-pagina/): Uma demonstração, uma ficha técnica e uma seção de texto pedem caminhos diferentes. Faça o teste com uma página sua.

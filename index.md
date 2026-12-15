@@ -21,9 +21,9 @@ Desenvolvimento web e UX, automações e integrações, campanhas de marketing, 
 
 ## Do blog
 
+- [BDD e TDD na prática com a agenda do CRM](https://creativedigitallab.com.br/blog/bdd-e-tdd-na-pratica/): A cliente remarcou para as 15h. Por que o CRM voltou a avisar às 10h? Compare BDD e TDD com cenários em Gherkin e testes em JavaScript.
 - [TDD na prática com pedidos duplicados](https://creativedigitallab.com.br/blog/tdd-na-pratica/): Quando o mesmo formulário chega duas vezes, quantos pedidos contar? Aprenda TDD em JavaScript e experimente três regras com cinco testes.
 - [O problema é o lead ou o vendedor?](https://creativedigitallab.com.br/blog/qualidade-dos-leads-e-atendimento/): Três pedidos terminaram como “sem interesse”. Abra o histórico de cada um e veja o que muda na próxima reunião de vendas.
-- [O lead chegou ao CRM. Quem vai atendê-lo?](https://creativedigitallab.com.br/blog/distribuicao-de-leads-no-crm/): Um cadastro pode chegar ao sistema e ficar sem responsável. Simule como distribuir os pedidos por região, horário e disponibilidade.
 
 [Todos os artigos](https://creativedigitallab.com.br/blog/)
 

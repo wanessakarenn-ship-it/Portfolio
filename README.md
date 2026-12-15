@@ -13,7 +13,7 @@ O portfólio usa documentos HTML independentes no domínio [creativedigitallab.c
 - `/sobre/`, `/competencias/`, `/servicos/`, `/estudio/` e `/contato/` têm endereços próprios.
 - `/experiencia/` apresenta seis relatos por área. As rotas e o texto identificam as funções e as atividades. Os cinco caminhos antigos redirecionam em `.htaccess` e têm uma alternativa HTML fora do sitemap.
 - `/formacao/` e `/certificacoes/` separam o percurso acadêmico, os cursos e a validação das credenciais. O histórico identifica as credenciais vencidas. A página de competências liga oito áreas à formação, aos projetos e às experiências.
-- `/blog/` apresenta o índice e 16 artigos. Os endereços podem ser compartilhados individualmente.
+- `/blog/` apresenta o índice e 17 artigos. Os endereços podem ser compartilhados individualmente.
 
 ## Manutenção
 
@@ -50,6 +50,7 @@ O botão Índice em texto abre o catálogo mesmo sem JavaScript e oferece a aç�
 
 - Em Projetos, a imagem abre o respectivo estudo. As setas percorrem as capturas, e o botão de ampliar abre a galeria. A galeria aceita setas, gesto lateral e Escape. No modo ampliado, use as setas ou deslize a imagem para ler os detalhes. O botão Ajustar volta à visão geral.
 - Em Experiência, preserve a navegação por área, sem nomes de empregadores em títulos, links ou metadados.
+- Em `/blog/bdd-e-tdd-na-pratica/`, o leitor compara três regras em quatro cenários. Extraia `assets/retornos-crm.zip` e rode `node --test agenda.test.mjs` na pasta retornos-crm com Node 24. Para executar também os cenários, use `npm ci --ignore-scripts` e `npm run cenarios`.
 - Em `/blog/tdd-na-pratica/`, o leitor compara três regras de contagem com o mesmo conjunto de exemplos. Execute `node --test assets/pedidos.test.mjs` para validar o arquivo oferecido para download.
 - No Blog, a lista de salvos usa somente chaves locais com o prefixo `cdl:leitura:`. O navegador guarda apenas o identificador do texto. Busca e filtro se combinam. Os links de compartilhamento apontam para o artigo publicado, sem os parâmetros da visita.
 - O script `assets/editorial.js` ativa galeria, filtros, leitura e exercícios. As páginas, datas, textos, atalhos para os estudos e detalhes nativos continuam disponíveis sem JavaScript.
