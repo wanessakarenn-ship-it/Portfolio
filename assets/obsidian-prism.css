@@ -1849,3 +1849,27 @@ footer .studio-footer {
 @media print { .bdd-compare, .bdd-compare tr { break-inside:avoid; } .bdd-compare th {color:#16111e} .bdd-lab { display:none; } }
 
 .ed-mast .ed-photo.bdd-art { aspect-ratio:1.5; }
+
+/* Blog */
+.ed-mast .post-lead .caso-capa{aspect-ratio:1.29;border-radius:18px;box-shadow:0 18px 60px #0004}
+.ed-mast .caso-lead{font:400 clamp(1rem,1.35vw,1.17rem)/1.55 var(--sans);max-width:50ch;color:#e5dce7;margin:0 0 1.1rem;letter-spacing:-.01em}
+.ed-post .ed-mast .ed-btn,.ed-post .reading .caso-link{background:#ead9ff;color:#241330;text-decoration:none;font:600 .96rem/1.35 var(--sans);text-align:center;white-space:normal;border:0;border-radius:12px;min-height:48px;padding:14px 20px;max-width:100%}
+.ed-post .reading .caso-link{display:inline-flex;align-items:center;gap:12px;justify-content:space-between}
+.ed-post .reading .caso-link[hidden]{display:none}
+.ed-post .reading .caso-link:after{content:'→';font:400 1.25rem/1 var(--sans)}
+.ed-post .reading .caso-link:hover,.ed-post .ed-mast .ed-btn:hover{background:#ffd9a9;color:#28182a}
+.ed-post .reading .caso,.ed-post .reading .caso-fim{background:radial-gradient(ellipse at 100% 0%,#412854,transparent 74%),#15111e;color:#fff8ed;border-radius:18px;padding:clamp(20px,4vw,40px);margin:2.3em 0;break-inside:avoid}
+.caso small,.caso-fim small{display:block;color:#efcb99;font:600 .76rem/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.ed-post .reading .caso h3,.ed-post .reading .caso-fim h3{color:inherit;font:500 clamp(1.4em,3vw,1.8em)/1.19 var(--sans);letter-spacing:-.04em;text-wrap:pretty;margin:16px 0 24px}
+.caso details{border:0}
+.caso summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;font:600 1rem/1.5 var(--sans);color:#e5cbff;min-height:50px;padding-top:10px}
+.caso summary::-webkit-details-marker{display:none}
+.caso summary:after{content:'+';font-size:1.6rem}
+.caso details[open] summary:after{content:'−'}
+.ed-post .reading .caso details p{font:400 1em/1.65 var(--sans);color:#f5edf9;margin:1em 0 1.3em}
+.caso :focus-visible,.caso-fim :focus-visible{outline:3px solid #ffc497;outline-offset:4px}
+.ed-post .reading .caso-fim{margin-bottom:1em}
+.ed-post .reading .ed-ending{margin-top:0;border:none;padding:0}
+@media(max-width:800px){.ed-mast .post-lead .caso-capa{aspect-ratio:1.5}.ed-post .ed-mast .ed-actions{margin-top:18px}.ed-post .reading .caso-link{width:100%}}
+@media print{.ed-post .reading .caso,.ed-post .reading .caso-fim{display:none}}
+.ed-post .caso summary::before{display:none}
