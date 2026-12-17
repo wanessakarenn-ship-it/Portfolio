@@ -1861,7 +1861,7 @@ footer .studio-footer {
 .ed-post .reading .caso,.ed-post .reading .caso-fim{background:radial-gradient(ellipse at 100% 0%,#412854,transparent 74%),#15111e;color:#fff8ed;border-radius:18px;padding:clamp(20px,4vw,40px);margin:2.3em 0;break-inside:avoid}
 .caso small,.caso-fim small{display:block;color:#efcb99;font:600 .76rem/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase}
 .ed-post .reading .caso h3,.ed-post .reading .caso-fim h3{color:inherit;font:500 clamp(1.4em,3vw,1.8em)/1.19 var(--sans);letter-spacing:-.04em;text-wrap:pretty;margin:16px 0 24px}
-.caso details{border-top:1px solid #ffffff42}
+.caso details{border:0}
 .caso summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;font:600 1rem/1.5 var(--sans);color:#e5cbff;min-height:50px;padding-top:10px}
 .caso summary::-webkit-details-marker{display:none}
 .caso summary:after{content:'+';font-size:1.6rem}
