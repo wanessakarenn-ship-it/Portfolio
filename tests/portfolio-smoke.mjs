@@ -1,3 +1,4 @@
+import {runInNewContext} from 'node:vm';
 import {readFileSync, existsSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
@@ -553,4 +554,42 @@ if(checks.some(x=>x[0]==='FAIL'))process.exitCode=1;
    if(file.endsWith('.js'))assert.doesNotMatch(read('.'+file),/AIza[\w-]{35}|postgres(?:ql)?:\/\/|BEGIN PRIVATE KEY|@gmail\.com/);
  }
  console.log('PASS CDA public demo, isolated assets, import template and private login');
+}
+{
+ // A ferramenta da home deve funcionar antes do CSS e dos scripts de navegação.
+ const match=home.match(/<script id="cdl-webmcp">([\s\S]*?)<\/script>/);
+ assert.ok(match && match.index < home.indexOf('<link rel="stylesheet"'));
+ assert.doesNotMatch(home,/src="\/assets\/webmcp\.js/);
+ const catalog=read('llms.txt');
+ for(const mode of ['document','navigator','toolManager','off','iframe','rejected']){
+   const tools=[], requests=[];
+   const registry={registerTool(tool){
+     if(mode==='rejected')return Promise.reject(new Error('API indisponível'));
+     tools.push(tool);
+   }};
+   const self={};
+   const context={
+     window:{self,top:mode==='iframe'?{}:self},
+     document:{},navigator:{},
+     async fetch(url,options){
+       requests.push([url,options.credentials,options.redirect]);
+       return {ok:true,text:async()=>catalog};
+     }
+   };
+   if(['document','iframe','rejected'].includes(mode))context.document.modelContext=registry;
+   if(['document','navigator'].includes(mode))context.navigator.modelContext=registry;
+   if(mode==='toolManager')context.window.toolManager=registry;
+   await runInNewContext(match[1],context);
+   assert.equal(requests.length,0);
+   assert.equal(tools.length,['off','iframe','rejected'].includes(mode)?0:1,mode);
+   if(!tools.length)continue;
+   const [tool]=tools, info=tool.naturalLanguageProperties??tool;
+   assert.equal(tool.name,'consultar_catalogo');
+   assert.ok(info.description && info.annotations.readOnlyHint);
+   assert.equal(info.inputSchema.type,'object');
+   assert.equal(info.inputSchema.additionalProperties,false);
+   assert.equal((await tool.execute({})).content[0].text,catalog);
+   assert.deepEqual(requests,[['/llms.txt','omit','error']]);
+ }
+ console.log('PASS early WebMCP registration, read-only catalogue and browser fallbacks');
 }

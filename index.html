@@ -4,6 +4,36 @@
     <meta charset="UTF-8">
     <script defer src="/assets/gtm-public.js?v=2" data-gtm="GTM-5GL9ZX7W"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <script id="cdl-webmcp">
+      // O catálogo fica disponível antes das folhas de estilo e dos scripts de interface.
+      (async () => {
+        'use strict';
+        if (window.self !== window.top) return;
+        const name = 'consultar_catalogo';
+        const description = 'Lista os serviços, os projetos, os contatos e os artigos públicos do Creative Digital Lab.';
+        const inputSchema = {type: 'object', properties: {}, additionalProperties: false};
+        const annotations = {readOnlyHint: true};
+        async function execute() {
+          const response = await fetch('/llms.txt', {credentials: 'omit', redirect: 'error'});
+          if (!response.ok) throw new Error('Catálogo indisponível.');
+          return {content: [{type: 'text', text: await response.text()}]};
+        }
+        const tool = {name, description, inputSchema, annotations, execute};
+        try {
+          if (typeof document.modelContext?.registerTool === 'function') {
+            await document.modelContext.registerTool(tool);
+          } else if (typeof navigator.modelContext?.registerTool === 'function') {
+            await navigator.modelContext.registerTool(tool);
+          } else if (typeof window.toolManager?.registerTool === 'function') {
+            await window.toolManager.registerTool({
+              name, execute, naturalLanguageProperties: {description, inputSchema, annotations}
+            });
+          }
+        } catch {
+          // Se o navegador recusar o registro, o formulário do rodapé permanece disponível.
+        }
+      })();
+    </script>
     <meta name="theme-color" content="#09090d">
     <title>Creative Digital Lab — Tecnologia e marketing</title>
     <meta name="description" content="Conheça os projetos de tecnologia, design e marketing digital do Creative Digital Lab. Explore as demonstrações e leia os artigos do blog.">
@@ -102,7 +132,6 @@
     <link rel="privacy-policy" href="/privacidade/">
     <link rel="terms-of-service" href="/termos/">
     <link rel="service-desc" type="application/mcp-server-card+json" href="/.well-known/mcp/server-card.json">
-    <script defer src="/assets/webmcp.js?v=2"></script>
   </head>
   <body class="obsidian-prism home">
     <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
