@@ -1588,7 +1588,7 @@ main > .lab-hero > .site-container.section-intro {
 /* Estúdio · espaço e método */
 #creative-digital-lab {
   background: linear-gradient(90deg,#09090dfc 1%,#09090dd9 28%,#09090d69 51%,#09090d0a 76%),
-    linear-gradient(0deg,#09090d40,transparent 34%),var(--cdl-studio,url("./wk-office-reference.avif")) center 60% / cover no-repeat var(--night);
+    linear-gradient(0deg,#09090d40,transparent 34%),url("./wk-office-reference.avif") center 60% / cover no-repeat var(--night);
 }
 .obsidian-lab .site-container { min-height: clamp(540px,48vw,760px); display: grid; align-items: center; }
 .obsidian-lab .section-title { font-size: clamp(3rem,5.53vw,5.85rem); }
@@ -1623,7 +1623,7 @@ main > .lab-hero > .site-container.section-intro {
 @media (max-width: 759px) {
   #creative-digital-lab {
     background: linear-gradient(180deg,#09090d 0%,#09090df5 36%,#09090dce 55%,transparent 82%),
-      var(--cdl-studio,url("./wk-office-reference.avif")) 73% bottom / auto 62% no-repeat var(--night);
+      url("./wk-office-reference.avif") 73% bottom / auto 62% no-repeat var(--night);
   }
   #creative-digital-lab.obsidian-lab .site-container {
     --section: 42px; align-items: start;
@@ -1909,4 +1909,3 @@ footer .footer-mark{opacity:1}
 .ed-work .ed-head>p{justify-self:start;margin-left:0;margin-right:auto}
 @media(min-width:901px){.ed-work .ed-head>p{max-width:min(46ch,46%)}.ed-work .ed-head{background-image:linear-gradient(90deg,#100e17 0%,#100e17f2 35%,#100e1777 58%,#100e171a 90%),url('./atelier/estudio.webp')}}
 
-:root{--cdl-studio:url("./atelier/estudio.webp")}
