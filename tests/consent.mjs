@@ -59,6 +59,10 @@ export async function checkConsent(browser, base) {
     await checkInteractions(page, origin);
     console.log('PASS consent defaults, granular selection, persistence, revocation and expiration');
   } finally {
+    // As capas do blog carregam sob demanda. Termine os interceptadores antes
+    // de destruir o contexto de rede compartilhado por route.fetch().
+    await page.close();
+    await ctx.unrouteAll({behavior:'wait'});
     await ctx.close();
   }
 }
@@ -154,5 +158,6 @@ async function checkInteractions(page, origin) {
   await page.evaluate(()=>{Storage.prototype.setItem=()=>{throw new Error('blocked')}});
   await button.click();
   assert.deepEqual(await events(),[['save_article',{page_location:origin+'/blog/',article_id:slug}]]);
+  await page.waitForLoadState('networkidle',{timeout:15000});
   console.log('PASS consent-only contact intent, successful copy and persisted save, no duplicates or personal fields');
 }
