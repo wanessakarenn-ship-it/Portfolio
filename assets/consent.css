@@ -40,3 +40,12 @@ input { flex:none; width:20px; height:20px; margin:2px 0; accent-color:var(--tin
   button { padding:10px 6px; }
 }
 @media print { :host { display:none; } }
+
+:host { display:contents; }
+aside.above,.reopen.above { top:max(14px,env(safe-area-inset-top)); bottom:auto; }
+@media (max-width:490px), (max-height:560px) {
+  aside { padding:14px; }
+  aside p { margin:6px 0 12px; line-height:1.4; }
+  aside .actions { gap:6px; }
+}
+@media (max-height:500px) { aside { max-height:48dvh; } }

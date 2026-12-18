@@ -67,12 +67,13 @@ for(const width of widths){
    heroHeight:Math.round(hero?.getBoundingClientRect().height||0),
    headerHeight:Math.round(top?.getBoundingClientRect().height||0),
    layout:getComputedStyle(hero).gridTemplateColumns,
-   photoLoaded:performance.getEntriesByName(new URL('/assets/obsidian-hero-luz.webp',document.baseURI).href,'resource').length===1,
+   photoLoaded:performance.getEntriesByType('resource').filter(entry=>entry.name.includes('/assets/obsidian-hero-luz')).length===1 &&
+     performance.getEntriesByName(scene.currentSrc,'resource').length===1,
    photoSource:scene.currentSrc,
    brandAsset:mark.getAttribute('src'),
    visibleMark:brand.top>=0&&brand.width>0&&brand.height>0&&brand.bottom<=innerHeight,
    // The leaves, book spines and glass occupy 49–94% of the image width.
-   framed:scene.complete&&scene.naturalWidth===1774&&scene.naturalHeight===887&&bounds.width>0&&
+   framed:scene.complete&&scene.naturalWidth>0&&Math.abs(scene.naturalWidth-2*scene.naturalHeight)<=2&&bounds.width>0&&
      bounds.left+bounds.width*.49>=0&&bounds.left+bounds.width*.94<=innerWidth+1&&
      bounds.top+bounds.height*.9<=hero.getBoundingClientRect().bottom+1&&
      (innerWidth>=760||bounds.top+bounds.height*.1>=actions.bottom),
@@ -80,7 +81,7 @@ for(const width of widths){
    firstFoldBg:getComputedStyle(hero,'::before').backgroundImage
   };
  });
- if(!fold.photoLoaded||!fold.photoSource.includes('obsidian-hero-luz.webp'))errors.push(`${width}: studio backdrop missing or loaded more than once`);
+ if(!fold.photoLoaded||!/\/obsidian-hero-luz(?:-820|-1360)?\.webp$/.test(fold.photoSource) || (width<=390 && !fold.photoSource.endsWith('-820.webp')))errors.push(`${width}: studio backdrop missing or loaded more than once`);
  if(fold.layout.split(' ').length!==1)errors.push(`${width}: invalid responsive hero columns`);
  if(!fold.framed)errors.push(`${width}: studio still life is missing, cropped or covers the mobile actions`);
  if(fold.heading!=='Tecnologia, criatividade e inteligência em movimento.')errors.push(`${width}: signature changed`);
@@ -517,6 +518,29 @@ for (const width of [390,1440]) {
  await checkNotebook(reader,base);
  await reader.close();
 }
+// As chamadas dos dois artigos devem abrir o editor. A criação é apenas local.
+for (const [slug,width] of [['promessa-do-anuncio-e-landing-page',320],['checklist-antes-de-publicar-landing-page',390]]) {
+ const app=await browser.newPage({viewport:{width,height:width===320?568:844},ignoreHTTPSErrors});
+ app.on('pageerror',error=>errors.push('Marketing OS: '+error.message));
+ await app.goto(new URL('/blog/'+slug+'/',base).href);
+ await app.getByRole('link',{name:/^Abrir o editor do Marketing OS/}).click();
+ if(new URL(app.url()).pathname!=='/studio-visual/studio-v2.html')errors.push('Destino do editor: '+slug);
+ await app.getByRole('button',{name:'Página em branco',exact:true}).click();
+ await app.getByRole('button',{name:/Revisar/}).waitFor();
+ await app.goto(new URL('/studio-visual/#forms',base).href);
+ await app.getByRole('button',{name:'+ WhatsApp',exact:true}).click();
+ await app.locator('.mf-q[aria-expanded="true"]:focus').waitFor();
+ const reachable=await app.locator('.mf-q').evaluateAll(rows=>rows.length===4 && rows.every(el=>{
+   const b=el.getBoundingClientRect();
+   return b.height>=44 && b.top>=0 && b.bottom<=innerHeight &&
+     el.contains(document.elementFromPoint(b.left+b.width/2,b.top+b.height/2));
+ }));
+ if(!reachable)errors.push('Controles do formulário em '+width);
+ await app.reload();
+ await app.locator('.mf-q').filter({hasText:'WhatsApp'}).waitFor();
+ await app.close();
+}
+console.log('PASS editorial calls to the editor and local form checks');
 // Verify real transition from unavailable to configured without contacting a platform.
 const configured = await browser.newPage({ignoreHTTPSErrors});
 await configured.route('**/assets/project-links.js*', async route => {

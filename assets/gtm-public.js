@@ -101,17 +101,37 @@
     notify = bits => frame.contentWindow?.postMessage({cdlConsent:bits}, '*');
     frame.addEventListener('load', () => notify(choice));
     document.body.append(frame);
-  } else start(choice);
+  } else {
+    start(choice);
+    // Só intenções públicas. Nunca enviar o destino, o texto ou os parâmetros do link.
+    const track = (name, params = {}) => {
+      if (choice?.[0] !== '1') return;
+      window.gtag('event', name, {page_location: origin + page, ...params});
+    };
+    document.addEventListener('click', event => {
+      const link = event.target.closest?.('a[href^="https://wa.me/"],a[href^="mailto:"]');
+      if (!link || event.defaultPrevented) return;
+      const service = link.closest('.service-guide article')?.id;
+      const params = {channel: link.protocol === 'mailto:' ? 'email' : 'whatsapp'};
+      if (['web','automacoes','campanhas','dados','produtos','ia'].includes(service)) params.service = service;
+      track('contact_intent', params);
+    });
+    document.addEventListener('cdl:email-copied', () => track('copy_email'));
+    document.addEventListener('cdl:article-saved', event => {
+      const slug = event.target.dataset?.save;
+      if (slug && /^[a-z0-9-]{1,100}$/.test(slug)) track('save_article', {article_id: slug});
+    });
+  }
 
   const host = document.createElement('div');
   host.id = 'cdl-consent';
   const ui = host.attachShadow({mode:'open'});
   const privacy = '<a href="/privacidade/" target="_blank" rel="noopener noreferrer">Política de privacidade</a>';
   ui.innerHTML = [
-    '<link rel="stylesheet" href="/assets/consent.css?v=1">',
+    '<link rel="stylesheet" href="/assets/consent.css?v=2">',
     '<aside hidden aria-label="Consentimento de cookies">',
       '<h2>Suas escolhas de privacidade</h2>',
-      '<p>Usamos cookies opcionais do Google para medir visitas e, com sua permissão, personalizar anúncios. Sem cookies, o Google pode receber sinais de medição. ', privacy, '.</p>',
+      '<p>Você escolhe se permite cookies do Google para análise e anúncios. Sem cookies, o Google ainda pode receber sinais de medição. ', privacy, '.</p>',
       '<div class="actions"><button data-value="0000">Recusar todos</button><button data-value="1111">Aceitar todos</button><button class="subtle" data-open>Personalizar</button></div>',
     '</aside>',
     '<button hidden data-open class="reopen">Cookies</button>',
@@ -127,19 +147,56 @@
     '</dialog>',
     '<div role="status" hidden></div>'
   ].join('');
-  document.body.append(host);
+  // Mantenha o salto para o conteúdo como primeira parada do teclado.
+  const skip = document.body.querySelector(':scope > .skip-link, :scope > a.skip');
+  if (skip) skip.after(host);
+  else document.body.prepend(host);
   const banner = ui.querySelector('aside');
   const dialog = ui.querySelector('dialog');
   const floating = ui.querySelector('.reopen');
   const triggers = document.querySelectorAll('[data-cdl-cookies]');
   const status = ui.querySelector('[role="status"]');
   const controls = fields.map(field => ui.querySelector('input[name="' + field + '"]'));
+  // Deixe espaço para alcançar inclusive o último link do rodapé com o aviso aberto.
+  const root = document.documentElement;
+  const padding = root.style.scrollPaddingBottom;
+  const tail = document.body.style.paddingBottom;
+  function reserveSpace() {
+    const visible = !banner.hidden;
+    const gap = Math.ceil(banner.getBoundingClientRect().height +
+      (parseFloat(getComputedStyle(banner).bottom) || 14) + 12) + 'px';
+    root.style.scrollPaddingBottom = visible ? gap : padding;
+    if (!demo) document.body.style.paddingBottom = visible ? gap : tail;
+  }
+  if (typeof ResizeObserver === 'function') new ResizeObserver(reserveSpace).observe(banner);
+  window.addEventListener('resize', reserveSpace);
+  document.addEventListener('focusin', event => {
+    if (event.target === host || dialog.open) return;
+    status.hidden = true;
+    const bar = banner.hidden ? floating : banner;
+    if (bar.hidden) return;
+    const target = event.target;
+    const overlaps = (r, b) => r.bottom > b.top && r.top < b.bottom && r.left < b.right && r.right > b.left;
+    const rect = target.getBoundingClientRect();
+    const box = bar.getBoundingClientRect();
+    if (!overlaps(rect, box)) return;
+    // Os aplicativos e menus fixos podem ter sua própria área de rolagem.
+    if (!bar.classList.contains('above') && !target.closest('dialog,[aria-modal="true"]')) {
+      window.scrollBy({top:rect.bottom - box.top + 12, behavior:'instant'});
+    }
+    if (overlaps(target.getBoundingClientRect(), box)) bar.classList.toggle('above');
+  });
   const sync = () => {
     banner.hidden = choice !== null || dialog.open;
+    banner.classList.remove('above');
+    floating.classList.remove('above');
+    reserveSpace();
     floating.hidden = !triggers.length ? !banner.hidden || dialog.open : true;
     controls.forEach((box,i) => { box.checked = choice?.[i] === '1'; });
   };
-  function openSettings() {
+  let opener;
+  function openSettings(event) {
+    opener = event.currentTarget;
     status.hidden = true;
     dialog.showModal();
     sync();
@@ -173,7 +230,11 @@
   for (const el of ui.querySelectorAll('[data-value]')) el.addEventListener('click', () => save(el.dataset.value));
   ui.querySelector('.save').addEventListener('click', () => save(controls.map(box => Number(box.checked)).join('')));
   ui.querySelector('.close').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('close', sync);
+  dialog.addEventListener('close', () => {
+    sync();
+    if (opener?.getClientRects().length) opener.focus({preventScroll:true});
+    opener = null;
+  });
   const refresh = () => {
     const current = read();
     if (choice !== current) apply(current);
