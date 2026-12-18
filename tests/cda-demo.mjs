@@ -52,7 +52,8 @@ export async function checkDemo(browser, base, ignoreHTTPSErrors = false) {
     assert.equal(await page.locator('.person-row').count(), 2);
     await page.getByLabel('Filtrar participantes').selectOption('all');
     await page.getByLabel('Ordenar participantes').selectOption('grade');
-    assert.equal(await page.locator('.person-row').first().getAttribute('aria-label'), 'Beatriz Rocha');
+    assert.equal(await page.locator('.person-row').first().locator('.who strong').innerText(), 'Beatriz Rocha');
+    assert.equal(await page.getByRole('link', {name:/^Beatriz Rocha .+/}).count(), 1);
     await page.getByRole('searchbox').fill('andre');
     await see('André Ribeiro');
     assert.equal(await page.getByText('Clara Martins', { exact: true }).count(), 0);
@@ -61,7 +62,7 @@ export async function checkDemo(browser, base, ignoreHTTPSErrors = false) {
     await see('Encerrado');
     await page.getByLabel('Ciclo de avaliação').selectOption('2');
     await see('Em andamento');
-    await page.getByRole('link', { name: 'Beatriz Rocha', exact: true }).click();
+    await page.getByRole('link', { name: /^Beatriz Rocha .+/ }).click();
     await see('8,5 × 60% + 9 × 40% = 8,7');
     await see('Fora do cálculo da nota');
     const reasons = page.locator('.grade-reason');
@@ -78,7 +79,7 @@ export async function checkDemo(browser, base, ignoreHTTPSErrors = false) {
     await page.getByLabel('Ciclo de avaliação').selectOption('2');
     await see('8,5 × 60% + 9 × 40% = 8,7');
     await visit('Visão da equipe');
-    await page.getByRole('link', { name: 'Felipe Ramos', exact: true }).click();
+    await page.getByRole('link', { name: /^Felipe Ramos .+/ }).click();
     await see('5 × 60% + 6 × 40% = 5,4');
     await page.getByText('Adicionar justificativas').click();
     const delivery = page.locator('[name=justificativa_entrega]');
@@ -97,7 +98,7 @@ export async function checkDemo(browser, base, ignoreHTTPSErrors = false) {
     await see('Igor Freitas');
     assert.equal(await page.locator('main article').count(), 1);
     await visit('Visão da equipe');
-    await page.getByRole('link', { name: 'Clara Martins', exact: true }).click();
+    await page.getByRole('link', { name: /^Clara Martins .+/ }).click();
     await page.getByLabel('Progresso (%)', { exact: true }).first().fill('92');
     await button('Salvar medição').first().click();
     await see('92%');

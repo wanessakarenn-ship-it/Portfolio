@@ -1,3 +1,4 @@
+ErrorDocument 404 /404.html
 # As páginas HTML continuam sendo a representação padrão.
 <IfModule mod_mime.c>
   AddType text/markdown .md
@@ -8,6 +9,10 @@
 </IfModule>
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  # Somente documentos públicos. Manter a origem das sessões, APIs e aplicativos.
+  RewriteCond %{HTTP_HOST} ^www\.creativedigitallab\.com\.br$ [NC]
+  RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+  RewriteRule ^((?:index\.html)?|(?:(?:blog|experiencia)(?:/[a-z0-9-]+)?|projetos|trabalhos|sobre|competencias|servicos|estudio|formacao|certificacoes|contato|privacidade|termos|demos/(?:lead-intelligence|studio-visual))(?:/index\.html|/)?)$ https://creativedigitallab.com.br/$1 [R=301,L]
   # Links anteriores da trajetória também atendem a favoritos com index.html.
   RewriteRule ^experiencia/softex(?:/index\.html|/)?$ /experiencia/desenvolvimento-de-software/ [R=301,L]
   RewriteRule ^experiencia/box-comunicacao(?:/index\.html|/)?$ /experiencia/marketing-imobiliario/ [R=301,L]

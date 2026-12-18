@@ -47,6 +47,8 @@
         if (box.open) {
           magnify(false);
           const preview = image.cloneNode();
+          preview.removeAttribute('srcset');
+          preview.removeAttribute('sizes');
           preview.loading = 'eager';
           preview.alt = fig.getAttribute('aria-label') + ' · ' + image.dataset.caption;
           viewport.replaceChildren(preview);
@@ -143,6 +145,7 @@
         const on = saved.has(button.dataset.save);
         pressed(button, on);
         text(find('span',button), on ? 'Salvo' : 'Salvar');
+        button.setAttribute('aria-label', (on ? 'Salvo — ' : 'Salvar artigo — ') + button.dataset.title);
       }
       if (!search) return;
       const terms = normalize(search.value).split(/\s+/).filter(Boolean);
@@ -173,8 +176,10 @@
       else saved.delete(key);
       let message = adding ? 'Artigo salvo neste navegador.' : 'Artigo removido dos salvos.';
       try {
-        if (adding) localStorage.setItem(prefix + key, '1');
-        else localStorage.removeItem(prefix + key);
+        if (adding) {
+          localStorage.setItem(prefix + key, '1');
+          btn.dispatchEvent(new Event('cdl:article-saved', {bubbles:true}));
+        } else localStorage.removeItem(prefix + key);
       } catch { message = 'Armazenamento bloqueado. A alteração vale só nesta página.'; }
       render();
       if (btn.closest('[hidden]')) find('[data-filter="Salvos"]').focus({ preventScroll: true });

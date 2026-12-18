@@ -30,11 +30,23 @@ Os caminhos internos começam em `/`. Sirva a raiz com `python3 -m http.server 4
 
 ## Medição das páginas públicas
 
-O script local `/assets/gtm-public.js?v=2` inicializa o contêiner `GTM-5GL9ZX7W` no domínio de produção. Ao criar uma página pública, mantenha uma cópia do elemento no `head`. O redirecionamento de `/STUDIO%20VISUAL/` conta a visita no destino. Exclua sempre `studio-visual/pessoal/`, `lead-intelligence/entrar/` e a área autenticada do CDA.
+O script local `/assets/gtm-public.js?v=3` inicializa o contêiner `GTM-5GL9ZX7W` no domínio de produção. Ao criar uma página pública, mantenha uma cópia do elemento no `head`. O redirecionamento de `/STUDIO%20VISUAL/` conta a visita no destino. Exclua sempre `studio-visual/pessoal/`, `lead-intelligence/entrar/` e a área autenticada do CDA.
 
 O carregador define o consentimento inicial de armazenamento analítico e publicitário, dados de anúncios e personalização como negado. A medição pode enviar sinais sem cookies. O site não concede consentimento automaticamente. As demonstrações interativas abrem a medição num quadro isolado que recebe apenas o caminho público fixo e as quatro escolhas de consentimento, sem acesso ao documento do aplicativo, aos parâmetros, às planilhas ou às conversas. As telas internas das demonstrações não geram visualizações adicionais.
 
 O aviso oferece recusa, aceitação ou seleção individual. A escolha fica em `cdl.consent.v1` por até 180 dias no navegador. O carregador envia o padrão negado antes de carregar o contêiner e aplica a decisão válida via `consent update`. O rodapé e `/privacidade/` permitem rever a decisão. As demonstrações têm um botão próprio. Teste as combinações em `tests/consent.mjs`, que intercepta as solicitações e não registra visitas reais.
+
+O aviso aparece logo após o salto para o conteúdo. Os testes em `tests/consent.mjs` simulam a origem pública e bloqueiam o tráfego externo.
+
+Com a análise de visitas autorizada, o portfólio envia os eventos abaixo pela tag existente. O caminho da página segue sem consulta ou fragmento. Os aplicativos ficam fora desses eventos.
+
+| Evento | Momento | Parâmetros adicionais |
+| --- | --- | --- |
+| `contact_intent` | Clique em e-mail ou WhatsApp | `channel` e, em Serviços, `service` quando identificado |
+| `copy_email` | Cópia do endereço confirmada pelo navegador | Nenhum |
+| `save_article` | Artigo salvo com sucesso no navegador | `article_id` com o identificador público |
+
+Um clique indica intenção de contato. Para comparar os parâmetros no GA4, verifique os eventos em DebugView e as dimensões personalizadas da propriedade. Evite duplicar os eventos com disparadores no contêiner.
 
 ## Identidade e catálogo público
 

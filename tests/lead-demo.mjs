@@ -31,6 +31,8 @@ export async function checkLeadDemo(browser, base, ignoreHTTPSErrors) {
       assert.deepEqual(await counts(),['12','6','4','5']);
       assert.equal(await page.locator('input[type=password]').count(),0);
       assert.equal(await page.locator('#signin').getAttribute('href'),'/lead-intelligence/entrar/');
+      assert.equal(await page.locator('#signin').innerText(),'Acesso da equipe');
+      assert.equal(await page.locator('.foot a[href="/contato/"]').innerText(),'Consultar acesso de teste');
       await checkLayout('dashboard');
       const wa = act=>page.locator('[data-wa="'+act+'"]:visible').first().click();
       await nav("chats");

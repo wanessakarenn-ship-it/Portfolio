@@ -28,7 +28,7 @@ check('Google Tag Manager once per public page, outside sign-in and personal wor
  }
  for(const doc of published) {
   const head=doc.split('</head>')[0];
-  assert.ok(head.includes('<script defer src="/assets/gtm-public.js?v=2" data-gtm="GTM-5GL9ZX7W"></script>'));
+  assert.ok(head.includes('<script defer src="/assets/gtm-public.js?v=3" data-gtm="GTM-5GL9ZX7W"></script>'));
   assert.equal((doc.match(/GTM-5GL9ZX7W/g)||[]).length,1);
   assert.doesNotMatch(doc,/googletagmanager\.com\/(gtm\.js|gtag\/js)/);
  }
@@ -340,6 +340,22 @@ check('Studio case has no repository CTA and opens published frontend',()=>{
  assert.ok(read('assets/project-links.js').includes('studio: "' + origin + '/studio-visual/"'));
  assert.ok(studio.includes('/studio-visual/studio-v2.html'));
 });
+check('Article dates, permanent public redirects and helpful 404',()=>{
+ const index=read('blog/index.html');
+ assert.equal((index.match(/"dateModified":/g)||[]).length,17);
+ for(const [path,page] of pages){
+  if(!/^\/blog\/[^/]+\/$/.test(path))continue;
+  const published=page.match(/"datePublished": "([0-9-]+)"/)[1];
+  const changed=page.match(/"dateModified": "([0-9-]+)"/)[1];
+  assert.ok(changed>=published && sitemap.includes(path+'</loc><lastmod>'+changed+'</lastmod>'));
+ }
+ const rules=read('.htaccess');
+ assert.match(rules,/ErrorDocument 404 \/404.html/);
+ assert.ok(rules.includes('https://creativedigitallab.com.br/$1 [R=301,L]'));
+ const recovery=read('404.html');
+ for(const url of ['/','/blog/','/contato/'])assert.ok(recovery.includes('href="'+url+'"'));
+ assert.ok(recovery.includes('noindex') && !recovery.includes('gtm-public'));
+});
 check('Marketing OS entry points use the deployed local bundles',()=>{
  for(const name of ['index','studio-v2','dashboard','legacy','showcase']){
   const doc=read('studio-visual/'+name+'.html');
@@ -434,11 +450,25 @@ check('Case links stay with their descriptions and actions with their project',(
   if(project!=='cda')assert.ok(card.split('class="project-tech"')[0].includes('href="/demos/'));
  }
 });
-check('Home preloads the studio WebP and keeps the original JPEG for sharing',()=>{
+check('Home preloads the responsive WebP and declares the social JPEG size',()=>{
  const original=readFileSync(resolve(root,'assets/obsidian-hero.jpg'));
  assert.equal(original[0],255);assert.equal(original[1],216);
  assert.ok(original.length>10000);
- assert.ok(home.includes('property="og:image" content="'+origin+'/assets/obsidian-hero.jpg"'));
+ const cover=readFileSync(resolve(root,'assets/obsidian-social.jpg'));
+ const header=cover.indexOf(Buffer.from([0xff,0xc2]));
+ assert.ok(header>0);
+ assert.equal(cover.readUInt16BE(header+5),675);
+ assert.equal(cover.readUInt16BE(header+7),1200);
+ for(const doc of pages.values())if(doc.includes('/assets/obsidian-social.jpg')){
+  assert.ok(doc.includes('property="og:image:width" content="1200"'));
+  assert.ok(doc.includes('property="og:image:height" content="675"'));
+ }
+ assert.ok(home.includes('property="og:image" content="'+origin+'/assets/obsidian-social.jpg"'));
+ for(const width of [820,1360]){
+  const variant='assets/obsidian-hero-luz-'+width+'.webp';
+  assert.ok(home.includes(variant+' '+width+'w'));
+  assert.ok(readFileSync(resolve(root,variant)).length<50000);
+ }
  const backdrop=readFileSync(resolve(root,'assets/obsidian-hero-luz.webp'));
  assert.equal(backdrop.toString('ascii',0,4),'RIFF');
  assert.equal(backdrop.toString('ascii',8,12),'WEBP');

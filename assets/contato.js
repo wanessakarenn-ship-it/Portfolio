@@ -33,6 +33,7 @@
     } catch {
       copied = selectAddress();
     }
+    if (copied) button.dispatchEvent(new Event('cdl:email-copied', {bubbles:true}));
     button.classList.toggle('copied', copied);
     status.textContent = copied ? 'E-mail copiado.' : 'Endereço selecionado. Use a opção Copiar.';
     timer = setTimeout(() => {
