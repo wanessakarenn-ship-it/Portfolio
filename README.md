@@ -28,6 +28,14 @@ Os caminhos internos começam em `/`. Sirva a raiz com `python3 -m http.server 4
 - O mapa do site contém somente páginas públicas indexáveis. Os estudos de caso e o Studio Visual preservam a diretiva `noindex`.
 - Para atualizar o Studio Visual, compile a interface em modo de produção com `npm run build -- --base=/studio-visual/` e mantenha os links entre as telas relativos à pasta. Copie apenas os arquivos finais para `studio-visual/`. Preserve o retorno à galeria, o atalho `#utm` e o redirecionamento com espaço. A edição é local ao navegador. O servidor de desenvolvimento, os dados e as configurações de acesso ficam fora da publicação.
 
+### Acessibilidade nas próximas compilações
+
+Os arquivos de distribuição das demonstrações usam nomes versionados. Ao atualizar um aplicativo a partir do projeto de origem, confira estes comportamentos antes de substituir a distribuição.
+
+- No Marketing OS, use o texto visível e o estado da aba social como nome acessível. O campo deve indicar seu tipo, e o botão de envio deve incluir o texto personalizável. Separe “Revisar” e a contagem com um espaço no texto e informe o total de pendências. Ao inserir um campo, dê foco ao controle novo e deixe os botões de edição fora da barra fixa.
+- No CDA, mantenha nome e cargo, valores dos gráficos e textos de pendências no nome acessível dos links. Conserve a descrição das métricas. Confira também o contraste do rodapé de entrada, da legenda da demonstração de leads e do botão Salvar do editor legado.
+- Teste os acessos públicos em janela limpa, com e sem a escolha de cookies. Os testes locais devem preservar o isolamento entre demonstrações e contas pessoais.
+
 ## Medição das páginas públicas
 
 O script local `/assets/gtm-public.js?v=3` inicializa o contêiner `GTM-5GL9ZX7W` no domínio de produção. Ao criar uma página pública, mantenha uma cópia do elemento no `head`. O redirecionamento de `/STUDIO%20VISUAL/` conta a visita no destino. Exclua sempre `studio-visual/pessoal/`, `lead-intelligence/entrar/` e a área autenticada do CDA.
