@@ -1563,14 +1563,14 @@ main > .lab-hero > .site-container.section-intro {
   aspect-ratio: 4.25; border-radius: 20px 20px 0 0;
   background-position: center; background-size: cover; background-repeat: no-repeat;
 }
-#software .skill-art { background-image: url("./gravura-camadas.svg"); }
-#dados .skill-art { background-image: url("./espectro.webp"); }
-#design .skill-art { background-image: url("./dobras.webp"); }
-#automacao .skill-art { background-image: url("./gravura-sinais.svg"); }
-#marketing .skill-art { background-image: url("./percurso.webp"); }
-#gestao .skill-art { background-image: url("./gravura-orbita.svg"); }
-#logistica .skill-art { background-image: url("./gravura-fachada.svg"); }
-#mobilidade .skill-art { background-image: url("./gravura-mobilidade.svg"); }
+#software .skill-art { background-image:url("./atelier/camadas.webp"); }
+#dados .skill-art { background-image:url("./casos/7.webp"); }
+#design .skill-art { background-image:url("./atelier/sobre.webp"); }
+#automacao .skill-art { background-image:url("./casos/11.webp"); }
+#marketing .skill-art { background-image:url("./atelier/sinais.webp"); }
+#gestao .skill-art { background-image:url("./atelier/orbita.webp"); }
+#logistica .skill-art { background-image:url("./casos/16.webp"); }
+#mobilidade .skill-art { background-image:url("./atelier/mobilidade.webp"); }
 .wk-skill-group h3 { letter-spacing: -.034em; }
 .wk-skill-group p { color: var(--amethyst); line-height: 1.55; }
 .wk-skill-group ul { list-style: none; padding: 0; margin-top: 6px; }
@@ -1588,7 +1588,7 @@ main > .lab-hero > .site-container.section-intro {
 /* Estúdio · espaço e método */
 #creative-digital-lab {
   background: linear-gradient(90deg,#09090dfc 1%,#09090dd9 28%,#09090d69 51%,#09090d0a 76%),
-    linear-gradient(0deg,#09090d40,transparent 34%),url("./wk-office-reference.avif") center 60% / cover no-repeat var(--night);
+    linear-gradient(0deg,#09090d40,transparent 34%),var(--cdl-studio,url("./wk-office-reference.avif")) center 60% / cover no-repeat var(--night);
 }
 .obsidian-lab .site-container { min-height: clamp(540px,48vw,760px); display: grid; align-items: center; }
 .obsidian-lab .section-title { font-size: clamp(3rem,5.53vw,5.85rem); }
@@ -1623,7 +1623,7 @@ main > .lab-hero > .site-container.section-intro {
 @media (max-width: 759px) {
   #creative-digital-lab {
     background: linear-gradient(180deg,#09090d 0%,#09090df5 36%,#09090dce 55%,transparent 82%),
-      url("./wk-office-reference.avif") 73% bottom / auto 62% no-repeat var(--night);
+      var(--cdl-studio,url("./wk-office-reference.avif")) 73% bottom / auto 62% no-repeat var(--night);
   }
   #creative-digital-lab.obsidian-lab .site-container {
     --section: 42px; align-items: start;
@@ -1873,3 +1873,40 @@ footer .studio-footer {
 @media(max-width:800px){.ed-mast .post-lead .caso-capa{aspect-ratio:1.5}.ed-post .ed-mast .ed-actions{margin-top:18px}.ed-post .reading .caso-link{width:100%}}
 @media print{.ed-post .reading .caso,.ed-post .reading .caso-fim{display:none}}
 .ed-post .caso summary::before{display:none}
+
+/* Creative Digital Lab • Obsidian Prism */
+:root{--obsidian:#100E17;--graphite:#292333;--amethyst:#58376E;--lavender:#EAD9FF;--ivory:#F8F2E9;--champagne:#EBC28D;--muted:#D6CEDF;--night:#0C0A11;--violet-light:#DFC4FF}
+#inicio{background:radial-gradient(ellipse 68% 84% at 78% 55%,#24152d,var(--night))}
+.wk-reference-masthead__motto em,.profile-cover h1 em,.lab-hero h1 em,.obsidian-lab .section-title em,.ed-mast h1 em{color:var(--violet-light)}
+.profile-cover,.lab-hero,.ed-mast{background:radial-gradient(ellipse 68% 92% at 85% 28%,#2b1936,transparent),var(--obsidian)}
+.profile-cover .lab-eyebrow,.lab-hero .lab-eyebrow,.obsidian-lab .lab-eyebrow,.signature,.ed-mast .category{color:var(--champagne)}
+#inicio .wk-reference-actions a:first-child,.profile-cover .button.primary,.obsidian-lab .button.primary,.lab-hero .hero-jump,.ed-mast .ed-btn,.contact-link:first-child{background:var(--lavender);color:var(--obsidian);border-radius:12px}
+#inicio .wk-reference-actions a:first-child:hover,.profile-cover .button.primary:hover,.obsidian-lab .button.primary:hover,.lab-hero .hero-jump:hover,.ed-mast .ed-btn:hover,.contact-link:first-child:hover{background:var(--champagne);color:var(--obsidian)}
+.ed-btn,.button.primary{border-radius:12px}
+.editorial-paper .ed-head h1 em,.work-extras .section-title em{color:var(--amethyst)}
+#sobre .layer-study,.profile-cover .cover-object,#atuacao .section-intro>img{mix-blend-mode:normal;object-fit:cover;aspect-ratio:1.24;border-radius:20px;box-shadow:0 24px 65px #09041055;max-height:540px}
+#sobre .layer-study{background:url('./atelier/sobre.webp') center/cover}
+#atuacao .section-intro>img{width:100%;margin:auto}
+.ed-role img{object-fit:cover;object-position:50% 44%}
+.ed-work .ed-head,.work-extras .atelier-heading{background:linear-gradient(90deg,#100e17 0%,#100e17ed 38%,#100e1740 88%),url('./atelier/estudio.webp') right 53%/cover;color:var(--ivory);padding:clamp(26px,4vw,60px);border-radius:20px;display:block}
+.ed-work .ed-head h1,.ed-work .ed-head>p,.work-extras .atelier-heading h1{color:var(--ivory);max-width:22ch}
+.ed-work .ed-head>p{max-width:48ch;margin-top:20px;color:#fff7f2;text-shadow:0 1px 6px #08040f}
+.ed-work .ed-head h1 em,.work-extras .atelier-heading h1 em{color:var(--violet-light)}
+.ed-work .ed-head .lab-eyebrow,.work-extras .atelier-heading .lab-eyebrow{color:var(--champagne)}
+.work-extras .atelier-heading{margin-bottom:36px;background-image:linear-gradient(90deg,#100e17 1%,#100e17d9 42%,#100e1720),url('./obsidian-hero-luz.webp')}
+.work-extras .atelier-heading h1{margin-bottom:0}
+.policy .section-title em{color:var(--violet-light)}
+.policy h2{color:var(--champagne)}
+.ed-post .reading .caso,.ed-post .reading .caso-fim{background:radial-gradient(ellipse at 95% 2%,#462a5c,transparent 76%),var(--obsidian)}
+footer .footer-mark{opacity:1}
+@media(max-width:900px){
+.ed-work .ed-head,.work-extras .atelier-heading{padding-bottom:clamp(155px,38vw,290px);background:linear-gradient(#100e17 40%,#100e17ec 57%,transparent 85%),url('./atelier/estudio.webp') 78% bottom/auto 62% no-repeat #100e17}
+.work-extras .atelier-heading{background-image:linear-gradient(#100e17 38%,#100e17d9 50%,transparent 78%),url('./obsidian-hero-luz.webp')}
+.ed-work .ed-head>p{max-width:100%}
+}
+@media(max-width:759px){.ed-role img{aspect-ratio:1.36;max-height:340px;mask-image:linear-gradient(black 87%,transparent)}#atuacao .section-intro>img{max-width:460px}.profile-cover .cover-object,#sobre .layer-study{aspect-ratio:1.38}}
+@media print{.ed-work .ed-head,.work-extras .atelier-heading{background:white;padding:0}.ed-work .ed-head *,.work-extras .atelier-heading *{color:black!important}}
+.ed-work .ed-head>p{justify-self:start;margin-left:0;margin-right:auto}
+@media(min-width:901px){.ed-work .ed-head>p{max-width:min(46ch,46%)}.ed-work .ed-head{background-image:linear-gradient(90deg,#100e17 0%,#100e17f2 35%,#100e1777 58%,#100e171a 90%),url('./atelier/estudio.webp')}}
+
+:root{--cdl-studio:url("./atelier/estudio.webp")}
