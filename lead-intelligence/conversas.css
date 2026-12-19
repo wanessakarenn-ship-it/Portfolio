@@ -32,7 +32,7 @@
   display: flex;
   gap: 7px;
   align-items: center;
-  border: 1px solid #d9e1ef;
+  border: 1px solid #ded5ce;
   border-radius: 9px;
   color: var(--muted);
   padding: 9px 10px;
@@ -56,7 +56,7 @@
   outline: 2px solid var(--blue);
 }
 #wa-filter {
-  color: #31405e;
+  color: #292333;
   padding-right: 3px;
 }
 .wa-list {
@@ -70,17 +70,17 @@
   padding: 15px 10px 14px 12px;
   width: 100%;
   text-align: left;
-  border-top: 1px solid #edf1f6;
+  border-top: 1px solid #f0eae6;
   border-left: 3px solid transparent;
 }
 .wa-list button:hover {
-  background: #f7f9fd;
+  background: #fbf8f4;
 }
 .wa-list button:focus-visible {
   outline-offset: -3px;
 }
 .wa-list button[aria-pressed="true"] {
-  background: #eff4ff;
+  background: #fbf8f4;
   border-left-color: var(--blue);
 }
 .wa-layout .face {
@@ -100,7 +100,7 @@
   margin-top: 1px;
 }
 .wa-list small {
-  font-size: 11px;
+  font-size: 12px;
 }
 .wa-tag {
   font-size: 10.5px;
@@ -164,7 +164,7 @@
   padding: 0 16px 15px;
 }
 .wa-log {
-  background: #f6f9fd;
+  background: #fbf8f4;
   border-block: 1px solid var(--edge);
   padding: 20px 14px;
   min-height: 296px;
@@ -177,7 +177,7 @@
   max-width: 91%;
   margin: 0 auto 16px 0;
   background: white;
-  border: 1px solid #dfe7f1;
+  border: 1px solid #ded5ce;
   box-shadow: 0 1px 3px #1f366409;
   border-radius: 3px 13px 13px;
   padding: 11px 13px;
@@ -190,18 +190,18 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 650;
   color: var(--green);
 }
 .wa-msg time {
-  color: #5c6b80;
+  color: #64586c;
   font-size: 10.5px;
   font-weight: 450;
 }
 .wa-msg p {
   font-size: 13px;
-  color: #203455;
+  color: #292333;
   line-height: 1.55;
   white-space: pre-wrap;
   margin-top: 4px;
@@ -211,18 +211,18 @@
   margin-left: auto;
   margin-right: 0;
   border-radius: 13px 3px 13px 13px;
-  background: #e7efff;
-  border-color: #d6e3ff;
+  background: #f3edf7;
+  border-color: #e4d8ec;
 }
 .wa-msg.rep > div {
-  color: #2c50bb;
+  color: #58376e;
 }
 .wa-msg.karen {
-  background: #f3efff;
-  border-color: #e2d9fa;
+  background: #fbf8f4;
+  border-color: #e4d8ec;
 }
 .wa-msg.karen > div {
-  color: #693bbd;
+  color: #58376e;
 }
 .wa-msg:focus {
   outline: 3px solid #e3a536;
@@ -230,16 +230,16 @@
 }
 .wa-foot {
   padding: 14px 18px;
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--muted);
 }
 .wa-foot .link {
   display: flex;
-  font-size: 11.5px;
+  font-size: 12px;
 }
 .wa-title {
   padding: 18px 18px 15px;
-  color: #3455cb;
+  color: #58376e;
   border-bottom: 1px solid var(--edge);
 }
 .wa-title h2 {
@@ -251,8 +251,8 @@
   border-bottom: 1px solid var(--edge);
 }
 .wa-signal small {
-  color: #526380;
-  font-size: 10px;
+  color: #64586c;
+  font-size: 12px;
   letter-spacing: 0.09em;
   text-transform: uppercase;
   font-weight: 650;
@@ -270,24 +270,24 @@
 .wa-none {
   font-size: 12.5px;
   line-height: 1.55;
-  color: #495b75;
+  color: #64586c;
   margin-top: 5px;
 }
 .wa-ref {
   gap: 5px;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 620;
-  color: #3053ce;
+  color: #58376e;
   margin-top: 7px;
 }
 .wa-ref:hover {
   text-decoration: underline;
 }
 .wa-karen {
-  border: 1px solid #e6e2f9;
+  border: 1px solid #f3edf7;
   border-radius: 12px;
   padding: 13px;
-  background: #f7f6ff;
+  background: #fbf8f4;
   margin: 15px;
 }
 .wa-karen b {
@@ -296,12 +296,12 @@
   display: grid;
   place-items: center;
   border-radius: 9px;
-  background: linear-gradient(120deg, #6755d6, #8654cb);
+  background: linear-gradient(120deg, #58376e, #58376e);
   color: white;
   flex: none;
 }
 .wa-karen h3 {
-  color: #463589;
+  color: #64586c;
   font-size: 13px;
 }
 .wa-karen .btn {
@@ -309,12 +309,12 @@
   min-height: 36px;
   margin-top: 10px;
   font-size: 12px;
-  color: #49369a;
-  border-color: #d9d2f8;
+  color: #58376e;
+  border-color: #e4d8ec;
 }
 .wa-fine {
   padding: 0 18px 16px;
-  font-size: 11px;
+  font-size: 12px;
 }
 .wa-none {
   padding: 22px;
@@ -332,10 +332,10 @@ dialog:has(.wa-pop) {
   justify-content: space-between;
 }
 .wa-pop .wa-draft {
-  background: #f2f3ff;
+  background: #fbf8f4;
   padding: 16px;
   border-radius: 12px;
-  color: #283556;
+  color: #292333;
   margin: 18px 0 11px;
   font-size: 14px;
 }

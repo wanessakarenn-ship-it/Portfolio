@@ -147,7 +147,7 @@ window.PlanilhaDemo = (() => {
     return "Revisão necessária";
   }
   function keys(r){
-    return ["ref","email","phone"].filter(k=>r[k]).map(k=>k+":"+r[k].toLowerCase());
+    return ["ref","email","phone"].filter(k=>r[k]).map(k=>k+":"+(k==="ref"?r[k]:r[k].toLowerCase()));
   }
   function preview(matrix,leads,name){
     const {fields,index,score}=header(matrix);
