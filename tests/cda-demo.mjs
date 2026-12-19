@@ -162,7 +162,7 @@ export async function checkDemo(browser, base, ignoreHTTPSErrors = false) {
     await button('Aprovar conclusão').click();
     await see('67%');
     await visit('Matriz Nine Box');
-    await page.locator('button[aria-description^="Desempenho Alto, potencial Alto"]').click();
+    await page.getByRole('button', { name: /Desempenho Alto, potencial Alto/ }).click();
     await page.getByRole('heading', { name: /Alto \/ Alto · 1/ }).waitFor();
     await button('Lista').click();
     await page.getByRole('link', { name: 'Clara Martins', exact: true }).first().click();
@@ -185,9 +185,9 @@ export async function checkDemo(browser, base, ignoreHTTPSErrors = false) {
     await page.getByLabel('Buscar no relatório').fill('');
     assert.equal(await page.locator('.rp-point.current b').innerText(), '8,7');
     assert.equal(await page.locator('main tbody tr').count(), 1);
-    await page.locator('button[aria-description="Mostrar Mérito no gráfico"]').filter({hasText:'Mérito'}).click();
+    await button('Mostrar Mérito no gráfico').click();
     assert.equal(await page.locator('.rp-point.current b').innerText(), '8,89');
-    await page.locator('button[aria-description^="Comparar com 2º semestre de 2024"]').click();
+    await page.getByRole('button', { name: /Comparar com 2º semestre de 2024/ }).click();
     assert.equal(await page.getByLabel('Ciclo de comparação').inputValue(), '5');
     await page.getByLabel('Período do gráfico').selectOption('3');
     assert.equal(await page.locator('.rp-point').count(), 3);
@@ -202,11 +202,11 @@ export async function checkDemo(browser, base, ignoreHTTPSErrors = false) {
     await page.getByRole('button', { name: /Metas em atraso/ }).click();
     assert.equal(await page.locator('main tbody tr').count(), 1);
     assert.match(await page.locator('main tbody').innerText(), /Felipe Ramos/);
-    await page.locator('button[aria-description="Visualizar Avaliações"]').filter({hasText:'Avaliações'}).click();
+    await button('Visualizar Avaliações').click();
     const save = page.waitForEvent('download');
     await button('Baixar CSV de Avaliações').click();
     assert.match((await save).suggestedFilename(), /^cda-avaliacoes-ciclo-2\.csv$/);
-    await page.locator('button[aria-description="Visualizar Metas"]').filter({hasText:'Metas'}).click();
+    await button('Visualizar Metas').click();
     await page.getByLabel('Buscar no relatório').fill('clara');
     assert.equal(await page.locator('main tbody tr').count(), 2);
     const filtered = page.waitForEvent('download');
@@ -330,7 +330,7 @@ export async function checkDemo(browser, base, ignoreHTTPSErrors = false) {
     await see('Retorno ao projeto.');
     await visit('Sucessão e regras');
     await page.locator('summary').filter({ hasText: 'Explorar a matriz' }).click();
-    const cell = page.locator('button[aria-description^="Desempenho Alto, potencial Alto, 2"]');
+    const cell = page.getByRole('button', { name: /Desempenho Alto, potencial Alto, 2/ });
     await cell.click();
     assert.equal(await page.locator('main article').count(), 2);
     await cell.click();
