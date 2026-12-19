@@ -185,7 +185,7 @@ try {
     $cookiePath='/studio-visual/pessoal/';
     $setup=!$user && (bool)$enabled;
     $anonymous=['active'=>false,'setup'=>$setup];
-    if($action==='state' && mosMailRequired($home)) $anonymous['verifyEmail']=true;
+    if($action==='state') $anonymous['verifyEmail']=true;
     if($action==='state' && !isset($_COOKIE[$cookie]))result($anonymous);
     $auth=in_array($action,['activate','login','reset','register','trialCode'],true);
     if(!$auth && !isset($_COOKIE[$cookie])) fail('Entre na sua conta.',401);
@@ -213,7 +213,7 @@ try {
             if($action==='trialCode'){
                 blockAttempts($home.'/code-attempts.json',true);
                 mosCheckSignup($home,$user,$email,$in);
-                if(!mosMailActive($home)) fail('O envio de códigos está indisponível no momento. Tente de novo mais tarde.',503);
+                if(!mosMailActive($home)) fail('O envio de confirmações está indisponível. Seu teste ainda não começou. Tente novamente mais tarde.',503);
                 mosIssueCode($home,$email,$lock);
             }
             $user=mosRegister($home,$user,$email,$pass,$in);

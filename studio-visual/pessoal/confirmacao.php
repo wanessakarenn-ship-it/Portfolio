@@ -13,11 +13,6 @@ function mosMailActive(string $root): bool {
     return is_file($file);
 }
 
-// A lost credential after activation must never re-enable unverified signups.
-function mosMailRequired(string $root): bool {
-    return mosMailActive($root) || file_exists($root.'/trial-mail-required.json');
-}
-
 // Private files share the account API's 0077 umask and the lock outside public_html.
 function mosMailKey(string $root): string {
     $file = $root.'/trial-mail.key';
@@ -145,5 +140,5 @@ function mosManageSender(string $root, string $action, array $in, $lock): void {
         persist($root.'/trial-mail-required.json', ['required'=>true]);
         persist($root.'/trial-sender.enc', $entry['sender']);
     }
-    result(['active'=>mosMailActive($root), 'from'=>MOS_MAIL_FROM, 'required'=>mosMailRequired($root)]);
+    result(['active'=>mosMailActive($root), 'from'=>MOS_MAIL_FROM, 'required'=>true]);
 }

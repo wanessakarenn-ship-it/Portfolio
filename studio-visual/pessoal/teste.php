@@ -51,22 +51,23 @@ function mosRegister(string $root,array $owner,string $email,string $pass,array 
     if(!preg_match('/^[a-f0-9]{64}$/D',$recovery)) fail('Gere um novo código de recuperação.');
     blockAttempts($root.'/registration-attempts.json',true);
     mosCheckSignup($root,$owner,$email,$in);
-    $verify=mosMailRequired($root);
+    // A ausência de remetente não autoriza um cadastro sem confirmação.
+    if(!mosMailActive($root)) fail('O envio de confirmações está indisponível. Seu teste ainda não começou. Tente novamente mais tarde.',503);
     $code=trim(getString($in,'code',140));
-    if($verify && !$code) fail('Confirme o e-mail antes de iniciar seu teste. Atualize a página para receber o código.',422);
+    if(!$code) fail('Confirme o e-mail antes de iniciar seu teste. Atualize a página para receber o código.',422);
     $base=$root.'/trials';
     if(!is_dir($base)&&!@mkdir($base,0700))throw new RuntimeException();
     if(is_link($base)||realpath($base)!==$base)throw new RuntimeException();
     $index=mosTrialIndex($root,$email);
     $encrypted=newPassword($pass);
-    if($verify) mosConsumeCode($root,$email,$code);
+    mosConsumeCode($root,$email,$code);
     $id=bin2hex(random_bytes(8));
     $dir=$base.'/'.$id;
     if(!mkdir($dir,0700))throw new RuntimeException();
     $start=time();
     $account=['email'=>$email,'password'=>$encrypted,'version'=>ticket(),'recovery'=>$recovery,
               'trialId'=>$id,'startedAt'=>$start,'expiresAt'=>$start+MOS_TRIAL_SECONDS];
-    if($verify) $account['emailVerifiedAt']=$start;
+    $account['emailVerifiedAt']=$start;
     persist($dir.'/trial.json',$account);
     persist($index,['id'=>$id]);
     return $account;
