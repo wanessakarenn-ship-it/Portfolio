@@ -65,6 +65,7 @@ check('All internal links, ids, controls, media and old hashes have destinations
  const appPages = new Map(['', 'studio-v2.html', 'dashboard.html', 'legacy.html', 'showcase.html'].map(name =>
     ['/studio-visual/'+name,read('studio-visual/'+(name||'index.html'))]));
  const all=new Map([...pages,...appPages,['/lead-intelligence/',read('lead-intelligence/index.html')],['/lead-intelligence/entrar/',read('lead-intelligence/entrar/index.html')],['/demos/lead-intelligence/index.html',lead],['/demos/studio-visual/index.html',studio]]);
+ all.set('/lead-intelligence/teste/',read('lead-intelligence/teste/index.html'));
  for(const [alias,canonical] of Object.entries({about:'sobre',contact:'contato',terms:'termos',privacy:'privacidade'})) {
    const redirect=read(alias+'/index.html');
    assert.ok(redirect.includes('content="0;url=/'+canonical+'/"'));
@@ -147,6 +148,11 @@ check('Lead Intelligence opens an offline demo with separate access for the team
  const rootPage=read('lead-intelligence/index.html');
  assert.ok(rootPage.includes("connect-src 'none'"));
  assert.ok(rootPage.includes('href="/lead-intelligence/entrar/"'));
+ assert.equal((rootPage.match(/href="\/lead-intelligence\/teste\/"/g)||[]).length,1);
+ const trial=read('lead-intelligence/teste/index.html');
+ const signup='https://lead-intelligence-trial-15-1018731261.us-central1.run.app/lead-intelligence/teste/';
+ assert.ok(trial.includes('content="0;url='+signup+'"') && trial.includes('href="'+signup+'"'));
+ assert.ok(read('lead-intelligence/teste/.htaccess').includes(signup+' [R=302,L,QSD]'));
  assert.ok(lead.includes('href="/lead-intelligence/"'));
  const demo=rootPage+read('lead-intelligence/demo.js')+read('lead-intelligence/planilha.js')+read('lead-intelligence/conversas.js');
  assert.doesNotMatch(demo,/firebase|localStorage|sessionStorage|indexedDB|XMLHttpRequest|fetch[(]|sendBeacon|run[.]app|_next/i);
