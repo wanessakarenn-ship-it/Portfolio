@@ -3,33 +3,34 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src data:; connect-src 'none'; object-src 'none'; frame-src https://creativedigitallab.com.br/assets/gtm-demo.html https://www.creativedigitallab.com.br/assets/gtm-demo.html; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; frame-src https://creativedigitallab.com.br/assets/gtm-demo.html https://www.creativedigitallab.com.br/assets/gtm-demo.html; base-uri 'none'; form-action 'none'">
     <script defer src="/assets/gtm-public.js?v=3" data-gtm="GTM-5GL9ZX7W"></script>
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="Experimente a importação de leads, confira evidências e simule a revisão de uma auditoria. Demonstração gratuita com dados fictícios.">
   <title>Lead Intelligence AI | Demonstração interativa</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%233453de'/%3E%3Cpath d='M10 7v18h13v-4h-9V7z' fill='white'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="./demo.css?v=3">
-  <script defer src="./planilha.js?v=2"></script>
-  <link rel="stylesheet" href="./conversas.css?v=1">
-  <script defer src="./conversas.js?v=1"></script>
-  <script defer src="./demo.js?v=3"></script>
+  <link rel="icon" href="/assets/wk-editorial.svg">
+  <link rel="stylesheet" href="./demo.css?v=prism-1">
+  <script defer src="./planilha.js?v=prism-1"></script>
+  <link rel="stylesheet" href="./conversas.css?v=prism-1">
+  <script defer src="./conversas.js?v=prism-1"></script>
+  <link rel="stylesheet" href="./obsidian.css?v=prism-1">
+  <script defer src="./demo.js?v=prism-1"></script>
 </head>
 <body>
   <a class="skip" href="#principal">Ir para o conteúdo</a>
   <div class="frame">
     <aside id="side" aria-label="Navegação da demonstração">
-      <div class="brand"><div class="mark">L</div><div>Lead Intelligence AI<small>LEAD OPERATIONS</small></div>
+      <div class="brand"><img src="/assets/wk-editorial.svg" width="56" height="38" alt=""><div>Creative Digital Lab<small>Lead Intelligence AI</small></div>
         <button id="closeNav" class="square mobile" data-act="closeNav" aria-label="Fechar menu"></button>
       </div>
       <nav aria-label="Principal" id="menu"></nav>
       <div class="foot">
         <section class="info">
-          <h3>Ambiente de demonstração</h3>
-          <p>Use apenas dados fictícios. As alterações ficam nesta aba até recarregar a página.</p>
+          <h2>Dados fictícios</h2>
+          <p>Use apenas exemplos. Ao recarregar esta página, você perde as alterações.</p>
           <button id="reset" data-act="reset" class="link">Restaurar exemplos</button>
         </section>
-        <a href="/contato/" class="btn">Consultar acesso de teste</a>
+        <a href="/contato/" class="back">Falar com a equipe</a>
         <a href="/projetos/" class="back" id="projects">Voltar aos projetos</a>
         <button class="back" type="button" data-cdl-cookies hidden>Preferências de cookies</button>
       </div>
@@ -39,6 +40,7 @@
       <header><button class="square mobile" data-act="openNav" aria-controls="side" aria-expanded="false" aria-label="Menu" id="openNav"></button>
         <div class="crumb">Lead Intelligence AI<span>/</span><b id="crumb">Visão geral</b></div>
         <div class="live"><i></i>Demonstração</div>
+        <a class="btn try-now" href="/lead-intelligence/teste/">Teste grátis por 15 dias</a>
         <a class="btn sign-in" href="/lead-intelligence/entrar/" id="signin">Acesso da equipe</a>
       </header>
       <main tabindex="-1" id="principal">
