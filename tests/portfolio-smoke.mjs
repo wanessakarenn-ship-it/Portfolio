@@ -150,10 +150,24 @@ check('Lead Intelligence opens an offline demo with separate access for the team
  assert.ok(rootPage.includes('href="/lead-intelligence/entrar/"'));
  assert.equal((rootPage.match(/href="\/lead-intelligence\/teste\/"/g)||[]).length,1);
  const trial=read('lead-intelligence/teste/index.html');
- const signup='https://lead-intelligence-trial-15-1018731261.us-central1.run.app/lead-intelligence/teste/';
- assert.ok(trial.includes('content="0;url='+signup+'"') && trial.includes('href="'+signup+'"'));
- assert.ok(read('lead-intelligence/teste/.htaccess').includes(signup+' [R=302,L,QSD]'));
- assert.ok(lead.includes('href="/lead-intelligence/"'));
+ const rules=read('lead-intelligence/teste/.htaccess');
+ assert.ok(trial.includes('noindex') && rules.includes('no-store') && rules.includes("frame-ancestors 'none'"));
+ const trialOrigin='https://lead-intelligence-trial-15-1018731261.us-central1.run.app';
+ const apiOrigin='https://lead-intelligence-api-prod-1018731261.us-central1.run.app';
+ assert.ok(rules.includes(trialOrigin) && !rules.includes(apiOrigin));
+ const paths=[...trial.matchAll(/(?:src|href)="(\/[^"]+)"/g)].map(x=>x[1]);
+ assert.ok(paths.length>4);
+ for(const file of paths) {
+  assert.ok(file.startsWith('/lead-intelligence/teste/_next/static/'),file);
+  assert.ok(existsSync(resolve(root,'.'+file)),file);
+ }
+ const scripts=paths.filter(file=>file.endsWith('.js')).map(file=>read('.'+file)).join('\n');
+ // The shared host validator compares both origins. Only the trial origin may be a configured endpoint.
+ const customerRules=read('lead-intelligence/entrar/.htaccess');
+ assert.ok(customerRules.includes(apiOrigin) && !customerRules.includes(trialOrigin));
+ assert.ok(scripts.includes('"'+trialOrigin+'/api".trim('));
+ const endpoints=scripts.split(apiOrigin).slice(1);
+ for(const occurrence of endpoints) assert.match(occurrence,/^\/api"!==[a-zA-Z_$][\w$]*\)throw /);
  const demo=rootPage+read('lead-intelligence/demo.js')+read('lead-intelligence/planilha.js')+read('lead-intelligence/conversas.js');
  assert.doesNotMatch(demo,/firebase|localStorage|sessionStorage|indexedDB|XMLHttpRequest|fetch[(]|sendBeacon|run[.]app|_next/i);
  assert.ok(read('lead-intelligence/demo.css').includes('.stats'));
