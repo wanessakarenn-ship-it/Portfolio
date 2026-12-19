@@ -1909,3 +1909,9 @@ footer .footer-mark{opacity:1}
 .ed-work .ed-head>p{justify-self:start;margin-left:0;margin-right:auto}
 @media(min-width:901px){.ed-work .ed-head>p{max-width:min(46ch,46%)}.ed-work .ed-head{background-image:linear-gradient(90deg,#100e17 0%,#100e17f2 35%,#100e1777 58%,#100e171a 90%),url('./atelier/estudio.webp')}}
 
+
+/* Alvos de toque e indicação de seleção independente da cor */
+.ed-entry .ed-actions .ed-btn,.profile-cover .button.primary.more,.obsidian-lab .button.primary.more,.ed-post .ed-mast .ed-btn,.ed-post .reading .caso-link{min-height:48px}
+.ed-post .reading .caso-link,.ed-post .ed-mast .ed-btn{background:var(--lavender);color:var(--obsidian)}
+.ed-post .reading .caso-link:hover,.ed-post .ed-mast .ed-btn:hover{background:var(--champagne);color:var(--obsidian)}
+button[data-filter][aria-pressed=true]{box-shadow:inset 0 -3px currentColor}

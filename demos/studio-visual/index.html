@@ -228,9 +228,21 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
 
 .external-arrow,.with-arrow::after{content:"";display:inline-block;flex:none;width:1em;height:1em;vertical-align:-.1em;background:currentColor;clip-path:polygon(8% 46%,74% 46%,47% 19%,53% 13%,90% 50%,53% 87%,47% 81%,74% 54%,8% 54%);transform:rotate(-45deg)}
+</style><style>
+@font-face{font-family:CDLDisplay;src:url(/assets/fonts/cormorant-garamond-italic.woff2);font-style:italic;font-weight:300 700;font-display:swap}
+@font-face{font-family:CDLMono;src:url(/assets/fonts/jetbrains-mono.woff2);font-display:swap}
+:root,body,body header,body .case-header{background:#100e17;color:#f8f2e9}
+body .hero h1 em,body h1 em{color:#dfc4ff;font-family:CDLDisplay,serif;font-weight:500;font-style:italic}
+body .overview,body .case-box,.demo-head,body .tabs{background:#292333}
+body .case-eyebrow,body .eyebrow,.screen .sub{font-family:CDLMono,monospace;color:#ebc28d}
+body .screen,body .tab{background:#191520}
+body .tab[aria-selected=true]{background:#58376e;box-shadow:inset 4px 0 #ebc28d}
+.tab[aria-selected=true] small{color:#f8f2e9}
+body .tool.primary,body .action.primary,body .try,body .studio-button--primary{display:inline-flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;background:#ead9ff;color:#100e17}
+body .tool.primary:hover,body .action.primary:hover,body .try:hover,body .studio-button--primary:hover{background:#ebc28d;color:#100e17}
 </style></head><body>
 <header class="case-header">
-  <a class="case-header__brand" href="/projetos/" title="Voltar aos projetos"><span class="case-header__monogram">W<span>K</span></span><span class="case-header__name"><strong>Marketing OS</strong><small>by Creative Digital Lab</small></span></a>
+  <a class="case-header__brand" href="/projetos/" title="Voltar aos projetos"><span class="case-header__monogram"><img src="/assets/wk-editorial.svg" width="48" height="32" alt="WK"></span><span class="case-header__name"><strong>Marketing OS</strong><small>by Creative Digital Lab</small></span></a>
   <nav class="case-header__nav" aria-label="Navegação do estudo">
     <a href="#visao-geral">Visão geral</a><a href="#exemplos">Exemplos</a><a href="#blocos">Componentes</a><a href="#experimentar">Editor demonstrativo</a>
   </nav>

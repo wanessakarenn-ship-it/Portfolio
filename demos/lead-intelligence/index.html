@@ -9,8 +9,20 @@
 
 
 .try{display:inline-block;margin:10px 0 6px;line-height:1.5;padding:12px 17px;color:#160d34;background:#c7afff;border-radius:10px;text-decoration:none;font-size:14px;font-weight:700}.try:hover,.try:focus-visible{background:#e1d5ff}
+</style><style>
+@font-face{font-family:CDLDisplay;src:url(/assets/fonts/cormorant-garamond-italic.woff2);font-style:italic;font-weight:300 700;font-display:swap}
+@font-face{font-family:CDLMono;src:url(/assets/fonts/jetbrains-mono.woff2);font-display:swap}
+:root,body,body header,body .case-header{background:#100e17;color:#f8f2e9}
+body .hero h1 em,body h1 em{color:#dfc4ff;font-family:CDLDisplay,serif;font-weight:500;font-style:italic}
+body .overview,body .case-box,.demo-head,body .tabs{background:#292333}
+body .case-eyebrow,body .eyebrow,.screen .sub{font-family:CDLMono,monospace;color:#ebc28d}
+body .screen,body .tab{background:#191520}
+body .tab[aria-selected=true]{background:#58376e;box-shadow:inset 4px 0 #ebc28d}
+.tab[aria-selected=true] small{color:#f8f2e9}
+body .tool.primary,body .action.primary,body .try,body .studio-button--primary{display:inline-flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;background:#ead9ff;color:#100e17}
+body .tool.primary:hover,body .action.primary:hover,body .try:hover,body .studio-button--primary:hover{background:#ebc28d;color:#100e17}
 </style></head><body>
-<header><div><strong>WK <span style="font-size:19px;color:#a276ff">Lead Intelligence AI</span></strong><span style="display:block">Creative Digital Lab | Estudo de caso</span></div><a href="/projetos/">Voltar aos projetos</a></header>
+<header><div><strong><img src="/assets/wk-editorial.svg" width="48" height="32" alt="WK" style="vertical-align:middle"> <span style="font-size:19px;color:#a276ff">Lead Intelligence AI</span></strong><span style="display:block">Creative Digital Lab | Estudo de caso</span></div><a href="/projetos/">Voltar aos projetos</a></header>
 <main class="container"><section class="hero"><div><span class="eyebrow">Lead Intelligence AI · Auditoria de leads</span><h1>Dados organizados.<br><em>Decisões com evidências.</em></h1><p>Uma plataforma para importar, classificar, auditar e revisar leads com rastreabilidade. O projeto integra um frontend em Next.js, APIs FastAPI, regras de acesso por organização e módulos de simulação controlada de IA.</p><div class="chips"><span class="chip">Next.js + TypeScript</span><span class="chip">FastAPI</span><span class="chip">Firebase Auth</span><span class="chip">SQLAlchemy + Alembic</span><span class="chip">Multi-tenant</span></div></div>
 <div class="overview"><span class="eyebrow">Demonstração interativa</span><h2>Audite seu primeiro lead</h2><p>Abra o painel, importe a planilha de exemplo e compare o motivo da perda com a conversa. Depois, registre sua decisão e consulte o histórico.</p><a class="try" href="/lead-intelligence/">Abrir demonstração sem login ↗</a><p>Use apenas dados fictícios. As alterações ficam nesta aba até recarregar. O sistema não envia mensagens.</p></div></section>
 <section class="demo" aria-label="Demonstração funcional com dados fictícios"><div class="demo-head"><strong>LEAD INTELLIGENCE / LAB</strong><small>Ambiente de demonstração · Dados sintéticos</small></div>
