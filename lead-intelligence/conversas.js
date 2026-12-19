@@ -309,8 +309,7 @@ window.LeadInbox = ({
     <div class="wa-layout"><section class="wa-left panel" aria-label="Lista de conversas">
     <label class="wa-search">${icon("search", 16)}<input type="search" id="wa-find" aria-label="Buscar conversas" placeholder="Lead, vendedor ou trecho" value="${esc(q)}"></label>
     <select id="wa-filter" aria-label="Filtrar WhatsApp"><option value="all">Todos os WhatsApps</option>${lines.map((v, i) => `<option value="${i}" ${filter === String(i) ? "selected" : ""}>${esc(v.label)} · ${esc(v.seller)}${v.on ? "" : " (pausado)"}</option>`).join("")}</select>
-    <div class="wa-list"></div></section><section id="wa-view" aria-label="Conversa e análise"></section></div>`;
-    update();
+    <div class="wa-list">${rows()}</div></section><section id="wa-view" aria-label="Conversa e análise">${detail()}</section></div>`;
     main.focus({ preventScroll: true });
     window.scrollTo(0, 0);
   }
@@ -442,13 +441,11 @@ window.LeadInbox = ({
       item.on = !item.on;
       show();
       channels();
-      dialog.querySelector(`[data-wa="${act}"]`)?.focus();
       return;
     }
     if (act === "pick") {
       selected = threads.find((t) => t.id === Number(target.dataset.id));
       update(true);
-      main.querySelector('.wa-list [aria-pressed="true"]')?.focus({ preventScroll: true });
       return;
     }
     if (act === "device") {

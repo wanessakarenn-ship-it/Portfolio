@@ -287,20 +287,3 @@ dialog .end{justify-content:flex-end}
  .detailhead{gap:7px}
  .tip{padding:12px}
 }
-
-/* Obsidian Prism */
-:root{--ink:#100e17;--muted:#584e63;--edge:#e5dce8;--blue:#58376e;--tint:#f2e9fc;--canvas:#f8f2e9}
-#side{background:#100e17;color:#f8f2e9}
-#side .mark{background:none;box-shadow:none;flex:none}
-.mark svg{width:43px}
-.brand small,#side .label,#side .link{color:#ebc28d}
-#side .back,#side nav button,#side .info p{color:#d6cedf}
-#side .info,#side .square,#side .back:hover,#side nav button:hover{background:#292333;border-color:transparent}
-#side nav button[aria-current],#side .btn{background:#ead9ff;color:#100e17;border-color:transparent}
-#side nav button[aria-current]{box-shadow:inset 4px 0 #58376e}
-#side nav button b{background:#f8f2e9}
-.btn.primary,#side .btn{min-height:48px;border-radius:12px}
-.btn.primary:hover,#side .btn:hover{background:#ebc28d;color:#100e17;border-color:#ebc28d}
-.ring circle+circle{stroke:#58376e}
-:focus-visible{outline-color:#58376e}
-#side :focus-visible{outline-color:#ebc28d}
