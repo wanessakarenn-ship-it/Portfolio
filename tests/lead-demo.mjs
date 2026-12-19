@@ -10,6 +10,8 @@ export async function checkLeadDemo(browser, base, ignoreHTTPSErrors) {
     page.on('request',r=>{
       const request = new URL(r.url());
       if(request.protocol==='blob:') return;
+      if(request.origin===url.origin && r.method()==='GET' && r.resourceType()==='image'
+        && ['/assets/wk-editorial.svg','/assets/obsidian-hero-luz.webp'].includes(request.pathname)) return;
       if(request.origin!==url.origin || r.method()!=='GET' || !['document','script','stylesheet','font'].includes(r.resourceType()))
         failures.push('unexpected request '+request.pathname);
     });
@@ -31,9 +33,11 @@ export async function checkLeadDemo(browser, base, ignoreHTTPSErrors) {
       assert.deepEqual(await counts(),['12','6','4','5']);
       assert.equal(await page.locator('input[type=password]').count(),0);
       assert.equal(await page.locator('#signin').getAttribute('href'),'/lead-intelligence/entrar/');
+      assert.equal(await page.getByRole('link',{name:'Teste grátis por 15 dias'}).getAttribute('href'),'/lead-intelligence/teste/');
+      assert.ok(await page.evaluate(()=>[...document.fonts].every(f=>f.status==='loaded')));
       assert.equal(await page.locator('#signin').innerText(),'Acesso da equipe');
       if (width<=960) await click('openNav');
-      const contact=page.getByRole('link',{name:'Consultar acesso de teste',exact:true});
+      const contact=page.getByRole('link',{name:'Falar com a equipe',exact:true});
       await contact.waitFor({state:'visible'});
       assert.equal(await contact.getAttribute('href'),'/contato/');
       if (width<=960) await click('closeNav');
@@ -42,6 +46,13 @@ export async function checkLeadDemo(browser, base, ignoreHTTPSErrors) {
       await nav("chats");
       await page.locator('.wa-log').waitFor();
       await checkLayout("conversas");
+      await page.getByLabel("Buscar conversas").fill("busca-vazia-404");
+      await nav('overview');
+      await nav('chats');
+      assert.equal(await page.locator(".wa-thread").count(),0);
+      await page.getByLabel("Buscar conversas").fill("");
+      await wa('pick');
+      assert.equal(await page.locator('.wa-list [aria-pressed=true]:focus').count(),1);
       const thread=page.locator('.wa-log');
       const saved=await thread.innerText();
       await wa("source-2");

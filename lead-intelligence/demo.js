@@ -96,13 +96,18 @@ function start(){
   const stages=new Map();
   data.forEach(l=>stages.set(l.stage,(stages.get(l.stage)||0)+1));
   const bars=[...stages].sort((a,b)=>b[1]-a[1]);
-  return heading("Visão geral","Explore a operação com dados fictícios ou importe uma planilha de exemplo.",uploadBtn())+
+  return `<section class="prism" aria-labelledby="pergunta">
+    <div class="prism-intro">Lead Intelligence AI · Demonstração</div>
+    <h1 id="pergunta">O lead perdeu <em>o interesse?</em></h1>
+    <p>Compare o motivo da perda com a conversa e veja o que ficou sem resposta. Use os dados fictícios ou importe um exemplo.</p>
+    <div class="prism-actions">${todo.length?btn("next","Auditar próximo lead","queue","btn primary"):btn("done","Ver revisões","check","btn primary")}${btn("imports","Importar leads","upload","btn")}</div>
+   </section>`+
     `<div class="stats">${stats.map(([id,title,n,hint],i)=>`<button class="panel stat" data-act="${id}"><span class="bubble c${i}">${icon(sections[id][0],19)}</span><span>${title}</span><strong>${n}</strong><small>${hint}</small></button>`).join("")}</div>
      <div class="charts"><section class="panel chart"><div class="row"><h2>Leads por etapa</h2>${icon("filter")}</div><div class="bars">${bars.map(([title,n],i)=>`<div class="bar c${i%6}"><span>${esc(title)}</span><progress value="${n}" max="${data.length}" aria-label="${esc(title)}"></progress><b>${n}</b></div>`).join("")}</div></section>
      <section class="panel chart ringbox"><div class="row"><h2>Progresso da auditoria</h2>${icon("queue")}</div>
        <div class="progress"><div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="51"/><circle cx="60" cy="60" r="51" pathLength="100" stroke-dasharray="${pct} 100" transform="rotate(-90 60 60)"/></svg><strong>${pct}%<small>revisados</small></strong></div>
        <div class="legend"><div><i></i>Revisados<b>${done.length}</b></div><div><i></i>Pendentes<b>${todo.length}</b></div><small>Negócios ganhos ficam fora da fila.</small></div></div>
-       ${todo.length?btn("next","Auditar próximo lead","spark","btn next"):btn("done","Ver revisões","check","btn next")}</section></div>
+       ${todo.length?btn("audit","Abrir fila de auditoria","right","btn next"):btn("done","Ver revisões","check","btn next")}</section></div>
      <section class="panel"><div class="row phead"><h2>Próximas auditorias</h2>${btn("audit","Ver fila","","link")}</div>
      ${todo.length?todo.slice(0,4).map(l=>leadRow(l,"audit")).join(""):empty("Todas as revisões foram concluídas.")}</section>`;
 }
@@ -126,6 +131,7 @@ function listRows(){
  const list={all:data,audit:waiting(),done:finished(),drafts:contacts()}[active];
  const filtered=list.filter(l=>norm([l.person,l.company,l.ref,l.email,l.stage,l.reason,l.source,l.phone].join(" ")).includes(norm(query)));
  page=Math.min(page,Math.max(0,Math.ceil(filtered.length/10)-1));
+ $("#count").setAttribute("aria-live","polite");
  $("#count").textContent=filtered.length===1?"1 registro":filtered.length+" registros";
  $("#results").innerHTML=filtered.slice(page*10,page*10+10).map(l=>leadRow(l,active)).join("")+pager(filtered.length)||empty(query?"Nenhum resultado para esta busca.":"Não há registros nesta lista.");
 }
@@ -191,7 +197,7 @@ function auditResult(l,a){
 function detailPage(){
  const l=selection,a=l.runs[version],won=l.stage==="Ganho";
  return btn("list","Voltar para "+sections[active][1],"left","link trail")+
- `<div class="heading detailhead"><div>${name(l)}<p>${esc(l.stage)} · ${esc(l.source||"Origem não informada")}</p></div>
+ `<div class="heading detailhead"><div><h1>${name(l)}</h1><p>${esc(l.stage)} · ${esc(l.source||"Origem não informada")}</p></div>
  ${pill(won?"Fora da fila":closed(l)?"Revisado":"Pendente",won?"":closed(l)?"ok":"wait")}</div>
  <div class="two detail"><div><section class="panel pad">
    <h2>Dados do lead</h2><dl>${[["ID",l.ref],["E-mail",l.email],["Telefone",l.phone],["Motivo registrado",l.reason]].map(([k,v])=>`<dt>${k}</dt><dd>${esc(v||"Não informado")}</dd>`).join("")}</dl>
@@ -258,8 +264,9 @@ document.addEventListener("click",e=>{
  }
 });
 document.addEventListener("submit",e=>{
+ if(e.target.id!=="review")return;
  e.preventDefault();
- if(e.target.id!=="review"||!selection||version!==0||closed(selection))return;
+ if(!selection||version!==0||closed(selection))return;
  const value=new FormData(e.target).get("decision");
  if(value===null||!decisions[Number(value)])return;
  const run=latest(selection);run.decision=decisions[Number(value)];run.note=$("#notes").value.trim();
@@ -267,7 +274,14 @@ document.addEventListener("submit",e=>{
 });
 document.addEventListener("change",e=>{if(e.target.id==="file")load(e.target.files[0]);});
 document.addEventListener("input",e=>{if(e.target.id==="q"){query=e.target.value;page=0;listRows();}});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("open")){showMenu(false);$("#openNav").focus();}});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Tab" && document.body.classList.contains("open") && !dialog.open){
+   const focusable=[...$("#side").querySelectorAll("a[href], button:not([disabled])")].filter(el=>el.getClientRects().length);
+   const first=focusable[0],last=focusable.at(-1);
+   if(e.shiftKey && document.activeElement===first){e.preventDefault();last.focus();}
+   if(!e.shiftKey && document.activeElement===last){e.preventDefault();first.focus();}
+ }
+ if(e.key==="Escape"&&document.body.classList.contains("open")){showMenu(false);$("#openNav").focus();}});
 for(const event of ["dragover","dragleave","drop"]){
  document.addEventListener(event,e=>{
    e.preventDefault();

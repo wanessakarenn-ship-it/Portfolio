@@ -7,7 +7,7 @@ DirectoryIndex index.html
   <Files "index.html">
     Header always set Cache-Control "no-store"
   </Files>
-  <FilesMatch "^(demo[.](css|js)|planilha[.]js|conversas[.](css|js))$">
+  <FilesMatch "^(demo[.](css|js)|obsidian[.]css|planilha[.]js|conversas[.](css|js))$">
     Header set Cache-Control "public, max-age=0, must-revalidate"
   </FilesMatch>
 </IfModule>
