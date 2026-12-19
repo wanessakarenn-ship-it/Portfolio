@@ -162,7 +162,12 @@ check('Lead Intelligence opens an offline demo with separate access for the team
   assert.ok(existsSync(resolve(root,'.'+file)),file);
  }
  const scripts=paths.filter(file=>file.endsWith('.js')).map(file=>read('.'+file)).join('\n');
- assert.ok(scripts.includes(trialOrigin+'/api') && !scripts.includes(apiOrigin));
+ // The shared host validator compares both origins. Only the trial origin may be a configured endpoint.
+ const customerRules=read('lead-intelligence/entrar/.htaccess');
+ assert.ok(customerRules.includes(apiOrigin) && !customerRules.includes(trialOrigin));
+ assert.ok(scripts.includes('"'+trialOrigin+'/api".trim('));
+ const endpoints=scripts.split(apiOrigin).slice(1);
+ for(const occurrence of endpoints) assert.match(occurrence,/^\/api"!==[a-zA-Z_$][\w$]*\)throw /);
  const demo=rootPage+read('lead-intelligence/demo.js')+read('lead-intelligence/planilha.js')+read('lead-intelligence/conversas.js');
  assert.doesNotMatch(demo,/firebase|localStorage|sessionStorage|indexedDB|XMLHttpRequest|fetch[(]|sendBeacon|run[.]app|_next/i);
  assert.ok(read('lead-intelligence/demo.css').includes('.stats'));
