@@ -42,6 +42,14 @@ export async function checkLeadDemo(browser, base, ignoreHTTPSErrors) {
       await nav("chats");
       await page.locator('.wa-log').waitFor();
       await checkLayout("conversas");
+      await page.fill('#wa-find','sem-correspondencia-xyz');
+      await nav('overview');
+      await nav('chats');
+      assert.equal(await page.locator('#wa-view .wa-none').count(),1);
+      assert.equal(await page.locator('#wa-view button').count(),0);
+      await page.fill('#wa-find','');
+      await wa('pick');
+      assert.equal(await page.locator('.wa-list [aria-pressed=true]:focus').count(),1);
       const thread=page.locator('.wa-log');
       const saved=await thread.innerText();
       await wa("source-2");
