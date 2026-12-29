@@ -19,6 +19,27 @@ function mfRead(string $file):array{
     if(!is_file($file))return [];
     return json_decode(file_get_contents($file),true,20,JSON_THROW_ON_ERROR);
 }
+// Only the saved page binding may receive anonymous form milestones. No workspace
+// settings, identifiers, response fields or inbox contents leave this check.
+function mfMeasurementAllowed(string $dir,string $formId,mixed $origin):bool{
+    if(!is_string($origin)||strlen($origin)>261||
+       !preg_match('~^https://[a-z0-9.-]+\.[a-z]{2,63}$~D',$origin))return false;
+    $data=mfRead($dir.'/space.json')['values']??[];
+    $book=json_decode($data[MOS_FORMS_KEY]??'{}',true,20);
+    if(!is_array($book['placements']??null))return false;
+    foreach($book['placements'] as $binding){
+        if(($binding['form']??null)!==$formId)continue;
+        $id=$binding['page']??'';
+        if(!is_string($id)||!preg_match('/^[a-f0-9-]{36}$/D',$id))return false;
+        $config=json_decode($data['cdl:sv:connectors:1:'.$id]??'{}',true,10);
+        $ga=$config['tags']['ga4']??null;
+        $address=$config['address']??null;
+        return is_string($address)&&str_starts_with($address,$origin.'/')&&
+            ($ga['enabled']??null)===true&&is_string($ga['id']??null)&&
+            preg_match('/^G-[A-Z0-9]{4,24}$/D',$ga['id'])===1;
+    }
+    return false;
+}
 function mfWrite(string $file,array $data):void{
     $encoded=json_encode($data,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES);
     if(strlen($encoded)>MOS_FORMS_MAX)mfError('Espaço de respostas esgotado. Entre em contato com o responsável pelo formulário.',413);
@@ -220,6 +241,11 @@ try{
     if(!$release)mfError('Formulário indisponível.',404);
     $form=$release['definition'];
     if($method==='GET'){
+        if(isset($_GET['measure'])){
+            try{$allowed=mfMeasurementAllowed($dir,$form['id'],$_GET['measure']);}
+            catch(Throwable){$allowed=false;}
+            mfReply(['allowed'=>$allowed]);
+        }
         $form['name']=$form['title'];
         mfReply(['definition'=>$form,'version'=>$release['version']]);
     }
