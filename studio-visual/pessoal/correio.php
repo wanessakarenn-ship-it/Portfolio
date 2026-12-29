@@ -62,15 +62,17 @@ function mosPreviewConfirmation(string $root, string $ownerEmail, $lock): void {
           . "Exemplo da mensagem de cadastro\r\n".MOS_CONFIRM_INTRO
           . "\r\n\r\n[Código ilustrativo, sem validade]\r\n\r\nCreative Digital Lab\r\n";
     try {
-        mosHostingMail($root, $ownerEmail, MOS_CONFIRM_SUBJECT.' (teste)', $body, true);
+        $transport = mosHostingMail($root, $ownerEmail, MOS_CONFIRM_SUBJECT.' (teste)', $body, true);
     } catch (Throwable) {
         fail('A hospedagem não confirmou o envio. Confira sua caixa antes de tentar novamente.', 503);
     }
-    result(['sent'=>true, 'retryAfter'=>300]);
+    $receipt = ['sent'=>true, 'retryAfter'=>300];
+    if ($transport === 'smtp') $receipt['transport'] = 'smtp';
+    result($receipt);
 }
 
 // Only the server can opt in. $root is the verified private directory from conta.php.
-function mosHostingSmtpPassword(string $root, bool $preview): ?string {
+function mosHostingSmtpFile(string $root, bool $preview): ?string {
     $file = $root.'/hostinger-smtp.secret';
     if ($preview) {
         $candidate = $root.'/hostinger-smtp-preview.secret';
@@ -78,15 +80,37 @@ function mosHostingSmtpPassword(string $root, bool $preview): ?string {
     }
     if (is_link($file)) throw new RuntimeException('transport');
     if (!file_exists($file)) return null;
-    if (!is_file($file) || realpath($file) !== $file) throw new RuntimeException('transport');
+    if (!is_file($file) || realpath($file) !== $file || !is_readable($file))
+        throw new RuntimeException('transport');
+    return $file;
+}
+
+function mosCheckSmtpFile(string $root, array|false $stat): void {
+    if (!$stat || ($stat['mode'] & 0170777) !== 0100600 || $stat['nlink'] !== 1 ||
+        $stat['size'] < 1 || $stat['size'] > 4096 || $stat['uid'] !== fileowner($root))
+        throw new RuntimeException('transport');
+}
+
+// Owner-only configuration hint. Do not read a password, connect or send to check status.
+function mosHostingTransport(string $root, bool $preview): string {
+    try {
+        $file = mosHostingSmtpFile($root, $preview);
+        if ($file === null) return function_exists('mail') ? 'local' : 'unavailable';
+        mosCheckSmtpFile($root, @stat($file));
+        return $file === $root.'/hostinger-smtp-preview.secret' ? 'smtp-preview' : 'smtp';
+    } catch (Throwable) {
+        return 'unavailable';
+    }
+}
+
+function mosHostingSmtpPassword(string $root, bool $preview): ?string {
+    $file = mosHostingSmtpFile($root, $preview);
+    if ($file === null) return null;
     $stream = @fopen($file, 'rb');
     if (!$stream) throw new RuntimeException('transport');
     try {
         $stat = fstat($stream);
-        if (!$stat || ($stat['mode'] & 0170777) !== 0100600 || $stat['nlink'] !== 1 ||
-            $stat['size'] > 4096 || $stat['uid'] !== fileowner($root)) {
-            throw new RuntimeException('transport');
-        }
+        mosCheckSmtpFile($root, $stat);
         $raw = stream_get_contents($stream, 4097);
         if ($raw === false || strlen($raw) !== $stat['size']) throw new RuntimeException('transport');
     } finally {
@@ -132,7 +156,7 @@ function mosHostingerDeliver(#[\SensitiveParameter] string $password, string $to
     }
 }
 
-function mosHostingMail(string $root, string $email, string $subject, string $body, bool $preview = false): void {
+function mosHostingMail(string $root, string $email, string $subject, string $body, bool $preview = false): string {
     if (!filter_var($email, FILTER_VALIDATE_EMAIL) || preg_match('/[\x00-\x20\x7f<>,;:]/', $email)
         || preg_match('/[\x00\r\n]/', $subject)) {
         throw new RuntimeException('delivery');
@@ -155,9 +179,10 @@ function mosHostingMail(string $root, string $email, string $subject, string $bo
         foreach ($headers as $key => $value) $message .= $key.': '.$value."\r\n";
         // A rejected or ambiguous SMTP result must never trigger a second delivery.
         mosHostingerDeliver($password, $email, $message."\r\n".$encoded);
-        return;
+        return 'smtp';
     }
     if (!function_exists('mail') || !@mail($email, $subject, $encoded, $headers)) {
         throw new RuntimeException('delivery');
     }
+    return 'local';
 }
