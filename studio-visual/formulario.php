@@ -206,6 +206,60 @@ function mfAnswers(array $d,array $values):array{
     return $out+['answers'=>$answers];
 }
 
+// Analytics are optional. Discard malformed campaign values independently so
+// invalid tracking never prevents a legitimate contact from reaching its owner.
+function mfCampaign(mixed $value):string{
+    if(!is_string($value)||strlen($value)>400)return '';
+    $value=trim($value);
+    if(!preg_match('~^[\p{L}\p{M}\d ._\~+|/-]{1,100}$~uD',$value)||
+       preg_match('~^(?:[+-]|(?:api[_-]?key|token|senha|password|secret|bearer|cpf|email)(?:\b|_))|(?:\d[ +./-]*){7}|[a-z0-9_-]{44}~i',$value)||
+       preg_match_all('/./us',$value)+preg_match_all('/[\x{10000}-\x{10ffff}]/u',$value)>100)return '';
+    return $value;
+}
+function mfTouch(array $data):array{
+    $fields=[];
+    foreach(['source','medium','campaign','term','content'] as $k)$fields[$k]=mfCampaign($data[$k]??null);
+    if(($data['medium']??null)==='(none)')$fields['medium']='(none)';
+    return $fields;
+}
+function mfVisitPage(mixed $url):bool{
+    if(!is_string($url)||strlen($url)>530||!filter_var($url,FILTER_VALIDATE_URL)||
+       !preg_match('~^https?://[a-z0-9.-]{1,253}(?::[0-9]{1,5})?(/[a-z0-9/_.\~-]{0,240})$~iD',$url,$m))return false;
+    return !preg_match('~(?:\d{7}|[a-z0-9_-]{36}|(?:token|senha|secret|password|email)\b)|/(?:admin|login|entrar|pessoal|recuperar|recuperacao|reset|signup|cadastro|senha|account|conta|auth|dashboard)(?:[./_-]|$)~i',$m[1]);
+}
+function mfAttribution(array $data):array{
+    // Old published links include only sanitized UTM labels, never a session ID.
+    $granted=($data['measurementConsent']??null)===true;
+    $include=$granted||!array_key_exists('measurementConsent',$data);
+    $fields=mfTouch($include?$data:[]);
+    if($fields['source']==='')$fields['source']='Formulário';
+    $fields['test']=($data['test']??null)===true;
+    $a=$data['attribution']??null;
+    if(!$granted||!is_array($a))return $fields;
+    $first=$a['first']??null;
+    $rules=['utm','click','organic','referral','direct','unknown'];
+    $time=$a['visitedAt']??null;
+    $domain=$a['referrerDomain']??null;
+    $session=$a['sessionId']??null;
+    if(!is_array($first)||!in_array($a['rule']??null,$rules,true)||!in_array($first['rule']??null,$rules,true)||
+       !mfVisitPage($a['entryPage']??null)||!mfVisitPage($a['conversionPage']??null)||
+       !is_string($time)||!preg_match('/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/D',$time)||
+       !is_string($domain)||!preg_match('/^[a-z0-9.-]{0,253}$/D',$domain)||preg_match('/\d{7}/',$domain)||
+       !is_string($session)||!preg_match('/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/D',$session))
+        return $fields;
+    $stamp=DateTimeImmutable::createFromFormat('!Y-m-d\TH:i:s.v\Z',$time,new DateTimeZone('UTC'));
+    if(!$stamp||$stamp->format('Y-m-d\TH:i:s.v\Z')!==$time||
+       $stamp->getTimestamp()>time()+600||$stamp->getTimestamp()<time()-90000)return $fields;
+    $clean=['sessionId'=>$session,'entryPage'=>$a['entryPage'],'conversionPage'=>$a['conversionPage'],
+        'referrerDomain'=>$domain,'visitedAt'=>$time,'rule'=>$a['rule'],
+        'first'=>mfTouch($first)+['rule'=>$first['rule']]];
+    foreach(['gclid','fbclid'] as $k){
+        $v=$a[$k]??null;
+        $clean[$k]=is_string($v)&&preg_match('/^[a-z0-9_-]{3,180}$/iD',$v)&&preg_match('/[a-z]/i',$v)?$v:'';
+    }
+    return $fields+['attribution'=>$clean];
+}
+
 ini_set('display_errors','0');
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store, private');
@@ -260,16 +314,15 @@ try{
     $rows=mfRead($inbox);
     $rates=$dir.'/form-limits.json';
     $recent=array_filter(mfRead($rates),fn($v)=>($v['until']??0)>time());
-    if(isset($recent[$idHash]))mfReply(['accepted'=>true]);
+    // Retry identity is scoped to this form link, its workspace and attempt. It
+    // survives the rate-limit window and interruptions between the two writes.
+    $id=substr($idHash,0,8).'-'.substr($idHash,8,4).'-8'.substr($idHash,13,3).'-a'.substr($idHash,17,3).'-'.substr($idHash,20,12);
+    if(isset($rows[$id])||isset($recent[$idHash]))mfReply(['accepted'=>true]);
     $key=hash_hmac('sha256',$_SERVER['REMOTE_ADDR']??'',date('Ymd').$identifier);
     $bucket=$recent[$key]??['count'=>0,'until'=>time()+900];
     if($bucket['count']>=12||count($recent)>6400)mfError('Há muitos envios recentes. Aguarde antes de tentar novamente.',429);
     $answer=mfAnswers($form,$in['values']);
-    $id=mfId();
-    $row=$answer+['id'=>$id,'stage'=>'Novo','created'=>gmdate('Y-m-d\TH:i:s\Z'),'test'=>false,
-        'source'=>mfText($in['source']??'',110)?:'Formulário','campaign'=>mfText($in['campaign']??'',110),
-        'medium'=>mfText($in['medium']??'',110),'term'=>mfText($in['term']??'',110),
-        'content'=>mfText($in['content']??'',110),
+    $row=$answer+mfAttribution($in)+['id'=>$id,'stage'=>'Novo','created'=>gmdate('Y-m-d\TH:i:s\Z'),
         'page'=>$form['title'],'formId'=>$form['id'],'formName'=>$form['name'],'consentText'=>$form['notice']];
     if(count($rows)>=3000)mfError('O formulário atingiu o limite de respostas. Entre em contato com o responsável.',409);
     $bucket['count']++;
