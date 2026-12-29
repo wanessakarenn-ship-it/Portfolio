@@ -2,15 +2,20 @@
 declare(strict_types=1);
 if (!defined('MOS_SPACE_CONTEXT')) { http_response_code(404); exit; }
 require_once __DIR__.'/gmail.php';
+require_once __DIR__.'/correio.php';
 
 const MOS_CODE_TTL = 600;
 const MOS_CODE_RETRY = 60;
 const MOS_CODE_TRIES = 5;
 
-function mosMailActive(string $root): bool {
+function mosGmailActive(string $root): bool {
     $file = $root.'/trial-sender.enc';
     if (is_link($file)) throw new RuntimeException();
     return is_file($file);
+}
+
+function mosMailActive(string $root): bool {
+    return mosGmailActive($root) || MOS_TRIAL_HOSTING;
 }
 
 // A lost credential after activation must never re-enable unverified signups.
@@ -23,7 +28,7 @@ function mosMailKey(string $root): string {
     $file = $root.'/trial-mail.key';
     if (is_link($file)) throw new RuntimeException();
     if (!is_file($file)) {
-        if (mosMailActive($root)) throw new RuntimeException();
+        if (mosGmailActive($root)) throw new RuntimeException();
         persist($file, ['key'=>ticket()]);
     }
     $key = hex2bin(loadFile($file)['key']);
@@ -76,7 +81,10 @@ function mosIssueCode(string $root, string $email, $lock, ?string $candidate = n
     if (count($recent) >= 5 || count($log) >= ($setup ? 410 : 400))
         fail('Limite de envios atingido. Tente novamente mais tarde.', 429);
     if ($setup) blockAttempts($root.'/sender-attempts.json', true);
-    $password = $candidate ?? mosOpenSender($root, loadFile($root.'/trial-sender.enc'));
+    $siteMail = !$setup && MOS_TRIAL_HOSTING && !mosGmailActive($root);
+    if ($siteMail && !mosReserveMail($root, false))
+        fail('O envio de códigos está temporariamente indisponível. Seu teste ainda não começou.', 429);
+    $password = $siteMail ? null : ($candidate ?? mosOpenSender($root, loadFile($root.'/trial-sender.enc')));
     $code = str_pad((string)random_int(0, 999999), 6, '0', STR_PAD_LEFT);
     $nonce = ticket();
     $entry = ['nonce'=>$nonce, 'hash'=>mosCodeHash($root, $id, $nonce, $code),
@@ -90,7 +98,8 @@ function mosIssueCode(string $root, string $email, $lock, ?string $candidate = n
     if (!flock($lock, LOCK_UN)) throw new RuntimeException();
     $error = null;
     try {
-        mosGmailDeliver($password, $email, mosMailContent($email, $code, $setup));
+        if ($siteMail) mosSiteDeliver($email, $code, false);
+        else mosGmailDeliver($password, $email, mosMailContent($email, $code, $setup));
     } catch (Throwable $e) {
         $error = $e->getMessage();
     }
@@ -145,5 +154,9 @@ function mosManageSender(string $root, string $action, array $in, $lock): void {
         persist($root.'/trial-mail-required.json', ['required'=>true]);
         persist($root.'/trial-sender.enc', $entry['sender']);
     }
-    result(['active'=>mosMailActive($root), 'from'=>MOS_MAIL_FROM, 'required'=>mosMailRequired($root)]);
+    $siteMail = MOS_TRIAL_HOSTING && !mosGmailActive($root);
+    $state = ['active'=>mosMailActive($root), 'from'=>$siteMail ? MOS_SITE_FROM : MOS_MAIL_FROM,
+              'required'=>mosMailRequired($root)];
+    if ($siteMail) $state['hosting'] = true;
+    result($state);
 }

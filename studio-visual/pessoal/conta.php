@@ -12,6 +12,7 @@ header("Content-Security-Policy: default-src 'none'; frame-ancestors 'none'");
 define('MOS_SPACE_CONTEXT',true);
 require_once __DIR__.'/teste.php';
 require_once __DIR__.'/confirmacao.php';
+require_once __DIR__.'/recuperacao.php';
 const MIB = 1048576;
 const EMPTY_SPACE = ['revision'=>0, 'values'=>[], 'versions'=>[]];
 
@@ -187,7 +188,7 @@ try {
     $anonymous=['active'=>false,'setup'=>$setup];
     if($action==='state' && mosMailRequired($home)) $anonymous['verifyEmail']=true;
     if($action==='state' && !isset($_COOKIE[$cookie]))result($anonymous);
-    $auth=in_array($action,['activate','login','reset','register','trialCode'],true);
+    $auth=in_array($action,['activate','login','reset','register','trialCode','recoveryCode','resetByEmail'],true);
     if(!$auth && !isset($_COOKIE[$cookie])) fail('Entre na sua conta.',401);
     ini_set('session.use_strict_mode','1');
     ini_set('session.use_only_cookies','1');
@@ -202,9 +203,15 @@ try {
     if(!session_start()) throw new RuntimeException();
 
     if($auth){
+        $email=strtolower(trim(getString($in,'email',254)));
+        if($action==='recoveryCode' || $action==='resetByEmail'){
+            if(isset($_SESSION['owner']) && ($_SESSION['last']??0)>time()-3600 && ($_SESSION['born']??0)>time()-43200)
+                fail('Saia da conta atual antes de recuperar a senha.',409);
+            if($action==='recoveryCode') mosRecoverySend($home,$user,$email,$lock);
+            mosResetByEmail($home,$user,$email,$in);
+        }
         $ratelimit=$dir.'/attempts.json';
         blockAttempts($ratelimit,false);
-        $email=strtolower(trim(getString($in,'email',254)));
         $pass=getString($in,'password',512);
         $code=trim(getString($in,'code',140));
         if($action==='register' || $action==='trialCode'){
