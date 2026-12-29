@@ -454,6 +454,7 @@ window.LeadInbox = ({
     if (act === "device") {
       t.device = true;
       update();
+      main.querySelector(".wa-log")?.focus({ preventScroll: true });
       toast("Simulação concluída. O histórico desta aba foi preservado.");
       return;
     }
@@ -492,6 +493,7 @@ window.LeadInbox = ({
       });
       dialog.close();
       update();
+      main.querySelector(".wa-log")?.focus();
       toast(status);
     }
   });

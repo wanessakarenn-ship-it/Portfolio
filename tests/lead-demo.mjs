@@ -58,6 +58,7 @@ export async function checkLeadDemo(browser, base, ignoreHTTPSErrors) {
       await wa("source-2");
       assert.equal(await page.locator("#msg-2:focus").count(),1);
       await wa("device");
+      assert.equal(await page.locator(".wa-log:focus").count(),1);
       assert.equal(await thread.innerText(),saved);
       await page.getByLabel("Filtrar WhatsApp").selectOption("1");
       assert.match(await thread.innerText(),/Outra empresa/);
@@ -69,6 +70,7 @@ export async function checkLeadDemo(browser, base, ignoreHTTPSErrors) {
       await wa("ask");
       await wa("send");
       await wa("answer-4");
+      assert.equal(await page.locator(".wa-log:focus").count(),1);
       assert.match(await thread.innerText(),/assistente virtual/);
       assert.match(await thread.innerText(),/Não quero mais/);
       assert.equal(await page.locator('[data-wa="ask"]').count(),0);
@@ -108,11 +110,26 @@ export async function checkLeadDemo(browser, base, ignoreHTTPSErrors) {
       await click('detail');
       await click('redo');
       assert.equal(await pending(),'9');
+      const draftNote='Conferir outro trecho <antes> & depois.';
+      await page.getByLabel('Divergente',{exact:true}).check();
+      await page.locator('#notes').fill(draftNote);
+      assert.ok(await page.locator('#review-draft').isVisible());
       await page.locator('.history').last().click();
       assert.match(await page.locator('.decision').innerText(),/Conferi o motivo/);
       assert.equal(await page.locator('#review').count(),0);
       await click('latest');
-      await page.getByLabel('Divergente',{exact:true}).check();
+      assert.equal(await page.locator('.decisionblock h2:focus').count(),1);
+      assert.ok(await page.getByLabel('Divergente',{exact:true}).isChecked());
+      assert.equal(await page.locator('#notes').inputValue(),draftNote);
+      await click('list');
+      await page.locator('.leadrow').filter({hasText:'Ricardo Sá'}).click();
+      await click('run');
+      assert.equal(await page.locator('#notes').inputValue(),'');
+      assert.equal(await page.locator('#review :checked').count(),0);
+      await click('list');
+      await page.locator('.leadrow').filter({hasText:'Luana Flores'}).click();
+      assert.ok(await page.getByLabel('Divergente',{exact:true}).isChecked());
+      assert.equal(await page.locator('#notes').inputValue(),draftNote);
       await page.locator('#review button').click();
       assert.equal(await pending(),'8');
       assert.equal(await page.locator('.history').count(),2);
@@ -129,6 +146,22 @@ export async function checkLeadDemo(browser, base, ignoreHTTPSErrors) {
       await page.locator('.leadrow').filter({hasText:'Teste, CSV'}).click();
       await click('run');
       assert.equal(await page.locator('.decisionblock .pill').textContent(),'Não auditável');
+      const cases=[
+        ['Negação','Preço alto','Não foi o preço alto. Precisamos de outro prazo.',true],
+        ['Outra ordem','Preço alto','O preço alto não é o problema.',true],
+        ['Parte de palavra','Prazo','Os prazos foram aceitos.',false]
+      ];
+      const input=['Nome;Status;Motivo;Mensagem fictícia',...cases.map(([name,reason,msg])=>[name,'Perdido',reason,msg].join(';'))].join('\n');
+      await nav('imports');
+      await page.locator('#file').setInputFiles({name:'motivos.csv',mimeType:'text/csv',buffer:Buffer.from(input)});
+      await click('confirm');
+      for (const [name,,,highlight] of cases) {
+        await page.locator('.leadrow').filter({hasText:name}).click();
+        await click('run');
+        assert.equal(await page.locator('.decisionblock .pill').textContent(),'Inconclusivo');
+        assert.equal(await page.locator('blockquote mark').count(),Number(highlight));
+        await click('list');
+      }
       await nav('reset');
       await click('restore');
       assert.deepEqual(await counts(),['12','6','4','5']);

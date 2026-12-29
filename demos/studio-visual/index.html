@@ -240,6 +240,38 @@ body .tab[aria-selected=true]{background:#58376e;box-shadow:inset 4px 0 #ebc28d}
 .tab[aria-selected=true] small{color:#f8f2e9}
 body .tool.primary,body .action.primary,body .try,body .studio-button--primary{display:inline-flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;background:#ead9ff;color:#100e17}
 body .tool.primary:hover,body .action.primary:hover,body .try:hover,body .studio-button--primary:hover{background:#ebc28d;color:#100e17}
+</style><style>
+.studio-playground .workspace>*{min-width:0}
+.studio-playground .page{overflow-wrap:anywhere;container-type:inline-size}
+.studio-playground .page :is(.demo-btn,.fake-submit){background:var(--accent);color:var(--button-ink,#100e17);max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.studio-playground .page :is(.two,.hero-layout)>*{min-width:0}
+.studio-playground .page :is(.two,.hero-layout){gap:clamp(12px,5cqi,var(--gap))}
+@container(max-width:490px){
+ .page .hero-layout,.page .two{grid-template-columns:minmax(0,1fr)}
+ .page .demo-section{padding-inline:min(7cqi,var(--gap))}
+ .page .signup-mock{padding:14px;grid-template-columns:1fr}
+ .page .sitebar{gap:6px;flex-wrap:wrap}
+ .page .date-tile{flex-wrap:wrap;gap:10px}
+ .page .date-number{white-space:nowrap;font-size:44px}
+ .page .date-tile>div{flex:1 1 105px}
+}
+.studio-playground .action,.studio-playground .section-btn{min-height:44px}
+.studio-playground .section-btn[aria-pressed=true]{box-shadow:inset 4px 0 #ebc28d}
+.studio-playground :is(.action,.section-btn):focus-visible,.studio-playground [tabindex="-1"]:focus-visible{outline:3px solid #ebc28d;outline-offset:2px}
+.studio-playground .action:disabled{opacity:.56;cursor:default}
+.studio-playground .toolrow{align-items:center}
+.studio-playground .edit-jump{margin-top:12px}
+.page .date-number{white-space:nowrap;color:var(--accent-readable)}
+.studio-playground .resume-edit{display:none}
+@media(max-width:1100px){
+ .studio-playground .selected .resume-edit{display:block;margin:18px auto 0;background:#292333;color:#f8f2e9}
+}
+.studio-playground .panel,.studio-playground .stage,.studio-playground .demo-section{scroll-margin-top:24px}
+.studio-playground .inspector h2{overflow-wrap:anywhere}
+.studio-playground .status{line-height:1.6}
+.studio-playground .demo-btn:hover{transform:none}
+.studio-playground .page [hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.studio-playground *{transition:none!important}}
 </style></head><body>
 <header class="case-header">
   <a class="case-header__brand" href="/projetos/" title="Voltar aos projetos"><span class="case-header__monogram"><img src="/assets/wk-editorial.svg" width="48" height="32" alt="WK"></span><span class="case-header__name"><strong>Marketing OS</strong><small>by Creative Digital Lab</small></span></a>
@@ -298,12 +330,12 @@ body .tool.primary:hover,body .action.primary:hover,body .try:hover,body .studio
 <div class="fact"><span class="flag">Estúdio Visual</span><strong>Crie a página</strong><p>Organize os blocos, adapte a página para o celular e exporte o resultado em ZIP.</p></div>
 <div class="fact"><span class="flag">Dados e Performance</span><strong>Acompanhe a campanha</strong><p>Importe relatórios de mídia e confira os números de cada projeto.</p></div>
 </section>
-<p class="case-footer">A demonstração preserva as edições neste navegador. A publicação no servidor e o acesso a leads recebidos exigem acesso administrativo.</p>
+<p class="case-footer">No Marketing OS, os projetos de demonstração ficam neste navegador. No exemplo abaixo, as alterações duram até você recarregar a página.</p>
 
-<section id="experimentar" class="studio-playground" aria-labelledby="playground-title"><div class="studio-section-heading"><div><span class="studio-kicker">LABORATÓRIO INTERATIVO</span><h2 id="playground-title">Experimente o <em>editor.</em></h2></div><p>Escolha uma paleta, selecione seções e altere propriedades. Esta simulação é independente do frontend publicado e funciona somente nesta página.</p></div><div class="workspace"><aside class="panel"><h2>Biblioteca e estrutura</h2>
-<div class="field"><label for="template">Paleta de demonstração</label><select id="template"><option value="aurora_black">Aurora Black</option><option value="pulse_summit">Pulse Summit</option><option value="minimal_light">Minimal Light</option><option value="nexus_forum">Nexus Forum</option><option value="horizon_one">Horizon One</option><option value="nova_club">Nova Club</option><option value="atlas_demo_01">Atlas Demo 01</option></select></div>
+<section id="experimentar" class="studio-playground" aria-labelledby="playground-title"><div class="studio-section-heading"><div><span class="studio-kicker">LABORATÓRIO INTERATIVO</span><h2 id="playground-title">Experimente o <em>editor.</em></h2></div><p>Escolha uma seção e edite o texto, a cor e o botão. Use “Ver prévia” para conferir o resultado ou “Desfazer” para voltar à versão anterior.</p></div><div class="workspace"><aside class="panel"><h2>Biblioteca e estrutura</h2>
+<div class="field"><label for="template">Paleta de demonstração</label><select id="template"><option value="aurora_black">Aurora Black</option><option value="pulse_summit">Pulse Summit</option><option value="minimal_light">Minimal Light</option><option value="nexus_forum">Nexus Forum</option><option value="horizon_one">Horizon One</option><option value="nova_club">Nova Club</option><option value="atlas_demo_01">Atlas Demo 01</option><option value="custom" disabled>Cor personalizada</option></select></div>
 <fieldset><legend class="visually-hidden">Selecionar seção para edição</legend><button class="section-btn active" data-section="hero" type="button">Apresentação inicial</button><button class="section-btn" data-section="espaco" type="button">Espaço do evento</button><button class="section-btn" data-section="palestrantes" type="button">Palestrantes</button><button class="section-btn" data-section="quando" type="button">Quando e onde</button><button class="section-btn" data-section="formulario" type="button">Formulário</button></fieldset>
-<p class="status">Sete paletas fictícias criadas para esta demonstração. Nenhum preset corresponde a um template real de outra plataforma.</p></aside>
+<button id="edit-jump" class="action edit-jump" type="button">Editar seção selecionada</button></aside>
 <section class="stage"><div class="stage-head"><small>PRÉVIA DO LAYOUT</small><div class="toolrow"><button class="action" id="desktop" aria-pressed="true">Desktop</button><button class="action" id="mobile" aria-pressed="false">Mobile</button><button class="action" id="undo" title="Desfazer alteração">Desfazer</button><button class="action" id="redo" title="Refazer alteração">Refazer</button><button class="action" id="reset">Restaurar</button></div></div>
 <div class="viewport"><div class="page" id="page"><div class="sitebar"><strong>NOVA CLUB</strong><span>Experiência &nbsp; Convidados &nbsp; Inscrição</span></div><div class="fiction-disclaimer">CENÁRIO FICTÍCIO · NÃO É UM EVENTO REAL</div>
 <div class="demo-section selected" data-preview="hero"><div class="hero-layout" id="hero-layout"><div><span id="hero-eyebrow" class="event-eyebrow">ENCONTRO CRIATIVO · 18 JUN 2027</span><h3 id="hero-title">Ideias que se tornam experiências.</h3><p id="hero-description">Uma apresentação pensada para despertar interesse e conectar pessoas.</p><span class="demo-btn" id="hero-button">Quero participar</span></div><div class="visual event-art"><span class="event-art-small">CLUB</span><span class="event-art-letter">CX</span><span class="event-art-bottom">EXPERIENCE · 2027</span></div></div></div>
@@ -312,16 +344,16 @@ body .tool.primary:hover,body .action.primary:hover,body .try:hover,body .studio
 <div class="demo-section" data-preview="quando"><span class="event-eyebrow">AGENDA E LOCAL</span><h3 id="quando-title" style="font-size:25px"></h3><p id="quando-description"></p><div class="two"><div class="tile date-tile"><span class="date-number">18</span><div><b>Junho de 2027</b><p>Sexta-feira · 19h às 22h</p></div></div><div class="tile"><b>Espaço Aurora</b><p>São Paulo, SP · endereço fictício</p><span class="event-detail">Evento presencial ilustrativo</span></div></div></div>
 <div class="demo-section" data-preview="formulario"><span class="event-eyebrow">PARTICIPE</span><h3 id="formulario-title" style="font-size:25px"></h3><p id="formulario-description"></p><div class="signup-mock" aria-label="Prévia ilustrativa de formulário, sem coleta de dados"><div><span>Nome completo</span><div class="fake-field">Seu nome</div></div><div><span>E-mail</span><div class="fake-field">voce@exemplo.com</div></div><span class="fake-submit" id="formulario-button">Reservar meu lugar</span><small>Simulação visual. Não coleta, armazena ou envia dados.</small></div></div></div></div>
 </section>
-<aside class="panel inspector"><h2>Propriedades</h2><div class="fields">
+<aside class="panel inspector"><h2 id="editing">Propriedades</h2><div class="fields">
 <div class="field"><label for="title" id="title-label">Título da seção</label><input id="title" value="Ideias que se tornam experiências."></div>
 <div class="field"><label for="description" id="description-label">Descrição</label><textarea id="description">Uma apresentação pensada para despertar interesse e conectar pessoas.</textarea></div>
 <div class="field"><label for="buttontext" id="button-label">Texto do botão</label><input id="buttontext" value="Quero participar"></div>
-<div class="field"><label for="layout">Composição</label><select id="layout"><option value="split">Duas colunas</option><option value="centered">Centralizada</option></select></div>
-<div class="field"><label for="buttonicon">Ícone do botão</label><select id="buttonicon"><option value="arrow">Seta</option><option value="sparkle">Estrela</option><option value="none">Sem ícone</option></select></div>
+<div class="field"><label for="layout">Composição da capa</label><select id="layout"><option value="split">Duas colunas</option><option value="centered">Centralizada</option></select></div>
+<div class="field"><label for="buttonicon">Ícone dos botões</label><select id="buttonicon"><option value="arrow">Seta</option><option value="sparkle">Estrela</option><option value="none">Sem ícone</option></select></div>
 <div class="field"><label for="accent">Cor de destaque</label><input id="accent" type="color" value="#a276ff"></div>
 <div class="field"><label for="radius">Arredondamento</label><input id="radius" type="range" min="8" max="48" value="24"></div>
 <div class="field"><label for="spacing">Espaçamento</label><input id="spacing" type="range" min="12" max="52" value="24"></div>
-</div><div class="field"><label for="visible"><input type="checkbox" id="visible" checked> Exibir seção selecionada</label></div><div class="toolrow"><button class="action primary" id="export">Exportar JSON</button></div><p class="status" id="message" role="status">As alterações são locais, apenas para demonstração.</p></aside></div>
+</div><div class="field"><label for="visible"><input type="checkbox" id="visible" checked> Exibir seção selecionada</label></div><div class="toolrow"><button class="action" id="show-preview" type="button">Ver prévia</button><button class="action" id="show-sections" type="button">Trocar seção</button><button class="action primary" id="export">Exportar JSON</button></div><p class="status" id="message" role="status">As alterações são locais, apenas para demonstração.</p></aside></div>
 <p class="foot">Este exemplo permite testar o editor sem publicar ou salvar alterações no servidor.</p></section><footer class="studio-page-footer"><span><strong>Marketing OS</strong> · Creative Digital Lab</span><a href="/projetos/">Retornar aos projetos <span class="external-arrow" aria-hidden="true"></span></a></footer></main>
 <script>
 (function(){
@@ -340,6 +372,12 @@ let state=initial(),history=[],future=[];
 const message=$('message'),fields=['title','description','buttontext'],general=['layout','accent','radius','spacing','buttonicon'];
 function report(t){message.textContent=t}
 function snapshot(){history.push(clone(state));if(history.length>80)history.shift();future=[]}
+for(const id of ['espaco','palestrantes','quando']){
+ const label=document.createElement('span');
+ label.id=id+'-button';
+ label.className='demo-btn';
+ $(id+'-description').parentElement.append(label);
+}
 function display(){
  const section=state.sections[state.selected];
  fields.forEach(k=>{$(k).value=section[k]});
@@ -347,18 +385,33 @@ function display(){
  $('visible').checked=section.visible;
  $('template').value=state.template;
  const names={hero:'Apresentação inicial',espaco:'Espaço do evento',palestrantes:'Palestrantes',quando:'Quando e onde',formulario:'Formulário'};
+ $('editing').textContent='Editando · '+names[state.selected];
  $('title-label').textContent='Título de '+names[state.selected].toLowerCase();
  $('button-label').textContent='Chamada para ação';
  document.querySelectorAll('.section-btn').forEach(b=>{b.classList.toggle('active',b.dataset.section===state.selected);b.setAttribute('aria-pressed',String(b.dataset.section===state.selected))});
  const page=$('page');page.classList.toggle('mobile',state.mode==='mobile');page.style.setProperty('--accent',state.accent);page.style.setProperty('--radius',state.radius+'px');page.style.setProperty('--gap',state.spacing+'px');
  ['desktop','mobile'].forEach(mode=>$(mode).setAttribute('aria-pressed',String(state.mode===mode)));
+ const device=$('block-device');
+ if(device)device.textContent=state.mode==='mobile'?'Mobile':'Desktop';
+ blockRender.style.maxWidth=state.mode==='mobile'?'390px':'';
+ blockRender.style.margin='0 auto';
  $('hero-layout').classList.toggle('centered',state.layout==='centered');
- $('hero-title').textContent=state.sections.hero.title;
- $('hero-description').textContent=state.sections.hero.description;
- $('hero-button').textContent=state.sections.hero.buttontext+(state.buttonicon==='sparkle'?' ✦':'');
- $('hero-button').classList.toggle('with-arrow',state.buttonicon==='arrow');
- ['espaco','palestrantes','quando','formulario'].forEach(id=>{$(id+'-title').textContent=state.sections[id].title;const description=$(id+'-description');if(description)description.textContent=state.sections[id].description;});$('formulario-button').textContent=state.sections.formulario.buttontext;
- $('espaco-description').textContent=state.sections.espaco.description;
+ // A cor de texto com maior contraste para cada destaque, inclusive o personalizado.
+ const channels=state.accent.slice(1).match(/../g).map(v=>parseInt(v,16)/255)
+   .map(v=>v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4));
+ const luminance=.2126*channels[0]+.7152*channels[1]+.0722*channels[2];
+ page.style.setProperty('--button-ink',luminance>.179?'#000':'#fff');
+ page.style.setProperty('--accent-readable',luminance>.30?'#58376e':state.accent);
+ for(const [id,content] of Object.entries(state.sections)){
+   $(id+'-title').textContent=content.title;
+   $(id+'-description').textContent=content.description;
+   const button=$(id+'-button');
+   button.textContent=content.buttontext+(state.buttonicon==='sparkle'?' ✦':'');
+   button.classList.toggle('with-arrow',state.buttonicon==='arrow');
+   button.hidden=!content.buttontext.trim();
+ }
+ $('show-preview').disabled=!section.visible;
+ $('show-preview').textContent=section.visible?'Ver prévia':'Seção oculta';
  document.querySelectorAll('[data-preview]').forEach(e=>{
  const key=e.dataset.preview;e.classList.toggle('selected',key===state.selected);e.classList.toggle('hidden-demo',!state.sections[key].visible)
  });
@@ -366,10 +419,36 @@ function display(){
 }
 function mutate(fn,note){snapshot();fn();display();report(note)}
 fields.forEach(k=>{$(k).addEventListener('input',function(){mutate(()=>state.sections[state.selected][k]=this.value,'Conteúdo atualizado na seção selecionada')})});
-general.forEach(k=>$(k).addEventListener('input',function(){mutate(()=>{state[k]=this.value;if(k==='accent')state.template='nova_club'},'Prévia atualizada')}));
+general.forEach(k=>$(k).addEventListener('input',function(){mutate(()=>{state[k]=this.value;if(k==='accent')state.template=Object.keys(themes).find(t=>themes[t]===state.accent)||'custom'},'Prévia atualizada')}));
 $('visible').addEventListener('change',function(){mutate(()=>state.sections[state.selected].visible=this.checked,this.checked?'Seção reativada':'Seção ocultada na prévia')});
 $('template').addEventListener('change',function(){mutate(()=>{state.template=this.value;state.accent=themes[this.value]},'Estilo do template atualizado')});
-document.querySelectorAll('.section-btn').forEach(b=>b.addEventListener('click',()=>{state.selected=b.dataset.section;display();const target=document.querySelector('[data-preview="'+state.selected+'"]');if(target&&!target.classList.contains('hidden-demo'))target.scrollIntoView({behavior:'smooth',block:'nearest'});report('Editando '+b.textContent)}));
+function jump(target) {
+ target.focus({preventScroll:true});
+ const anchor=target===$('title') ? target.closest('.inspector') : target;
+ anchor.scrollIntoView({block:'start',behavior:'instant'});
+}
+$('edit-jump').onclick=()=>jump($('title'));
+for(const preview of document.querySelectorAll('[data-preview]')){
+ const edit=document.createElement('button');
+ edit.type='button';
+ edit.className='action resume-edit';
+ edit.textContent='Voltar à edição';
+ edit.onclick=()=>jump($('title'));
+ preview.append(edit);
+}
+$('show-sections').onclick=()=>jump(document.querySelector('.section-btn.active'));
+$('show-preview').onclick=()=>{
+ const preview=document.querySelector('[data-preview="'+state.selected+'"]');
+ preview.tabIndex=-1;
+ jump(preview);
+};
+document.querySelectorAll('.section-btn').forEach(b=>b.addEventListener('click',()=>{
+ state.selected=b.dataset.section;
+ display();
+ report('Editando '+b.textContent);
+ if(matchMedia('(max-width:1100px)').matches)jump($('title'));
+ else if(state.sections[state.selected].visible)document.querySelector('[data-preview="'+state.selected+'"]').scrollIntoView({block:'nearest',behavior:'instant'});
+}));
 ['desktop','mobile'].forEach(mode=>$(mode).addEventListener('click',()=>{state.mode=mode;display();report('Visualização '+mode)}));
 $('undo').addEventListener('click',()=>{if(!history.length)return;future.push(clone(state));state=history.pop();display();report('Alteração desfeita')});
 $('redo').addEventListener('click',()=>{if(!future.length)return;history.push(clone(state));state=future.pop();display();report('Alteração refeita')});
@@ -386,10 +465,14 @@ const blocks={
 };
 document.querySelectorAll('[data-block]').forEach(button=>button.addEventListener('click',()=>{
 document.querySelectorAll('[data-block]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
-blockRender.innerHTML=blocks[button.dataset.block];
+showBlock(button.dataset.block);
 }));
-blockRender.innerHTML=blocks['hero-centered'];
-document.querySelectorAll('#desktop,#mobile').forEach(b=>b.addEventListener('click',()=>{const t=document.getElementById('block-device');if(t)t.textContent=b.id==='mobile'?'Mobile':'Desktop';blockRender.style.maxWidth=b.id==='mobile'?'390px':'';blockRender.style.margin='0 auto';}));
+function showBlock(key) {
+ blockRender.innerHTML=blocks[key];
+ // Os botões desenhados fazem parte da ilustração.
+ blockRender.querySelectorAll('button').forEach(b=>b.disabled=true);
+}
+showBlock('hero-centered');
 
 display();
 })();

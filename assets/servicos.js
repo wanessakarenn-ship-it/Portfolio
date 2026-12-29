@@ -20,12 +20,30 @@
     tab.setAttribute('role', 'tab');
     tab.setAttribute('aria-controls', item.id);
     for (const node of details.querySelector('summary').children) tab.append(node.cloneNode(true));
-    tab.onclick = () => select(index);
+    tab.onclick = () => { select(index); remember(index); };
     menu.append(tab);
-    details.ontoggle = () => { if (details.open) active = index; };
+    details.ontoggle = () => {
+      if (desktop.matches) return;
+      if (details.open) {
+        active = index;
+        remember(index);
+      } else if (location.hash === '#' + item.id) {
+        const other = areas.findIndex(area => area.details.open);
+        active = Math.max(0,other);
+        remember(other);
+      }
+    };
     return { item, tab, details, content };
   });
   let active = 0;
+  // A cópia do endereço abre a área atual e as setas não enchem o histórico.
+  function remember(index) {
+    const hash = index < 0 ? '' : '#' + items[index].id;
+    if (location.hash === hash) return;
+    try {
+      history.replaceState(history.state,'',location.pathname + location.search + hash);
+    } catch { /* A navegação por abas independe da URL. */ }
+  }
   function select(index) {
     active = index;
     areas.forEach(({item,tab}, i) => {
@@ -41,6 +59,7 @@
     e.preventDefault();
     select(next[e.key]);
     areas[active].tab.focus();
+    remember(active);
   };
   function layout() {
     if (desktop.matches) {
@@ -67,7 +86,7 @@
     const index = items.findIndex(item => '#' + item.id === location.hash);
     if (index === -1) return;
     if (desktop.matches) select(index);
-    else areas[index].details.open = true;
+    else { active = index; areas[index].details.open = true; }
     requestAnimationFrame(() => items[index].scrollIntoView({block:'start',behavior:'instant'}));
   }
   layout();
