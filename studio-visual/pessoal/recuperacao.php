@@ -49,7 +49,7 @@ function mosRecoverySend(string $root, array $owner, string $email, $lock): void
     if ($send) {
         $delivered = false;
         try {
-            mosSiteDeliver($user['email'], $pin, true);
+            mosSiteDeliver($user['email'], $pin, true, $root);
             $delivered = true;
         } catch (Throwable $ignored) {
             // Do not expose addresses, tokens, or account existence in responses or logs.

@@ -19,7 +19,7 @@ function mosReserveMail(string $root, bool $recovery): bool {
     return true;
 }
 
-function mosSiteDeliver(string $email, string $code, bool $recovery): void {
+function mosSiteDeliver(string $email, string $code, bool $recovery, ?string $root = null): void {
     if (!preg_match($recovery ? '/^[0-9]{8}$/D' : '/^[0-9]{6}$/D', $code)) {
         throw new RuntimeException('delivery');
     }
@@ -30,7 +30,13 @@ function mosSiteDeliver(string $email, string $code, bool $recovery): void {
     $body .= "\r\n\r\n".$code."\r\n\r\nUse em até 10 minutos no mesmo navegador e apenas uma vez."
            . "\r\nNão compartilhe o código. Se você não fez o pedido, ignore este e-mail."
            . "\r\n\r\nCreative Digital Lab\r\n";
-    mosHostingMail($email, $subject, $body);
+    // Support older callers during a rolling deployment. conta.php validates this directory.
+    if ($root === null) {
+        $web = realpath($_SERVER['DOCUMENT_ROOT']);
+        if (!$web || dirname($web) === '/') throw new RuntimeException('delivery');
+        $root = dirname($web).'/.mos-space-v1';
+    }
+    mosHostingMail($root, $email, $subject, $body);
 }
 
 // The authenticated owner is the only recipient. No trial, code or recovery record is created.
@@ -56,16 +62,79 @@ function mosPreviewConfirmation(string $root, string $ownerEmail, $lock): void {
           . "Exemplo da mensagem de cadastro\r\n".MOS_CONFIRM_INTRO
           . "\r\n\r\n[Código ilustrativo, sem validade]\r\n\r\nCreative Digital Lab\r\n";
     try {
-        mosHostingMail($ownerEmail, MOS_CONFIRM_SUBJECT.' (teste)', $body);
+        mosHostingMail($root, $ownerEmail, MOS_CONFIRM_SUBJECT.' (teste)', $body, true);
     } catch (Throwable) {
         fail('A hospedagem não confirmou o envio. Confira sua caixa antes de tentar novamente.', 503);
     }
     result(['sent'=>true, 'retryAfter'=>300]);
 }
 
-function mosHostingMail(string $email, string $subject, string $body): void {
-    if (!function_exists('mail') || !filter_var($email, FILTER_VALIDATE_EMAIL)
-        || preg_match('/[\x00-\x20\x7f<>,;:]/', $email)) {
+// Only the server can opt in. $root is the verified private directory from conta.php.
+function mosHostingSmtpPassword(string $root, bool $preview): ?string {
+    $file = $root.'/hostinger-smtp.secret';
+    if ($preview) {
+        $candidate = $root.'/hostinger-smtp-preview.secret';
+        if (is_link($candidate) || file_exists($candidate)) $file = $candidate;
+    }
+    if (is_link($file)) throw new RuntimeException('transport');
+    if (!file_exists($file)) return null;
+    if (!is_file($file) || realpath($file) !== $file) throw new RuntimeException('transport');
+    $stream = @fopen($file, 'rb');
+    if (!$stream) throw new RuntimeException('transport');
+    try {
+        $stat = fstat($stream);
+        if (!$stat || ($stat['mode'] & 0170777) !== 0100600 || $stat['nlink'] !== 1 ||
+            $stat['size'] > 4096 || $stat['uid'] !== fileowner($root)) {
+            throw new RuntimeException('transport');
+        }
+        $raw = stream_get_contents($stream, 4097);
+        if ($raw === false || strlen($raw) !== $stat['size']) throw new RuntimeException('transport');
+    } finally {
+        fclose($stream);
+    }
+    $password = rtrim($raw, "\r\n");
+    if (trim($password) === '' || preg_match('/[\x00\r\n]/', $password)) {
+        throw new RuntimeException('transport');
+    }
+    return $password;
+}
+
+function mosHostingerDeliver(#[\SensitiveParameter] string $password, string $to, string $message): void {
+    if (!function_exists('curl_init') || !in_array('smtps', curl_version()['protocols'], true))
+        throw new RuntimeException('transport');
+    $stream = fopen('php://memory', 'w+b');
+    if (!$stream) throw new RuntimeException('transport');
+    try {
+        $smtp = curl_init('smtps://smtp.hostinger.com:465');
+        if (!$smtp || fwrite($stream, $message) !== strlen($message) || !rewind($stream))
+            throw new RuntimeException('transport');
+        $ok = curl_setopt_array($smtp, [
+            CURLOPT_USERNAME => MOS_SITE_FROM,
+            CURLOPT_PASSWORD => $password,
+            CURLOPT_MAIL_FROM => '<'.MOS_SITE_FROM.'>',
+            CURLOPT_MAIL_RCPT => ['<'.$to.'>'],
+            CURLOPT_UPLOAD => true,
+            CURLOPT_INFILE => $stream,
+            CURLOPT_INFILESIZE => strlen($message),
+            CURLOPT_SSL_VERIFYPEER => true,
+            CURLOPT_SSL_VERIFYHOST => 2,
+            CURLOPT_CONNECTTIMEOUT => 5,
+            CURLOPT_TIMEOUT => 10,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_FOLLOWLOCATION => false,
+            CURLOPT_PROXY => '',
+        ]);
+        if (!$ok || curl_exec($smtp) === false || curl_getinfo($smtp, CURLINFO_RESPONSE_CODE) !== 250)
+            throw new RuntimeException('delivery');
+    } finally {
+        unset($smtp);
+        fclose($stream);
+    }
+}
+
+function mosHostingMail(string $root, string $email, string $subject, string $body, bool $preview = false): void {
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL) || preg_match('/[\x00-\x20\x7f<>,;:]/', $email)
+        || preg_match('/[\x00\r\n]/', $subject)) {
         throw new RuntimeException('delivery');
     }
     $headers = [
@@ -75,7 +144,20 @@ function mosHostingMail(string $email, string $subject, string $body): void {
         'Content-Transfer-Encoding' => 'base64',
         'Auto-Submitted' => 'auto-generated',
     ];
-    if (!@mail($email, $subject, chunk_split(base64_encode($body), 76, "\r\n"), $headers)) {
+    $encoded = chunk_split(base64_encode($body), 76, "\r\n");
+    $password = mosHostingSmtpPassword($root, $preview);
+    if ($password !== null) {
+        $headers['To'] = '<'.$email.'>';
+        $headers['Subject'] = $subject;
+        $headers['Date'] = gmdate('r');
+        $headers['Message-ID'] = '<'.bin2hex(random_bytes(16)).'@creativedigitallab.com.br>';
+        $message = '';
+        foreach ($headers as $key => $value) $message .= $key.': '.$value."\r\n";
+        // A rejected or ambiguous SMTP result must never trigger a second delivery.
+        mosHostingerDeliver($password, $email, $message."\r\n".$encoded);
+        return;
+    }
+    if (!function_exists('mail') || !@mail($email, $subject, $encoded, $headers)) {
         throw new RuntimeException('delivery');
     }
 }
