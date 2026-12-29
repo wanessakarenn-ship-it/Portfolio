@@ -98,7 +98,7 @@ function mosIssueCode(string $root, string $email, $lock, ?string $candidate = n
     if (!flock($lock, LOCK_UN)) throw new RuntimeException();
     $error = null;
     try {
-        if ($siteMail) mosSiteDeliver($email, $code, false);
+        if ($siteMail) mosSiteDeliver($email, $code, false, $root);
         else mosGmailDeliver($password, $email, mosMailContent($email, $code, $setup));
     } catch (Throwable $e) {
         $error = $e->getMessage();
