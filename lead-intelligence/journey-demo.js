@@ -2,11 +2,37 @@
 (() => {
   // Mesmo contrato de /api/journey/summary. A demonstração não envia a planilha
   // e devolve apenas totais e nomes de canais da lista fixa.
-  const open = new Set(["Pesquisa","Em conexão","Nutrição","Levantada de mão","Negociação"]);
-  const openAliases = new Set(["nova","contato","em contato","qualificacao","qualification","conexao"]);
-  const wonLabels = new Set(["ganho","ganha","won","closed won","venda ganha","fechado ganho"]);
-  const sqlLabels = new Set(["sql","sales qualified lead","qualificado por vendas"]);
-  const mqlLabels = new Set(["mql","marketing qualified lead","qualificado pelo marketing"]);
+  // A jornada usa os dois rótulos completos, sem inferir uma perda de "não perdido".
+  const stages = new Map();
+  for (const [stage, labels] of Object.entries({
+    won:["ganho","ganha","won","closed won","venda ganha","fechado ganho"],
+    lost:["lost","perdido","perdida","closed lost","qualified lost","qualificado perdido",
+      "qualificado perdida","venda perdida","fechado perdido","qualificada perdida"],
+    disqualified:["disqualified","disqualificado","desqualificado","desqualificada"],
+    negotiating:["negotiation","negociacao","proposal","proposta","contract","contrato"],
+    sql:["sql","sales qualified lead","qualificado por vendas"],
+    mql:["mql","marketing qualified lead","qualificado pelo marketing"],
+    open:["hand raised","levantada de mao","levantou a mao","nurture","nutricao","nurturing",
+      "connected","em conexao","contacted","contatado","connection","conexao","contato",
+      "research","pesquisa","new","novo","nova","em contato","qualification","qualificacao"]
+  })) {
+    for (const label of labels) stages.set(label,stage);
+  }
+  const closed = new Set(["won","lost","disqualified"]);
+  const open = ["negotiating","sql","mql","open"];
+  function stageFrom(label) {
+    const ascii=String(label??"").normalize("NFKD").replace(/[^\x00-\x7f]/g,"");
+    return stages.get(ascii.toLowerCase().replace(/[^a-z0-9]+/g," ").trim());
+  }
+  function currentStage(lead) {
+    const labels=[lead.status,lead.phase].filter(label=>String(label??"").trim());
+    if(!labels.length) return stageFrom(lead.stage);
+    const matches=labels.map(stageFrom);
+    const outcomes=matches.filter(stage=>closed.has(stage));
+    // Em caso de conflito entre dois encerramentos, nenhum deles é confirmado.
+    if(outcomes.length) return outcomes.every(stage=>stage===outcomes[0])?outcomes[0]:undefined;
+    return open.find(stage=>matches.includes(stage));
+  }
   const generic = new Set(["","outro","outros","other","n a","nao informado","sem motivo",
     "nao sabe","sem informacao","nao especificado","indefinido"]);
   const nonNegative = value => Number.isFinite(value) && value >= 0;
@@ -17,7 +43,7 @@
   const counts = () => ({total:0,contactable:0,won:0,lost:0,mql:0,sql:0});
 
   window.journeyDemoSummary = (data=[],batches=[],sla=15,days=30) => {
-    const {norm,category,channelName,knownChannel}=window.PlanilhaDemo;
+    const {norm,channelName,knownChannel}=window.PlanilhaDemo;
     const result={
       ...counts(),sla_minutes:limit(sla,10080,15),stale_days:limit(days,3650,30),
       sourced:0,source_observed:0,contact_observed:0,utm_observed:0,utm_complete:0,
@@ -40,15 +66,13 @@
       if(source==="Sem origem"&&fallback) source=s.channel;
       if(!channels.has(source)) channels.set(source,{source,...counts()});
       const contactable=!!(lead.email||lead.phone);
-      const labels=[norm(lead.status),norm(lead.phase)].filter(Boolean);
-      const stage=lead.stage||category(lead.status,lead.phase);
-      const lost=stage==="Perdido"||stage==="Qualificado perdido";
-      const won=stage==="Ganho" && (!labels.length||labels.some(v=>wonLabels.has(v)));
-      const disqualified=stage==="Desqualificado";
-      const negotiating=stage==="Negociação";
-      const eligible=!lost&&!won&&!disqualified&&!negotiating;
-      const sql=eligible&&labels.some(v=>sqlLabels.has(v));
-      const mql=eligible&&!sql&&labels.some(v=>mqlLabels.has(v));
+      const stage=currentStage(lead);
+      const lost=stage==="lost";
+      const won=stage==="won";
+      const disqualified=stage==="disqualified";
+      const negotiating=stage==="negotiating";
+      const sql=stage==="sql";
+      const mql=stage==="mql";
       for(const group of [result,channels.get(source)]){
         group.total++;
         group.contactable+=contactable;
@@ -82,8 +106,7 @@
         result.response_observed++;
         result.late+=s.response_minutes>result.sla_minutes;
       }else if(s.response_pending===true) result.pending_response++;
-      const otherOpen=stage==="Revisão necessária" && labels.some(v=>openAliases.has(v));
-      if((open.has(stage)||sql||mql||otherOpen)&&nonNegative(s.days_in_stage)){
+      if(open.includes(stage)&&nonNegative(s.days_in_stage)){
         result.stale_observed++;
         result.stale+=s.days_in_stage>result.stale_days;
       }
