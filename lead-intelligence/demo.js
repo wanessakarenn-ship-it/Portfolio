@@ -1,4 +1,4 @@
-"use strict";
+import { createJourney } from "./journey/journey.js";
 (() => {
 const $=q=>document.querySelector(q), main=$("#principal"), menu=$("#menu"), dialog=$("#dialog");
 const {read,norm,category}=window.PlanilhaDemo;
@@ -36,18 +36,18 @@ const seeds=[
  ["Felipe Cruz","Verde Norte","Ganho","","","Pesquisa"],
  ["Isabela Gomes","Nativa Digital","Ganho","","","Indicação"]
 ];
-const columns=["Lead ID","Nome","Empresa","Status","Motivo de perda","Mensagem fictícia","Origem","E-mail"];
+const columns=["Lead ID","Nome","Empresa","Status","Motivo de perda","Mensagem fictícia","Lead Source","E-mail","Owner","first_response_minutes","days_in_stage","utm_source","utm_medium","utm_campaign","utm_content","gclid","fbclid"];
 const example=[
- ["EX-01","Luana Flores","Flor de Sal","Perdido","Preço alto","Vamos pausar pelo preço alto do projeto.","Pesquisa","luana@example.invalid"],
- ["EX-02","Ricardo Sá","Orla Papel","Negociação","Falta de prazo","Precisamos rever a proposta comercial.","Evento","ricardo@example.invalid"],
- ["EX-03","Marcela Faria","Papiro","Novo","","","LinkedIn","marcela@example.invalid"],
- ["EX-04","Hugo Luz","Prado Azul","Ganho","","","Evento","hugo@example.invalid"],
- ["EX-05","Ana Lima","Campo Claro","Perdido","Sem interesse","","Pesquisa","email-invalido"],
- ["EX-06","Luana Flores","Flor de Sal","Perdido","Preço alto","","Pesquisa","luana@example.invalid"]
+ ["EX-01","Luana Flores","Flor de Sal","Perdido","Preço alto","Vamos pausar pelo preço alto do projeto.","Pesquisa","luana@example.invalid","Time A","38","4","google","cpc","inverno","video","exemplo-01",""],
+ ["EX-02","Ricardo Sá","Orla Papel","Negociação","Falta de prazo","Precisamos rever a proposta comercial.","Evento","ricardo@example.invalid","Time B","8","45","evento","offline","feira","","",""],
+ ["EX-03","Marcela Faria","Papiro","Novo","","","LinkedIn","marcela@example.invalid","","","2","linkedin","social","conteudo","post","",""],
+ ["EX-04","Hugo Luz","Prado Azul","Ganho","","","Evento","hugo@example.invalid","Time A","6","1","evento","offline","feira","stand","",""],
+ ["EX-05","Ana Lima","Campo Claro","Perdido","Sem interesse","","Pesquisa","email-invalido","","","","","","","","",""],
+ ["EX-06","Luana Flores","Flor de Sal","Perdido","Preço alto","","Pesquisa","luana@example.invalid","Time A","38","4","google","cpc","inverno","video","exemplo-01",""]
 ];
 const sample=()=>new File(["\uFEFF"+[columns,...example].map(row=>row.map(v=>'"'+v.replaceAll('"','""')+'"').join(";")).join("\r\n")],"leads-exemplo.csv",{type:"text/csv;charset=utf-8"});
 const decisions=["Confirmado","Divergente","Inconclusivo","Não auditável"];
-const sections={overview:["grid","Visão geral"],imports:["upload","Importação"],all:["users","Leads"],chats:["chats","Conversas"],audit:["queue","Fila de auditoria"],done:["check","Revisados"],drafts:["draft","Rascunhos"]};
+const sections={overview:["grid","Visão geral"],journey:["filter","Auditoria da jornada"],imports:["upload","Importação"],all:["users","Leads"],chats:["chats","Conversas"],audit:["queue","Fila de auditoria"],done:["check","Revisados"],drafts:["draft","Rascunhos"]};
 let data,batches,batch,selection,serial,active,query="",page=0,version=0,notification,readId=0,busy=false,importError="";
 const latest=l=>l.runs[0],closed=l=>!!latest(l)?.decision,pending=l=>l.stage!=="Ganho"&&!closed(l);
 const draft=l=>["Negociação","Pesquisa","Em conexão","Nutrição","Levantada de mão","Qualificado perdido"].includes(l.stage);
@@ -77,10 +77,13 @@ function assess(l) {
 }
 const inbox=window.LeadInbox({main,esc,icon,face,dialog,toast,leads:()=>data,
  viewLead:id=>{active="all";query="";page=0;openLead(data.find(v=>v.id===id));}});
+let journey;
 function reset(){
+  journey?.unmount();
+  journey=createJourney({demo:true,loadSummary:(sla,days)=>window.journeyDemoSummary(data,batches,sla,days)});
   data=[];serial=0;batch=null;selection=null;query="";page=0;version=0;readId++;busy=false;importError="";
   for(const [i,[person,company,status,reason,msg,source]] of seeds.entries()){
-    const l=item({person,company,status,reason,msg,source,stage:category(status,""),email:"exemplo"+(i+1)+"@example.invalid",ref:"DEMO-"+(i+1)});
+    const l=item({...window.journeyExample(i),lossReason:reason,person,company,status,reason,msg,source,stage:category(status,""),email:"exemplo"+(i+1)+"@example.invalid",ref:"DEMO-"+(i+1)});
     if(i>=6&&i<10){const s=assess(l);s.decision=s.result;s.note="Revisão fictícia de exemplo.";l.runs=[s];}
     data.push(l);
   }
@@ -116,7 +119,7 @@ function start(){
     <div class="prism-intro">Lead Intelligence AI · Demonstração</div>
     <h1 id="pergunta">O lead perdeu <em>o interesse?</em></h1>
     <p>Compare o motivo da perda com a conversa e veja o que ficou sem resposta. Use os dados fictícios ou importe um exemplo.</p>
-    <div class="prism-actions">${todo.length?btn("next","Auditar próximo lead","queue","btn primary"):btn("done","Ver revisões","check","btn primary")}${btn("imports","Importar leads","upload","btn")}</div>
+    <div class="prism-actions">${todo.length?btn("next","Auditar próximo lead","queue","btn primary"):btn("done","Ver revisões","check","btn primary")}${btn("journey","Auditar jornada","filter","btn")}${btn("imports","Importar leads","upload","btn")}</div>
    </section>`+
     `<div class="stats">${stats.map(([id,title,n,hint],i)=>`<button class="panel stat" data-act="${id}"><span class="bubble c${i}">${icon(sections[id][0],19)}</span><span>${title}</span><strong>${n}</strong><small>${hint}</small></button>`).join("")}</div>
      <div class="charts"><section class="panel chart"><div class="row"><h2>Leads por etapa</h2>${icon("filter")}</div><div class="bars">${bars.map(([title,n],i)=>`<div class="bar c${i%6}"><span>${esc(title)}</span><progress value="${n}" max="${data.length}" aria-label="${esc(title)}"></progress><b>${n}</b></div>`).join("")}</div></section>
@@ -158,7 +161,7 @@ function importPage(){
    <h2>Nova importação</h2><p>Use o exemplo ou escolha seu próprio arquivo fictício.</p>
    <div id="drop"><span class="bubble c0">${icon("upload",24)}</span><b>Arraste seu arquivo aqui</b><small>CSV ou XLSX · até 2 MB e 1.000 linhas</small>
    <input id="file" type="file" accept=".csv,.xlsx" aria-label="Arquivo de demonstração" hidden>${btn("file","Selecionar arquivo")}</div>
-   <p class="help">Inclua Nome, Empresa, E-mail, Status e Motivo de perda. Para testar a auditoria, adicione a coluna “Mensagem fictícia”. No Excel, usamos a primeira aba.</p>
+   <p class="help">Inclua Nome, Empresa, E-mail, Status e Motivo de perda. Para testar a auditoria, adicione a coluna “Mensagem fictícia”. O modelo CSV também inclui rastreamento, responsável e prazos para a auditoria da jornada. No Excel, usamos a primeira aba.</p>
    </section>
    <div><section class="panel pad template"><span class="bubble c1">${icon("file",21)}</span><h2>Planilha de exemplo</h2><p>Seis linhas para testar a classificação, com uma duplicata e um e-mail inválido.</p>
    ${btn("sample","Usar exemplo","spark","btn primary")}${btn("download","Baixar modelo CSV","download","link")}</section>
@@ -231,7 +234,13 @@ function openLead(l){if(!l)return;selection=l;version=0;render();}
 function render(){
  $("#toast").hidden=true;
  nav();
+ journey.unmount();
  if(active==="chats"){inbox.show();return;}
+ if(active==="journey"){
+   main.innerHTML=heading("Auditoria da jornada","Identifique gargalos, confira evidências e priorize as correções.")+'<div id="journey"></div>';
+   journey.mount(main.querySelector("#journey"));
+   main.focus({preventScroll:true});window.scrollTo(0,0);return;
+ }
  main.innerHTML=selection?detailPage():active==="overview"?start():active==="imports"?importPage():listPage();
  if($("#results"))listRows();
  main.focus({preventScroll:true});window.scrollTo(0,0);
@@ -250,7 +259,7 @@ function showMenu(on){
  else{$(".body").inert=false;}
 }
 function askReset(){
- dialog.innerHTML=`<h2 id="dialog-title">Restaurar os dados de exemplo?</h2><p>As importações, revisões e conversas simuladas nesta aba serão apagadas. A plataforma da equipe não será alterada.</p><div class="row end">${btn("stay","Cancelar")}${btn("restore","Restaurar","","btn primary")}</div>`;
+ dialog.innerHTML=`<h2 id="dialog-title">Restaurar os dados de exemplo?</h2><p>As importações, revisões, cenários, planos de ação e conversas simuladas nesta aba serão apagadas. A plataforma da equipe não será alterada.</p><div class="row end">${btn("stay","Cancelar")}${btn("restore","Restaurar","","btn primary")}</div>`;
  dialog.showModal();
 }
 document.addEventListener("click",e=>{
@@ -323,5 +332,5 @@ for(const event of ["dragover","dragleave","drop"]){
  });
 }
 matchMedia("(min-width:961px)").addEventListener("change",()=>showMenu(false));
-reset();go(location.hash==="#conversas"?"chats":"overview");
+reset();go(location.hash==="#jornada"?"journey":location.hash==="#conversas"?"chats":"overview");
 })();

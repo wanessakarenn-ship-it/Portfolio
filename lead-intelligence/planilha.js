@@ -8,24 +8,90 @@ window.PlanilhaDemo = (() => {
     person:["nome","name","nome completo","full name","lead name","contact name"],
     first:["first name","firstname","primeiro nome"], last:["last name","lastname","sobrenome"],
     company:["empresa","company","account name"], email:["email","e mail","email address"], phone:["telefone","celular","mobile","mobile phone","phone","telephone"],
-    status:["status","status do lead","lead status","leadstatus","lead status name"], phase:["fase","phase","stage","stage name","funnel stage"],
+    status:["status","status do lead","lead status","leadstatus","lead status name"], phase:["fase","phase","stage","stage name","lead phase","funnel stage"],
     reason:["motivo de perda","motivo da perda","motivo","loss reason","closed lost reason","motivo de desqualificacao","disqualification reason","reason description"],
     msg:["mensagem ficticia","mensagem de exemplo","historico ficticio"],
-    source:["origem","lead source","leadsource","source","origem do lead","campanha","campaign","campaign name"]
+    source:["lead source","leadsource","source","origem do lead"]
   };
-  const labels = {ref:"ID",person:"Nome",first:"Nome",last:"Sobrenome",company:"Empresa",email:"E-mail",phone:"Telefone",status:"Status",phase:"Fase",reason:"Motivo",msg:"Mensagem fictícia",source:"Origem"};
+  // As colunas opcionais só geram indicadores. Valores de rastreamento, datas
+  // e nomes de responsáveis ficam fora das linhas devolvidas pela prévia.
+  const optional = {
+    loss:["motivo de perda","motivo da perda","loss reason","closed lost reason"],
+    origin:["origem","canal de origem"], campaign:["campanha","campaign","campaign name","campanha bc"],
+    owner:["owner","owner id","owner name","lead owner","responsavel","vendedor","proprietario do lead","responsavel pelo lead"],
+    minutes:["first response minutes","first response time minutes","tempo de primeira resposta min","primeira resposta min","tempo de primeira resposta em minutos","primeira resposta em minutos"],
+    response:["first response at","first response date","primeira resposta","data da primeira resposta","data e hora da primeira resposta"],
+    created:["created date","createddate","data de criacao","data criacao"],
+    days:["days in stage","dias na etapa","dias na fase","dias no estagio"],
+    gclid:["gclid"],fbclid:["fbclid"],
+    utmSource:["utm source"],utmMedium:["utm medium"],utmCampaign:["utm campaign"],utmContent:["utm content"]
+  };
+  const labels = {ref:"ID",person:"Nome",first:"Nome",last:"Sobrenome",company:"Empresa",email:"E-mail",phone:"Telefone",status:"Status",phase:"Fase",reason:"Motivo",msg:"Mensagem fictícia",source:"Origem",
+    loss:"Motivo de perda",origin:"Origem",campaign:"Campanha",owner:"Responsável",minutes:"Primeira resposta (min)",response:"Data da primeira resposta",created:"Data de criação",days:"Dias na etapa",gclid:"GCLID",fbclid:"FBCLID",utmSource:"utm_source",utmMedium:"utm_medium",utmCampaign:"utm_campaign",utmContent:"utm_content"};
+  const channels = {
+    "Google Ads":["google ads","google adwords","adwords"], "Meta Ads":["meta ads","facebook ads","instagram ads","fb ads"],
+    Google:["google"],Meta:["meta","facebook","instagram","fb","ig"],LinkedIn:["linkedin","linkedin ads"],
+    WhatsApp:["whatsapp","whats app","wa"],"Indicação":["indicacao","referencia","referral"],
+    "Orgânico":["organico","organica","organic","seo","busca organica"],"E-mail":["email","e mail","email marketing"],
+    Site:["site","website","web","formulario","landing page"],Direto:["direct","direto","trafego direto"],
+    Exemplo:["exemplo ficticio"],Pesquisa:["pesquisa","search"],Evento:["evento","event"]
+  };
+  const knownChannel = value => typeof value==="string" &&
+    (Object.hasOwn(channels,value)||value==="Outros"||value==="Sem origem");
+  function channelName(source) {
+    const key=norm(source);
+    if(["","na","n a","null","none","sem origem","nao informado","not set"].includes(key)) return "Sem origem";
+    return Object.keys(channels).find(name=>channels[name].includes(key)) || "Outros";
+  }
+  const distance = v => /^\d{1,9}(?:[.,]\d{1,8})?$/.test(v) ? Number(v.replace(",",".")) : undefined;
+  function timestamp(value) {
+    // Uma data sem hora não comprova resposta à meia-noite. Rejeite também
+    // datas inexistentes que o Date.parse ajustaria para o mês seguinte.
+    const iso=value.match(/^(\d{4}-\d{2}-\d{2})[ T]([01]\d|2[0-3]):([0-5]\d)(?::[0-5]\d(?:[.,]\d+)?)?(Z|[+-]\d{2}:?\d{2})?$/);
+    if(!iso) return;
+    const day=Date.parse(iso[1]+"T00:00:00Z");
+    if(!Number.isFinite(day)||new Date(day).toISOString().slice(0,10)!==iso[1]) return;
+    const hasZone=Boolean(iso[4]);
+    const time=Date.parse(value.replace(" ","T").replace(",",".")+(hasZone?"":"Z"));
+    if(Number.isFinite(time)) return {time,hasZone};
+  }
+  function signals(fields,cell) {
+    const out={};
+    for(const key of ["source","email","phone","loss"]){
+      if(key in fields) out[(key==="loss"?"loss_reason":key)+"_observed"]=true;
+    }
+    if("origin" in fields||"utmSource" in fields) out.channel=channelName(cell("origin")||cell("utmSource"));
+    const utms=["utmSource","utmMedium","utmCampaign","utmContent"];
+    if(utms.every(k=>k in fields)) out.utm_complete=utms.every(k=>!!cell(k));
+    if("gclid" in fields||"fbclid" in fields) out.click_present=!!(cell("gclid")||cell("fbclid"));
+    if("owner" in fields) out.assigned=!["","sem responsavel","nao atribuido","unassigned","null","none","n a"].includes(norm(cell("owner")));
+    if("minutes" in fields||"response" in fields){
+      let minutes=distance(cell("minutes"));
+      if(minutes===undefined){
+        const start=timestamp(cell("created")),reply=timestamp(cell("response"));
+        if(start&&reply&&start.hasZone===reply.hasZone&&reply.time>=start.time) minutes=(reply.time-start.time)/60000;
+      }
+      if(minutes!==undefined) out.response_minutes=minutes;
+      else if(!cell("minutes")&&!cell("response")) out.response_pending=true;
+    }
+    const days=distance(cell("days"));
+    if(days!==undefined) out.days_in_stage=days;
+    return out;
+  }
   function mapped(row) {
     const fields = {};
     row.forEach((cell,col) => {
-      const title=norm(cell), key=Object.keys(defs).find(k=>defs[k].includes(title));
+      const title=norm(cell), alias=title.replace(/ c$/,"");
+      const key=Object.keys(defs).find(k=>defs[k].includes(title))||Object.keys(optional).find(k=>optional[k].includes(alias));
       if(key && fields[key]===undefined) fields[key]=col;
+      if(optional.loss.includes(title) && fields.loss===undefined) fields.loss=col;
     });
     return fields;
   }
   function header(matrix) {
     let index=-1,fields={},score=0;
     for (let i=0;i<Math.min(30,matrix.length);i++) {
-      const hit=mapped(matrix[i]), size=Object.keys(hit).length;
+      const hit=mapped(matrix[i]), size=Object.keys(hit).length-Number("loss" in hit);
       if (size>score) {score=size; index=i; fields=hit;}
     }
     return {index, fields,score};
@@ -139,7 +205,7 @@ window.PlanilhaDemo = (() => {
       if(/ganh|\bwon\b/.test(v))return "Ganho";
       if(/desqualific|disqualified/.test(v))return "Desqualificado";
       if(/mql|levantad|levantou|hand raised/.test(v))return "Levantada de mão";
-      if(/negocia|proposta|contrato|proposal|contract/.test(v))return "Negociação";
+      if(/negocia|negotiation|proposta|contrato|proposal|contract/.test(v))return "Negociação";
       if(/nutri|nurtur/.test(v))return "Nutrição";
       if(/conexao|contat|connect/.test(v))return "Em conexão";
       if(/pesquisa|novo|nova|new|research/.test(v))return "Pesquisa";
@@ -157,8 +223,13 @@ window.PlanilhaDemo = (() => {
     const rows=[];
     matrix.slice(index+1).forEach((line,n)=>{
       if(!line.some(v=>String(v??"").trim()))return;
-      const r={};
-      for(const k of Object.keys(defs))r[k]=String(line[fields[k]]??"").trim();
+      const r={},cell=k=>String(line[fields[k]]??"").trim();
+      for(const k of Object.keys(defs))r[k]=cell(k);
+      // "Origem" já é mostrada na ficha. Uma nova coluna "Canal de origem"
+      // pode conter texto livre e por isso só contribui com o grupo fixo.
+      if(!r.source&&norm(matrix[index][fields.origin])==="origem") r.source=cell("origin");
+      const showCampaign=!r.source&&["campanha","campaign","campaign name"].includes(norm(matrix[index][fields.campaign]));
+      if(showCampaign) r.source=cell("campaign");
       const errors=[],warnings=[];
       if(Object.entries(r).some(([key,val])=>val.length>(key==="msg"?2000:250)))errors.push("Campo muito longo");
       r.person=r.person||[r.first,r.last].filter(Boolean).join(" ")||r.company||r.ref||r.email||r.phone;
@@ -167,6 +238,11 @@ window.PlanilhaDemo = (() => {
       if(r.phone){r.phone=r.phone.replace(/\D/g,"");if(!/^\d{7,15}$/.test(r.phone))errors.push("Telefone inválido");}
       if(!r.phone&&!r.email)warnings.push("Sem telefone e e-mail");
       r.stage=category(r.status,r.phase);
+      r.journey_v1=signals(fields,cell);
+      // O motivo genérico continua na ficha, separado do campo de perda do CRM.
+      if("loss" in fields) r.lossReason=cell("loss");
+      // Compatibilidade com a ficha legada. Campanha sozinha não identifica o canal.
+      if(showCampaign) r.journey_v1.campaign_only=true;
       if(r.stage==="Revisão necessária")warnings.push("Status não reconhecido");
       const ids=keys(r);
       const duplicate=ids.some(k=>seen.has(k))?"Já está na base":ids.some(k=>batch.has(k))?"Repetido no arquivo":"";
@@ -191,5 +267,5 @@ window.PlanilhaDemo = (() => {
     }
     return preview(matrix,leads,file.name);
   }
-  return {read,norm,category};
+  return {read,norm,category,channelName,knownChannel};
 })();
