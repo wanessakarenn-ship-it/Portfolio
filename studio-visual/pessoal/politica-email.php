@@ -6,5 +6,5 @@ if (!defined('MOS_SPACE_CONTEXT')) { http_response_code(404); exit; }
 // A legacy owner with no verified address needs independent, time-limited approval.
 // The approval is a recipient restriction, never a credential or a login grant.
 const MOS_TRIAL_HOSTING = true;
-const MOS_OWNER_APPROVAL = '663eef4bcd2b2f34baa1204c30f3e41df380fe48da067fa1c3236873b9a75e6d';
-const MOS_APPROVAL_EXPIRY = 1798664400;
+const MOS_OWNER_APPROVAL = '';
+const MOS_APPROVAL_EXPIRY = 0;
