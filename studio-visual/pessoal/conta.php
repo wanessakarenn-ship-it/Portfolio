@@ -306,9 +306,10 @@ try {
         if($trial)$response['trial']=mosTrialInfo($user,$now);
         result($response);
     }
-    if(in_array($action,['trialSenderStatus','trialSenderTest','trialSenderEnable'],true)){
+    if(in_array($action,['trialSenderStatus','trialSenderTest','trialSenderEnable','trialSenderPreview'],true)){
         if($trial)fail('Acesso reservado à administração.',403);
         $_SESSION['last']=time();
+        if($action==='trialSenderPreview')mosPreviewConfirmation($home,$user['email'],$lock);
         mosManageSender($home,$action,$in,$lock);
     }
     if(in_array($action,['trialList','trialAccess'],true)){
