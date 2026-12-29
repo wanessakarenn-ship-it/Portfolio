@@ -125,6 +125,19 @@
     const prefix = 'cdl:leitura:';
     const saved = new Set();
     let type = 'Todos';
+    // O histórico desta aba mantém a busca fora da URL e dos links compartilhados.
+    function restoreFilters() {
+      const previous = history.state?.cdlBlog;
+      if (!search || !previous) return;
+      type = filters.some(b => b.dataset.filter === previous.topic) ? previous.topic : 'Todos';
+      search.value = typeof previous.query === 'string' ? previous.query.slice(0,100) : '';
+    }
+    function applyFilters() {
+      render();
+      try {
+        history.replaceState({...history.state, cdlBlog:{topic:type,query:search.value}}, '');
+      } catch { /* A busca continua funcionando sem acesso ao histórico. */ }
+    }
     const live = document.createElement('p');
     live.className = 'ed-toast';
     live.setAttribute('role', 'status');
@@ -188,8 +201,10 @@
       timer = setTimeout(() => text(live,''), 3000);
     }));
     if (search) {
-      search.addEventListener('input', render);
-      filters.forEach(btn => btn.onclick = () => { type = btn.dataset.filter; render(); });
+      restoreFilters();
+      window.addEventListener('popstate', () => { restoreFilters(); render(); });
+      search.addEventListener('input', applyFilters);
+      filters.forEach(btn => btn.onclick = () => { type = btn.dataset.filter; applyFilters(); });
       const views = all('[data-view]');
       const view = mode => {
         find('.ed-entries').classList.toggle('ed-listing', mode === 'lista');
@@ -204,12 +219,12 @@
       find('[data-show-saved]').onclick = () => {
         type = 'Salvos';
         search.value = '';
-        render();
+        applyFilters();
         find('#leituras').scrollIntoView({block:'start'});
         find('[data-filter="Salvos"]').focus({preventScroll:true});
       };
       find('[data-reset-search]').onclick = find('[data-clear]').onclick = () => {
-        type = 'Todos'; search.value = ''; render(); filters[0].focus();
+        type = 'Todos'; search.value = ''; applyFilters(); search.focus();
       };
     }
     window.addEventListener('pageshow', sync);
@@ -256,11 +271,25 @@
       };
     }
     find('[data-print]').onclick = () => window.print();
+    // Voltar à lista de origem só quando a entrada anterior é o próprio blog.
+    const back = find('.post-lead .back');
+    if (back) back.addEventListener('click', e => {
+      if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      const nav = window.navigation;
+      const prev = nav?.entries().find(entry => entry.index === nav.currentEntry.index - 1);
+      if (!prev?.url) return;
+      const from = new URL(prev.url);
+      if (from.origin === location.origin && from.pathname === '/blog/') {
+        e.preventDefault();
+        history.back();
+      }
+    });
     const size = find('[data-size]');
     size.onclick = () => {
       const large = find('.reading').classList.toggle('ed-large');
       pressed(size, large);
       size.title = large ? 'Restaurar tamanho do texto' : 'Aumentar texto';
+      size.setAttribute('aria-label',size.title);
     };
     const links = all('.ed-sidebar a');
     const sections = links.map(a => document.getElementById(a.hash.slice(1)));

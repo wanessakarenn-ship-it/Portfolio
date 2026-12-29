@@ -1,0 +1,49 @@
+/* Ajustes de toque e teclado restritos à demonstração pública. */
+.shell aside > button.mos-nav-toggle { display: none; }
+dialog.mos-request-box .mos-dismiss { min-width: 44px; min-height: 44px; }
+@media (max-width: 800px) {
+  .app header .search input[type="search"] { font-size: 16px; }
+  .app header button.menu, .app header button.theme, .app header button.avatar {
+    min-height: 44px;
+    width: 44px;
+  }
+  .app .body footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .shell aside > button.mos-nav-toggle {
+    gap: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+    padding-inline: 8px;
+    font-size: 13px;
+    color: var(--ivory);
+  }
+  .shell aside > .mos-nav-toggle::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg) translate(-2px, -2px);
+  }
+  .shell aside > .mos-nav-toggle[aria-expanded="true"]::after {
+    transform: rotate(225deg) translate(-2px, -2px);
+  }
+  .shell aside > .mos-nav-toggle[aria-expanded="false"] ~ :is(a, button[aria-pressed]) {
+    display: none;
+  }
+  .shell aside > a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .shell > main > h2:focus-visible {
+    outline: 2px solid var(--ivory);
+    outline-offset: 4px;
+    scroll-margin: 12px;
+  }
+}

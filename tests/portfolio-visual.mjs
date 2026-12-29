@@ -1,3 +1,4 @@
+import {checkUsability} from './usabilidade.mjs';
 import {checkConsent} from "./consent.mjs";
 import {chromium} from 'playwright';
 import {checkNotebook} from './caderno.mjs';
@@ -555,6 +556,7 @@ if(await leadLink.getAttribute('href')!=='https://example.test/' ||
    !await configured.locator('button[data-platform="cda"]').isDisabled()){
  errors.push('Project access: expected HTTPS link and disabled HTTP alternative');
 }
+await checkUsability(browser,base,ignoreHTTPSErrors);
 await checkLeadDemo(browser,base,ignoreHTTPSErrors);
 await checkDemo(browser,base,ignoreHTTPSErrors);
 await checkConsent(browser,base);

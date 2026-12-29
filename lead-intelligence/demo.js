@@ -53,10 +53,26 @@ const latest=l=>l.runs[0],closed=l=>!!latest(l)?.decision,pending=l=>l.stage!=="
 const draft=l=>["Negociação","Pesquisa","Em conexão","Nutrição","Levantada de mão","Qualificado perdido"].includes(l.stage);
 const waiting=()=>data.filter(pending),finished=()=>data.filter(closed),contacts=()=>data.filter(draft);
 const item=r=>({...r,id:++serial,runs:[]});
+// Rascunhos da revisão ficam nesta aba, separados por lead e fora do histórico.
+const reviewDrafts=new WeakMap();
 function assess(l) {
-  const msg=l.msg||"",reason=l.reason||"", match=msg&&reason&&msg.toLowerCase().includes(reason.toLowerCase());
-  return {result:!msg||!reason?"Não auditável":match?"Confirmado":"Inconclusivo",evidence:match?reason:"",
-    explanation:!msg?"Sem mensagem autorizada para conferir o motivo.":!reason?"O registro não informa o motivo a conferir.":match?"O motivo registrado aparece na mensagem. Confira o trecho destacado.":"O motivo não aparece literalmente na mensagem. Isso, por si só, não comprova divergência.",
+  const msg=l.msg||"",reason=l.reason||"";
+  // Uma parte de palavra ou uma negação explícita não confirma o motivo.
+  const text=msg.toLowerCase(), term=reason.toLowerCase();
+  let position=-1;
+  for(let i=term?text.indexOf(term):-1;i>=0;i=text.indexOf(term,i+1)){
+    const before=text[i-1]||"",after=text[i+term.length]||"";
+    if(/[\p{L}\p{N}]/u.test(before)||/[\p{L}\p{N}]/u.test(after))continue;
+    position=i;
+    break;
+  }
+  const match=position>=0;
+  const denied=match&&(
+    /\b(?:nao|nunca)(?: foi| era| e| houve| seria| foi por| foi pelo| foi pela| foi por causa de| considero| achei)?(?: o| a| por| pelo| pela)?$/.test(norm(text.slice(0,position).split(/[.!?;]/).pop())) ||
+    /^(?:nao|nunca)\b/.test(norm(text.slice(position+term.length).split(/[.!?;]/)[0]))
+  );
+  return {result:!msg||!reason?"Não auditável":match&&!denied?"Confirmado":"Inconclusivo",evidence:match?reason:"",position,
+    explanation:!msg?"Sem mensagem autorizada para conferir o motivo.":!reason?"O registro não informa o motivo a conferir.":denied?"A mensagem pode negar o motivo registrado. Confira o trecho e o contexto antes de decidir.":match?"O motivo registrado aparece na mensagem. Confira o trecho destacado.":"O motivo não aparece literalmente na mensagem. Isso, por si só, não comprova divergência.",
     decision:"",note:""};
 }
 const inbox=window.LeadInbox({main,esc,icon,face,dialog,toast,leads:()=>data,
@@ -179,16 +195,18 @@ function confirm(){
  toast(`Importação concluída. ${fresh.length} ${fresh.length===1?"novo registro":"novos registros"}. Duplicatas ignoradas: ${duplicate}. Linhas inválidas: ${error}.`);
 }
 function quote(l,a){
- const p=a?.evidence?l.msg.toLowerCase().indexOf(a.evidence.toLowerCase()):-1;
+ const p=a?.position??-1;
  if(p===-1)return esc(l.msg);
  return esc(l.msg.slice(0,p))+"<mark>"+esc(l.msg.slice(p,p+a.evidence.length))+"</mark>"+esc(l.msg.slice(p+a.evidence.length));
 }
 function auditResult(l,a){
  const reviewed=!!a.decision;
  const history=version>0, current=!reviewed&&!history;
- return `<div class="row"><h2>Resultado simulado</h2>${pill(a.result,a.evidence?"ok":"wait")}</div><p>${esc(a.explanation)}</p>
-   ${current?`<form id="review"><fieldset><legend>Decisão do auditor</legend><div class="choices">${decisions.map((d,i)=>`<label><input name="decision" type="radio" value="${i}" required>${d}</label>`).join("")}</div></fieldset>
-   <label for="notes">Observação <small>(opcional)</small></label><textarea id="notes" maxlength="1000" rows="3" placeholder="Registre a justificativa da revisão"></textarea>
+ const saved=reviewDrafts.get(l);
+ return `<div class="row"><h2 tabindex="-1">Resultado simulado</h2>${pill(a.result,a.result==="Confirmado"?"ok":"wait")}</div><p>${esc(a.explanation)}</p>
+   ${current?`<form id="review"><fieldset><legend>Decisão do auditor</legend><div class="choices">${decisions.map((d,i)=>`<label><input name="decision" type="radio" value="${i}" required${saved?.choice===String(i)?" checked":""}>${d}</label>`).join("")}</div></fieldset>
+   <label for="notes">Observação <small>(opcional)</small></label><textarea id="notes" maxlength="1000" rows="3" placeholder="Registre a justificativa da revisão">${esc(saved?.note)}</textarea>
+   <p id="review-draft" role="status"${saved?"":" hidden"}>Rascunho mantido nesta aba até recarregar. Salve para concluir a revisão.</p>
    <button type="submit" class="btn primary">${icon("check",17)}Salvar revisão</button></form>`:
    `<div class="decision"><small>${history?"REVISÃO ANTERIOR":"REVISÃO HUMANA"}</small><h3>${esc(a.decision||"Sem decisão registrada")}</h3>${a.note?`<p>${esc(a.note)}</p>`:""}</div>`}
    <div class="row end">${history?btn("latest","Voltar à análise atual","left","link"):btn("redo","Reprocessar","reset","link")}
@@ -203,7 +221,7 @@ function detailPage(){
    <h2>Dados do lead</h2><dl>${[["ID",l.ref],["E-mail",l.email],["Telefone",l.phone],["Motivo registrado",l.reason]].map(([k,v])=>`<dt>${k}</dt><dd>${esc(v||"Não informado")}</dd>`).join("")}</dl>
    <hr><div class="row"><h2>Histórico da conversa</h2>${btn("chatLead","Ver conversa","chats","link",l.id)}</div>${l.msg?`<blockquote>${quote(l,a)}</blockquote><small>Mensagem fictícia · Apenas para esta simulação</small>`:`<p>O arquivo não contém uma mensagem fictícia. A análise fica limitada aos campos importados.</p>`}
    </section>
-   ${l.runs.length?`<section class="panel pad"><h2>Histórico da auditoria</h2>${l.runs.map((r,i)=>`<button class="history ${i===version?"selected":""}" data-act="version" data-id="${i}"><b>Análise ${l.runs.length-i}${i===0?" · atual":""}</b><span>${r.decision?esc(r.decision):i===0?"Revisão pendente":"Sem decisão"}</span>${icon("trail",14)}</button>`).join("")}</section>`:""}
+   ${l.runs.length?`<section class="panel pad"><h2>Histórico da auditoria</h2>${l.runs.map((r,i)=>`<button class="history ${i===version?"selected":""}"${i===version?' aria-current="true"':""} data-act="version" data-id="${i}"><b>Análise ${l.runs.length-i}${i===0?" · atual":""}</b><span>${r.decision?esc(r.decision):i===0?"Revisão pendente":"Sem decisão"}</span>${icon("trail",14)}</button>`).join("")}</section>`:""}
  </div>
  <section class="panel pad decisionblock">${won?`<h2>Negócio ganho</h2><p>Leads ganhos ficam fora das filas de auditoria e contato.</p>`:a?auditResult(l,a):`<span class="bubble c1">${icon("spark",23)}</span><h2>Auditoria por evidências</h2><p>A simulação procura o motivo registrado no texto da conversa. Você confere a evidência e registra sua decisão.</p>
  ${btn("run","Simular auditoria","spark","btn primary")}`}
@@ -217,6 +235,12 @@ function render(){
  main.innerHTML=selection?detailPage():active==="overview"?start():active==="imports"?importPage():listPage();
  if($("#results"))listRows();
  main.focus({preventScroll:true});window.scrollTo(0,0);
+}
+function renderAnalysis(){
+ render();
+ const title=$(".decisionblock h2");
+ title?.focus({preventScroll:true});
+ if(matchMedia("(max-width:820px)").matches)$(".decisionblock")?.scrollIntoView({block:"start"});
 }
 function go(view){active=view;query="";page=0;selection=null;version=0;render();}
 function showMenu(on){
@@ -255,11 +279,10 @@ document.addEventListener("click",e=>{
    case "list":selection=null;render();break;
    case "run":case "redo":
      if(selection && selection.stage!=="Ganho" && !version && (act==="redo"||!selection.runs.length)){
-       selection.runs.unshift(assess(selection));active="audit";query="";page=0;render();
+       selection.runs.unshift(assess(selection));active="audit";query="";page=0;renderAnalysis();
        if(act==="redo")toast("Nova análise criada. O lead voltou para a fila de revisão.");
-       if(matchMedia("(max-width:820px)").matches)$(".decisionblock").scrollIntoView({block:"start"});
      }break;
-   case "version":case "latest":version=Number(id||0);render();break;
+   case "version":case "latest":version=Number(id||0);renderAnalysis();break;
    case "prevPage":case "nextPage":page+=act==="nextPage"?1:-1;render();break;
  }
 });
@@ -270,10 +293,19 @@ document.addEventListener("submit",e=>{
  const value=new FormData(e.target).get("decision");
  if(value===null||!decisions[Number(value)])return;
  const run=latest(selection);run.decision=decisions[Number(value)];run.note=$("#notes").value.trim();
- active="done";page=0;query="";render();toast("Revisão salva. Lead movido para Revisados.");
+ reviewDrafts.delete(selection);
+ active="done";page=0;query="";renderAnalysis();toast("Revisão salva. Lead movido para Revisados.");
 });
 document.addEventListener("change",e=>{if(e.target.id==="file")load(e.target.files[0]);});
-document.addEventListener("input",e=>{if(e.target.id==="q"){query=e.target.value;page=0;listRows();}});
+document.addEventListener("input",e=>{
+ if(e.target.id==="q"){query=e.target.value;page=0;listRows();return;}
+ const form=e.target.closest("#review");
+ if(!form||!selection||version||closed(selection))return;
+ const choice=new FormData(form).get("decision"),note=$("#notes").value;
+ if(choice!==null||note)reviewDrafts.set(selection,{choice,note});
+ else reviewDrafts.delete(selection);
+ $("#review-draft").hidden=!reviewDrafts.has(selection);
+});
 document.addEventListener("keydown",e=>{
  if(e.key==="Tab" && document.body.classList.contains("open") && !dialog.open){
    const focusable=[...$("#side").querySelectorAll("a[href], button:not([disabled])")].filter(el=>el.getClientRects().length);
