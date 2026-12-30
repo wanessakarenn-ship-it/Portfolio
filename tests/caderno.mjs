@@ -91,7 +91,12 @@ export async function checkNotebook(page, base) {
         break;
       case 'custos':
         for(const amount of ['20,00','40,00','200,00','120,00']) await answer(amount);
-        await fill(2,0); await answer('sem base para calcular');
+        // R$ 0,30 / 3 e R$ 0,10 / 1 devem empatar, mesmo com divisão inexata em ponto flutuante.
+        await fill(0,'0.30'); await fill(2,3); await fill(3,'0.10'); await fill(5,1);
+        await answer('Mesmo custo por oportunidade');
+        await fill(0,'0.29'); await answer('Menor custo por oportunidade na campanha A');
+        await fill(0,'0.31'); await answer('Menor custo por oportunidade na campanha B');
+        await fill(2,0); await answer('Comparação parcial'); await answer('sem base para calcular');
         await fill(5,35); await answer('Confira as oportunidades');
         await fill(5,''); assert.ok(await article.locator('[data-copy]').isDisabled());
         await fill(5,'2.5'); await answer('Revise os valores');

@@ -16,12 +16,17 @@ export async function checkUsability(browser, base, ignoreHTTPSErrors = false) {
     await go('blog/');
     await click('[data-filter="Código"]');
     await page.fill('input[type="search"]', 'bdd');
-    for (const viaLink of [false, true]) {
+    for (const via of ['history', 'link', 'sections']) {
       await click('[data-entry]:visible a.ed-btn');
       await click('[data-size]');
       assert.equal(await one('[data-size]').getAttribute('aria-label'), 'Restaurar tamanho do texto');
-      if (viaLink) await click('.post-lead .back');
-      else await page.goBack();
+      if (via === 'sections') {
+        await click('.ed-sidebar a[href="#inicio-do-texto"]');
+        await click('.ed-sidebar a[href="#pratica"]');
+        await page.waitForURL('**/blog/bdd-e-tdd-na-pratica/#pratica');
+      }
+      if (via === 'history') await page.goBack();
+      else await click('.post-lead .back');
       await page.waitForURL('**/blog/');
       await one('[data-entry]:visible').waitFor();
       assert.equal(await one('[data-filter][aria-pressed=true]').getAttribute('data-filter'), 'Código');
