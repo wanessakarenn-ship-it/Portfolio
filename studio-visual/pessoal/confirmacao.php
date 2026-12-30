@@ -157,6 +157,12 @@ function mosManageSender(string $root, string $action, array $in, $lock): void {
     $siteMail = MOS_TRIAL_HOSTING && !mosGmailActive($root);
     $state = ['active'=>mosMailActive($root), 'from'=>$siteMail ? MOS_SITE_FROM : MOS_MAIL_FROM,
               'required'=>mosMailRequired($root)];
-    if ($siteMail) $state['hosting'] = true;
+    if ($siteMail) {
+        $state['hosting'] = true;
+        if (function_exists('mosHostingTransport')) {
+            $state['deliveryTransport'] = mosHostingTransport($root, false);
+            $state['previewTransport'] = mosHostingTransport($root, true);
+        }
+    }
     result($state);
 }
