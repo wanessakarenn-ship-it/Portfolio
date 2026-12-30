@@ -39,10 +39,71 @@ function mosSiteDeliver(string $email, string $code, bool $recovery, ?string $ro
     mosHostingMail($root, $email, $subject, $body);
 }
 
+// An owner-managed preview never writes the live transport or a manually provisioned file.
+// The status check reads only file metadata. Authentication happens during an explicit preview.
+const MOS_PREVIEW_BOX = '/hostinger-smtp-preview.enc';
+const MOS_PREVIEW_KEY = '/hostinger-smtp-preview.key';
+const MOS_PREVIEW_CONTEXT = 'marketing-os:preview:v1:'.MOS_SITE_FROM;
+
+function mosPreviewSetup(string $root): ?string {
+    if (!MOS_TRIAL_HOSTING || mosGmailActive($root) || !function_exists('openssl_encrypt')
+        || !function_exists('openssl_decrypt') || !function_exists('curl_init')
+        || !function_exists('curl_version') || !in_array('smtps', curl_version()['protocols'], true)
+        || mosHostingTransport($root, false) !== 'local') return null;
+    $legacy = $root.'/hostinger-smtp-preview.secret';
+    if (is_link($legacy) || file_exists($legacy)) return null;
+    $mode = mosHostingTransport($root, true);
+    if ($mode === 'local') return 'available';
+    return $mode === 'smtp-preview' ? 'configured' : null;
+}
+
+function mosPreviewKey(string $root, bool $create): string {
+    $file = $root.MOS_PREVIEW_KEY;
+    if (is_link($file)) throw new RuntimeException('preview');
+    if (!file_exists($file) && $create) persist($file, ['key'=>ticket()]);
+    mosCheckSmtpFile($root, @stat($file));
+    $key = loadFile($file)['key'] ?? null;
+    if (!is_string($key) || !preg_match('/^[0-9a-f]{64}$/D', $key)) throw new RuntimeException('preview');
+    return hex2bin($key);
+}
+
+function mosValidPreviewPassword(#[\SensitiveParameter] string $value): bool {
+    return preg_match('/^.{8,512}$/usD', $value) === 1 && !preg_match('/^\s|\s$|\p{Cc}/uD', $value);
+}
+
+// Called only with the owner session, CSRF check, 0077 umask and exclusive root lock.
+function mosSavePreview(string $root, #[\SensitiveParameter] array $in): void {
+    $setup = mosPreviewSetup($root);
+    if (!$setup || $setup !== ($in['expectedSetup'] ?? null))
+        fail('A configuração mudou. Atualize o status da prévia.', 409);
+    $password = getString($in, 'previewPassword', 2048);
+    if (!mosValidPreviewPassword($password)) fail('Confira a senha de aplicativo da Hostinger.');
+    $key = mosPreviewKey($root, $setup === 'available');
+    $iv = random_bytes(12);
+    $encrypted = openssl_encrypt($password, 'aes-256-gcm', $key, OPENSSL_RAW_DATA, $iv, $tag, MOS_PREVIEW_CONTEXT);
+    if ($encrypted === false || strlen($tag) !== 16) throw new RuntimeException('preview');
+    persist($root.MOS_PREVIEW_BOX, ['box'=>base64_encode($iv.$tag.$encrypted)]);
+    clearstatcache();
+    if (mosPreviewSetup($root) !== 'configured') throw new RuntimeException('preview');
+}
+
+function mosOpenPreview(string $root, #[\SensitiveParameter] string $raw): string {
+    $box = json_decode($raw, true, 4, JSON_THROW_ON_ERROR);
+    $data = base64_decode($box['box'] ?? '', true);
+    if ($data === false || strlen($data) < 36) throw new RuntimeException('preview');
+    $password = openssl_decrypt(substr($data,28), 'aes-256-gcm', mosPreviewKey($root, false),
+        OPENSSL_RAW_DATA, substr($data,0,12), substr($data,12,16), MOS_PREVIEW_CONTEXT);
+    if ($password === false || !mosValidPreviewPassword($password)) throw new RuntimeException('preview');
+    return $password;
+}
+
 // The authenticated owner is the only recipient. No trial, code or recovery record is created.
-function mosPreviewConfirmation(string $root, string $ownerEmail, $lock): void {
+function mosPreviewConfirmation(string $root, string $ownerEmail, $lock, ?string $expected = null): void {
     if (!MOS_TRIAL_HOSTING || mosGmailActive($root))
         fail('A prévia requer o envio pela hospedagem.', 409);
+    if ($expected !== null && (!in_array($expected, ['local','smtp-preview'], true)
+        || $expected !== mosHostingTransport($root, true)))
+        fail('A configuração mudou. Atualize o status antes de enviar.', 409);
     $file = $root.'/sender-preview-times.json';
     $now = time();
     $day = array_values(array_filter(loadFile($file), static fn($at) => $at > $now - 86400));
@@ -62,7 +123,7 @@ function mosPreviewConfirmation(string $root, string $ownerEmail, $lock): void {
           . "Exemplo da mensagem de cadastro\r\n".MOS_CONFIRM_INTRO
           . "\r\n\r\n[Código ilustrativo, sem validade]\r\n\r\nCreative Digital Lab\r\n";
     try {
-        $transport = mosHostingMail($root, $ownerEmail, MOS_CONFIRM_SUBJECT.' (teste)', $body, true);
+        $transport = mosHostingMail($root, $ownerEmail, MOS_CONFIRM_SUBJECT.' (teste)', $body, true, $expected);
     } catch (Throwable) {
         fail('A hospedagem não confirmou o envio. Confira sua caixa antes de tentar novamente.', 503);
     }
@@ -77,6 +138,12 @@ function mosHostingSmtpFile(string $root, bool $preview): ?string {
     if ($preview) {
         $candidate = $root.'/hostinger-smtp-preview.secret';
         if (is_link($candidate) || file_exists($candidate)) $file = $candidate;
+        $box = $root.MOS_PREVIEW_BOX;
+        if (is_link($box) || file_exists($box)) {
+            if ($file === $candidate || is_link($root.MOS_PREVIEW_KEY)) throw new RuntimeException('preview');
+            mosCheckSmtpFile($root, @stat($root.MOS_PREVIEW_KEY));
+            $file = $box;
+        }
     }
     if (is_link($file)) throw new RuntimeException('transport');
     if (!file_exists($file)) return null;
@@ -97,7 +164,7 @@ function mosHostingTransport(string $root, bool $preview): string {
         $file = mosHostingSmtpFile($root, $preview);
         if ($file === null) return function_exists('mail') ? 'local' : 'unavailable';
         mosCheckSmtpFile($root, @stat($file));
-        return $file === $root.'/hostinger-smtp-preview.secret' ? 'smtp-preview' : 'smtp';
+        return $file === $root.'/hostinger-smtp.secret' ? 'smtp' : 'smtp-preview';
     } catch (Throwable) {
         return 'unavailable';
     }
@@ -116,6 +183,7 @@ function mosHostingSmtpPassword(string $root, bool $preview): ?string {
     } finally {
         fclose($stream);
     }
+    if ($file === $root.MOS_PREVIEW_BOX) return mosOpenPreview($root, $raw);
     $password = rtrim($raw, "\r\n");
     if (trim($password) === '' || preg_match('/[\x00\r\n]/', $password)) {
         throw new RuntimeException('transport');
@@ -156,7 +224,7 @@ function mosHostingerDeliver(#[\SensitiveParameter] string $password, string $to
     }
 }
 
-function mosHostingMail(string $root, string $email, string $subject, string $body, bool $preview = false): string {
+function mosHostingMail(string $root, string $email, string $subject, string $body, bool $preview = false, ?string $expected = null): string {
     if (!filter_var($email, FILTER_VALIDATE_EMAIL) || preg_match('/[\x00-\x20\x7f<>,;:]/', $email)
         || preg_match('/[\x00\r\n]/', $subject)) {
         throw new RuntimeException('delivery');
@@ -169,7 +237,9 @@ function mosHostingMail(string $root, string $email, string $subject, string $bo
         'Auto-Submitted' => 'auto-generated',
     ];
     $encoded = chunk_split(base64_encode($body), 76, "\r\n");
+    if ($expected !== null && $expected !== mosHostingTransport($root, $preview)) throw new RuntimeException('preview');
     $password = mosHostingSmtpPassword($root, $preview);
+    if ($expected !== null && (($expected === 'local') !== ($password === null))) throw new RuntimeException('preview');
     if ($password !== null) {
         $headers['To'] = '<'.$email.'>';
         $headers['Subject'] = $subject;

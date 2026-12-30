@@ -162,6 +162,10 @@ function mosManageSender(string $root, string $action, array $in, $lock): void {
         if (function_exists('mosHostingTransport')) {
             $state['deliveryTransport'] = mosHostingTransport($root, false);
             $state['previewTransport'] = mosHostingTransport($root, true);
+            if (function_exists('mosPreviewSetup')) {
+                $setup = mosPreviewSetup($root);
+                if ($setup !== null) $state['previewSetup'] = $setup;
+            }
         }
     }
     result($state);
