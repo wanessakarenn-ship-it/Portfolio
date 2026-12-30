@@ -306,10 +306,18 @@ try {
         if($trial)$response['trial']=mosTrialInfo($user,$now);
         result($response);
     }
-    if(in_array($action,['trialSenderStatus','trialSenderTest','trialSenderEnable','trialSenderPreview'],true)){
+    if(in_array($action,['trialSenderStatus','trialSenderTest','trialSenderEnable','trialSenderPreview','trialPreviewSetup'],true)){
         if($trial)fail('Acesso reservado à administração.',403);
         $_SESSION['last']=time();
-        if($action==='trialSenderPreview')mosPreviewConfirmation($home,$user['email'],$lock);
+        if ($action==='trialPreviewSetup') {
+            if (!function_exists('mosSavePreview')) fail('Atualize o painel e tente novamente.', 409);
+            mosSavePreview($home, $in);
+            $action='trialSenderStatus';
+        }
+        if ($action==='trialSenderPreview') {
+            $expected=array_key_exists('expectedTransport',$in) ? getString($in,'expectedTransport',24) : null;
+            mosPreviewConfirmation($home, $user['email'], $lock, $expected);
+        }
         mosManageSender($home,$action,$in,$lock);
     }
     if(in_array($action,['trialList','trialAccess'],true)){
