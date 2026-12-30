@@ -271,17 +271,21 @@
       };
     }
     find('[data-print]').onclick = () => window.print();
-    // Voltar à lista de origem só quando a entrada anterior é o próprio blog.
+    // Ignore apenas os saltos no próprio artigo para voltar à lista de origem com os filtros.
     const back = find('.post-lead .back');
     if (back) back.addEventListener('click', e => {
       if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       const nav = window.navigation;
-      const prev = nav?.entries().find(entry => entry.index === nav.currentEntry.index - 1);
+      if (!nav?.currentEntry) return;
+      const entries = nav.entries();
+      let index = nav.currentEntry.index - 1;
+      while (entries[index]?.sameDocument) index--;
+      const prev = entries[index];
       if (!prev?.url) return;
       const from = new URL(prev.url);
       if (from.origin === location.origin && from.pathname === '/blog/') {
         e.preventDefault();
-        history.back();
+        history.go(index - nav.currentEntry.index);
       }
     });
     const size = find('[data-size]');

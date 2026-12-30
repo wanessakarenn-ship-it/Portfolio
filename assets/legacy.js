@@ -62,7 +62,7 @@
     const target = new URL(pages[key], location.origin);
     // Após o redirecionamento de uma ficha antiga, abra a atividade correspondente.
     if (location.pathname.startsWith('/experiencia/')) {
-      if (target.pathname !== location.pathname.replace(/index\.html$/, '/') || !target.hash || location.hash === target.hash) return;
+      if (target.pathname !== location.pathname.replace(/\/index\.html$/, '/') || !target.hash || location.hash === target.hash) return;
       const section = document.getElementById(target.hash.slice(1));
       if (!section) return;
       const panel = section.closest('details');

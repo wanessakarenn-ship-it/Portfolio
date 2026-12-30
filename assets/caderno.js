@@ -66,8 +66,11 @@
       if (oa > la || ob > lb) return ['Confira as oportunidades', 'Neste exercício a quantidade de oportunidades não pode ultrapassar a de leads.', false];
       const cost = (total,count) => count ? currency.format(total/count) : 'sem base para calcular';
       const row = (name,investment,leads,opps) => 'Campanha ' + name + ' · Por lead, ' + cost(investment,leads) + '. Por oportunidade, ' + cost(investment,opps) + '.';
-      const title = !oa || !ob ? 'Comparação parcial' : a/oa === b/ob ? 'Mesmo custo por oportunidade' :
-        'Menor custo por oportunidade na campanha ' + (a/oa < b/ob ? 'A' : 'B');
+      // Compare em centavos sem dividir. Com os limites do formulário, os produtos podem ultrapassar Number.MAX_SAFE_INTEGER.
+      const cents = amount => BigInt(Math.round(amount * 100));
+      const difference = cents(a) * BigInt(ob) - cents(b) * BigInt(oa);
+      const title = !oa || !ob ? 'Comparação parcial' : difference === 0n ? 'Mesmo custo por oportunidade' :
+        'Menor custo por oportunidade na campanha ' + (difference < 0n ? 'A' : 'B');
       return [title, [row('A',a,la,oa),row('B',b,lb,ob),'Para avaliar rentabilidade, confira vendas, margem e custos de atendimento.'].join('\n')];
     },
     duplicata(next) {

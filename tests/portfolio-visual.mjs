@@ -458,8 +458,10 @@ for (const width of [390,1440]) {
   if (!(await button.evaluate(b=>b===document.activeElement))) fail('Gallery focus');
  }
  await visit('/experiencia/');
- await reader.goto(new URL('/experiencia/?origem=teste#bc-area-3',base).href);
- if (!reader.url().endsWith('/experiencia/?origem=teste#growth-5') || !await select('details[open] #growth-5').isVisible()) fail('Experience deep link');
+ for (const path of ['/experiencia/', '/experiencia/index.html']) {
+  await reader.goto(new URL(path+'?origem=teste#bc-area-3',base).href);
+  if (!reader.url().endsWith(path+'?origem=teste#growth-5') || !await select('details[open] #growth-5').isVisible()) fail('Experience deep link '+path);
+ }
  await visit('/servicos/#automacoes');
  if (!await select('#automacoes .service-copy').isVisible()) fail('Direct service link');
  if (!await select('#automacoes [data-practice]').getAttribute('href').then(t=>t.endsWith('/#pratica'))) fail('Integration shortcut');
