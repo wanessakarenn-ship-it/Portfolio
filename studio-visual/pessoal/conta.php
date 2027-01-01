@@ -189,7 +189,7 @@ try {
     if($action==='state' && mosMailRequired($home)) $anonymous['verifyEmail']=true;
     if($action==='state' && !isset($_COOKIE[$cookie]))result($anonymous);
     $auth=in_array($action,['activate','login','reset','register','trialCode','recoveryCode','resetByEmail'],true);
-    if(!$auth && !isset($_COOKIE[$cookie])) fail('Entre na sua conta.',401);
+    if(!$auth && $action!=='cdlEnter' && !isset($_COOKIE[$cookie])) fail('Entre na sua conta.',401);
     ini_set('session.use_strict_mode','1');
     ini_set('session.use_only_cookies','1');
     ini_set('session.use_trans_sid','0');
@@ -268,6 +268,12 @@ try {
         snapshot($user,$dir.'/space.json');
     }
 
+    // Local sessions stay independent of the members database until explicitly linked.
+    if($action==='cdlLink'||$action==='cdlEnter'||isset($_SESSION['cdl'])){
+        require_once __DIR__.'/cdl-link.php';
+        if($action==='cdlEnter') mosCdlEnter($home,$user,$in);
+    }
+
     // Only the server session selects a private workspace, including for images, forms and OAuth.
     $trial=isset($_SESSION['trial']);
     if($trial){
@@ -286,12 +292,16 @@ try {
         if($action==='state')result($anonymous);
         fail('Sessão encerrada. Entre novamente.',401);
     }
-    if(mosTrialExpired($user)){
+    $expired=mosTrialExpired($user);
+    if($expired || (isset($_SESSION['cdl']) && !mosCdlAttached($user))){
         $_SESSION=[];
         session_destroy();
         setcookie($cookie,'',['expires'=>time()-86400,'path'=>$cookiePath,'secure'=>!$dev,'httponly'=>true,'samesite'=>'Strict']);
-        mosExpiryResponse($action==='state');
+        if($expired)mosExpiryResponse($action==='state');
+        if($action==='state')result($anonymous);
+        fail('Sessão encerrada. Entre novamente.',401);
     }
+    if($action==='cdlLink')mosCdlLink($user,$in);
     if($action==='state'){$_SESSION['last']=time();snapshot($user,$file);}
     if(!hash_equals($_SESSION['csrf'],getString($in,'csrf',128))) fail('A sessão mudou. Atualize a página.',403);
     if($action==='logout'){
@@ -391,6 +401,9 @@ try {
         result(['ok'=>true]);
     }
     fail('Operação desconhecida.',404);
+} catch (CdlError $e) {
+    if($e->getCode()>=400 && $e->getCode()<500)fail($e->getMessage(),$e->getCode());
+    fail('A Área de membros está indisponível. Tente novamente em instantes.',503);
 } catch (Throwable $e) {
     result(['error'=>'A área pessoal está indisponível. Tente novamente em instantes.'],503);
 }
