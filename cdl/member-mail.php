@@ -32,8 +32,9 @@ function cdl_member_check_dir(string $dir): void {
 }
 
 // Only an absent opt-in file permits the original sendmail path.
-function cdl_member_credential(string $dir): ?string {
-    $file = $dir.'/members-smtp.secret';
+function cdl_member_credential(string $dir, bool $prepared = false): ?string {
+    if ($prepared && PHP_SAPI !== 'cli') throw new RuntimeException('private');
+    $file = $dir.($prepared ? '/members-smtp.preparar' : '/members-smtp.secret');
     clearstatcache(true, $file);
     if (is_link($file)) throw new RuntimeException('credential');
     if (!file_exists($file)) return null;
@@ -63,7 +64,16 @@ function cdl_member_submit(#[\SensitiveParameter] string $password, string $to =
     if (!$curl) return false;
     $stream = null;
     try {
+        $authenticated = false;
+        $offersAuth = false;
         $options = [
+            // Keep only the authentication outcome. A public NOOP may also return 250.
+            CURLOPT_HEADERFUNCTION => static function ($handle, string $line) use (&$authenticated, &$offersAuth): int {
+                if (preg_match('/^250[- ]AUTH[ =]/i', $line)) $offersAuth = true;
+                if (!$offersAuth && str_starts_with($line, '250 ')) return 0;
+                if (str_starts_with($line, '235 ')) $authenticated = true;
+                return strlen($line);
+            },
             CURLOPT_USERNAME => CDL_MEMBER_FROM, CURLOPT_PASSWORD => $password,
             CURLOPT_SSL_VERIFYPEER => true, CURLOPT_SSL_VERIFYHOST => 2,
             CURLOPT_FOLLOWLOCATION => false, CURLOPT_PROXY => '', CURLOPT_RETURNTRANSFER => true,
@@ -83,7 +93,7 @@ function cdl_member_submit(#[\SensitiveParameter] string $password, string $to =
         if (!curl_setopt_array($curl, $options)) return false;
         $ok = curl_exec($curl) !== false;
         $code = curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
-        if ($ok && $code === 250) return true;
+        if ($ok && $authenticated && $code === 250) return true;
         if ($code >= 400 && $code < 600) return false;
         return curl_getinfo($curl, CURLINFO_SIZE_UPLOAD_T) > 0 ? null : false;
     } finally {
@@ -92,14 +102,14 @@ function cdl_member_submit(#[\SensitiveParameter] string $password, string $to =
     }
 }
 
-function cdl_member_delivery(string $to, string $subject, #[\SensitiveParameter] string $html): ?bool {
+function cdl_member_delivery(string $to, string $subject, #[\SensitiveParameter] string $html, bool $smtpOnly = false): ?bool {
     if (!filter_var($to, FILTER_VALIDATE_EMAIL) || preg_match('/[\x00-\x20\x7f<>,;:]/', $to)
         || preg_match('/[\x00\r\n]/', $subject)) return false;
-    if (cdl_stage()) return send_cdl($to, $subject, $html);
+    if (cdl_stage()) return !$smtpOnly && send_cdl($to, $subject, $html);
     if (config('mode') !== 'live' || config('mail') !== true) return false;
     try {
         $password = cdl_member_credential(cdl_member_private_dir());
-        if ($password === null) return send_cdl($to, $subject, $html);
+        if ($password === null) return !$smtpOnly && send_cdl($to, $subject, $html);
         $id = bin2hex(random_bytes(16));
         $mime = implode("\r\n", [
             'From: Creative Digital Lab <'.CDL_MEMBER_FROM.'>', 'To: <'.$to.'>',
