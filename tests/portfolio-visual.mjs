@@ -35,7 +35,7 @@ for(const width of widths){
  page.on('requestfailed',r=>{
    const reason=r.failure().errorText;
    if(redirectImages.has(r)&&reason==='net::ERR_ABORTED')cancelledOnRedirect.push(r.url());
-   else faults.push(r.url()+' '+reason);
+   else faults.push(r.url()+' '+reason+' (document: '+(r.headers().referer||page.url())+')');
  });
  page.on('response',r=>{if(r.status()>=400)faults.push(r.url()+' '+r.status());});
  await page.addInitScript(()=>{
@@ -135,9 +135,12 @@ for(const width of widths){
      const res=await page.goto(new URL(route,base).href,{waitUntil:'load'});
      if(!res?.ok())errors.push(width+'px: '+route+' HTTP '+res?.status());
    }
+   // Let the browser finish its own visible covers before forcing offscreen images.
+   // Changing loading while the first request is in flight can cancel that request.
+   if(route.startsWith('/blog/'))await page.waitForLoadState('networkidle');
    await page.evaluate(async()=>{
      await document.fonts.ready;
-     await Promise.all([...document.images].map(i=>{i.loading='eager';return i.decode().catch(()=>{});}));
+     await Promise.all([...document.images].map(i=>{if(!i.complete)i.loading='eager';return i.decode().catch(()=>{});}));
    });
    const result=await page.evaluate(()=>{
      const all=s=>[...document.querySelectorAll(s)];
@@ -359,10 +362,11 @@ for(const width of widths){
  // Decode failures and non-2xx responses must still fail the suite.
  async function finishNavigation(url) {
    await page.waitForURL(url);
+   await page.waitForLoadState('networkidle');
    await page.evaluate(async () => {
      await document.fonts.ready;
      await Promise.all(Array.from(document.images, image => {
-       image.loading = 'eager';
+       if(!image.complete)image.loading = 'eager';
        return image.decode().catch(() => { throw new Error('Cannot decode ' + image.currentSrc); });
      }));
    });
