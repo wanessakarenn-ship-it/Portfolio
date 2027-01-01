@@ -25,7 +25,7 @@ function cdl_mail_action(string $email,string $type,?int $org=null,?string $proj
     $response=['message'=>'Se o endereço puder receber esta solicitação, o link chegará por e-mail. Verifique também a pasta de spam.'];
     $exists=cdl_one('SELECT id FROM cdl_members WHERE email=?',[$email]);
     if(($type==='create'&&$exists)||($type==='reset'&&!$exists))return $response;
-    if(cdl_one('SELECT id FROM cdl_challenges WHERE email=? AND purpose=? AND org_id <=> ? AND project <=> ? AND created_at>DATE_SUB(NOW(),INTERVAL 60 SECOND) AND consumed_at IS NULL',[$email,$type,$org,$project]))return $response;
+    require_once __DIR__.'/member-mail.php';
     $code=bin2hex(random_bytes(32));
     $subject=['create'=>'Complete seu cadastro','reset'=>'Redefina sua senha','invite'=>'Convite para um projeto'][$type];
     $hint=['create'=>'Confirme seu e-mail e crie uma senha. Seus testes e preferências de comunicação continuarão como estão.',
@@ -33,10 +33,22 @@ function cdl_mail_action(string $email,string $type,?int $org=null,?string $proj
       'invite'=>'Acesse a área de membros com o e-mail que recebeu este convite. A autorização final permanece no projeto.'][$type];
     $url=html_escape(config('base_url').'/membros/#'.$type.'='.$code);
     $html='<!doctype html><html lang="pt-BR"><meta name="viewport" content="width=device-width"><body style="background:#100e17;color:#ede7df;font:16px/1.6 Arial;padding:6%"><div style="max-width:550px;margin:auto"><p style="color:#d9b999">CREATIVE DIGITAL LAB</p><h1 style="font:35px Georgia">'.$subject.'</h1><p>'.$hint.'</p><p style="margin:32px 0"><a href="'.$url.'" style="display:inline-block;border-radius:22px;padding:13px 20px;color:#100e17;background:#ede7df;text-decoration:none">'.$subject.'</a></p><p>Este link vale por 30 minutos e só pode ser usado uma vez. Se você não fez o pedido, ignore esta mensagem.</p></div></body></html>';
-    cdl_q('INSERT INTO cdl_challenges(digest,email,purpose,org_id,project,expires_at) VALUES(?,?,?,?,?,DATE_ADD(NOW(),INTERVAL 30 MINUTE))',[hash('sha256',$code),$email,$type,$org,$project]);
-    $id=db()->lastInsertId();
-    if(!send_cdl($email,$subject,$html)){
-        cdl_q('DELETE FROM cdl_challenges WHERE id=?',[$id]);issue('Não foi possível processar o e-mail. Tente novamente mais tarde.',503);
+    // Serialize the cooldown check and reservation. Never hold a SQL lock during delivery.
+    [$id]=cdl_in_tx(function()use($email,$type,$org,$project,$code):array{
+        $key=hash_hmac('sha256','mail-reserve|'.$email,config('secret'));
+        cdl_q('INSERT INTO cdl_limits(bucket,hits,expires_at) VALUES(?,1,DATE_ADD(NOW(),INTERVAL 2 MINUTE))
+               ON DUPLICATE KEY UPDATE expires_at=VALUES(expires_at)',[$key]);
+        if(cdl_one('SELECT id FROM cdl_challenges WHERE email=? AND purpose=? AND org_id <=> ? AND project <=> ? AND created_at>DATE_SUB(NOW(),INTERVAL 60 SECOND) AND consumed_at IS NULL',[$email,$type,$org,$project]))return [null];
+        cdl_q('INSERT INTO cdl_challenges(digest,email,purpose,org_id,project,expires_at) VALUES(?,?,?,?,?,DATE_ADD(NOW(),INTERVAL 30 MINUTE))',[hash('sha256',$code),$email,$type,$org,$project]);
+        return [db()->lastInsertId()];
+    });
+    if($id===null)return $response;
+    // Keep the link valid if the server disconnected after reading the message.
+    if(cdl_member_delivery($email,$subject,$html)===false){
+        cdl_q('DELETE FROM cdl_challenges WHERE id=?',[$id]);
+        // A public delivery failure must not disclose whether this account exists.
+        error_log('CDL: envio de membros não aceito.');
+        if($type==='invite'||cdl_stage())issue('Não foi possível processar o e-mail. Tente novamente mais tarde.',503);
     }
     return $response;
 }
