@@ -24,7 +24,7 @@ function db():PDO {
           PDO::ATTR_EMULATE_PREPARES=>false,PDO::MYSQL_ATTR_MULTI_STATEMENTS=>false]);
         $connection->exec("SET time_zone = '+00:00'");
         if(config('setup')==='cdl_principal-v1'){
-            try{$connection->query('SELECT s.id FROM subscribers s, cdl_members m, cdl_privacy_requests r, admin_audit_logs a LIMIT 0');}
+            try{$connection->query('SELECT s.id FROM subscribers s, cdl_members m, cdl_privacy_requests r, admin_audit_logs a, cdl_product_grants g, cdl_product_sessions l, cdl_product_intents i LIMIT 0');}
             catch(PDOException $e){
                 if($e->getCode()!=='42S02')throw $e;
                 require_once __DIR__.'/schema.php';

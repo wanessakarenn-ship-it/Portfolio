@@ -1,0 +1,7 @@
+#cdl-project-tools{position:relative;isolation:isolate;z-index:1450;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.65rem;padding:.65rem clamp(1rem,4vw,3.5rem);background:#181421;color:#f2eafa;font:500 14px/1.5 system-ui,sans-serif;box-shadow:0 1px 0 #d6b69340}
+#cdl-project-tools>span{flex:1 1 300px;overflow-wrap:anywhere}
+#cdl-project-tools>div{display:flex;flex-wrap:wrap;gap:.6rem}
+#cdl-project-tools button{appearance:none;display:inline-flex;align-items:center;justify-content:center;padding:.6rem .95rem;min-height:40px;background:#e4d7ed;border:0;border-radius:32px;color:#251a33;font:600 13px/1.25 system-ui,sans-serif;cursor:pointer}
+#cdl-project-tools button+button{background:#352c41;color:#fff}
+#cdl-project-tools button:focus-visible{outline:3px solid #f9c784;outline-offset:3px}
+#cdl-project-tools button:hover{box-shadow:0 0 0 1px #ead4b4}

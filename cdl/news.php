@@ -98,9 +98,9 @@ function news_store(int $id,array $p): void {
     }
 }
 function news_profile(int $id): array {
-    $p=news_one('SELECT s.id,s.name,s.email,s.whatsapp,s.company,s.job,s.area,s.segment,s.status,s.created_at,
+    $p=news_one("SELECT s.id,s.name,s.email,s.whatsapp,s.company,s.job,s.area,s.segment,s.status,s.created_at,
         s.confirmed_at,s.cancelled_at,s.member_id IS NOT NULL AS linked,p.email_consent,p.whatsapp_consent
-        FROM subscribers s JOIN email_preferences p ON p.subscriber_id=s.id WHERE s.id=?',[$id]);
+        FROM subscribers s JOIN email_preferences p ON p.subscriber_id=s.id WHERE s.id=? AND s.email<>''",[$id]);
     if (!$p) issue('Contato não encontrado.',404);
     $p['interests']=array_map('intval',news_query('SELECT interest_id FROM subscriber_interests WHERE subscriber_id=? ORDER BY interest_id',[$id])->fetchAll(PDO::FETCH_COLUMN));
     foreach (['linked','email_consent','whatsapp_consent'] as $k) $p[$k]=(bool)$p[$k];
@@ -208,7 +208,7 @@ function news_actor(bool $lock=false): ?int {
     }
     if (!$where && $m) { $where[]='member_id=?'; $params[]=$m['id']; }
     if (!$where) return null;
-    $s=news_one('SELECT id FROM subscribers WHERE '.implode(' OR ',$where).($lock?' FOR UPDATE':''),$params);
+    $s=news_one("SELECT id FROM subscribers WHERE email<>'' AND (".implode(' OR ',$where).')'.($lock?' FOR UPDATE':''),$params);
     return $s?(int)$s['id']:null;
 }
 function news_cancel(int $id,string $source): void {
@@ -262,6 +262,16 @@ function news_redeem(string $purpose,mixed $token): array {
     return news_result($id,$purpose==='confirm'?'Inscrição confirmada. Você já pode completar seu perfil.':'Preferências disponíveis por 30 minutos.');
 }
 function news_api(string $action,array $data): array {
+    if ($action==='news.click') {
+        // Declaração de medição separada da assinatura e da autorização do WhatsApp.
+        // Os clientes antigos não a enviam. Descarte o clique sem gravar interesse ou evento.
+        $at=$data['analytics_at']??null;
+        $now=(int)floor(microtime(true)*1000);
+        if (($data['analytics_consent']??null)!==true || !is_int($at) ||
+            $at>$now || $now-$at>=180*86400000) {
+            return ['recorded'=>false];
+        }
+    }
     return news_atomic(function() use($action,$data) {
         if (in_array($action,['news.subscribe','news.request','news.resend'],true)) return news_request($action,$data);
         if (in_array($action,['news.confirm','news.preferences'],true) || ($action==='news.unsubscribe' && !empty($data['token']))) {
@@ -305,7 +315,7 @@ function news_api(string $action,array $data): array {
                 news_query("INSERT INTO product_interest(subscriber_id,product,origin) VALUES (?,?,'click')
                     ON DUPLICATE KEY UPDATE updated_at=UTC_TIMESTAMP()",[$id,$product]);
                 news_event($id,'clique_produto',$product);
-                return ['message'=>'Interesse registrado.'];
+                return ['recorded'=>true,'message'=>'Interesse registrado.'];
             case 'news.export':
                 return news_detail($id);
             case 'news.delete':

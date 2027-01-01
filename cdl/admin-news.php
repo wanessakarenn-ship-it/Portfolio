@@ -4,7 +4,8 @@ declare(strict_types=1);
 if (!function_exists('news_query')) { http_response_code(404); exit; }
 
 function news_filters(array $d): array {
-    $where=['1=1']; $args=[];
+    // Somente contatos identificáveis podem ser listados, pesquisados ou exportados.
+    $where=["s.email<>''"]; $args=[];
     $from=" FROM subscribers s LEFT JOIN subscriber_sources u ON u.id=(
         SELECT MAX(src.id) FROM subscriber_sources src WHERE src.subscriber_id=s.id) ";
     $q=news_field($d['q']??'',254);
@@ -147,7 +148,7 @@ function admin_news_api(string $action,array $data): array {
     if ($action==='admin.news.export') news_download($data);
     return news_atomic(function() use($action,$data) {
         $id=(int)($data['id']??0);
-        if (!$id || !news_one('SELECT id FROM subscribers WHERE id=? FOR UPDATE',[$id])) issue('Contato não encontrado.',404);
+        if (!$id || !news_one("SELECT id FROM subscribers WHERE id=? AND email<>'' FOR UPDATE",[$id])) issue('Contato não encontrado.',404);
         if ($action==='admin.news.detail') return news_detail($id);
         $reason=news_field($data['reason']??'',300);
         if (!$reason) issue('Informe o motivo, sem dados pessoais.');

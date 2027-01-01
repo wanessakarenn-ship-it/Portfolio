@@ -106,27 +106,79 @@ function news_work(int $limit=20,bool $thisRequest=false): array {
     return $stats;
 }
 
-// Prazos opcionais definidos na configuração privada. Ausência desativa purga de titulares e auditoria.
+// A política vale para registros novos desde 31/12/2026, 00h em Brasília. Datas do banco em UTC.
+const NEWS_RETENTION_FROM = '2026-12-31 03:00:00';
+
+function news_retention_scope(string $database): bool {
+    return config('mode')==='live'
+        ? (bool)preg_match('/^(?:[A-Za-z0-9]+_)?cdl_principal$/D',$database)
+        : (cdl_stage() && PHP_SAPI==='cli' && in_array($database,['cdl_stage','cdl_tests'],true));
+}
+
+// Apenas valores inteiros. As antigas opções events e audit continuam em dias.
+// retention=false ou enabled=false suspende os prazos de negócio, sem reter links vencidos.
+function news_retention_periods(mixed $settings): array {
+    if ($settings===null) $settings=[];
+    if (!is_array($settings) || (array_key_exists('enabled',$settings) && $settings['enabled']!==true)
+        || array_diff(array_keys($settings),['enabled','pending','cancelled','events','audit','events_months','audit_months'])) return [];
+    $periods=[];
+    foreach (['pending'=>30,'cancelled'=>90,'events'=>12,'audit'=>24] as $key=>$default) {
+        $months=in_array($key,['events','audit'],true);
+        if ($months && array_key_exists($key,$settings) && array_key_exists($key.'_months',$settings)) continue;
+        if (array_key_exists($key,$settings)) $months=false;
+        $option=$months?$key.'_months':$key;
+        $amount=array_key_exists($option,$settings)?$settings[$option]:$default;
+        if (!is_int($amount) || $amount<1 || $amount>($months?1200:36500)) continue;
+        $periods[$key]=$amount.($months?' MONTH':' DAY');
+    }
+    return $periods;
+}
+
 function news_prune(): array {
+    $database=(string)db()->query('SELECT DATABASE()')->fetchColumn();
+    if (!news_retention_scope($database)) return [];
     $counts=[];
-    $counts['links']=news_query("DELETE FROM email_verifications WHERE expires_at<UTC_TIMESTAMP()-INTERVAL 1 DAY
-        OR used_at<UTC_TIMESTAMP()-INTERVAL 1 DAY LIMIT 500")->rowCount();
-    $counts['payloads']=news_query("UPDATE email_verifications SET pending_data=NULL
-        WHERE pending_data IS NOT NULL AND expires_at<UTC_TIMESTAMP() LIMIT 500")->rowCount();
-    $settings=config('retention')??[];
-    foreach (['pending','cancelled','events','audit'] as $key) {
-        $days=(int)($settings[$key]??0);
-        if ($days<1||$days>36500) continue;
-        $clause=match($key){
-            'pending'=>"subscribers WHERE status='pending' AND updated_at < UTC_TIMESTAMP()-INTERVAL $days DAY
-                AND NOT EXISTS (SELECT 1 FROM email_verifications v WHERE v.subscriber_id=subscribers.id AND v.expires_at>UTC_TIMESTAMP() AND v.used_at IS NULL)",
-            'cancelled'=>"subscribers WHERE status='cancelled' AND cancelled_at<UTC_TIMESTAMP()-INTERVAL $days DAY
-                AND NOT EXISTS (SELECT 1 FROM email_preferences p WHERE p.subscriber_id=subscribers.id AND p.whatsapp_consent=1)
-                AND NOT EXISTS (SELECT 1 FROM email_verifications v WHERE v.subscriber_id=subscribers.id AND v.expires_at>UTC_TIMESTAMP() AND v.used_at IS NULL)",
-            'events'=>"subscriber_events WHERE created_at<UTC_TIMESTAMP()-INTERVAL $days DAY",
-            'audit'=>"admin_audit_logs WHERE created_at<UTC_TIMESTAMP()-INTERVAL $days DAY"
-        };
-        $counts[$key]=news_query("DELETE FROM $clause LIMIT 500")->rowCount();
+    $floor=NEWS_RETENTION_FROM;
+    $counts['links']=news_query("DELETE FROM email_verifications WHERE created_at>=? AND
+        (expires_at<UTC_TIMESTAMP()-INTERVAL 1 DAY OR used_at<UTC_TIMESTAMP()-INTERVAL 1 DAY) LIMIT 500",[$floor])->rowCount();
+    $counts['payloads']=news_query("UPDATE email_verifications SET pending_data=NULL WHERE created_at>=?
+        AND pending_data IS NOT NULL AND expires_at<UTC_TIMESTAMP() LIMIT 500",[$floor])->rowCount();
+    // As duas bases de teste locais só executam os prazos de negócio quando configuradas.
+    $settings=config('retention');
+    if(cdl_stage() && !$settings) return $counts;
+    foreach (news_retention_periods($settings) as $key=>$period) {
+        if ($key==='events' || $key==='audit') {
+            $table=$key==='events'?'subscriber_events':'admin_audit_logs';
+            // Somar meses à data de origem respeita fevereiro e os dias de fim de mês.
+            $counts[$key]=news_query("DELETE FROM $table WHERE created_at>=?
+                AND DATE_ADD(created_at - INTERVAL 3 HOUR, INTERVAL $period) <= UTC_TIMESTAMP() - INTERVAL 3 HOUR
+                ORDER BY created_at,id LIMIT 500",[$floor])->rowCount();
+            continue;
+        }
+        $counts[$key]=news_atomic(static function() use($floor,$key,$period) {
+            $due=$key==='pending'
+                ? "s.confirmed_at IS NULL AND s.created_at<=UTC_TIMESTAMP()-INTERVAL $period"
+                : "s.cancelled_at IS NOT NULL AND GREATEST(s.cancelled_at,p.updated_at)<=UTC_TIMESTAMP()-INTERVAL $period";
+            $ids=news_query("SELECT s.id FROM subscribers s JOIN email_preferences p ON p.subscriber_id=s.id
+                WHERE s.created_at>=? AND s.status=? AND s.email<>'' AND $due
+                AND p.email_consent=0 AND p.whatsapp_consent=0
+                AND NOT EXISTS (SELECT 1 FROM email_verifications v WHERE v.subscriber_id=s.id
+                  AND v.expires_at>UTC_TIMESTAMP() AND v.used_at IS NULL)
+                ORDER BY s.id LIMIT 500 FOR UPDATE",[$floor,$key])->fetchAll(PDO::FETCH_COLUMN);
+            if (!$ids) return 0;
+            $in=implode(',',array_fill(0,count($ids),'?'));
+            // DELETE no contato apagaria por cascata também os consentimentos e os eventos ainda válidos.
+            // Libere o e-mail para uma futura inscrição sem restaurar o perfil, os vínculos ou a sessão.
+            $changed=news_query("UPDATE subscribers SET normalized_email=CONCAT('retired:',?,':',id),
+                email='',name='',whatsapp='',company='',job='',area='',segment='',member_id=NULL,generation=generation+1
+                WHERE id IN ($in)",array_merge([bin2hex(random_bytes(16))],$ids))->rowCount();
+            news_query("UPDATE subscriber_sources SET utm_source='',utm_medium='',utm_campaign='',utm_term='',utm_content=''
+                WHERE subscriber_id IN ($in) AND created_at>=?",array_merge($ids,[$floor]));
+            foreach (['subscriber_interests','product_interest'] as $table) {
+                news_query("DELETE FROM $table WHERE subscriber_id IN ($in) AND created_at>=?",array_merge($ids,[$floor]));
+            }
+            return $changed;
+        });
     }
     return $counts;
 }

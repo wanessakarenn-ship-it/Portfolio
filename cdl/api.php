@@ -43,6 +43,9 @@ try {
         cdl_limit($ip.'|'.$action,cdl_stage()?60:18);
         if(is_string($data['email']??null))cdl_limit('address|'.$action.'|'.strtolower(trim($data['email'])),8);
     }
+    if(str_starts_with($action,'sso.')&&in_array($action,['sso.intent','sso.link','sso.open'],true)){
+        cdl_limit('federation|'.cdl_session_id().'|'.$ip,30,300);
+    }
     if(str_starts_with($action,'news.')||in_array($action,['login','logout','finish'],true)){
         ini_set('session.use_strict_mode','1');ini_set('session.use_only_cookies','1');
         session_name($isLocal?'CDL_PREF':'__Host-CDL_PREF');
