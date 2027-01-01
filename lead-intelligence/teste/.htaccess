@@ -1,6 +1,6 @@
 Options -Indexes
 <IfModule mod_headers.c>
-Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-OBTN3RiyCV4Bq7dFqZ5a2pAXjnCcCYeTJMO2I/LYKeo=' 'sha256-xXYqYvQOscTI9O0lfoUhb7/9hYbX1VBcfsmd644fK9o='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://lead-intelligence-trial-15-1018731261.us-central1.run.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; form-action 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'"
+Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-OBTN3RiyCV4Bq7dFqZ5a2pAXjnCcCYeTJMO2I/LYKeo=' 'sha256-WHU0jPy1DCeQnvaVitSo0LXcgJf2tLEYh8P/euFXmcg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://lead-intelligence-trial-15-1018731261.us-central1.run.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; form-action 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'"
 Header always set Cache-Control "private, no-store"
 Header always set Referrer-Policy "no-referrer"
 Header always set X-Content-Type-Options "nosniff"

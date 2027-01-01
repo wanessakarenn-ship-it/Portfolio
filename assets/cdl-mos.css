@@ -1,0 +1,21 @@
+#cdl-mos-nav {
+  position:relative; isolation:isolate; box-sizing:border-box; z-index:100;
+  display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px;
+  padding:9px clamp(14px,4vw,54px); border-bottom:1px solid #42384f;
+  color:#f4eaf8; background:#181421; font:500 14px/1.35 Inter,system-ui,sans-serif;
+}
+#cdl-mos-nav span { flex:1 1 250px; overflow-wrap:anywhere; }
+#cdl-mos-nav a {
+  display:inline-flex; justify-content:center; align-items:center;
+  box-sizing:border-box; min-height:40px; padding:8px 15px; font-weight:600;
+  border-radius:24px; color:#271e35; background:#e5d6f3; text-decoration:none;
+}
+#cdl-mos-nav a+a { color:#f5edf9; background:#372d44; }
+#cdl-mos-nav a:hover { box-shadow:0 0 0 1px #dfbc98; }
+#cdl-mos-nav a:focus-visible { outline:3px solid #fec98e; outline-offset:3px; }
+body:has(#cdl-mos-nav) #root[hidden] { display:none!important; }
+@media(max-width:540px){
+  #cdl-mos-nav { gap:6px; padding:8px 12px; font-size:12px; }
+  #cdl-mos-nav span { flex-basis:100%; }
+  #cdl-mos-nav a { flex:1 1 auto; padding:6px 9px; }
+}
