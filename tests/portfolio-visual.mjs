@@ -355,15 +355,27 @@ for(const width of widths){
    }
  }
  if(detailsCount+serviceTabs<20)errors.push('Incomplete details or tabs: '+(detailsCount+serviceTabs));
+ // Await lazy covers before leaving each document in this short round trip.
+ // Decode failures and non-2xx responses must still fail the suite.
+ async function finishNavigation(url) {
+   await page.waitForURL(url);
+   await page.evaluate(async () => {
+     await document.fonts.ready;
+     await Promise.all(Array.from(document.images, image => {
+       image.loading = 'eager';
+       return image.decode().catch(() => { throw new Error('Cannot decode ' + image.currentSrc); });
+     }));
+   });
+ }
  await page.goto(legacyEntry.href,{waitUntil:'commit'});
- await page.waitForURL('**/servicos/?origem=teste');
+ await finishNavigation('**/servicos/?origem=teste');
  await page.locator('#menu-toggle').click();
  await page.locator('#mobile-menu a[href="/blog/"]').click();
- await page.waitForURL('**/blog/');
+ await finishNavigation('**/blog/');
  await page.locator('.story.feature').click();
- await page.waitForURL('**/blog/bdd-e-tdd-na-pratica/');
+ await finishNavigation('**/blog/bdd-e-tdd-na-pratica/');
  await page.locator('.post-lead .back').click();
- await page.waitForURL('**/blog/');
+ await finishNavigation('**/blog/');
  errors.push(...faults.map(e=>width+'px '+e));
  console.log(JSON.stringify({width,pages:routes.length+cases.length,detailsCount,serviceTabs,faults,cancelledOnRedirect}));
  await page.close();
