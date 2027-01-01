@@ -8,7 +8,12 @@
     won:["ganho","ganha","won","closed won","venda ganha","fechado ganho"],
     lost:["lost","perdido","perdida","closed lost","qualified lost","qualificado perdido",
       "qualificado perdida","venda perdida","fechado perdido","qualificada perdida"],
-    disqualified:["disqualified","disqualificado","desqualificado","desqualificada"],
+    disqualified:[
+      "disqualified","disqualificado","desqualificado","desqualificada","nao qualificado",
+      "nao qualificada","unqualified","not qualified","nao qualificado perdido",
+      "nao qualificada perdida","unqualified lost","not qualified lost","desqualificado perdido",
+      "desqualificada perdida","disqualified lost","disqualified formerly qualified"
+    ],
     negotiating:["negotiation","negociacao","proposal","proposta","contract","contrato"],
     sql:["sql","sales qualified lead","qualificado por vendas"],
     mql:["mql","marketing qualified lead","qualificado pelo marketing"],
@@ -29,7 +34,9 @@
     if(!labels.length) return stageFrom(lead.stage);
     const matches=labels.map(stageFrom);
     const outcomes=matches.filter(stage=>closed.has(stage));
-    // Em caso de conflito entre dois encerramentos, nenhum deles é confirmado.
+    // Uma perda genérica não substitui uma desqualificação explícita.
+    if(outcomes.includes("disqualified") && outcomes.includes("lost")) return "disqualified";
+    // Uma venda ganha em conflito com outro encerramento precisa de revisão.
     if(outcomes.length) return outcomes.every(stage=>stage===outcomes[0])?outcomes[0]:undefined;
     return open.find(stage=>matches.includes(stage));
   }
