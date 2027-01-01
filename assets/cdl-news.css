@@ -1,0 +1,83 @@
+/* Interface independente dos formulários de demonstração e contato. */
+.nav-tools .cdl-access { white-space: nowrap; color: var(--champagne); padding-inline: 7px; font-weight: 550 }
+@media (max-width: 699px) { .nav-tools .cdl-access { display: none } }
+@media (min-width: 1024px) and (max-width: 1200px) {
+  .top-line:has(.cdl-access) .wk-primary-nav { gap: 14px; }
+  .top-line:has(.cdl-access) .wk-header-name { width: 94px; }
+  .top-line:has(.cdl-access) .nav-tools { gap: 6px }
+}
+.cdl-news { background: radial-gradient(ellipse at 16% 57%, #291e372e, transparent 55%), var(--obsidian); color: var(--ivory); }
+.cdl-news > .site-container { display:grid; grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr); gap:clamp(25px,5vw,85px); align-items:start; }
+.cdl-news .nl-invite { padding-top: 1rem; }
+.cdl-news .nl-invite .section-title { font-size:clamp(2.3rem,4.3vw,4.4rem); line-height:1.08 }
+.cdl-news .nl-invite em { display:block; color:#dac2ec; line-height:1.06; }
+.cdl-news .nl-invite .section-title + p { margin: 1.6rem 0 0; color:#d4cedc; line-height:1.65; max-width:44ch; }
+.cdl-news .nl-invite img { display:block; width:min(78%,440px); height:auto; margin:2rem auto 0; mix-blend-mode:screen; }
+.cdl-news .nl-panel { padding:clamp(20px,2.8vw,52px); border-radius:22px; background:linear-gradient(143deg,#2b2338,#1d1925 67%); box-shadow:inset 0 0 0 1px #b8a6c625; }
+.cdl-news .nl-panel, .nl-form { display:grid; grid-template-columns:minmax(0,1fr); gap:18px; align-content:start; }
+.nl-form *, .cdl-news * { min-width:0; }
+.nl-form { margin:0; color:var(--ivory); font:450 .94rem/1.5 var(--sans); text-align:left; }
+.nl-form fieldset { padding:0; margin:0; border:none; min-inline-size:0; }
+.nl-form legend { font-weight:600; margin-bottom:12px; padding:0 }
+.nl-form .nl-fields,.nl-form .nl-topics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px }
+.nl-form .nl-input { display:grid; gap:6px; align-content:start; font-weight:550; }
+.nl-form input:not([type=checkbox]),.nl-form select { background:#14111d; color:var(--ivory); width:100%; min-height:46px; padding:9px 12px; border:1px solid #83748f; border-radius:9px; font:400 1rem/1.4 var(--sans); color-scheme:dark; }
+.nl-form input:not([type=checkbox]):focus { border-color:var(--lavender) }
+.nl-form :is(input,select,summary):focus-visible { outline:2px solid var(--champagne); outline-offset:3px }
+.nl-form .nl-check { display:flex; align-items:flex-start; gap:10px; cursor:pointer; padding:5px 2px; font-size:.875rem; }
+.nl-form input[type=checkbox] { width:18px; height:18px; margin:1px 0; flex:none; accent-color:#ccb3e2; color-scheme:dark; cursor:pointer; }
+.nl-form .nl-topics { gap:7px; }
+.nl-form .nl-topics .nl-check { border-radius:10px; background:#ffffff07; padding:11px; font-size:.84rem; align-items:center }
+.nl-form .nl-topics .nl-check:hover { background:#ffffff10 }
+.nl-form .nl-topics .nl-check:has(:checked) { background:var(--amethyst); box-shadow:inset 0 0 0 1px var(--lavender) }
+.nl-form details { margin:0; padding:0 }
+.nl-form summary { min-height:44px; color:#dac3f0; font-size:.92rem; font-weight:500; padding:4px 0; }
+.nl-form details[open] summary { margin-bottom:10px }
+.nl-form summary::before { background:#ffffff0e }
+.nl-form .nl-help, .cdl-news .nl-help, .cdl-news .nl-notice { font:400 .85rem/1.6 var(--sans); color:#d0c6db; margin:0; }
+.cdl-news .nl-notice { font-size:.94rem }
+.nl-form .nl-error, .cdl-news .nl-error { color:#ffbebb; font:500 .84rem/1.5 var(--sans); }
+.nl-form [aria-invalid=true] { outline:2px solid #ffbebb; }
+.cdl-news .nl-message:empty, .nl-form .nl-error:empty { display:none }
+.nl-form .nl-actions, .cdl-news .nl-actions { display:flex; align-items:center; flex-wrap:wrap; gap:9px 18px; }
+.nl-form button,.cdl-news button { white-space:normal; line-height:1.45; overflow-wrap:anywhere; }
+.nl-form .button.primary,.cdl-news .button.primary { color:#100e17; background:#c6b1da; font-weight:650; border-radius:12px; }
+.nl-form .button.primary:hover,.cdl-news .button.primary:hover { background:var(--champagne); }
+.nl-form :disabled,.cdl-news :disabled { opacity:.7; cursor:wait; }
+.nl-form a, .cdl-news a, .cdl-news .nl-link, .nl-form .nl-link { color:#f4d3aa; font:550 .89rem/1.5 var(--sans); min-height:0; padding:0; text-decoration:none; }
+.cdl-news .nl-link { text-align:left; padding-block:8px; }
+.cdl-news a:hover, .nl-form a:hover, .cdl-news .nl-link:hover { color:white; }
+.cdl-news h3 { font-size:clamp(1.8rem,2.2vw,2.25rem); }
+.cdl-news .nl-recommend { display:grid; gap:8px; padding:15px; border-radius:12px; background:#100e1799; }
+.cdl-news .nl-recommend a { display:flex; justify-content:space-between; gap:12px; min-height:36px; align-items:center; }
+.cdl-news .nl-recommend a:after { content:"→" }
+.cdl-news .nl-honey { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+footer .cdl-news { background:var(--night); }
+footer .cdl-news > .site-container { display:grid; grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr); padding-block:var(--band) 0; gap:24px; }
+footer .cdl-news p { grid-area:auto }
+footer .cdl-news .nl-panel { padding:0; background:none; box-shadow:none; gap:8px; }
+footer .cdl-news .nl-invite { padding:0; }
+footer .cdl-news .nl-invite h2 { font-size:clamp(1.8rem,2.8vw,3rem); }
+footer .cdl-news .nl-form { gap:8px; }
+footer .cdl-news .nl-compact { display:grid; grid-template-columns:1fr auto; grid-template-rows:auto; align-items:start; gap:8px 16px; }
+footer .cdl-news .nl-compact .button { grid-column:2; grid-row:1; margin-top:28px; min-height:46px; padding-block:8px; }
+footer .cdl-news .nl-compact > :not(.nl-input,.button) { grid-column:1/-1; }
+@media (max-width:1080px) {
+  .cdl-news > .site-container { grid-template-columns:minmax(0, .8fr) minmax(0,1.2fr); gap:24px; }
+  footer .cdl-news > .site-container { grid-template-columns:1fr; }
+}
+@media (max-width:920px) {
+  .cdl-news > .site-container { grid-template-columns:1fr; max-width:680px; }
+  .cdl-news .nl-invite { padding:0; }
+  .cdl-news .nl-invite img { display:none; }
+  .cdl-news .nl-invite .section-title + p { margin-top:1rem; max-width:60ch; }
+}
+@media (max-width:640px) {
+  .cdl-news .nl-panel { padding:20px 16px; border-radius:16px; gap:15px; }
+  .cdl-news .nl-invite .section-title { font-size:clamp(1.95rem,8vw,2.8rem); }
+  .nl-form .nl-fields,.nl-form .nl-topics,footer .cdl-news .nl-compact { grid-template-columns:minmax(0,1fr); }
+  footer .cdl-news .nl-compact .button { grid-area:auto; margin-top:8px; }
+  .nl-form .button.primary { width:100%; padding:12px 14px; }
+  .nl-form .nl-check { font-size:.88rem; }
+}
+@media print { .cdl-news { display:none } }

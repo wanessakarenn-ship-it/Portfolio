@@ -39,3 +39,42 @@
     sync();
   });
 })();
+
+// A vitrine não depende do serviço de contas para carregar ou navegar.
+(async () => {
+  const route = location.pathname.replace(/\/index\.html$/, '/');
+  const signup = route === '/inscricao/';
+  if (route.startsWith('/membros/') || window !== window.top) return;
+
+  function script(src) {
+    return new Promise((resolve, reject) => {
+      const el = document.createElement('script');
+      el.src = '/assets/' + src + '.js?v=1';
+      el.onload = resolve;
+      el.onerror = reject;
+      document.head.append(el);
+    });
+  }
+
+  try {
+    const response = await fetch('/cdl/api.php', {cache:'no-store', referrerPolicy:'no-referrer',keepalive:true});
+    if (!response.ok || !response.headers.get('content-type')?.includes('application/json')) return;
+    const state = await response.json();
+    if (!state.enabled) return;
+    await Promise.all([window.cdlApi || script('cdl-core'), window.cdlStartNews || script('cdl-news')]);
+    const login = document.createElement('a');
+    login.className = 'nav-link cdl-access';
+    login.href = '/membros/';
+    login.textContent = state.member ? 'Minha área' : 'Entrar';
+    document.querySelector('header .nav-tools')?.prepend(login);
+    const copy = login.cloneNode(true);
+    copy.classList.add('mobile-link');
+    document.querySelector('#mobile-menu nav')?.prepend(copy);
+    window.cdlStartNews(state);
+  } catch {
+    // A indisponibilidade desta seção não bloqueia os demais recursos da página.
+  } finally {
+    const msg = signup && document.getElementById('nl-loading');
+    if (msg) msg.textContent = 'Inscrições temporariamente indisponíveis. Tente novamente mais tarde.';
+  }
+})();
