@@ -108,7 +108,7 @@ function profile(d){
  view.innerHTML='<h1>Meu perfil</h1><div class="mb-grid"><div class="mb-box"><h2>Minha conta</h2><p>'+esc(session.member.email)+'</p>'+form('profile',nameInput(session.member.name),'Salvar nome')+'<a class="mb-link" href="/inscricao/#preferencias">Preferências de comunicação</a></div><div class="mb-box"><h2>Meus dados</h2>'+button('export','Baixar meus dados')+'<a class="mb-link" href="/contato/">Solicitar correção de e-mail</a><details><summary>'+(d.deletion?'Cancelar pedido de exclusão':'Solicitar exclusão da conta')+'</summary><p>A solicitação vale para a conta central. Os produtos e a newsletter são independentes.</p>'+form('privacy',pass()+'<input type="hidden" name="cancel" value="'+(d.deletion?'1':'0')+'">',d.deletion?'Cancelar pedido':'Enviar pedido')+'</details></div></div>';
 }
 function security(d){
- view.innerHTML='<h1>Segurança</h1><div class="mb-grid"><div class="mb-box"><h2>Sessões ativas</h2>'+d.sessions.map(r=>'<div class="mb-row"><b>'+esc(r.device)+(r.current?' · Esta sessão':'')+'</b><p>Iniciada em '+fmt(r.started)+' (Brasília)</p>'+(!r.current?button('revoke','Encerrar','mb-mini','data-id="'+r.id+'"'):'')+'</div>').join('')+'</div><div class="mb-box"><h2>Acesso</h2>'+button('reset','Receber link para trocar a senha')+'<p>Ao sair, a sessão central e as sessões vinculadas do Marketing OS serão encerradas. Encerre os logins independentes no próprio produto.</p>'+button('logout','Sair de todos os projetos','mb-fill')+'</div></div>';
+ view.innerHTML='<h1>Segurança</h1><div class="mb-grid"><div class="mb-box"><h2>Sessões ativas</h2>'+d.sessions.map(r=>'<div class="mb-row"><b>'+esc(r.device)+(r.current?' · Esta sessão':'')+'</b><p>Iniciada em '+fmt(r.started)+' (Brasília)</p>'+(!r.current?button('revoke','Encerrar','mb-mini','data-id="'+r.id+'"'):'')+'</div>').join('')+'</div><div class="mb-box"><h2>Acesso</h2>'+button('reset','Receber link para trocar a senha')+'<p>Ao sair, você encerra as sessões do portal e os acessos vinculados ao Marketing OS, CDA e Lead Intelligence AI em todos os dispositivos. Encerre os logins independentes no próprio produto.</p>'+button('logout','Sair de todos os projetos','mb-fill')+'</div></div>';
 }
 function updateForm(action,id,values){
  return form('admin.'+action,'<input type="hidden" name="id" value="'+id+'"><label>Alterar para<select name="status">'+values.map(x=>'<option value="'+x+'">'+labels[x]+'</option>').join('')+'</select></label>'+reason,'Confirmar alteração');
@@ -181,7 +181,7 @@ async function act(action,data,btn){
    const r=await api('sso.unlink',{project:data.project,id:Number(data.id),confirm:true});
    notifySessions();await render();notice(r.message);return;
   }
-  if(action==='link'){await api('cdlLink',{confirm:true});await render();notice('Conta do Marketing OS vinculada.');return;}
+  if(action==='link'){await api('cdlLink',{confirm:true});notifySessions();await render();notice('Conta do Marketing OS vinculada.');return;}
   if(action==='enter'){await api('cdlEnter');location.assign(products.mos[3]);return;}
   if(action==='export'){
    const reply=await api('export');

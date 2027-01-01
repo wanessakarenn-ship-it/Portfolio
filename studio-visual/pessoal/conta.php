@@ -187,6 +187,7 @@ try {
     $setup=!$user && (bool)$enabled;
     $anonymous=['active'=>false,'setup'=>$setup];
     if($action==='state' && mosMailRequired($home)) $anonymous['verifyEmail']=true;
+    if($action==='cdlContext' && !isset($_COOKIE[$cookie]))result(['linked'=>false]);
     if($action==='state' && !isset($_COOKIE[$cookie]))result($anonymous);
     $auth=in_array($action,['activate','login','reset','register','trialCode','recoveryCode','resetByEmail'],true);
     if(!$auth && $action!=='cdlEnter' && !isset($_COOKIE[$cookie])) fail('Entre na sua conta.',401);
@@ -288,6 +289,13 @@ try {
     $file=$dir.'/space.json';
     $active=$user && isset($_SESSION['owner']) && hash_equals($user['version'],$_SESSION['owner']) &&
         $_SESSION['last']>time()-3600 && $_SESSION['born']>time()-43200;
+    // Read-only navigation context. It never refreshes the workspace's idle timer.
+    if($action==='cdlContext'){
+        if(!$active || !isset($_SESSION['cdl']) || mosTrialExpired($user) || !mosCdlAttached($user))result(['linked'=>false]);
+        $org=cdl_one('SELECT name FROM cdl_organizations WHERE id=1');
+        result(['linked'=>true,'organization'=>$org['name']??'Creative Digital Lab','trial'=>$trial,
+            'context'=>hash_hmac('sha256','mos-nav|'.session_id().'|'.cdl_session_id(),config('secret'))]);
+    }
     if(!$active){
         if($action==='state')result($anonymous);
         fail('Sessão encerrada. Entre novamente.',401);
