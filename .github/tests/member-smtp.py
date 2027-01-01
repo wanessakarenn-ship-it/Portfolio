@@ -22,7 +22,7 @@ class TestMail(socketserver.StreamRequestHandler):
             op=cmd.split()[0]
             if op==b'EHLO':
                 send(b'250-localhost')
-                send(b'250 AUTH PLAIN')
+                send(b'250 HELP' if self.server.mode=='noauth' else b'250 AUTH PLAIN')
             elif op==b'AUTH':
                 assert cmd.startswith(b'AUTH PLAIN')
                 if cmd==b'AUTH PLAIN':
@@ -35,7 +35,7 @@ class TestMail(socketserver.StreamRequestHandler):
                 send(b'221 BYE')
                 return
             else:
-                assert auth
+                assert auth or (self.server.mode=="noauth" and op==b"NOOP")
                 commands.append(op)
                 if op==b'DATA':
                     send(b'354 Continue')
@@ -172,12 +172,77 @@ with tempfile.TemporaryDirectory() as loc:
     deliver('false',subject='"Test\\r\\nBcc: x@example.test"')
     deliver('false',recipient="'invalid'")
     print('PASS file permissions, hard link, symlink, malformed file, headers and address')
+
+    # Non-interactive activation and the one-time diagnostic never use local mail.
+    cred.unlink()
+    prepared=private/'members-smtp.preparar'
+    marker=private/'.members-smtp-teste-unico'
+    def command(*args):
+        result=subprocess.run(php+['ativar-smtp.php',*args],cwd=app,capture_output=True,
+                              text=True,timeout=16,stdin=subprocess.DEVNULL)
+        assert SECRET not in result.stdout+result.stderr and TO not in result.stdout+result.stderr
+        return result.returncode
+    assert command('--teste-unico',TO)!=0 and not marker.exists()
+    assert command('--preparado')!=0
+    prepared.touch(mode=0o600)
+    assert command('--preparado')!=0
+    prepared.write_text(SECRET)
+    prepared.chmod(0o644)
+    assert command('--preparado')!=0
+    prepared.unlink()
+    prepared.symlink_to(base/'copy')
+    assert command('--preparado')!=0
+    prepared.unlink()
+    prepared.write_text('invalid')
+    prepared.chmod(0o600)
+    assert command('--preparado')!=0 and prepared.read_text()=='invalid'
+    assert not cred.exists() and len(messages)==3 and not (base/'sent-local').exists()
+    print('PASS absent, empty, linked, insecure or unauthenticated candidate stays inactive')
+    prepared.write_text(SECRET+'\n')
+    srv.mode='noauth'
+    assert command('--preparado')!=0 and not cred.exists() and prepared.exists()
+    print('PASS an SMTP server without AUTH never activates a credential')
+    srv.mode='ok'
+    commands.clear()
+    assert command('--preparado')==0 and not prepared.exists()
+    assert cred.read_text().strip()==SECRET and cred.stat().st_mode & 0o777==0o600
+    assert commands==[b'NOOP'] and len(messages)==3
+    prepared.touch(mode=0o600)
+    prepared.write_text('other')
+    assert command('--preparado')!=0 and cred.read_text().strip()==SECRET
+    assert prepared.read_text()=='other' and commands==[b'NOOP']
+    print('PASS private file activated by NOOP only, existing credentials preserved')
+    commands.clear()
+    deliver('false','noauth')
+    assert not commands and len(messages)==3
+    srv.mode='ok'
+    assert command('--teste-unico',TO+',other@example.test')!=0
+    assert command('--teste-unico',TO+'\r\nBcc: other@example.test')!=0
+    assert command('--teste-unico',TO,'other@example.test')!=0 and not marker.exists()
+    assert command('--teste-unico',TO)==0 and len(messages)==4
+    assert marker.stat().st_mode & 0o777==0o600 and marker.read_text().strip().endswith(' aceito')
+    assert command('--teste-unico',TO)==2 and len(messages)==4
+    msg=BytesParser(policy=policy.default).parsebytes(messages[-1])
+    assert msg['Subject']=='Creative Digital Lab | Teste de envio SMTP'
+    assert [addr.addr_spec for addr in msg['To'].addresses]==[TO]
+    assert not msg['Bcc'] and not msg['Cc'] and 'href=' not in msg.get_content()
+    print('PASS single recipient, unique reservation and neutral test message')
+    marker.unlink() # New isolated scenario
+    srv.mode='uncertain'
+    assert command('--teste-unico',TO)==1 and len(messages)==5
+    assert marker.read_text().strip().endswith(' incerto')
+    assert command('--teste-unico',TO)==2 and len(messages)==5
+    print('PASS ambiguous SMTP status blocks retries and any local fallback')
+    srv.mode='ok'
+    marker.unlink()
     cfg.write_text("<?php return ['mode'=>'stage','mail'=>true,'capture'=>__DIR__];")
     deliver('true')
+    assert command('--teste-unico',TO)!=0 and not marker.exists()
     assert len(list(private.glob('*.json')))==1
     cfg.write_text("<?php return ['mode'=>'live','mail'=>false];")
     deliver('false')
-    assert not srv.problem and len(messages)==3 and not (base/'sent-local').exists()
+    assert command('--teste-unico',TO)!=0 and not marker.exists()
+    assert not srv.problem and len(messages)==5 and not (base/'sent-local').exists()
     print('PASS capture mode and disabled transport isolated, no real deliveries')
     srv.shutdown()
     srv.server_close()
