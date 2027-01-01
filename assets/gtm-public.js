@@ -128,7 +128,7 @@
   const ui = host.attachShadow({mode:'open'});
   const privacy = '<a href="/privacidade/" target="_blank" rel="noopener noreferrer">Política de privacidade</a>';
   ui.innerHTML = [
-    '<link rel="stylesheet" href="/assets/consent.css?v=2">',
+    '<link rel="stylesheet" href="/assets/consent.css?v=3">',
     '<aside hidden aria-label="Consentimento de cookies">',
       '<h2>Suas escolhas de privacidade</h2>',
       '<p>Você escolhe se permite cookies do Google para análise e anúncios. Sem cookies, o Google ainda pode receber sinais de medição. ', privacy, '.</p>',
@@ -166,6 +166,7 @@
     const gap = Math.ceil(banner.getBoundingClientRect().height +
       (parseFloat(getComputedStyle(banner).bottom) || 14) + 12) + 'px';
     root.style.scrollPaddingBottom = visible ? gap : padding;
+    if (!demo) root.style.setProperty('--cdl-consent-gap', visible ? gap : '0px');
     if (!demo) document.body.style.paddingBottom = visible ? gap : tail;
   }
   if (typeof ResizeObserver === 'function') new ResizeObserver(reserveSpace).observe(banner);

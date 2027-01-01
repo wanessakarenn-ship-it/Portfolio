@@ -4,12 +4,12 @@ O portfólio usa documentos HTML independentes no domínio [creativedigitallab.c
 
 ## Navegação
 
-- A capa apresenta a assinatura, seis especialidades, atalhos para as duas demonstrações e uma leitura do blog.
-- `/projetos/` contém Lead Intelligence AI, Studio Visual e CDA. `/trabalhos/` reúne as contribuições profissionais.
+- A capa apresenta a assinatura, seis especialidades, dois estudos com acesso direto às plataformas, o CDA e três leituras do blog.
+- `/projetos/` contém Lead Intelligence AI, Marketing OS e CDA. `/trabalhos/` reúne as contribuições profissionais.
 - `/lead-intelligence/` abre sem login a demonstração de CSV/XLSX, fila, evidência simulada, revisão e reprocessamento. Os dados ficam em memória até o recarregamento e a política bloqueia conexões de dados do aplicativo, com a medição da visita em documento separado. Use apenas dados fictícios.
 - `/lead-intelligence/entrar/` mantém o aplicativo da equipe com login Firebase e API de produção no Cloud Run. A exportação fica restrita ao HTML, cabeçalhos e `_next/static` do diretório de acesso. Para reverter, reverta o commit da entrega e confira a galeria. A demonstração não depende de alterações no banco de dados.
 - `/demos/lead-intelligence/index.html` e `/demos/studio-visual/index.html` são demonstrações locais com dados de exemplo. Ambas retornam à galeria. As referências de desenvolvimento do Lead Intelligence foram retiradas da galeria e do estudo.
-- `/studio-visual/` abre os nove módulos do aplicativo em modo local. As páginas, os artigos, as versões, as preferências, as UTMs, os eventos e os contatos criados no Studio ficam no navegador. A publicação direta, a leitura dos envios do site e os relatórios de tráfego do servidor ficam desativados neste pacote estático. O endereço `/STUDIO%20VISUAL/` encaminha para a mesma versão, mantendo os parâmetros de campanha. Em Projetos, Studio Visual e CDA têm links de acesso.
+- `/studio-visual/` abre os nove módulos do aplicativo em modo local. As páginas, os artigos, as versões, as preferências, as UTMs, os eventos e os contatos criados no Studio ficam no navegador. A publicação direta, a leitura dos envios do site e os relatórios de tráfego do servidor ficam desativados neste pacote estático. O endereço `/STUDIO%20VISUAL/` encaminha para a mesma versão, mantendo os parâmetros de campanha. Em Projetos, os três acessos têm alternativas de navegação sem JavaScript.
 - `/sobre/`, `/competencias/`, `/servicos/`, `/estudio/` e `/contato/` têm endereços próprios.
 - `/experiencia/` apresenta seis relatos por área. As rotas e o texto identificam as funções e as atividades. Os cinco caminhos antigos redirecionam em `.htaccess` e têm uma alternativa HTML fora do sitemap.
 - `/formacao/` e `/certificacoes/` separam o percurso acadêmico, os cursos e a validação das credenciais. O histórico identifica as credenciais vencidas. A página de competências liga oito áreas à formação, aos projetos e às experiências.
@@ -84,6 +84,8 @@ O endereço `/cda/` abre a demonstração sem cadastro. Os dados fictícios fica
 
 Para atualizar apenas a demonstração, use `npm run build:demo` no projeto privado do CDA e copie `dist-demo/index.html` e os novos arquivos estáticos para `cda/`, preservando os recursos privados. Para atualizar as duas versões, siga `docs/hostinger.md` e use `npm run build:portfolio`. O teste `tests/cda-demo.mjs` faz parte da validação visual. Antes de publicar, confirme o acesso imediato, a troca de perfil, o reinício, o isolamento dos dados e as rotas privadas.
 
+
+Os dois estudos usam `assets/estudos.css`. O atalho Projetos retorna ao produto de origem e a assinatura leva à lista completa. Os testes de usabilidade conferem esses destinos e as alternativas de navegação sem JavaScript. Em `tests/consent.mjs`, a primeira visita deve deixar visíveis as ações da capa e o menu nas oito dimensões previstas. O aviso informa ao menu a área que ocupa pela variável CSS `--cdl-consent-gap`.
 
 A revisão visual vem antes da incorporação a `main`. Após aprovação, confira os endereços no domínio, os links de retorno, o menu e o blog. O ponto de recuperação anterior a esta mudança é a branch [backup/studio-53f91a7](https://github.com/wanessakarenn-ship-it/Portfolio/tree/backup/studio-53f91a7). Para desfazer a publicação, reverta o commit de integração em outra revisão, preservando as mudanças posteriores.
 

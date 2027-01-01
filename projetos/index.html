@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <script defer src="/assets/gtm-public.js?v=3" data-gtm="GTM-5GL9ZX7W"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#09090d">
+    <meta name="theme-color" content="#100e17">
     <title>Projetos | Creative Digital Lab</title>
     <meta name="description" content="Conheça o Lead Intelligence AI e experimente as demonstrações do Marketing OS e do CDA. Veja telas, decisões de projeto e estudos de caso.">
     <link rel="canonical" href="https://creativedigitallab.com.br/projetos/">
     <link rel="icon" href="/assets/wk-editorial.svg" type="image/svg+xml">
     <link rel="preload" as="font" href="/assets/fonts/inter.woff2" type="font/woff2" crossorigin>
     <link rel="preload" as="font" href="/assets/fonts/cormorant-garamond-italic.woff2" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/obsidian-prism.css?v=atelier-2">
+    <link rel="stylesheet" href="/assets/obsidian-prism.css?v=atelier-3">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Projetos | Creative Digital Lab">
     <meta property="og:description" content="Conheça o Lead Intelligence AI e experimente as demonstrações do Marketing OS e do CDA. Veja telas, decisões de projeto e estudos de caso.">
@@ -185,7 +185,7 @@
             <div><p class="lab-eyebrow">Projetos selecionados</p>
               <h1 class="section-title" id="titulo-projetos">Da estratégia <em>à engenharia.</em></h1>
             </div>
-            <p>Como revisar um lead, montar uma página ou acompanhar o desenvolvimento de uma equipe? Cada projeto começa com uma dessas perguntas.</p>
+            <p>Confira como desenvolvi três plataformas para revisar leads, criar campanhas e acompanhar o desenvolvimento de equipes.</p>
           </header>
           <nav class="ed-tabs" aria-label="Projetos digitais">
             <a href="#lead-card-title">Lead Intelligence AI</a>
@@ -211,14 +211,18 @@
             <div class="ed-project-copy">
               <p class="kicker">Inteligência artificial · CRM</p>
               <h2 id="lead-card-title">Lead Intelligence AI</h2>
-              <p>Uma lista de leads pode ter dados incompletos, registros repetidos e avaliações difíceis de explicar. Desenvolvi uma plataforma que organiza a importação e aproxima cada conclusão da evidência que a sustenta.</p>
-              <p class="annotation">Teste a importação e a auditoria sem login, com dados fictícios.</p>
+              <p>Desenvolvi o Lead Intelligence AI para identificar cadastros duplicados, conferir dados incompletos e comparar cada avaliação com a conversa que a motivou.</p>
+              <p class="annotation">Importe a planilha de exemplo e revise os alertas sem criar uma conta.</p>
               <div class="ed-actions">
-                <a class="ed-btn" href="/demos/lead-intelligence/index.html">Ver estudo de caso<svg class="ed-icon" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-                <a class="more" href="/blog/do-formulario-ao-crm/">Do formulário ao CRM</a>
+                <noscript><a class="ed-btn" href="/lead-intelligence/">Abrir demonstração</a></noscript>
+                <div class="obsidian-platform-action" data-enhance hidden>
+                    <button type="button" aria-describedby="lead-platform-status" data-platform="lead" disabled>Abrir demonstração</button>
+                    <small id="lead-platform-status" data-platform-status="lead">Ative o JavaScript para acessar.</small>
+                  </div>
+                <a class="ed-secondary" href="/demos/lead-intelligence/index.html">Ver estudo de caso<svg class="ed-icon" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
               </div>
               <div class="project-tech">
-                
+                <a class="more" href="/blog/do-formulario-ao-crm/">Do formulário ao CRM</a>
                 <details class="case-notes">
                     <summary>Arquitetura e tecnologias</summary>
                     <dl class="project-spec">
@@ -235,10 +239,6 @@
                       <span>UX/UI</span>
                     </div>
                   </details>
-                <div class="obsidian-platform-action">
-                    <button type="button" aria-describedby="lead-platform-status" data-platform="lead" disabled>Abrir demonstração</button>
-                    <small id="lead-platform-status" data-platform-status="lead">Ative o JavaScript para acessar.</small>
-                  </div>
               </div>
             </div>
           </article>
@@ -259,7 +259,7 @@
             <div class="ed-project-copy">
               <p class="kicker">Design de produto · Front-end</p>
               <h2 id="studio-card-title">Marketing OS</h2>
-              <p>Que dúvidas do público podem virar uma campanha? Criei o Marketing OS para pesquisar tendências, transformar termos de busca em pautas, criar páginas e acompanhar conversões.</p>
+              <p>Criei o Marketing OS para transformar pesquisas do público em pautas e páginas de campanha. No painel, você acompanha quais páginas geram contatos.</p>
               <p class="annotation">Explore os módulos sem login. Os projetos da demonstração ficam neste navegador.</p>
               <div class="ed-actions">
                 <noscript><a class="ed-btn" href="/studio-visual/">Abrir o Marketing OS</a></noscript>
@@ -314,7 +314,8 @@
               <h2 id="cda-title">CDA · Ciclo de Desempenho e Avaliação</h2>
               <p>Como dar continuidade a uma conversa sobre desempenho depois da avaliação? No projeto integrador da formação em back-end, desenvolvi o CDA para que as equipes registrem metas, competências e feedbacks ao longo de cada ciclo.</p>
               <p class="annotation">Explore uma equipe fictícia sem cadastro. Alterne entre gestor, colaborador, RH e administrador para acompanhar o ciclo da avaliação à trilha de desenvolvimento.</p>
-              <div class="obsidian-platform-action">
+              <noscript><a class="button primary" href="/cda/">Abrir demonstração</a></noscript>
+              <div class="obsidian-platform-action" data-enhance hidden>
                 <button type="button" aria-describedby="cda-platform-status" data-platform="cda" disabled>Abrir demonstração</button>
                 <small id="cda-platform-status" data-platform-status="cda">Ative o JavaScript para acessar.</small>
               </div>

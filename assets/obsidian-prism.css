@@ -35,12 +35,13 @@
 /* Obsidian Prism · Intelligent Digital Atelier */
 :root {
   --obsidian: #100e17;
-  --graphite: #24202c;
-  --amethyst: #4b3d60;
-  --lavender: #b8a6c6;
-  --ivory: #ede7df;
-  --champagne: #c6a688;
-  --muted: #c5bdcc;
+  --graphite: #292333;
+  --amethyst: #58376e;
+  --lavender: #ead9ff;
+  --ivory: #f8f2e9;
+  --champagne: #ebc28d;
+  --muted: #d6cedf;
+  --violet-light: #dfc4ff;
   --paper: var(--obsidian);
   --ink: var(--ivory);
   --copy: var(--muted);
@@ -53,7 +54,7 @@
   --section: clamp(52px, 5.6vw, 92px);
   --band: clamp(32px, 3.5vw, 56px);
   --columns: 12;
-  --night: #09090d;
+  --night: #0c0a11;
   --header: 88px;
   --meta: 500 clamp(.75rem, .9vw, .8125rem)/1.55 var(--mono);
 }
@@ -154,7 +155,7 @@ header.sticky.menu-open, .chapter-index { background: var(--night); transition: 
 #menu-toggle span::after { transform: translateY(4px); }
 #menu-toggle[aria-expanded=true] span::before { transform: translateY(1px) rotate(45deg); }
 #menu-toggle[aria-expanded=true] span::after { transform: translateY(-1px) rotate(-45deg); }
-.chapter-index { max-height: calc(100dvh - var(--header) - 2px); overflow-y: auto; overscroll-behavior: contain; }
+.chapter-index { max-height: calc(100dvh - var(--header) - var(--cdl-consent-gap, 0px) - 2px); overflow-y: auto; overscroll-behavior: contain; }
 .chapter-index nav { display: grid; grid-template-columns: repeat(3,1fr); gap: 0 var(--gap); padding-block: 20px 32px; }
 .chapter-index .nav-link { min-height: 48px; width: fit-content; }
 .chapter-index .button { grid-column: 1/-1; justify-self: start; margin-top: 16px; }
@@ -331,7 +332,7 @@ main { flex: 1; }
   .wk-reference-masthead__motto { font-size: clamp(2.28rem,10.9vw,4.125rem); }
   .wk-reference-masthead__description { width: 100%; margin-top: 20px; font-size: 1rem; line-height: 1.52; }
   .wk-reference-actions { margin-top: 20px; gap: 8px 14px; }
-  .wk-reference-actions a { font-size: .855rem; min-height: 46px; letter-spacing: -.02em; }
+  .wk-reference-actions a { font-size: .855rem; min-height: 48px; letter-spacing: -.02em; }
   .wk-reference-actions a:first-child { padding: 10px 14px; gap: 10px; }
   .wk-reference-actions a:last-child { padding-inline: 0 5px; gap: 4px; }
   .scroll-link { display: none; }
@@ -347,6 +348,17 @@ main { flex: 1; }
   .wk-reference-actions a:first-child { padding-inline: 10px; }
   .wk-reference-actions a:first-child::after { content: none; }
   .wk-reference-actions { gap: 6px 10px; }
+}
+/* Em telas baixas, priorizar as ações antes da cena de abertura. */
+@media (max-width:759px) and (max-height:650px) {
+  #inicio { padding-top:calc(var(--header) + 14px); }
+  .signature { margin-bottom:12px; }
+  .wk-reference-masthead__description { margin-top:12px; line-height:1.42; }
+  .wk-reference-actions { margin-top:12px; }
+}
+@media (max-width:759px) and (max-height:600px) {
+  .wk-reference-masthead .signature { display:none; }
+  .wk-reference-masthead__motto { font-size:min(10.9vw,2.35rem); }
 }
 /* As telas e os controles pertencem ao mesmo projeto. */
 .selection-heading { display: flex; align-items: center; justify-content: space-between; gap: 6px 20px; margin-bottom: var(--band); }
@@ -438,7 +450,7 @@ main { flex: 1; }
 @media (max-width: 936px) {
   .work-links { gap: 4px 14px; }
   .work-links a { font-size: .86rem; letter-spacing: -.02em; gap: 5px; }
-  .selected-work { min-height: 46px; padding-inline: 15px; }
+  .selected-work { min-height: 48px; padding-inline: 15px; }
 }
 @media (min-width: 760px) and (max-width: 861px), (max-width: 395px) {
   .home-work .ed-gallery .ed-tools { gap: 0; }
@@ -557,7 +569,7 @@ main { flex: 1; }
 .wk-redesign-project__links a { font-size: .9375rem; font-weight: 550; letter-spacing: -.015em; color: var(--accent); }
 .wk-redesign-project__links a:hover { color: var(--ink); }
 .obsidian-platform-action { gap: 6px 14px; margin-top: 4px; }
-.obsidian-platform-action :is(button,a) { border-radius: 36px; padding-inline: 18px; }
+.obsidian-platform-action :is(button,a) { border-radius: 12px; padding-inline: 18px; }
 .obsidian-platform-action button {
   color: var(--amethyst); background: rgb(75 61 96 / 8%); cursor: not-allowed;
   font: 500 .875rem/1.4 var(--sans); min-height: 44px;
@@ -1037,6 +1049,12 @@ html:has(.ed-lightbox[open], .ed-share[open]) { overflow: hidden; }
 /* Galerias de telas completas. */
 .ed-work .ed-head em { display: block; }
 .ed-work .ed-tabs { margin-bottom: var(--band); }
+.ed-work .ed-tabs a { min-height:48px; border-radius:12px; }
+.ed-work:has(#lead-card-title:target) a[href="#lead-card-title"],
+.ed-work:has(#studio-card-title:target) a[href="#studio-card-title"],
+.ed-work:has(#projeto-cda:target) a[href="#projeto-cda"] {
+  background:var(--amethyst); color:var(--ivory); box-shadow:inset 0 -4px var(--champagne);
+}
 .ed-projects { display: grid; gap: clamp(76px,8vw,126px); }
 .ed-projects .wk-redesign-project {
   display: grid; grid-template-columns: 1.26fr 1fr; align-items: center; gap: 6%;
@@ -1055,16 +1073,17 @@ html:has(.ed-lightbox[open], .ed-share[open]) { overflow: hidden; }
 .ed-gallery .ed-tools { flex: none; gap: 5px; }
 .ed-gallery [data-expand] { background: var(--obsidian); color: var(--ivory); }
 .ed-gallery [data-expand]:hover { background: var(--amethyst); }
-.ed-project-copy h2, .ed-cycle h2 { font-size: clamp(2.35rem,4.15vw,4.4rem); line-height: .99; letter-spacing: -.044em; margin: 14px 0 18px; }
+.ed-project-copy h2, .ed-cycle h2 { font: 500 clamp(2rem,3.45vw,3.65rem)/1.1 var(--sans); letter-spacing: -.044em; margin: 14px 0 18px; }
 .ed-project-copy { align-self: start; padding-top: clamp(3px,1vw,16px); }
 .ed-project-copy h2 { scroll-margin-top: 45px; }
 .ed-project-copy .annotation, .ed-cycle .annotation { margin-block: 14px 0; }
 .ed-project-copy .project-tech { display: block; margin-top: 13px; }
 .ed-project-copy .obsidian-platform-action { margin: 0; }
-.ed-project-copy .project-tech .obsidian-platform-action { margin-top: 12px; }
-.ed-project-copy .obsidian-platform-action a { background: var(--ink); color: var(--paper); }
+
+.ed-project-copy .obsidian-platform-action a { background: var(--obsidian); color: var(--ivory); }
 .ed-project-copy .obsidian-platform-action a:hover { background: var(--amethyst); }
-.ed-project-copy .ed-actions { gap: 4px 20px; }
+.ed-cycle .obsidian-platform-action a:hover { background: var(--champagne); color: var(--obsidian); }
+.ed-project-copy .ed-actions { gap: 6px 20px; }
 .ed-project-copy .project-tech > .more { margin-bottom: 4px; color: var(--accent); }
 .ed-cycle {
   margin-top: clamp(68px,7.5vw,122px); padding: clamp(32px,5vw,76px);
@@ -1072,7 +1091,7 @@ html:has(.ed-lightbox[open], .ed-share[open]) { overflow: hidden; }
   --ink: var(--ivory); --copy: #e2dbe7; --accent: var(--champagne);
   display: grid; grid-template-columns: 1.3fr 1fr; gap: 9%; align-items: center; color: var(--ink); border-radius: 20px;
 }
-.ed-cycle h2 { font-size: clamp(2.05rem,3.4vw,3.5rem); }
+.ed-cycle h2 { font-size: clamp(1.85rem,3vw,3.2rem); }
 .ed-cycle .obsidian-platform-action { margin-top: 22px; }
 .ed-cycle .obsidian-platform-action button, .ed-stages summary::before { background: #ffffff14; color: var(--ink); }
 .ed-stages .kicker { margin-bottom: 20px; }
@@ -1875,7 +1894,6 @@ footer .studio-footer {
 .ed-post .caso summary::before{display:none}
 
 /* Creative Digital Lab • Obsidian Prism */
-:root{--obsidian:#100E17;--graphite:#292333;--amethyst:#58376E;--lavender:#EAD9FF;--ivory:#F8F2E9;--champagne:#EBC28D;--muted:#D6CEDF;--night:#0C0A11;--violet-light:#DFC4FF}
 #inicio{background:radial-gradient(ellipse 68% 84% at 78% 55%,#24152d,var(--night))}
 .wk-reference-masthead__motto em,.profile-cover h1 em,.lab-hero h1 em,.obsidian-lab .section-title em,.ed-mast h1 em{color:var(--violet-light)}
 .profile-cover,.lab-hero,.ed-mast{background:radial-gradient(ellipse 68% 92% at 85% 28%,#2b1936,transparent),var(--obsidian)}
@@ -1903,6 +1921,13 @@ footer .footer-mark{opacity:1}
 .ed-work .ed-head,.work-extras .atelier-heading{padding-bottom:clamp(155px,38vw,290px);background:linear-gradient(#100e17 40%,#100e17ec 57%,transparent 85%),url('./atelier/estudio.webp') 78% bottom/auto 62% no-repeat #100e17}
 .work-extras .atelier-heading{background-image:linear-gradient(#100e17 38%,#100e17d9 50%,transparent 78%),url('./obsidian-hero-luz.webp')}
 .ed-work .ed-head>p{max-width:100%}
+.ed-work .ed-head,.work-extras .atelier-heading{
+  --scene:clamp(160px,40vw,300px);
+  padding-bottom:var(--scene);
+  background-size:100% 100%,auto calc(var(--scene) * 1.38);
+  background-image:linear-gradient(var(--obsidian) calc(100% - var(--scene) - 70px),#100e17ec calc(100% - var(--scene)),transparent calc(100% - var(--scene) * .37)),url('./atelier/estudio.webp');
+}
+.work-extras .atelier-heading{background-image:linear-gradient(var(--obsidian) calc(100% - var(--scene) - 70px),#100e17e0 calc(100% - var(--scene)),transparent calc(100% - var(--scene) * .37)),url('./obsidian-hero-luz.webp')}
 }
 @media(max-width:759px){.ed-role img{aspect-ratio:1.36;max-height:340px;mask-image:linear-gradient(black 87%,transparent)}#atuacao .section-intro>img{max-width:460px}.profile-cover .cover-object,#sobre .layer-study{aspect-ratio:1.38}}
 @media print{.ed-work .ed-head,.work-extras .atelier-heading{background:white;padding:0}.ed-work .ed-head *,.work-extras .atelier-heading *{color:black!important}}
@@ -1915,3 +1940,20 @@ footer .footer-mark{opacity:1}
 .ed-post .reading .caso-link,.ed-post .ed-mast .ed-btn{background:var(--lavender);color:var(--obsidian)}
 .ed-post .reading .caso-link:hover,.ed-post .ed-mast .ed-btn:hover{background:var(--champagne);color:var(--obsidian)}
 button[data-filter][aria-pressed=true]{box-shadow:inset 0 -3px currentColor}
+
+
+/* Project actions follow the reading order on narrow screens. */
+.ed-project-copy .ed-secondary { color:var(--amethyst); min-height:48px; }
+.ed-project-copy .ed-secondary:hover { color:var(--obsidian); }
+.ed-project-copy .annotation,.ed-cycle .annotation { font-size:.96rem; }
+.ed-project-copy .ed-actions { margin-top:20px; }
+.ed-work .ed-gallery figcaption { font-size:.8125rem; }
+.home-work .selected-work { border-radius:12px; }
+@media (max-width:520px) {
+  .ed-work .obsidian-platform-action,.ed-work .obsidian-platform-action > *,
+  .ed-work .ed-project-copy .ed-secondary,.ed-work .ed-actions .ed-btn { width:100%; }
+  .ed-work .ed-project-copy .ed-secondary { background:#58376e0d; border-radius:12px; }
+  .ed-work .ed-project-copy .ed-secondary:hover { background:#58376e1b; }
+  .ed-work .ed-project-copy .ed-actions { gap:9px; }
+  .ed-cycle { padding:24px 20px; }
+}

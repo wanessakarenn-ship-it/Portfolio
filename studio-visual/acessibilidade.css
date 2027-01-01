@@ -1,12 +1,7 @@
-/* Ajustes de toque e teclado restritos à demonstração pública. */
+/* Controles da plataforma. Os temas dos formulários e do canvas são independentes. */
 .shell aside > button.mos-nav-toggle { display: none; }
 dialog.mos-request-box .mos-dismiss { min-width: 44px; min-height: 44px; }
 @media (max-width: 800px) {
-  .app header .search input[type="search"] { font-size: 16px; }
-  .app header button.menu, .app header button.theme, .app header button.avatar {
-    min-height: 44px;
-    width: 44px;
-  }
   .app .body footer a {
     display: inline-flex;
     align-items: center;
@@ -45,5 +40,45 @@ dialog.mos-request-box .mos-dismiss { min-width: 44px; min-height: 44px; }
     outline: 2px solid var(--ivory);
     outline-offset: 4px;
     scroll-margin: 12px;
+  }
+}
+
+/* Busca por módulos e projetos. A lista muda para position: fixed em telas pequenas. */
+.app header .search .results {
+  max-height: min(440px, 65vh);
+  max-height: min(440px, 65dvh);
+  overscroll-behavior: contain;
+}
+.app header .search .results button {
+  min-height: 48px;
+  font-size: 14px;
+  gap: 4px 10px;
+}
+.app header .search .results small {
+  font-size: 12px;
+}
+.app header .search .results [aria-selected="true"] {
+  box-shadow: inset 3px 0 var(--accent);
+}
+.app header .search .results [aria-selected="true"] small {
+  color: var(--caption);
+}
+.app .mos-links:has(.mos-trial-cta) :is(.btn, button.mos-request) {
+  min-height: 48px;
+}
+.app .mos-links .mos-request:focus-visible {
+  outline-color: var(--accent);
+}
+@media (max-width: 900px) {
+  .app header .search input[type="search"] { font-size: 16px; }
+  .app header button.menu, .app header button.theme, .app header button.avatar {
+    min-height: 44px;
+    width: 44px;
+  }
+}
+@media (max-width: 700px) {
+  .app header .search .results {
+    inset-inline: 16px;
+    width: auto;
   }
 }

@@ -9,8 +9,9 @@
 body{background:var(--canvas);font-size:15px}
 h1,h2,h3{font-weight:500;letter-spacing:-.035em}
 h2{font-size:18px}
-.heading p,.pad p{font-size:15px}
-:focus-visible{outline:3px solid var(--blue);outline-offset:3px;box-shadow:0 0 0 3px #fff}
+.heading p,.pad p{font-size:16px;line-height:1.6}
+:focus-visible{outline:3px solid var(--blue);outline-offset:4px;box-shadow:0 0 0 4px #fff}
+:is(#side,.prism) :focus-visible{outline-color:var(--gold);box-shadow:0 0 0 4px var(--night)}
 #side{background:var(--night);color:var(--canvas);border:0;scrollbar-width:thin;scrollbar-color:#62556f var(--night)}
 #side .brand{letter-spacing:-.03em;font-size:15px;font-weight:500;padding-inline:0;gap:7px}
 .brand img{flex:none}
@@ -32,16 +33,25 @@ header{background:#fffdf9;gap:14px}
 .btn.try-now:hover,.btn.primary:hover{color:white;background:var(--ink)}
 .btn.sign-in{background:transparent;color:var(--blue)}
 .btn.sign-in:hover{background:var(--lilac)}
-.prism{background:linear-gradient(90deg,#100e17 8%,#100e17e6 40%,#100e1700 78%),var(--prism) right 60%/cover no-repeat,var(--night);color:var(--canvas);border-radius:20px;padding:clamp(25px,3vw,48px);margin-bottom:var(--sp)}
+.prism{background:linear-gradient(90deg,#100e17 8%,#100e17e6 41%,#100e17b8 59%,#100e1700 81%),var(--prism) right 60%/cover no-repeat,var(--night);color:var(--canvas);border-radius:20px;padding:clamp(25px,3vw,48px);margin-bottom:var(--sp)}
 .prism h1{font-size:clamp(32px,3.15vw,52px);letter-spacing:-.052em;line-height:1.1;margin:12px 0 14px;text-wrap:balance}
 .prism h1 em{font:italic 500 1.14em/1 Cormorant,Georgia,serif;color:#dfc4ff;letter-spacing:-.025em}
 .prism p{color:var(--fog);font-size:16px;line-height:1.6;max-width:min(53ch,57%)}
 .prism-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:23px}
-.prism .btn{background:transparent;color:var(--canvas);border:1px solid #bfaeca;font-size:14px;min-height:48px}
+.prism .btn{background:var(--night);color:var(--canvas);border:1px solid #bfaeca;font-size:14px;min-height:48px}
 .prism .btn.primary{background:var(--lilac);border-color:transparent;color:var(--night)}
 .prism .btn:hover{background:var(--gold);color:var(--night);border-color:transparent}
 .panel{background:#fffdf9;box-shadow:none;border-radius:17px}
-.stat strong{font-weight:500}
+/* Keep the four values aligned even when a label wraps. */
+.stat{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:4px}
+.stat span:not(.bubble),.stat small{grid-column:1/-1;font-size:13px}
+.stat span:not(.bubble){align-self:start}
+.stat strong{font-weight:500;grid-column:1;grid-row:2;letter-spacing:-.035em}
+.stat .bubble{position:static;grid-column:2;grid-row:2}
+.stat small{align-self:start}
+@supports(grid-template-rows:subgrid){
+ .stat{grid-row:span 3;grid-template-rows:subgrid;row-gap:5px}
+}
 .stat:hover,.leadrow:hover,.next:hover{background:#f5eff8}
 .c0{--hi:#58376e;--lo:#f1e4ff;--txt:#58376e}
 .c1{--hi:#9162b4;--lo:#efe8fd;--txt:#633b83}
@@ -77,8 +87,13 @@ dialog{color:var(--ink)}
 @media(max-width:450px){
  .prism-actions .btn{width:100%;justify-content:center}
  header{gap:6px;padding-inline:9px}
- .btn.sign-in,.btn.try-now{font-size:12px;padding:8px;line-height:1.35;text-align:center;justify-content:center}
+ .btn.sign-in,.btn.try-now{font-size:12px;padding:8px;line-height:1.35;text-align:center;justify-content:center;text-wrap:balance}
+ .stat span:not(.bubble),.stat small{font-size:12px}
  .prism-intro{font-size:12px;text-wrap:balance}
+}
+@media(max-width:380px){
+ .prism-intro span{display:block}
+ .prism-intro i{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 

@@ -33,29 +33,9 @@ header{display:flex;align-items:center;justify-content:space-between;gap:20px;pa
 html{scroll-behavior:smooth;scroll-padding-top:104px}
 body{background:#0A0C1E;color:#F5F7FF;font-size:16px}
 main{max-width:1510px;padding:0 clamp(18px,4.3vw,74px) 54px}
-.case-header{
- position:sticky;top:0;z-index:40;display:flex;align-items:center;
- justify-content:space-between;gap:24px;min-height:77px;
- padding:12px clamp(18px,4.3vw,74px);background:rgba(9,11,29,.94);
- backdrop-filter:blur(18px)
-}
-.case-header__brand{display:flex;align-items:center;gap:14px;text-decoration:none;flex:none;color:#F5F7FF!important}
-.case-header__monogram{
- font-family:Georgia,serif;font-size:38px;font-weight:400;letter-spacing:-.14em;
- padding-right:5px;line-height:1
-}
-.case-header__monogram span{color:#BE8AF6}
-.case-header__name strong{display:block;font-size:15px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
-.case-header__name small{color:#B9A8DB;font-size:9px;font-weight:550;letter-spacing:.15em;margin-top:4px}
 .case-header__nav{display:flex;gap:clamp(11px,2vw,29px);align-items:center}
 .case-header__nav a{color:#D8D3E5;text-decoration:none;font-size:13px;white-space:nowrap}
 .case-header__nav a:hover{color:#D0A3FF}
-.case-header__return{
- flex:none;text-decoration:none;border:1px solid rgba(183,137,224,.42);
- border-radius:999px;padding:11px 16px;color:#F5E8FF!important;
- font-weight:650;font-size:12px
-}
-.case-header__return:hover{background:#302148}
 .studio-kicker{
  display:inline-flex;align-items:center;gap:9px;color:#C8A3F3;
  font-size:11px;font-weight:700;letter-spacing:.13em;line-height:1.4
@@ -199,8 +179,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
  .studio-examples__grid{grid-template-columns:1fr 1fr}
 }
 @media(max-width:700px){
- .case-header{min-height:68px}
- .case-header__return{padding:9px 12px;font-size:11px}
  .studio-hero{padding-top:55px;padding-bottom:52px}
  .studio-hero h1{font-size:clamp(2.6rem,9.5vw,4.2rem)}
  .studio-hero__visual{padding:18px 0}
@@ -219,10 +197,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
  .studio-mock__inner{grid-template-columns:33px minmax(0,1fr)}
 }
 @media(max-width:360px){
- .case-header__monogram{font-size:30px}
- .case-header__name strong{font-size:13px}
- .case-header__name small{font-size:8px}
- .case-header__return{font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
@@ -272,22 +246,31 @@ body .tool.primary:hover,body .action.primary:hover,body .try:hover,body .studio
 .studio-playground .demo-btn:hover{transform:none}
 .studio-playground .page [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.studio-playground *{transition:none!important}}
-</style></head><body>
-<header class="case-header">
-  <a class="case-header__brand" href="/projetos/" title="Voltar aos projetos"><span class="case-header__monogram"><img src="/assets/wk-editorial.svg" width="48" height="32" alt="WK"></span><span class="case-header__name"><strong>Marketing OS</strong><small>by Creative Digital Lab</small></span></a>
+</style><meta name="theme-color" content="#100e17">
+<link rel="icon" href="/assets/wk-editorial.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/estudos.css?v=1">
+</head><body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="study">
+  <a class="identity" href="/projetos/" title="Todos os projetos">
+    <img src="/assets/wk-editorial.svg" width="58" height="39" alt="">
+    <span><strong>Marketing OS</strong><small>Creative Digital Lab</small></span>
+  </a>
   <nav class="case-header__nav" aria-label="Navegação do estudo">
     <a href="#visao-geral">Visão geral</a><a href="#exemplos">Exemplos</a><a href="#blocos">Componentes</a><a href="#experimentar">Editor demonstrativo</a>
   </nav>
-  <a class="case-header__return" href="/projetos/">Voltar ao portfólio <span class="external-arrow" aria-hidden="true"></span></a>
+  <a class="back-to-work" href="/projetos/#studio-card-title" aria-label="Projetos · Voltar à apresentação">
+    <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M17 10H3m6-6-6 6 6 6"/></svg>Projetos
+  </a>
 </header>
-<main>
+<main id="conteudo" tabindex="-1">
 <section id="visao-geral" class="studio-hero" aria-labelledby="case-title">
-  <div class="studio-hero__content"><span class="studio-kicker"><span class="studio-kicker__dot" aria-hidden="true"></span> PROJETO AUTORAL · ESTUDO DE CASO</span>
+  <div class="studio-hero__content"><span class="studio-kicker"><span class="studio-kicker__dot" aria-hidden="true"></span> ESTUDO DE CASO · MARKETING DIGITAL</span>
     <h1 id="case-title">Da pesquisa<br><em>à campanha.</em></h1>
-    <p class="studio-hero__lead">O Marketing OS reúne pesquisa, criação, estratégia e performance em um só lugar.</p>
+    <p class="studio-hero__lead">O Marketing OS conecta as buscas do público aos resultados da campanha.</p>
     <p class="studio-hero__support">Pesquise um tema, crie uma pauta e monte sua página no Estúdio Visual. Depois, acompanhe os resultados da campanha.</p>
     <div class="studio-hero__actions"><a class="studio-button studio-button--primary" href="/studio-visual/" target="_blank" rel="noopener noreferrer">Abrir o Marketing OS <span class="external-arrow" aria-hidden="true"></span></a><a class="studio-button studio-button--secondary" href="#experimentar">Experimentar nesta página <span aria-hidden="true">↓</span></a></div>
-    <p class="studio-hero__notice">Produto em evolução. Os exemplos utilizam dados fictícios e não publicam alterações.</p>
+    <p class="studio-hero__notice">Os exemplos usam dados fictícios. As alterações ficam apenas nesta página.</p>
   </div>
   <div class="studio-hero__visual" aria-label="Representação conceitual da experiência de edição do Marketing OS" role="img">
     <div class="studio-mock">

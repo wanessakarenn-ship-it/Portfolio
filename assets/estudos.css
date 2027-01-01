@@ -1,0 +1,76 @@
+/* Elementos comuns aos dois estudos. O conteúdo de cada editor mantém seus próprios estilos. */
+@font-face {
+  font-family:Inter; font-weight:400 900; font-display:swap;
+  src:url('./fonts/inter.woff2') format('woff2');
+}
+:root {
+  --noite:#0c0a11; --obsidiana:#100e17; --marfim:#f8f2e9; --nevoa:#d6cedf;
+  --lilas:#ead9ff; --champanhe:#ebc28d; --violeta:#dfc4ff;
+  scroll-padding-top:96px;
+}
+body .skip {
+  position:fixed; top:12px; left:12px; z-index:90; background:var(--marfim);
+  color:var(--obsidiana); padding:12px 18px; border-radius:12px; clip-path:inset(50%);
+}
+body .skip:focus { clip-path:none; }
+body header.study {
+  position:sticky; z-index:40; top:0; padding:10px max(5vw,16px); min-height:78px;
+  display:flex; justify-content:space-between; align-items:center; gap:14px;
+  flex-wrap:wrap; background:var(--noite); color:var(--marfim);
+}
+.study a {
+  display:inline-flex; align-items:center; gap:12px; min-height:48px;
+  color:var(--marfim); font:500 14px/1.4 Inter,system-ui,sans-serif; text-decoration:none;
+}
+.study .identity img { width:58px; height:auto; }
+.study .identity strong { color:var(--marfim); display:block; font-size:17px; font-weight:550; letter-spacing:-.035em; }
+.study .identity small { display:block; font-size:12px; color:var(--nevoa); margin-top:1px; }
+.study .back-to-work { padding:8px 16px; border-radius:12px; background:#ffffff12; gap:8px; }
+.study .back-to-work:hover { background:var(--lilas); color:var(--obsidiana); }
+.study nav a { color:var(--nevoa); }
+.study nav a:hover { color:var(--champanhe); }
+@media (max-width:1100px) { .study nav { display:none; } }
+body .hero h1,body .studio-hero h1 { font-weight:500; letter-spacing:-.06em; line-height:1.04; }
+body .hero h1 em,body .studio-hero h1 em {
+  font:italic 500 1.08em/1 CDLDisplay,Georgia,serif; color:var(--violeta); letter-spacing:-.045em;
+}
+body .hero .eyebrow,body .studio-kicker {
+  font:500 12px/1.5 CDLMono,monospace; letter-spacing:.08em; color:var(--champanhe);
+}
+.studio-kicker__dot { box-shadow:none; background:var(--champanhe); }
+body .hero p,body .studio-hero__support,body .studio-hero__notice { color:var(--nevoa); line-height:1.6; }
+body .studio-hero__support { font-size:1rem; }
+body .studio-hero__notice { font-size:.875rem; }
+body .studio-hero .studio-button,body .overview .try {
+  font-size:.9375rem; font-weight:600; min-height:48px; text-align:center; border-radius:12px;
+}
+body .studio-button--primary { border-color:transparent; }
+body .hero .overview { border-radius:20px; background:radial-gradient(ellipse at 92% 0,#422c54,transparent 80%),#221b2d; }
+body .hero .overview h2 { margin-top:10px; font-size:1.45rem; font-weight:500; letter-spacing:-.04em; }
+body .overview p { font-size:.9375rem; }
+body .overview p:last-child { margin-bottom:0; font-size:.875rem; }
+body .hero .chip { color:var(--nevoa); font-size:.8125rem; }
+body .hero .try { gap:10px; }
+body .study a:focus-visible,body .hero a:focus-visible,body .studio-hero a:focus-visible {
+  outline:3px solid var(--champanhe); outline-offset:4px;
+}
+@media (max-width:700px) {
+  body header.study { min-height:68px; gap:6px; padding:8px 16px; }
+  .study .identity { gap:7px; }
+  .study .identity img { width:44px; }
+  .study .identity strong { font-size:clamp(14px,4vw,16px); }
+  .study .identity small { font-size:12px; }
+  .study .back-to-work { padding:6px 10px; gap:6px; font-size:13px; }
+  body .hero,body .studio-hero { padding-block:34px 38px; gap:26px; }
+  body .hero h1 { font-size:clamp(1.9rem,9.8vw,3.7rem); }
+  body .hero .overview { padding:22px; }
+  body .overview .try { width:100%; padding:12px; }
+  body .hero .chips { margin-top:18px; }
+  body .hero .chip { padding:7px 10px; }
+  body .studio-hero h1 { font-size:clamp(2.35rem,11vw,3.9rem); }
+}
+@media (max-width:359px) {
+  body header.study { padding-inline:12px; }
+  .study .identity { gap:4px; }
+}
+@media (max-height:480px) { body header.study { position:static; } }

@@ -29,6 +29,30 @@ export async function checkConsent(browser, base) {
     await page.goto(origin+'/');
     assert.deepEqual(await state(page),[start]);
     assert.equal(containers,1);
+    // Simular a primeira visita, sem dispensar o aviso nem gravar escolhas.
+    for (const [width,height] of [[320,568],[360,740],[390,844],[768,1024],[1024,768],[1366,768],[1440,900],[1920,1080]]) {
+      await page.setViewportSize({width,height});
+      await page.evaluate(() => document.fonts.ready);
+      await page.waitForFunction(() => {
+        const banner = document.querySelector('#cdl-consent').shadowRoot.querySelector('aside');
+        const box = banner.getBoundingClientRect();
+        const menu = document.querySelector('#mobile-menu');
+        const buttons = document.querySelectorAll('.wk-reference-actions a');
+        return box.height > 0 && buttons.length === 2 && Array.from(buttons).every(el => {
+          const r = el.getBoundingClientRect();
+          return r.height >= 48 && r.bottom < box.top;
+        }) && menu.hidden;
+      }, null, {timeout:2500}).catch(() => assert.fail('Ações da capa cobertas em ' + width + '×' + height));
+      await page.locator('#menu-toggle').click();
+      await page.waitForFunction(() => {
+        const banner = document.querySelector('#cdl-consent').shadowRoot.querySelector('aside');
+        return document.querySelector('#mobile-menu').getBoundingClientRect().bottom < banner.getBoundingClientRect().top;
+      }, null, {timeout:2500}).catch(() => assert.fail('Menu encoberto em ' + width + '×' + height));
+      await page.keyboard.press('Escape');
+    }
+    console.log('PASS first-visit home actions and menu above privacy choices at eight viewport sizes');
+    await page.setViewportSize({width:360,height:760});
+
     await page.locator('#cdl-consent aside [data-open]').click();
     const dialog=page.locator('#cdl-consent dialog');
     assert.equal(await dialog.locator('input:checked').count(),0);

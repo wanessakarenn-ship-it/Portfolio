@@ -13,6 +13,25 @@ export async function checkUsability(browser, base, ignoreHTTPSErrors = false) {
   const width = w => page.setViewportSize({width: w, height: w === 320 ? 568 : 850});
   const focus = selector => page.locator(selector + ':focus').waitFor();
   try {
+    for (const [project, target] of [['lead-intelligence','lead-card-title'],['studio-visual','studio-card-title']]) {
+      await go('demos/' + project + '/index.html');
+      await page.keyboard.press('Tab');
+      await focus('.skip');
+      await page.keyboard.press('Enter');
+      await focus('#conteudo');
+      await click('.back-to-work');
+      await page.waitForURL('**/projetos/#' + target);
+      await one('#' + target).waitFor();
+    }
+    const fallback = await browser.newPage({javaScriptEnabled:false, ignoreHTTPSErrors});
+    try {
+      await fallback.goto(new URL('projetos/',base).href);
+      for (const route of ['lead-intelligence','studio-visual','cda']) {
+        assert.ok(await fallback.locator('a[href="/' + route + '/"]').first().isVisible());
+      }
+    } finally { await fallback.close(); }
+    console.log('PASS case skip links, project anchors and no-script project links');
+
     await go('blog/');
     await click('[data-filter="Código"]');
     await page.fill('input[type="search"]', 'bdd');
