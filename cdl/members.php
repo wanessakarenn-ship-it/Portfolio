@@ -72,6 +72,7 @@ function cdl_claim(array $d):array{
             if(!$m)issue('Solicitação indisponível.',410);
             cdl_q('UPDATE cdl_members SET password_hash=? WHERE id=?',[$hash,$m['id']]);
             cdl_revoke((int)$m['id']);
+            cdl_q('DELETE g FROM cdl_product_grants g JOIN cdl_access a ON g.access_id=a.id WHERE a.member_id=?',[$m['id']]);
         }
         cdl_q("UPDATE cdl_challenges SET consumed_at=NOW() WHERE email=? AND purpose IN ('create','reset') AND consumed_at IS NULL",[$email]);
         return ['message'=>($purpose==='reset'?'Senha atualizada.':'Cadastro confirmado.').' Entre com seu e-mail e senha.'];
@@ -80,9 +81,9 @@ function cdl_claim(array $d):array{
     return $out;
 }
 function cdl_access(int $id):array{
-    return cdl_q("SELECT a.id,a.project,a.status,a.profile,o.name AS organization,p.name,UNIX_TIMESTAMP(a.starts_at) AS starts,UNIX_TIMESTAMP(a.expires_at) AS expires,
-      IF(a.subject_ref IS NOT NULL AND a.proof IS NOT NULL AND a.project='mos',1,0) AS linked
-      FROM cdl_access a JOIN cdl_organizations o ON a.org_id=o.id JOIN cdl_projects p ON a.project=p.code WHERE a.member_id=? ORDER BY o.name,p.name",[$id])->fetchAll();
+    return cdl_q("SELECT a.id,a.org_id,a.project,a.status,a.profile,g.mode,UNIX_TIMESTAMP(g.expires_at) AS renewal,o.name AS organization,p.name,UNIX_TIMESTAMP(a.starts_at) AS starts,UNIX_TIMESTAMP(a.expires_at) AS expires,
+      IF(a.subject_ref IS NOT NULL AND a.proof IS NOT NULL AND (a.project='mos' OR g.expires_at>NOW()),1,0) AS linked
+      FROM cdl_access a LEFT JOIN cdl_product_grants g ON g.access_id=a.id JOIN cdl_organizations o ON a.org_id=o.id JOIN cdl_projects p ON a.project=p.code WHERE a.member_id=? ORDER BY o.name,p.name",[$id])->fetchAll();
 }
 function cdl_members(string $action,array $d):array{
     if(in_array($action,['create','reset'],true)){
@@ -108,7 +109,15 @@ function cdl_members(string $action,array $d):array{
         return ['ok'=>true];
     }
     $m=cdl_need();$id=(int)$m['id'];
+    if(str_starts_with($action,'sso.')){
+        require_once __DIR__.'/federation.php';
+        return cdl_federation($action,$m,$d);
+    }
     switch($action){
+        case 'trial.attribution':
+            require_once __DIR__.'/news.php';
+            news_trial_attribution($id,$d);
+            return ['ok'=>true];
         case 'dashboard':
             return ['access'=>cdl_access($id),'sessions'=>cdl_q('SELECT id,device,UNIX_TIMESTAMP(created_at) AS started,UNIX_TIMESTAMP(expires_at) AS expires,id=? AS current FROM cdl_sessions WHERE member_id=? AND revoked_at IS NULL AND expires_at>NOW() ORDER BY created_at DESC',[cdl_session_id(),$id])->fetchAll(),
             'deletion'=>(bool)cdl_one("SELECT id FROM cdl_privacy_requests WHERE member_id=? AND status='pending'",[$id])];
@@ -171,6 +180,7 @@ function cdl_members(string $action,array $d):array{
         if($action==='admin.access'&&in_array($status,['active','suspended','revoked'],true)){
             $r=cdl_one('SELECT a.member_id,m.role FROM cdl_access a JOIN cdl_members m ON m.id=a.member_id WHERE a.id=? FOR UPDATE',[$target]);
             if(!$r||$r['role']==='owner'||$r['member_id']===$m['id']||($m['role']!=='owner'&&$r['role']!=='member'))issue('Operação não permitida.',403);
+            if($status!=='active')cdl_q('DELETE FROM cdl_product_grants WHERE access_id=?',[$target]);
             cdl_q("UPDATE cdl_access SET status=?,proof=IF(?='revoked',NULL,proof),subject_ref=IF(?='revoked',NULL,subject_ref) WHERE id=?",[$status,$status,$status,$target]);
         }elseif($action==='admin.role'&&$m['role']==='owner'&&in_array($status,['admin','editor','member'],true)){
             $r=cdl_one("SELECT id FROM cdl_members WHERE id=? AND role<>'owner' FOR UPDATE",[$target]);
@@ -179,6 +189,7 @@ function cdl_members(string $action,array $d):array{
         }elseif($action==='admin.status'&&in_array($status,['active','suspended'],true)){
             $r=cdl_one("SELECT id,role FROM cdl_members WHERE id=? AND role<>'owner' FOR UPDATE",[$target]);
             if(!$r||$target===$m['id']||($m['role']!=='owner'&&$r['role']!=='member'))issue('Operação não permitida.',403);
+            if($status==='suspended')cdl_q('DELETE g FROM cdl_product_grants g JOIN cdl_access a ON g.access_id=a.id WHERE a.member_id=?',[$target]);
             cdl_q('UPDATE cdl_members SET status=? WHERE id=?',[$status,$target]);cdl_revoke($target);
         }else issue('Operação inválida.',403);
         audit($action.'.'.$status,(string)$target,$reason);

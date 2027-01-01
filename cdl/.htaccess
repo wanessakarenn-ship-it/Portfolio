@@ -1,5 +1,5 @@
 Options -Indexes
-<FilesMatch "^(?!api\.php$|integration\.php$)">
+<FilesMatch "^(?!api\.php$|integration\.php$|product\.php$)">
  Require all denied
 </FilesMatch>
 <IfModule mod_headers.c>

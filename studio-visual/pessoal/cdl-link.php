@@ -42,7 +42,7 @@ function mosCdlLink(array $user, array $in): never {
         fail('Entre no Marketing OS e na Área de membros com o mesmo e-mail.', 409);
     }
     $subject = $user['trialId'] ?? 'owner';
-    cdl_bind_mos($subject, $user['version'], mosTrialDeadline($user));
+    cdl_bind_mos($subject, $user['version'], mosTrialDeadline($user), $user['startedAt'] ?? null);
     $_SESSION['cdl'] = ['session'=>$sid, 'subject'=>$subject];
     result(['ok'=>true]);
 }

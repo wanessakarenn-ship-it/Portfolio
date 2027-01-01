@@ -61,6 +61,7 @@ function cdl_project_event(array $data): void {
     if ($event==='revoke') {
         if (!in_array($row['status'],['active','suspended','revoked'],true)) issue('Vínculo indisponível.',409);
         if ($row['status']!=='revoked') {
+            cdl_q("DELETE FROM cdl_product_grants WHERE access_id=?",[$row['id']]);
             cdl_q("UPDATE cdl_access SET status='revoked' WHERE id=?",[$row['id']]);
             $changed=true;
         }

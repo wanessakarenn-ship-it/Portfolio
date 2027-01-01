@@ -24,7 +24,7 @@ function db():PDO {
           PDO::ATTR_EMULATE_PREPARES=>false,PDO::MYSQL_ATTR_MULTI_STATEMENTS=>false]);
         $connection->exec("SET time_zone = '+00:00'");
         if(config('setup')==='cdl_principal-v1'){
-            try{$connection->query('SELECT s.id FROM subscribers s, cdl_members m, cdl_privacy_requests r, admin_audit_logs a LIMIT 0');}
+            try{$connection->query('SELECT s.id FROM subscribers s, cdl_members m, cdl_privacy_requests r, admin_audit_logs a, cdl_product_grants g, cdl_product_sessions l, cdl_product_intents i LIMIT 0');}
             catch(PDOException $e){
                 if($e->getCode()!=='42S02')throw $e;
                 require_once __DIR__.'/schema.php';
@@ -88,7 +88,7 @@ function send_cdl(string $to,string $subject,string $html):bool {
       'From'=>'Creative Digital Lab <acesso@creativedigitallab.com.br>', 'MIME-Version'=>'1.0',
       'Content-Type'=>'text/html; charset=UTF-8','Content-Transfer-Encoding'=>'base64']);
 }
-function cdl_bind_mos(string $subject,string $version,?int $expiresAt):void {
+function cdl_bind_mos(string $subject,string $version,?int $expiresAt,?int $startedAt=null):void {
     $m=cdl_need();
     if($subject!=='owner'&&!preg_match('/^[a-f0-9]{16}$/D',$subject)) issue('Identidade inválida.',403);
     $proof=hash('sha256',$version);
@@ -100,6 +100,8 @@ function cdl_bind_mos(string $subject,string $version,?int $expiresAt):void {
         $profile=$subject==='owner'?'Titular':($end?'Teste':'Pessoal');
         if($row) cdl_q("UPDATE cdl_access SET status='active',subject_ref=?,proof=?,expires_at=?,profile=? WHERE id=?",[$subject,$proof,$end,$profile,$row['id']]);
         else cdl_q("INSERT INTO cdl_access(member_id,org_id,project,subject_ref,proof,expires_at,profile,status) VALUES(?,1,'mos',?,?,?,?,'active')",[$m['id'],$subject,$proof,$end,$profile]);
+        cdl_q("UPDATE cdl_access SET starts_at=FROM_UNIXTIME(?) WHERE member_id=? AND project='mos' AND org_id=1",
+            [$subject!=='owner' && $expiresAt && $startedAt && $expiresAt-$startedAt===360*3600 ? $startedAt : null,$m['id']]);
         if($subject==='owner' && config('owner_from_verified_mos')===true){
             $owner=cdl_one("SELECT id FROM cdl_members WHERE role='owner' LIMIT 1 FOR UPDATE");
             if(!$owner){

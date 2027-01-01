@@ -51,7 +51,7 @@
   function script(src) {
     return new Promise((resolve, reject) => {
       const el = document.createElement('script');
-      el.src = '/assets/' + src + '.js?v=1';
+      el.src = '/assets/' + src + '.js?v=' + (src === 'cdl-news' ? '2' : '1');
       el.onload = resolve;
       el.onerror = reject;
       document.head.append(el);

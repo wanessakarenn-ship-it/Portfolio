@@ -28,16 +28,17 @@
   };
   let root, panel, context, token = '';
   const api = (action, data) => window.cdlApi('news.' + action, data);
-  function measured() {
+  function consentAt() {
     // O consentimento do canal nunca substitui as escolhas de análise do navegador.
     try {
       const consent = JSON.parse(localStorage.getItem('cdl.consent.v1'));
       const age = Date.now() - consent.at;
-      return /^1[01]{3}$/.test(consent.bits) && Number.isSafeInteger(consent.at) && age >= 0 && age < 180 * 86400000;
-    } catch { return false; }
+      return typeof consent.bits === 'string' && /^1[01]{3}$/.test(consent.bits) &&
+        Number.isSafeInteger(consent.at) && age >= 0 && age < 180 * 86400000 ? consent.at : 0;
+    } catch { return 0; }
   }
   function track(event, product) {
-    if (context.stage || typeof window.gtag !== 'function' || !measured()) return;
+    if (context.stage || typeof window.gtag !== 'function' || !consentAt()) return;
     const fields = {page_location:location.origin + route, page_referrer:'', form_location:source};
     if (product && Object.hasOwn(productLinks, product)) fields.product = product;
     try { window.gtag('event', event, fields); return true; }
@@ -45,7 +46,7 @@
   }
   function campaign() {
     const data = {};
-    if (measured()) {
+    if (consentAt()) {
       for (const key of ['utm_source','utm_medium','utm_campaign','utm_term','utm_content']) {
         const value = params.get(key);
         if (value && /^[a-z0-9][a-z0-9_.-]{0,79}$/i.test(value) && !/\d{9}/.test(value)) data[key] = value;
@@ -74,7 +75,10 @@
     node.classList.toggle('nl-error', error);
     if(error) node.focus();
   }
+  let stopView;
   function screen(markup, msg = '', focus = true) {
+    stopView?.();
+    stopView = undefined;
     // Apenas fragmentos locais. Valores retornados pela API entram por textContent/value.
     panel.innerHTML = message + markup;
     announce(msg);
@@ -111,22 +115,49 @@
       ${basics}${honeypot}<div>${emailOpt}${compact?'':whatsappOpt}</div>${legal}${submit('Quero me inscrever gratuitamente')}</form>
       <div class="nl-actions">${action('manage','Gerenciar minha inscrição')}${compact?'':'<a href="/membros/#criar">Criar conta de membro</a>'}</div>`, '', false);
     const form=panel.querySelector('form');
-    let viewed = false;
+    let viewed = false, started = false;
     let observer;
     const view = () => {
-      if (!viewed && form.isConnected) viewed = !!track('newsletter_view');
-      if (viewed || !form.isConnected) observer?.disconnect();
+      if (viewed || !form.isConnected || document.hidden || !consentAt()) return;
+      const box = form.getBoundingClientRect();
+      if (!box.height || box.top >= innerHeight || box.bottom <= 0) return;
+      viewed = !!track('newsletter_view');
+      if (viewed) stopView?.();
     };
+    // O banner atualiza o armazenamento na mesma aba sem lançar um evento storage.
+    // Aguarde a escolha ser salva. Não reproduza interações feitas antes do aceite.
+    const consentChoice = event => {
+      if (event.target?.id === 'cdl-consent') queueMicrotask(view);
+    };
+    const changed = event => {
+      if (event.key === 'cdl.consent.v1' || event.key === null) view();
+    };
+    stopView = () => {
+      observer?.disconnect();
+      window.removeEventListener('click',consentChoice);
+      window.removeEventListener('storage',changed);
+      window.removeEventListener('pageshow',view);
+      document.removeEventListener('visibilitychange',view);
+      window.removeEventListener('scroll',view);
+    };
+    window.addEventListener('click',consentChoice);
+    window.addEventListener('storage',changed);
+    window.addEventListener('pageshow',view);
+    document.addEventListener('visibilitychange',view);
     if ('IntersectionObserver' in window) {
       observer = new IntersectionObserver(entries => {
         if (entries.some(e=>e.isIntersecting)) view();
       });
       observer.observe(form);
+    } else {
+      window.addEventListener('scroll',view,{passive:true});
+      view();
     }
     form.addEventListener('input',()=>{
+      if (started || !consentAt()) return;
       view();
-      track('newsletter_start');
-    },{once:true});
+      started = !!track('newsletter_start');
+    });
   }
   function manage() {
     token = "";
@@ -199,11 +230,12 @@
         form.elements.email_consent.focus(); return;
       }
       const data=flow==='request'?{email:form.elements.email.value}:signupPayload(form);
+      const measurement=consentAt();
       run(async()=>{
         const result=await api(flow,data);
         if(flow==='update')return profile(result);
         if(flow==='subscribe'){
-          track('newsletter_submit');
+          if (measurement && measurement===consentAt()) track('newsletter_submit');
           pendingEmail=data.email;
           screen(`<h3>Confira seu e-mail</h3><p class="nl-help">Verifique também a pasta de spam. Depois de confirmar, você pode completar seu perfil e escolher os assuntos da newsletter.</p>
             <div class="nl-actions">${action('resend','Reenviar confirmação')}${action('manage','Gerenciar inscrição')}</div>`,result.message);
@@ -213,8 +245,13 @@
     panel.addEventListener('click', event=>{
       const product = event.target.closest('[data-product]')?.dataset.product;
       if(product){
+        const measurement=consentAt();
+        if (!measurement || !Object.hasOwn(productLinks,product)) return;
         track('newsletter_product_click',product);
-        const saved=api('click',{product}).catch(()=>{});
+        // cdlApi aguarda a sessão antes de serializar o corpo. Reconfira a permissão.
+        const saved=api('click',{product,analytics_consent:true,get analytics_at(){
+          return measurement===consentAt()?measurement:0;
+        }}).catch(()=>{});
         if(!event.defaultPrevented && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey){
           event.preventDefault();
           const href=event.target.closest('[data-product]').href;
@@ -225,13 +262,14 @@
       const button = event.target.closest('[data-news]');
       if(!button)return;
       const name=button.dataset.news;
+      const measurement=consentAt();
       run(async()=>{
         if(name==='register') {token=''; register(); panel.focus();return;}
         if(name==='manage') return manage();
         if(name==='resend') return announce((await api(name,{email:pendingEmail})).message);
         if(name==='confirm'||name==='preferences'){
           const result = await api(name,{token});
-          if (name==='confirm')track('newsletter_confirmed');
+          if (name==='confirm' && measurement && measurement===consentAt()) track('newsletter_confirmed');
           token='';
           return profile(result);
         }
@@ -239,7 +277,7 @@
         if(name==='ask-cancel')return screen(`<h3>Cancelar a newsletter?</h3><p class="nl-notice">Você deixará de receber os e-mails da newsletter. A conta e a escolha de WhatsApp continuam como estão.</p>${action('unsubscribe','Confirmar cancelamento',true)}${action('me','Voltar')}`);
         if(name==='unsubscribe'){
           const result=await api(name, token?{token}:{});
-          track('newsletter_unsubscribe');
+          if (measurement && measurement===consentAt()) track('newsletter_unsubscribe');
           token='';
           return screen(`<h3>Inscrição cancelada</h3><p class="nl-help">Para mudar a escolha de WhatsApp, abra suas preferências.</p>${action('manage','Gerenciar preferências')}${action('register','Inscrever novamente')}`,result.message);
         }
