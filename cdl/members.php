@@ -114,6 +114,10 @@ function cdl_members(string $action,array $d):array{
         return cdl_federation($action,$m,$d);
     }
     switch($action){
+        case 'trial.attribution':
+            require_once __DIR__.'/news.php';
+            news_trial_attribution($id,$d);
+            return ['ok'=>true];
         case 'dashboard':
             return ['access'=>cdl_access($id),'sessions'=>cdl_q('SELECT id,device,UNIX_TIMESTAMP(created_at) AS started,UNIX_TIMESTAMP(expires_at) AS expires,id=? AS current FROM cdl_sessions WHERE member_id=? AND revoked_at IS NULL AND expires_at>NOW() ORDER BY created_at DESC',[cdl_session_id(),$id])->fetchAll(),
             'deletion'=>(bool)cdl_one("SELECT id FROM cdl_privacy_requests WHERE member_id=? AND status='pending'",[$id])];

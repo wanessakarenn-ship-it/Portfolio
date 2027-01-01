@@ -72,6 +72,19 @@ function card(key,data){
  return '<article class="mb-box"><span class="mb-kicker">'+esc(status)+'</span><h2>'+title+'</h2><p>'+desc+'</p>'+(data?'<p>'+esc(data.organization)+' · '+esc(data.profile)+'</p>':'')+timing+'<div class="mb-actions">'+allowed+'<a class="mb-link" href="'+demo+'">Ver demonstração</a></div>'+link+connect+action+'</article>';
 }
 function projects(d){
+ if(d.access.some(a=>Number(a.linked)===1&&a.profile==='Teste'&&a.status==='active'&&a.starts&&a.expires*1000>Date.now())){
+   try{
+     const choice=()=>JSON.parse(localStorage.getItem('cdl.consent.v1')||'null');
+     const at=()=>{
+       try{
+         const c=choice(),age=Date.now()-c.at;
+         return typeof c.bits==='string'&&/^1[01]{3}$/.test(c.bits)&&Number.isSafeInteger(c.at)&&age>=0&&age<180*86400000?c.at:0;
+       }catch{return 0;}
+     };
+     const t=at();
+     if(t)api('trial.attribution',{analytics_consent:true,get analytics_at(){return at()===t?t:0;}}).catch(()=>{});
+   }catch{}
+ }
  const m=session.member;
  const names=new Map(d.access.map(r=>[String(r.org_id),r.organization]));
  const orgs=Array.from(names.keys());

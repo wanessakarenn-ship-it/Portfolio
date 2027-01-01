@@ -261,17 +261,15 @@ function news_redeem(string $purpose,mixed $token): array {
     $_SESSION['cdl_news']=['id'=>$id,'generation'=>$s['generation'],'until'=>time()+1800,'sid'=>cdl_session_id()];
     return news_result($id,$purpose==='confirm'?'Inscrição confirmada. Você já pode completar seu perfil.':'Preferências disponíveis por 30 minutos.');
 }
+function news_analysis_time(array $data): ?int {
+    $at=$data['analytics_at']??null;
+    $now=(int)floor(microtime(true)*1000);
+    return ($data['analytics_consent']??null)===true && is_int($at) &&
+        $at>0 && $at<=$now && $now-$at<180*86400000 ? intdiv($at,1000) : null;
+}
+
 function news_api(string $action,array $data): array {
-    if ($action==='news.click') {
-        // Declaração de medição separada da assinatura e da autorização do WhatsApp.
-        // Os clientes antigos não a enviam. Descarte o clique sem gravar interesse ou evento.
-        $at=$data['analytics_at']??null;
-        $now=(int)floor(microtime(true)*1000);
-        if (($data['analytics_consent']??null)!==true || !is_int($at) ||
-            $at>$now || $now-$at>=180*86400000) {
-            return ['recorded'=>false];
-        }
-    }
+    if ($action==='news.click' && news_analysis_time($data)===null) return ['recorded'=>false];
     return news_atomic(function() use($action,$data) {
         if (in_array($action,['news.subscribe','news.request','news.resend'],true)) return news_request($action,$data);
         if (in_array($action,['news.confirm','news.preferences'],true) || ($action==='news.unsubscribe' && !empty($data['token']))) {
@@ -328,16 +326,46 @@ function news_api(string $action,array $data): array {
     });
 }
 
+// Nunca aceite do navegador a conta, o produto ou as datas de um teste.
+// A mesma escolha de análise precisa estar válida desde o clique até a medição.
+function news_trial_attribution(int $memberId,array $data):void {
+    $since=news_analysis_time($data);
+    if(!$since || $memberId<1)return;
+    news_atomic(static function() use($memberId,$since) {
+        $s=news_one("SELECT s.id,s.confirmed_at FROM subscribers s
+            JOIN email_preferences p ON p.subscriber_id=s.id
+            JOIN cdl_members m ON m.id=s.member_id AND m.email=s.normalized_email
+            WHERE s.member_id=? AND m.status='active' AND s.status='active'
+            AND s.confirmed_at IS NOT NULL AND p.email_consent=1 FOR UPDATE",[$memberId]);
+        if(!$s)return;
+        $verified=news_rows("SELECT a.project,a.org_id,a.subject_ref,a.starts_at FROM cdl_access a
+            LEFT JOIN cdl_product_grants g ON g.access_id=a.id
+            WHERE a.member_id=? AND a.status='active' AND a.profile='Teste'
+            AND a.proof IS NOT NULL AND a.subject_ref IS NOT NULL
+            AND a.starts_at<=NOW() AND a.expires_at>NOW()
+            AND a.expires_at=DATE_ADD(a.starts_at,INTERVAL 360 HOUR)
+            AND (a.project='mos' OR (g.mode='trial' AND g.expires_at>NOW()))
+            AND EXISTS (SELECT 1 FROM subscriber_events e
+                WHERE e.subscriber_id=? AND e.event='clique_produto' AND e.detail=CAST(a.project AS BINARY)
+                AND e.created_at>=? AND e.created_at>=FROM_UNIXTIME(?) AND e.created_at<a.starts_at)
+            FOR UPDATE",[$memberId,$s['id'],$s['confirmed_at'],$since]);
+        foreach($verified as $row){
+            $id=implode('|',[$row['project'],$row['org_id'],$row['subject_ref'],$row['starts_at']]);
+            news_conversion($memberId,$row['project'],$id,$row['starts_at']);
+        }
+    });
+}
+
 // Somente para chamadas internas de integrações que já autenticaram a ativação.
-function news_conversion(int $memberId,string $product,string $externalId): bool {
+function news_conversion(int $memberId,string $product,string $externalId,?string $startedAt=null): bool {
     if ($memberId<1 || !isset(NEWS_PRODUCTS[$product]) || trim($externalId)==='') return false;
-    return news_atomic(function() use($memberId,$product,$externalId) {
+    return news_atomic(function() use($memberId,$product,$externalId,$startedAt) {
         $s=news_one("SELECT id FROM subscribers WHERE member_id=? AND status='active' FOR UPDATE",[$memberId]);
         if (!$s) return false;
         $proof=hash('sha256',$externalId);
         if (news_one('SELECT id FROM product_conversions WHERE product=? AND proof_hash=?',[$product,$proof])) return false;
-        news_query('INSERT INTO product_conversions(subscriber_id,product,proof_hash) VALUES (?,?,?)',[$s['id'],$product,$proof]);
-        news_event((int)$s['id'],'teste_ativado',$product);
+        news_query('INSERT INTO product_conversions(subscriber_id,product,proof_hash,created_at) VALUES (?,?,?,COALESCE(?,UTC_TIMESTAMP()))',[$s['id'],$product,$proof,$startedAt]);
+        news_query("INSERT INTO subscriber_events(subscriber_id,event,detail,created_at) VALUES (?,'teste_ativado',?,COALESCE(?,UTC_TIMESTAMP()))",[$s['id'],$product,$startedAt]);
         return true;
     });
 }

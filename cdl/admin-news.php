@@ -66,7 +66,7 @@ function news_summary(array $d): array {
         'rows'=>$rows,'page'=>$page,'pages'=>$pages,'total'=>$stats['total'],'stats'=>$stats,
         'interests'=>$series('i.label','JOIN subscriber_interests si ON si.subscriber_id=s.id JOIN interests i ON i.id=si.interest_id'),
         'products'=>$series('p.product','JOIN product_interest p ON p.subscriber_id=s.id'),
-        'conversions'=>$conversions || config('news_integrations') ? $conversions:null,
+        'conversions'=>$conversions,
         'sources'=>$series("COALESCE(NULLIF(u.source,''),'Sem origem')"),
         'campaigns'=>$series("COALESCE(NULLIF(u.utm_campaign,''),'Sem campanha')"),
         'months'=>$series("DATE_FORMAT(s.created_at - INTERVAL 3 HOUR,'%Y-%m')",'','label DESC'),
