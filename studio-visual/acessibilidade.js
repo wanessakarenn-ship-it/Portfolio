@@ -1,10 +1,22 @@
-// Complementos para as entradas públicas do Marketing OS e do editor de artigos.
+// Complementos para a navegação do Marketing OS e do editor de artigos.
 (() => {
   // Ao desmontar o diálogo, o navegador não devolve o foco automaticamente.
   let opener;
+  // As ações de baixar e conectar também abrem o pedido de login.
+  window.addEventListener('mos:request-login', () => {
+    const trigger = document.activeElement;
+    if (trigger instanceof HTMLElement && trigger !== document.body) opener = trigger;
+  }, true);
   document.addEventListener('click', event => {
     const trigger = event.target.closest('button.mos-request');
-    if (trigger) opener = trigger;
+    if (trigger && !trigger.closest('dialog')) opener = trigger;
+  }, true);
+
+  // Ao refinar o termo, a seleção volta ao primeiro item da lista.
+  document.addEventListener('input', event => {
+    if (!(event.target instanceof HTMLInputElement) || !event.target.matches('.app header .search input[role="combobox"]')) return;
+    const results = document.getElementById('suggestions');
+    if (results) results.scrollTop = 0;
   }, true);
   document.addEventListener('focusin', event => {
     const dialog = event.target.closest('dialog.mos-request-box');

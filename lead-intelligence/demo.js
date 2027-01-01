@@ -116,7 +116,7 @@ function start(){
   data.forEach(l=>stages.set(l.stage,(stages.get(l.stage)||0)+1));
   const bars=[...stages].sort((a,b)=>b[1]-a[1]);
   return `<section class="prism" aria-labelledby="pergunta">
-    <div class="prism-intro">Lead Intelligence AI · Demonstração</div>
+    <div class="prism-intro"><span>Lead Intelligence AI</span> <i aria-hidden="true">·</i> Demonstração</div>
     <h1 id="pergunta">O lead perdeu <em>o interesse?</em></h1>
     <p>Compare o motivo da perda com a conversa e veja o que ficou sem resposta. Use os dados fictícios ou importe um exemplo.</p>
     <div class="prism-actions">${todo.length?btn("next","Auditar próximo lead","queue","btn primary"):btn("done","Ver revisões","check","btn primary")}${btn("journey","Auditar jornada","filter","btn")}${btn("imports","Importar leads","upload","btn")}</div>
@@ -267,6 +267,9 @@ document.addEventListener("click",e=>{
  if(!target)return;
  const {act,id}=target.dataset;
  if(act==="openNav"){showMenu(true);return;}
+ // Keep the trigger visible so the native dialog restores focus on cancel.
+ if(act==="reset"){askReset();return;}
+ if(act==="stay"){dialog.close();return;}
  if(document.body.classList.contains("open"))showMenu(false);
  if(Object.hasOwn(sections,act)){go(act);return;}
  switch(act){
@@ -280,8 +283,6 @@ document.addEventListener("click",e=>{
    case "file":$("#file").click();break;
    case "cancel":batch=null;importError="";page=0;render();break;
    case "confirm":confirm();break;
-   case "reset":askReset();break;
-   case "stay":dialog.close();break;
    case "restore":dialog.close();reset();go("overview");toast("Exemplos restaurados.");break;
    case "next":active="audit";query="";page=0;openLead(waiting()[0]);break;
    case "detail":openLead(data.find(l=>l.id===Number(id)));break;
@@ -322,7 +323,7 @@ document.addEventListener("keydown",e=>{
    if(e.shiftKey && document.activeElement===first){e.preventDefault();last.focus();}
    if(!e.shiftKey && document.activeElement===last){e.preventDefault();first.focus();}
  }
- if(e.key==="Escape"&&document.body.classList.contains("open")){showMenu(false);$("#openNav").focus();}});
+ if(e.key==="Escape"&&!dialog.open&&document.body.classList.contains("open")){showMenu(false);$("#openNav").focus();}});
 for(const event of ["dragover","dragleave","drop"]){
  document.addEventListener(event,e=>{
    e.preventDefault();

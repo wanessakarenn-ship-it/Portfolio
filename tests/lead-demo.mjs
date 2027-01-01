@@ -42,6 +42,24 @@ export async function checkLeadDemo(browser, base, ignoreHTTPSErrors) {
       assert.equal(await contact.getAttribute('href'),'/contato/');
       if (width<=960) await click('closeNav');
       await checkLayout('dashboard');
+      const measures = await page.locator('.stat').evaluateAll(cards => cards.map(card => {
+        const box = selector => card.querySelector(selector).getBoundingClientRect();
+        const icon = box('.bubble'), value = box('strong'), hint = box('small');
+        return {y:Math.round(value.y), collision:icon.bottom>hint.top || icon.left<value.right};
+      }));
+      assert.equal(measures[0].y,measures[1].y);
+      assert.equal(measures[2].y,measures[3].y);
+      assert.ok(measures.every(m=>!m.collision));
+      for (const dismiss of ['Escape','Cancelar']) {
+        await nav('reset');
+        if (dismiss==='Escape') await page.keyboard.press('Escape');
+        else await click('stay');
+        await page.locator('#reset:focus').waitFor();
+        if (width<=960) {
+          await page.keyboard.press('Escape');
+          await page.locator('#openNav:focus').waitFor();
+        }
+      }
       const wa = act=>page.locator('[data-wa="'+act+'"]:visible').first().click();
       await nav("chats");
       await page.locator('.wa-log').waitFor();

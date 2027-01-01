@@ -65,6 +65,7 @@ check('All internal links, ids, controls, media and old hashes have destinations
  const appPages = new Map(['', 'studio-v2.html', 'dashboard.html', 'legacy.html', 'showcase.html'].map(name =>
     ['/studio-visual/'+name,read('studio-visual/'+(name||'index.html'))]));
  const all=new Map([...pages,...appPages,['/lead-intelligence/',read('lead-intelligence/index.html')],['/lead-intelligence/entrar/',read('lead-intelligence/entrar/index.html')],['/demos/lead-intelligence/index.html',lead],['/demos/studio-visual/index.html',studio]]);
+ all.set('/cda/',read('cda/index.html'));
  all.set('/lead-intelligence/teste/',read('lead-intelligence/teste/index.html'));
  for(const [alias,canonical] of Object.entries({about:'sobre',contact:'contato',terms:'termos',privacy:'privacidade'})) {
    const redirect=read(alias+'/index.html');
