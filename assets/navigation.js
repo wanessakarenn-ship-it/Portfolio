@@ -42,6 +42,8 @@
 
 // A vitrine não depende do serviço de contas para carregar ou navegar.
 (async () => {
+  // O serviço e seus cookies só existem na origem canônica e no servidor PHP local de homologação.
+  if (!['https://creativedigitallab.com.br','http://127.0.0.1:8220'].includes(location.origin)) return;
   const route = location.pathname.replace(/\/index\.html$/, '/');
   const signup = route === '/inscricao/';
   if (route.startsWith('/membros/') || window !== window.top) return;
