@@ -99,7 +99,7 @@ function btn(act,text,ico="",type="btn",id=null){
 }
 const pill=(t,c="")=>`<span class="pill ${c}">${esc(t)}</span>`;
 function face(l){return `<span class="face c${(l.id-1)%5}">${esc(l.person.split(/\s+/).filter(Boolean).slice(0,2).map(v=>Array.from(v)[0]).join("").toUpperCase())}</span>`;}
-const name=l=>`<span class="person">${face(l)}<span><b>${esc(l.person)}</b><small>${esc(l.company||l.source||l.ref||"Sem empresa")}</small></span></span>`;
+const name=l=>`<span class="person">${face(l)}<span><b>${esc(l.person)}</b><small>${l.opportunity?esc(l.opportunity)+" · ":""}${esc(l.company||l.source||l.ref||"Sem empresa")}</small></span></span>`;
 function nav(){
   $("#crumb").textContent=sections[active][1];
   menu.innerHTML=Object.entries(sections).map(([key,[ico,t]])=>
@@ -140,7 +140,7 @@ function leadRow(l,section){
 function listPage(){
  const desc={all:"Consulte os registros e acompanhe o andamento de cada análise.",audit:"Escolha um lead para comparar o motivo registrado com a conversa.",done:"Consulte as decisões humanas e reabra um caso para uma nova análise.",drafts:"A fila de contato é independente da auditoria. Nenhuma mensagem será enviada."};
  return heading(sections[active][1],desc[active],active==="all"?uploadBtn():active==="audit"?btn("done","Ver revisados","check"):btn("audit","Ver fila","queue"))+
- `<section class="panel"><div class="row phead browse"><h2 id="count"></h2><label class="search">${icon("search",16)}<input type="search" id="q" placeholder="Nome, empresa ou motivo" aria-label="Buscar leads" value="${esc(query)}"></label></div><div id="results"></div></section>`;
+ `<section class="panel"><div class="row phead browse"><h2 id="count"></h2><label class="search">${icon("search",16)}<input type="search" id="q" placeholder="Nome, empresa ou ID" aria-label="Buscar leads" value="${esc(query)}"></label></div><div id="results"></div></section>`;
 }
 function pager(count){
  const pages=Math.ceil(count/10);
@@ -148,7 +148,7 @@ function pager(count){
 }
 function listRows(){
  const list={all:data,audit:waiting(),done:finished(),drafts:contacts()}[active];
- const filtered=list.filter(l=>norm([l.person,l.company,l.ref,l.email,l.stage,l.reason,l.source,l.phone].join(" ")).includes(norm(query)));
+ const filtered=list.filter(l=>norm([l.person,l.company,l.ref,l.opportunity,l.email,l.stage,l.reason,l.source,l.phone].join(" ")).includes(norm(query)));
  page=Math.min(page,Math.max(0,Math.ceil(filtered.length/10)-1));
  $("#count").setAttribute("aria-live","polite");
  $("#count").textContent=filtered.length===1?"1 registro":filtered.length+" registros";
@@ -161,7 +161,7 @@ function importPage(){
    <h2>Nova importação</h2><p>Use o exemplo ou escolha seu próprio arquivo fictício.</p>
    <div id="drop"><span class="bubble c0">${icon("upload",24)}</span><b>Arraste seu arquivo aqui</b><small>CSV ou XLSX · até 2 MB e 1.000 linhas</small>
    <input id="file" type="file" accept=".csv,.xlsx" aria-label="Arquivo de demonstração" hidden>${btn("file","Selecionar arquivo")}</div>
-   <p class="help">Inclua Nome, Empresa, E-mail, Status e Motivo de perda. Para testar a auditoria, adicione a coluna “Mensagem fictícia”. O modelo CSV também inclui rastreamento, responsável e prazos para a auditoria da jornada. No Excel, usamos a primeira aba.</p>
+   <p class="help">Use dados fictícios. Inclua Nome, Empresa, E-mail, Status e Motivo de perda. Para simular a conversa, adicione “Mensagem fictícia”. No Excel, usamos a primeira aba.</p><p class="help">Se um contato tiver vários negócios, use um “ID da oportunidade” diferente para cada um. Repetir o ID não atualiza o registro.</p>
    </section>
    <div><section class="panel pad template"><span class="bubble c1">${icon("file",21)}</span><h2>Planilha de exemplo</h2><p>Seis linhas para testar a classificação, com uma duplicata e um e-mail inválido.</p>
    ${btn("sample","Usar exemplo","spark","btn primary")}${btn("download","Baixar modelo CSV","download","link")}</section>
@@ -177,7 +177,7 @@ function previewPage(){
  <div class="counts">${pill(b.valid+" para importar","ok")}${pill(b.duplicate+(b.duplicate===1?" duplicada":" duplicadas"),"wait")}${pill(b.error+" com erro","bad")}</div>
  <p>Colunas reconhecidas · ${esc(b.fields.join(", "))}</p></div>
  <div class="table"><table><thead><tr><th>Linha</th><th>Lead</th><th>Etapa</th><th>Validação</th></tr></thead><tbody>
- ${b.rows.slice(page*10,page*10+10).map(row=>`<tr><td>${row.no}</td><td>${esc(row.r.person||"Sem nome")}</td><td>${esc(row.r.stage)}</td><td>${pill(row.detail,row.state==="error"?"bad":row.state==="duplicate"?"wait":"ok")}</td></tr>`).join("")}
+ ${b.rows.slice(page*10,page*10+10).map(row=>`<tr><td>${row.no}</td><td>${esc(row.r.person||"Sem nome")}${row.r.opportunity?"<br><small>"+esc(row.r.opportunity)+"</small>":""}<span class="compact-stage">${esc(row.r.stage)}</span></td><td>${esc(row.r.stage)}</td><td>${pill(row.detail,row.state==="error"?"bad":row.state==="ok"&&row.detail==="Pronto"?"ok":"wait")}</td></tr>`).join("")}
  </tbody></table></div>${pager(b.rows.length)}
  <div class="confirm"><p>${b.valid?"Linhas com erros e duplicatas serão ignoradas.":"Nenhuma linha nova e válida para importar."}</p>
  ${b.valid?btn("confirm","Confirmar importação","check","btn primary"):btn("cancel","Escolher outra planilha","left","btn")}</div></section>`;
@@ -221,7 +221,7 @@ function detailPage(){
  `<div class="heading detailhead"><div><h1>${name(l)}</h1><p>${esc(l.stage)} · ${esc(l.source||"Origem não informada")}</p></div>
  ${pill(won?"Fora da fila":closed(l)?"Revisado":"Pendente",won?"":closed(l)?"ok":"wait")}</div>
  <div class="two detail"><div><section class="panel pad">
-   <h2>Dados do lead</h2><dl>${[["ID",l.ref],["E-mail",l.email],["Telefone",l.phone],["Motivo registrado",l.reason]].map(([k,v])=>`<dt>${k}</dt><dd>${esc(v||"Não informado")}</dd>`).join("")}</dl>
+   <h2>Dados do lead</h2><dl>${[["ID do lead",l.ref],...(l.opportunity?[["ID da oportunidade",l.opportunity]]:[]),["E-mail",l.email],["Telefone",l.phone],["Motivo registrado",l.reason]].map(([k,v])=>`<dt>${k}</dt><dd>${esc(v||"Não informado")}</dd>`).join("")}</dl>
    <hr><div class="row"><h2>Histórico da conversa</h2>${btn("chatLead","Ver conversa","chats","link",l.id)}</div>${l.msg?`<blockquote>${quote(l,a)}</blockquote><small>Mensagem fictícia · Apenas para esta simulação</small>`:`<p>O arquivo não contém uma mensagem fictícia. A análise fica limitada aos campos importados.</p>`}
    </section>
    ${l.runs.length?`<section class="panel pad"><h2>Histórico da auditoria</h2>${l.runs.map((r,i)=>`<button class="history ${i===version?"selected":""}"${i===version?' aria-current="true"':""} data-act="version" data-id="${i}"><b>Análise ${l.runs.length-i}${i===0?" · atual":""}</b><span>${r.decision?esc(r.decision):i===0?"Revisão pendente":"Sem decisão"}</span>${icon("trail",14)}</button>`).join("")}</section>`:""}
